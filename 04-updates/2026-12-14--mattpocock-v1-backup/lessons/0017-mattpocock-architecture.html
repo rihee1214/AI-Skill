@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구조 개관 · Matt Pocock Skills는 어떻게 이어지나</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<link rel="stylesheet" href="../assets/diagram.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+
+<header>
+<p class="byline">Matt Pocock Skills · 구조 개관</p>
+<h1>Matt Pocock Skills는 어떻게 이어지나: 설정, 두 종류의 스킬, 요청 하나의 길</h1>
+<p><a href="0016-mattpocock-philosophy.html">개관</a>에서는 Pocock이 코딩 에이전트에게서 본 문제 네 가지와 그 문제마다 만든 스킬을 읽었습니다. 이번 장은 그 스킬들을 어떻게 설치하는지, 스킬끼리 무엇을 주고받는지, 요청 하나를 어떤 순서로 처리하는지 봅니다.</p>
+<p>이 장의 질문은 이것입니다. <b>이 스킬들은 어떻게 설치·설정되고 서로 무엇을 주고받으며, 요청 하나는 어떤 순서로 지나가는가?</b></p>
+<p><small>학습 기준 원본: Matt Pocock Skills · 플러그인 버전 1.3.2 · 개별 버전 미표기 · 2026-12-02 수집 · fe3b143d · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p>
+<p class="read-guide"><b>핵심 읽기 약 15분 · 심화까지 약 30분.</b> 접힌 “심화 읽기” 상자는 처음에 건너뛰고 복습 질문까지 읽어 보세요. 질문은 핵심 읽기만으로 답할 수 있습니다.</p>
+<nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#setup">설치와 설정</a><a href="#layers">구성</a><a href="#flow">요청 하나의 흐름</a><a href="#tradeoff">비용과 한계</a><a href="#calls">호출 관계 전수 조사(심화)</a><a href="#all-skills">27개 입출력(심화)</a><a href="#summary">정리</a></nav>
+</header>
+
+<section id="terms">
+<h2>먼저 알아 둘 말 <span class="level core">핵심</span></h2>
+<p>과정 전체의 말은 <a href="../reference/mattpocock-glossary.html">용어집</a>에 있습니다.</p>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row">이슈 트래커</th><td>할 일을 이슈로 올려 관리하는 곳입니다. GitHub Issues가 대표적입니다. 이 묶음은 저장소 안 <code>.scratch/</code> 폴더의 마크다운 파일도 이슈 트래커로 씁니다.</td></tr>
+<tr><th scope="row">명세(spec)와 티켓</th><td>명세는 무엇을 왜 만드는지 적은 문서입니다. 티켓은 그 일을 나눈 작업 하나입니다. 둘 다 이슈 트래커에 이슈로 올라갑니다.</td></tr>
+<tr><th scope="row">사용자 호출 스킬 · 모델 호출 스킬</th><td>사람이 <code>/이름</code>을 입력해야만 불리는 스킬과, 에이전트가 일에 맞다고 보면 스스로 꺼내 쓸 수도 있는 스킬입니다. 원문은 user-invoked, model-invoked라고 부릅니다.</td></tr>
+<tr><th scope="row">Skill 도구</th><td>에이전트가 다른 스킬을 불러올 때 쓰는 도구입니다. 스킬 본문에 이 도구로 어떤 스킬을 부르라고 적어 둡니다.</td></tr>
+<tr><th scope="row">컨텍스트 창 · 하위 에이전트</th><td>컨텍스트 창은 에이전트가 한 번에 기억하는 대화의 범위입니다. 하위 에이전트는 일을 넘겨받아 자기 창에서 처리하고 결과만 돌려줍니다.</td></tr>
+<tr><th scope="row">GLOSSARY.md · ADR</th><td>GLOSSARY.md는 프로젝트에서 쓰는 말을 정의한 용어집입니다. ADR(Architecture Decision Record)은 되돌리기 어려운 결정과 그 이유를 짧게 적은 기록으로, <code>docs/adr/</code>에 둡니다.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="setup">
+<h2>설치와 설정: 저장소마다 다른 것을 파일 몇 개에 모은다 <span class="level core">핵심</span></h2>
+<p>스킬이 이슈를 엉뚱한 곳에 올리거나 없는 라벨을 붙이면 원인은 대개 설정에 있습니다. 설정이 무엇을 만들고 스킬이 그것을 어떻게 읽는지부터 봅니다.</p>
+<p>README의 설치는 두 단계입니다. 먼저 스킬을 받습니다. 플러그인으로 받으면 스스로 업데이트되고 skills.sh로 받으면 고칠 수 있는 파일이 프로젝트에 복사됩니다. 둘 다 설치하면 스킬이 두 벌 생기므로 에이전트마다 하나만 고릅니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> 다음으로 저장소마다 <code>/setup-matt-pocock-skills</code>를 한 번 실행합니다. 이 스킬은 쓸 이슈 트래커, triage(들어온 이슈를 분류하는 일)에 붙일 라벨, 문서를 저장할 위치를 묻습니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> 설정 스킬의 안내 문서는 이 단계가 왜 필요한지 이렇게 설명합니다.</p>
+<blockquote lang="en">Those files are the only thing that varies between repos. The skills themselves are identical everywhere. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></blockquote>
+<p class="opening"><strong>저장소마다 달라지는 것은 이 파일들뿐이다. 스킬 자체는 어디서나 똑같다.</strong></p>
+<p>스킬 파일은 그대로 두고 저장소에 따라 달라지는 사실만 <code>docs/agents/</code> 아래 파일로 뺐다는 뜻입니다.</p>
+<table>
+<caption>setup이 묻는 것과 남기는 것 <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></caption>
+<thead><tr><th scope="col">묻는 것</th><th scope="col">언제 묻나</th><th scope="col">남기는 파일</th></tr></thead>
+<tbody>
+<tr><th scope="row">이슈 트래커</th><td>항상. git remote가 GitHub이면 GitHub를 추천합니다.</td><td><code>docs/agents/issue-tracker.md</code></td></tr>
+<tr><th scope="row">triage 라벨</th><td>triage 스킬이 설치된 경우에만. 기본 라벨 다섯 개를 그대로 쓸지 묻습니다.</td><td><code>docs/agents/triage-labels.md</code>, GitHub·GitLab이면 없는 라벨도 만듭니다.</td></tr>
+<tr><th scope="row">도메인 문서 위치</th><td>보통은 묻지 않고 저장소 맨 위에 GLOSSARY.md와 <code>docs/adr/</code>를 둡니다. 여러 패키지로 된 큰 저장소일 때만 묻습니다.</td><td><code>docs/agents/domain.md</code></td></tr>
+</tbody>
+</table>
+<p>끝으로 setup은 CLAUDE.md가 있으면 CLAUDE.md에, 없으면 AGENTS.md에 <code>## Agent skills</code> 블록을 씁니다. 둘 다 없으면 어느 쪽을 만들지 사용자에게 묻습니다. 블록에는 항목마다 한 줄 요약과 “See <code>docs/agents/…</code>”만 들어갑니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></p>
+<p>다른 스킬은 이 설정을 이렇게 받습니다. to-spec은 “이슈 트래커와 라벨 어휘는 이미 주어졌어야 한다. 아니라면 사용자에게 setup을 실행하라고 말하라”고 적습니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 안내 문서는 스킬이 실행할 때 <code>docs/agents/issue-tracker.md</code>를 읽는다고 설명합니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> <span class="claim reading">해석</span> 무엇이 그 파일을 에이전트에게 “주는지”는 원문에 한 문장으로 적혀 있지 않습니다. retro는 CLAUDE.md와 AGENTS.md가 이 저장소에서 일하는 모든 에이전트의 컨텍스트 창에 들어간다고 적습니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> 이 설명에 기대어 setup이 쓴 블록을 그 통로로 읽었습니다.</p>
+<p>모든 스킬이 설정을 필요로 하지는 않습니다. 저장소 관리용 결정 기록(ADR 0001)은 설정 없이는 결과가 틀려지는 to-tickets, to-spec, triage에만 setup 안내를 넣습니다. tdd처럼 용어집만 참고하는 스킬은 문서가 없어도 돌아간다고 나눕니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> 실제 원문에서는 이 안내 문장이 wayfinder, implement-spec, code-review에도 들어 있습니다. wayfinder는 설정이 없으면 로컬 마크다운 트래커로 진행합니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> 전체 대조는 <a href="#calls">심화 절</a>에 있습니다.</p>
+</section>
+
+<section id="layers">
+<h2>구성: 설정, 두 종류의 스킬, 공유 기록 <span class="level core">핵심</span></h2>
+<p>설정 파일이 무엇을 담는지 봤으니, 이제 스킬들이 그 위에서 어떻게 나뉘고 어디에 결과를 남기는지 봅니다. 플러그인에 등록된 스킬은 27개입니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> 스킬마다 하는 일은 <a href="0016-mattpocock-philosophy.html">개관</a>의 목록에 있으니 여기서는 부르는 방식으로 나눕니다.</p>
+<table class="inventory">
+<caption>Matt Pocock Skills의 네 층 (플러그인 1.3.2 기준)</caption>
+<thead><tr><th scope="col">층</th><th scope="col">들어 있는 것</th><th scope="col">하는 일</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. 설정</th><td><code>setup-matt-pocock-skills</code>, <code>## Agent skills</code> 블록, <code>docs/agents/*.md</code></td><td>저장소마다 다른 사실을 적어 두고 다른 스킬이 읽게 합니다.</td></tr>
+<tr><th scope="row">2. 사용자 호출 스킬<small>16개</small></th><td>ask-matt, grill-me, grill-with-docs, to-spec, to-tickets, implement, implement-spec, triage, wayfinder, improve-codebase-architecture, retro, handoff, teach, to-questionnaire, wait-what, setup-matt-pocock-skills</td><td>사람이 입력해야 시작합니다. 일의 순서를 지휘하고 필요한 규율을 불러옵니다.</td></tr>
+<tr><th scope="row">3. 모델 호출 스킬<small>11개</small></th><td>grilling, domain-modeling, codebase-design, tdd, code-review, research, prototype, diagnosing-bugs, pr, wizard, writing-for-agents</td><td>되풀이해 쓰는 규율을 담습니다. 위층 스킬이 부르거나 에이전트가 스스로 꺼냅니다.</td></tr>
+<tr><th scope="row">4. 공유 기록</th><td>이슈 트래커, GLOSSARY.md와 <code>docs/adr/</code>, 브랜치와 커밋</td><td>한 스킬이 남긴 결과는 대부분 이 기록을 거쳐 다음 단계로 넘어갑니다. 질문 결과처럼 대화 안에만 남는 것도 있습니다.</td></tr>
+</tbody>
+</table>
+<p>두 종류의 스킬 사이에는 규칙이 하나 있습니다.</p>
+<blockquote lang="en">A user-invoked skill may invoke model-invoked skills, but never another user-invoked one. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></blockquote>
+<p class="opening"><strong>사용자 호출 스킬은 모델 호출 스킬을 부를 수 있지만 다른 사용자 호출 스킬은 절대 부르지 않는다.</strong></p>
+<p>부를 때는 본문에 “Skill 도구로 ○○를 불러라”라고 이름을 적습니다. 전제가 사용자 호출 스킬이면 부르지 않고 사람에게 실행하라고 말합니다. setup 안내가 늘 “사용자에게 실행하라고 말하라”로 끝나는 것도 이 때문입니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup> 아래 그림은 이 층들이 무엇을 주고받는지 보여 줍니다.</p>
+<figure class="diagram-figure" id="fig-layers-figure">
+<div class="diagram-scroll" tabindex="0" role="region" aria-label="그림 1 구성 관계도, 좁은 화면에서는 좌우로 밀어 볼 수 있음">
+<svg class="diagram" viewBox="0 0 900 600" width="900" height="600" style="min-width:660px" role="img" aria-labelledby="fig-layers-title fig-layers-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="fig-layers-title">그림 1. 구성 관계도: 설정 파일, 두 종류의 스킬, 공유 기록이 무엇을 주고받나</title>
+<desc id="fig-layers-desc">사용자는 /setup-matt-pocock-skills를 저장소마다 한 번 입력한다(README 99–105). setup은 CLAUDE.md나 AGENTS.md에 ## Agent skills 블록을 쓰고(setup 69·76–101), docs/agents/ 아래 issue-tracker.md, domain.md, triage-labels.md(triage가 설치된 경우만)를 쓴다(setup 104·108–116). 블록의 각 줄은 docs/agents 파일을 가리킨다(setup 93·97·101). 이 블록이 스킬에게 설정을 &#x27;제공&#x27;하는 통로라는 연결은 우리가 이은 점선이다(to-spec 9, retro 41). 사용자는 사용자 호출 스킬 16개를 슬래시 명령으로만 부를 수 있고(invocation 5), 사용자 호출 스킬은 Skill 도구로 모델 호출 스킬 11개를 부르지만 다른 사용자 호출 스킬은 부르지 못한다(README 211, invocation 8·16). 사용자 호출 스킬은 명세와 티켓을 이슈 트래커에 게시하고(to-spec 19, to-tickets 63), 이슈 트래커를 다루는 방법은 docs/agents/issue-tracker.md가 정한다(issue-tracker-github 3–15). domain-modeling은 GLOSSARY.md와 docs/adr/를 필요해질 때 쓰고(domain-modeling 40·62), 여러 스킬이 탐색 전에 이를 읽는다(domain.md 5–11). 모델 호출 스킬끼리의 호출은 tdd가 codebase-design을 부르는 한 건뿐이라 그림에서 뺐다(tdd 26).</desc>
+<defs><marker id="fig-layers-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d50"/></marker><marker id="fig-layers-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2e5a8a"/></marker><marker id="fig-layers-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9a5b26"/></marker></defs>
+<rect x="0" y="0" width="900" height="600" fill="#fbfaf4"/>
+<rect x="390" y="14" width="140" height="40" rx="6" fill="#244f43" stroke="#244f43" stroke-width="1.4"/>
+<text x="460.0" y="38.2" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>사용자</text>
+<rect x="20" y="96" width="250" height="56" rx="6" fill="#f3efe4" stroke="#8b7d5c" stroke-width="1.4"/>
+<text x="145.0" y="121.3" font-size="12" text-anchor="middle" font-weight="700" fill="#252b27" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>/setup-matt-pocock-skills</text>
+<text x="145.0" y="134.9" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>설정 · 저장소마다 한 번</text>
+<rect x="320" y="96" width="280" height="72" rx="6" fill="#dfeadb" stroke="#215649" stroke-width="1.4"/>
+<text x="460.0" y="123.7" font-size="13" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>사용자 호출 스킬 16개</text>
+<text x="460.0" y="137.1" font-size="10" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>grill-with-docs · to-spec · to-tickets</text>
+<text x="460.0" y="149.6" font-size="10" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>implement · triage · wayfinder 등</text>
+<rect x="20" y="226" width="250" height="56" rx="6" fill="#f3efe4" stroke="#8b7d5c" stroke-width="1.4"/>
+<text x="145.0" y="251.2" font-size="11.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>CLAUDE.md 또는 AGENTS.md</text>
+<text x="145.0" y="264.6" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>## Agent skills 블록 · 안내만</text>
+<rect x="20" y="356" width="250" height="72" rx="6" fill="#f3efe4" stroke="#8b7d5c" stroke-width="1.4"/>
+<text x="145.0" y="383.6" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>docs/agents/</text>
+<text x="145.0" y="396.8" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>issue-tracker.md · domain.md</text>
+<text x="145.0" y="409.3" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>triage-labels.md (triage 설치 시)</text>
+<rect x="320" y="300" width="280" height="72" rx="6" fill="#eef3f6" stroke="#5f7f93" stroke-width="1.4"/>
+<text x="460.0" y="327.7" font-size="13" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>모델 호출 스킬 11개</text>
+<text x="460.0" y="341.1" font-size="10" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>grilling · domain-modeling · tdd</text>
+<text x="460.0" y="353.6" font-size="10" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>code-review · codebase-design 등</text>
+<rect x="660" y="226" width="220" height="56" rx="6" fill="#ece6d6" stroke="#8a6a33" stroke-width="1.4"/>
+<text x="770.0" y="252.0" font-size="13" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>이슈 트래커</text>
+<text x="770.0" y="265.4" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>GitHub · GitLab · .scratch/ 등</text>
+<rect x="320" y="476" width="280" height="56" rx="6" fill="#ece6d6" stroke="#8a6a33" stroke-width="1.4"/>
+<text x="460.0" y="501.6" font-size="12" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>GLOSSARY.md · docs/adr/</text>
+<text x="460.0" y="514.8" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>용어집과 결정 기록 · 필요할 때 생성</text>
+<path d="M 390 40 L 145 40 L 145 94" fill="none" stroke="#2e5a8a" stroke-width="1.6" marker-end="url(#fig-layers-h)"/>
+<text x="268" y="34" font-size="11" text-anchor="middle" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">입력</text>
+<path d="M 460 54 L 460 94" fill="none" stroke="#2e5a8a" stroke-width="1.6" marker-end="url(#fig-layers-h)"/>
+<text x="530" y="80" font-size="11" text-anchor="middle" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">슬래시 명령으로만</text>
+<path d="M 145 152 L 145 224" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-layers-s)"/>
+<text x="160" y="192" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">씀</text>
+<path d="M 95 152 L 95 190 L 10 190 L 10 392 L 18 392" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-layers-s)"/>
+<text x="30" y="300" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">씀</text>
+<path d="M 200 282 L 200 354" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-layers-s)"/>
+<text x="215" y="322" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">가리킴</text>
+<path d="M 270 240 L 318 150" fill="none" stroke="#9a5b26" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#fig-layers-d)"/>
+<text x="292" y="200" font-size="11" text-anchor="middle" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">제공</text>
+<path d="M 460 168 L 460 298" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-layers-s)"/>
+<text x="470" y="238" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">Skill 도구로 부름</text>
+<text x="470" y="251" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">사용자 호출 → 모델 호출만</text>
+<path d="M 600 120 L 770 120 L 770 224" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-layers-s)"/>
+<text x="690" y="112" font-size="11" text-anchor="middle" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">명세·티켓 게시</text>
+<path d="M 270 410 L 640 410 L 640 254 L 658 254" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-layers-s)"/>
+<text x="560" y="402" font-size="11" text-anchor="middle" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">사용 방법</text>
+<path d="M 420 372 L 420 474" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-layers-s)"/>
+<text x="412" y="430" font-size="11" text-anchor="end" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">필요할 때 씀</text>
+<text x="412" y="443" font-size="9.5" text-anchor="end" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">domain-modeling</text>
+<path d="M 520 476 L 520 374" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-layers-s)"/>
+<text x="530" y="430" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">탐색 전에 읽음</text>
+<text x="530" y="443" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">tdd · pr 등</text>
+<path d="M 20 574 L 60 574" fill="none" stroke="#2e5a8a" stroke-width="1.6" marker-end="url(#fig-layers-h)"/>
+<text x="68" y="578" font-size="11" text-anchor="start" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>원문: 사람이 다음 스킬을 입력</text>
+<path d="M 254.89999999999998 574 L 294.9 574" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-layers-s)"/>
+<text x="302.9" y="578" font-size="11" text-anchor="start" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>원문: 부르기·쓰기·읽기</text>
+<path d="M 453.16999999999996 574 L 493.16999999999996 574" fill="none" stroke="#9a5b26" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#fig-layers-d)"/>
+<text x="501.16999999999996" y="578" font-size="11" text-anchor="start" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>우리가 이은 관계(점선)</text>
+</svg>
+</div>
+<figcaption><b>그림 1. 구성 관계도.</b> 파란 실선은 사람이 입력하는 길, 초록 실선은 원문이 정한 부르기·쓰기·읽기, 갈색 점선은 우리가 이은 관계입니다. “탐색 전에 읽음”은 그림의 모델 호출 스킬뿐 아니라 to-spec, to-tickets, triage 같은 사용자 호출 스킬에도 해당합니다. 모델 호출 스킬끼리의 호출 한 건(tdd→codebase-design)은 그림에서 뺐습니다. 근거: <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup> <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup> <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup> <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></figcaption>
+</figure>
+<p>규칙대로라면 주 흐름의 to-spec, to-tickets, implement는 모두 사용자 호출 스킬이므로 서로 부르지 못합니다. 다음 스킬은 사람이 입력합니다. 저장소 관리 문서도 에이전트가 대신 불러 주지 않으니 언제 무엇을 꺼낼지 기억하는 목차는 사람이라고 적습니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+<p>“모델 호출 스킬은 부름을 받기만 한다”고 일반화하면 틀립니다. tdd는 인터페이스 모양이 문제일 때 codebase-design을 부릅니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> 거꾸로 pr, wizard, diagnosing-bugs는 어느 스킬도 부르지 않습니다. 사람이 입력하거나 에이전트가 스스로 꺼낼 때만 쓰입니다. pr은 에이전트가 PR을 쓸 때마다 꺼냅니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
+<p><b>공유 문서 층.</b> 용어집과 ADR은 domain-modeling이 필요해질 때 만듭니다. 이 스킬은 말뜻을 정하고 고칠 때 쓰며 읽기만 하는 일과는 구분됩니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> 읽는 쪽은 여럿입니다. setup이 남기는 <code>docs/agents/domain.md</code>는 탐색하기 전에 GLOSSARY.md와 <code>docs/adr/</code>를 읽되 없으면 알리지 말고 조용히 진행하라고 적습니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> 옛 이름 CONTEXT.md는 setup이 GLOSSARY.md로 옮기자고 제안합니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></p>
+<aside class="background">
+<h3>배경지식: ADR(아키텍처 결정 기록)</h3>
+<p>Michael Nygard는 2011년 글에서 프로젝트에서 가장 추적하기 어려운 것 가운데 하나가 결정의 동기라고 했습니다. 이유를 모르는 새 사람은 결정을 무작정 받아들이거나 무작정 바꾸게 됩니다. Nygard는 구조, 의존성, 인터페이스에 영향을 주는 결정을 번호 붙인 짧은 문서로 저장소에 남기자고 제안했습니다. 뒤집힌 결정도 지우지 않고 “대체됨”으로 표시해 남기자고 했습니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></p>
+<p><span class="claim author">원문</span> Pocock의 ADR 형식은 더 짧습니다. 한 문단이어도 되며 결정했다는 사실과 이유만 남기면 된다고 합니다. 코드가 결정에서 멀어지면 새 ADR을 쓰고 옛 ADR은 지웁니다. 옛 기록은 Git이 보관하기 때문입니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup> domain-modeling은 세 조건이 모두 맞을 때만 ADR을 제안합니다. 되돌리기 어렵고 맥락 없이는 의외이며 실제로 저울질한 결과여야 합니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup></p>
+<p class="disclaimer">Pocock이 Nygard의 글을 참고했다는 뜻이 아닙니다. 원문은 Nygard를 인용하지 않습니다. 원문의 ADR을 이해하는 데 도움이 되는 연관 개념입니다.</p>
+</aside>
+</section>
+
+<section id="flow">
+<h2>요청 하나의 흐름 <span class="level core">핵심</span></h2>
+<p>층과 규칙을 알았으니 요청 하나를 따라가며 사람이 다음 스킬을 입력한다는 점이 단계마다 무엇을 뜻하는지 봅니다. ask-matt는 대부분의 일이 “주 흐름” 하나를 따라가고 몇 가지 진입로가 거기 합류한다고 설명합니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup> 아래 그림은 여러 세션이 걸리는 기능 하나가 주 흐름을 지나는 순서입니다. 예시 요청은 우리가 만든 것입니다.</p>
+<figure class="diagram-figure" id="fig-flow-figure">
+<div class="diagram-scroll" tabindex="0" role="region" aria-label="그림 2 실행 순서도, 좁은 화면에서는 좌우로 밀어 볼 수 있음">
+<svg class="diagram" viewBox="0 0 780 1010" width="780" height="1010" style="min-width:620px" role="img" aria-labelledby="fig-flow-title fig-flow-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="fig-flow-title">그림 2. 요청 하나의 실행 순서도: 여러 세션이 걸리는 기능 하나가 지나가는 길</title>
+<desc id="fig-flow-desc">예시 요청은 여러 세션이 걸리는 기능 하나다. ① 사용자가 /grill-with-docs를 입력하면 Skill 도구로 grilling과 domain-modeling을 부르고(grill-with-docs 7), 질문의 경계가 빌 때까지 묻고 사용자가 확인하면 끝난다(grilling 30). 용어와 결정은 GLOSSARY.md와 ADR에 바로 기록된다(domain-modeling 62·68). 말로 정할 수 없는 질문이면 /handoff, /prototype, /handoff로 돌아온다(ask-matt 20–23). ② 여러 세션짜리가 아니면 같은 자리에서 /implement로 간다(ask-matt 28). ③ 여러 세션짜리면 같은 컨텍스트 창에서 /to-spec이 대화를 명세로 합성하고 테스트 경계를 사용자와 확인한 뒤 이슈 트래커에 게시한다(to-spec 7·15–19). ④ /to-tickets가 수직 슬라이스 티켓과 막는 관계를 만들어 사용자 승인 후 게시한다(to-tickets 9·38·56·63). ①~④는 한 컨텍스트 창에서 이어 간다(ask-matt 38). ⑤ 티켓마다 /implement를 부르고 사이사이 /clear하거나, /implement-spec으로 한 번에 처리한다(ask-matt 26–27). implement는 tdd를 부르고 커밋한 뒤 code-review를 부른다(implement 11·15·17). implement-spec은 하위 에이전트마다 tdd를 부르게 하고 통합 브랜치에 code-review를 한 번 부른다(implement-spec 31·38). ⑥ PR을 올린다면 모델이 pr 스킬로 본문을 쓴다(ask-matt 32). implement에서 PR로 잇는 선은 우리가 이은 점선이다. ⑦ /retro로 마무리한다(ask-matt 34).</desc>
+<defs><marker id="fig-flow-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d50"/></marker><marker id="fig-flow-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2e5a8a"/></marker><marker id="fig-flow-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9a5b26"/></marker></defs>
+<rect x="0" y="0" width="780" height="1010" fill="#fbfaf4"/>
+<rect x="34" y="10" width="426" height="46" rx="6" fill="#244f43" stroke="#244f43" stroke-width="1.4"/>
+<text x="247.0" y="30.0" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>예시 요청(우리가 만든 예)</text>
+<text x="247.0" y="44.1" font-size="11" text-anchor="middle" font-weight="400" fill="#ffffff" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>“주문에 부분 취소 기능을 넣고 싶어”</text>
+<rect x="34" y="84" width="426" height="58" rx="6" fill="#dfeadb" stroke="#215649" stroke-width="1.4"/>
+<text x="247.0" y="104.6" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>① /grill-with-docs</text>
+<text x="247.0" y="118.3" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>grilling · domain-modeling을 Skill 도구로 부름</text>
+<text x="247.0" y="130.5" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>끝: 남은 질문이 없고 사용자가 확인 · grilling 30</text>
+<rect x="500" y="84" width="260" height="46" rx="6" fill="#ece6d6" stroke="#8a6a33" stroke-width="1.4"/>
+<text x="630.0" y="104.6" font-size="11" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>남김: GLOSSARY.md · ADR</text>
+<text x="630.0" y="117.0" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>정해지는 즉시 기록 · domain-modeling 62</text>
+<rect x="500" y="150" width="260" height="58" rx="6" fill="#fbf8ef" stroke="#a98c4f" stroke-width="1.4"/>
+<text x="630.0" y="170.4" font-size="11" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>[조건] 말로 못 정하는 질문</text>
+<text x="630.0" y="183.2" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>/handoff → /prototype → /handoff</text>
+<text x="630.0" y="195.2" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>ask-matt 20–23</text>
+<rect x="34" y="176" width="426" height="44" rx="6" fill="#fbf8ef" stroke="#a98c4f" stroke-width="1.4"/>
+<text x="247.0" y="196.0" font-size="12" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>② [분기] 여러 세션이 걸리는 일인가?</text>
+<text x="247.0" y="208.6" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>ask-matt 24</text>
+<rect x="500" y="236" width="260" height="46" rx="6" fill="#fbf8ef" stroke="#a98c4f" stroke-width="1.4"/>
+<text x="630.0" y="256.6" font-size="11" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>아니오 → 같은 자리에서 /implement</text>
+<text x="630.0" y="269.0" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>ask-matt 28</text>
+<rect x="34" y="254" width="426" height="58" rx="6" fill="#dfeadb" stroke="#215649" stroke-width="1.4"/>
+<text x="247.0" y="274.4" font-size="12" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>③ /to-spec · 같은 컨텍스트 창</text>
+<text x="247.0" y="288.0" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>묻지 않고 합성 · 테스트 경계만 사용자와 확인</text>
+<text x="247.0" y="300.1" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>to-spec 7·15–19</text>
+<rect x="500" y="306" width="260" height="46" rx="6" fill="#ece6d6" stroke="#8a6a33" stroke-width="1.4"/>
+<text x="630.0" y="326.6" font-size="11" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>남김: 명세 이슈 (ready-for-agent)</text>
+<text x="630.0" y="339.0" font-size="9.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>또는 .scratch/&lt;기능&gt;/spec.md</text>
+<rect x="34" y="346" width="426" height="58" rx="6" fill="#dfeadb" stroke="#215649" stroke-width="1.4"/>
+<text x="247.0" y="366.6" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>④ /to-tickets</text>
+<text x="247.0" y="380.3" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>수직 슬라이스 + 막는 관계 → 사용자 승인</text>
+<text x="247.0" y="392.5" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>to-tickets 9·38·56</text>
+<rect x="500" y="372" width="260" height="46" rx="6" fill="#ece6d6" stroke="#8a6a33" stroke-width="1.4"/>
+<text x="630.0" y="392.6" font-size="11" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>남김: 티켓마다 이슈 하나</text>
+<text x="630.0" y="405.0" font-size="9.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>또는 .scratch/&lt;기능&gt;/issues/NN-*.md</text>
+<rect x="34" y="440" width="426" height="40" rx="6" fill="#fbf8ef" stroke="#a98c4f" stroke-width="1.4"/>
+<text x="247.0" y="463.7" font-size="11.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>⑤ [분기] 티켓을 어떻게 처리하나 · ask-matt 25–27</text>
+<rect x="34" y="512" width="205" height="150" rx="6" fill="#dfeadb" stroke="#215649" stroke-width="1.4"/>
+<text x="136.5" y="553.9" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>/implement</text>
+<text x="136.5" y="567.1" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>티켓마다 · 사이에 /clear</text>
+<text x="136.5" y="579.6" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>티켓을 가져옴</text>
+<text x="136.5" y="592.1" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>tdd 호출 · 테스트</text>
+<text x="136.5" y="604.6" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>커밋 → code-review</text>
+<text x="136.5" y="617.1" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>수정 커밋</text>
+<text x="136.5" y="629.1" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>implement 9–17</text>
+<rect x="259" y="512" width="205" height="150" rx="6" fill="#dfeadb" stroke="#215649" stroke-width="1.4"/>
+<text x="361.5" y="553.9" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>/implement-spec</text>
+<text x="361.5" y="567.1" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>스펙 전체를 한 번에</text>
+<text x="361.5" y="579.6" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>통합 브랜치 생성</text>
+<text x="361.5" y="592.1" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>하위 에이전트마다 tdd</text>
+<text x="361.5" y="604.6" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>병합 후 code-review 1회</text>
+<text x="361.5" y="617.1" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>티켓 닫기 · PR 준비</text>
+<text x="361.5" y="629.1" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>implement-spec 11–40</text>
+<rect x="500" y="512" width="260" height="58" rx="6" fill="#eef3f6" stroke="#5f7f93" stroke-width="1.4"/>
+<text x="630.0" y="532.4" font-size="11" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>하위 에이전트는</text>
+<text x="630.0" y="545.2" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>새 컨텍스트 창 · 각자 worktree</text>
+<text x="630.0" y="557.2" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>implement-spec 15·29</text>
+<rect x="34" y="712" width="426" height="52" rx="6" fill="#eef3f6" stroke="#5f7f93" stroke-width="1.4"/>
+<text x="247.0" y="736.0" font-size="12" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>⑥ PR을 올린다면 pr (모델이 스스로 고름)</text>
+<text x="247.0" y="748.6" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>요약 그림 · 전후 증거 · 병합 위험 · ask-matt 32</text>
+<rect x="34" y="800" width="426" height="52" rx="6" fill="#dfeadb" stroke="#215649" stroke-width="1.4"/>
+<text x="247.0" y="824.0" font-size="12" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>⑦ /retro · 같은 세션에서, /clear 전에</text>
+<text x="247.0" y="836.6" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>코드가 아니라 에이전트 환경 개선안 · ask-matt 34·38</text>
+<rect x="34" y="888" width="426" height="40" rx="6" fill="#f7efe9" stroke="#b0704a" stroke-width="1.4"/>
+<text x="247.0" y="911.7" font-size="11.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>끝 · 다음 작업은 개선된 환경에서 시작</text>
+<path d="M 22 88 L 12 88 L 12 404 L 22 404" fill="none" stroke="#2e5a8a" stroke-width="1.4"/>
+<text x="0" y="0" transform="translate(9 246) rotate(-90)" font-size="10" text-anchor="middle" fill="#2e5a8a" font-weight="600" font-family='"Malgun Gothic",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3">①~④ 한 컨텍스트 창 · ask-matt 38</text>
+<path d="M 245 56 L 245 82" fill="none" stroke="#2e5a8a" stroke-width="1.6" marker-end="url(#fig-flow-h)"/>
+<path d="M 460 108 L 498 108" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<path d="M 460 130 L 498 170" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<text x="478" y="140" font-size="11" text-anchor="middle" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">조건</text>
+<path d="M 245 142 L 245 174" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<path d="M 460 212 L 498 250" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<text x="488" y="222" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">아니오</text>
+<path d="M 245 220 L 245 252" fill="none" stroke="#2e5a8a" stroke-width="1.6" marker-end="url(#fig-flow-h)"/>
+<text x="255" y="241" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">예</text>
+<path d="M 460 290 L 498 322" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<path d="M 245 312 L 245 344" fill="none" stroke="#2e5a8a" stroke-width="1.6" marker-end="url(#fig-flow-h)"/>
+<path d="M 460 382 L 498 394" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<path d="M 245 404 L 245 438" fill="none" stroke="#2e5a8a" stroke-width="1.6" marker-end="url(#fig-flow-h)"/>
+<path d="M 130 480 L 130 510" fill="none" stroke="#2e5a8a" stroke-width="1.6" marker-end="url(#fig-flow-h)"/>
+<path d="M 358 480 L 358 510" fill="none" stroke="#2e5a8a" stroke-width="1.6" marker-end="url(#fig-flow-h)"/>
+<path d="M 460 560 L 498 545" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<path d="M 130 662 L 130 710" fill="none" stroke="#9a5b26" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#fig-flow-d)"/>
+<text x="140" y="690" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">PR을 올린다면</text>
+<path d="M 358 662 L 358 710" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<text x="368" y="690" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">초안 PR</text>
+<text x="368" y="703" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">implement-spec 27</text>
+<path d="M 245 764 L 245 798" fill="none" stroke="#2e5a8a" stroke-width="1.6" marker-end="url(#fig-flow-h)"/>
+<text x="255" y="785" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#fbfaf4" stroke-width="3" stroke-linejoin="round">선택</text>
+<path d="M 245 852 L 245 886" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<path d="M 20 985 L 60 985" fill="none" stroke="#2e5a8a" stroke-width="1.6" marker-end="url(#fig-flow-h)"/>
+<text x="68" y="989" font-size="11" text-anchor="start" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>원문: 사람이 다음 스킬을 입력</text>
+<path d="M 254.89999999999998 985 L 294.9 985" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<text x="302.9" y="989" font-size="11" text-anchor="start" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>원문: 부르기·쓰기·읽기</text>
+<path d="M 453.16999999999996 985 L 493.16999999999996 985" fill="none" stroke="#9a5b26" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#fig-flow-d)"/>
+<text x="501.16999999999996" y="989" font-size="11" text-anchor="start" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>우리가 이은 관계(점선)</text>
+</svg>
+</div>
+<figcaption><b>그림 2. 요청 하나의 실행 순서도.</b> 녹색 상자는 사용자 호출 스킬, 파란 상자는 모델 호출 스킬이나 하위 에이전트, 노란 상자는 조건부 단계, 갈색 상자는 남는 기록입니다. 왼쪽 괄호는 한 컨텍스트 창에서 이어 가는 구간입니다. 근거: <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup> <sup><a href="#ref-26" aria-label="참고문헌 26">26)</a></sup> <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> <sup><a href="#ref-27" aria-label="참고문헌 27">27)</a></sup> <sup><a href="#ref-28" aria-label="참고문헌 28">28)</a></sup> <sup><a href="#ref-29" aria-label="참고문헌 29">29)</a></sup> <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></figcaption>
+</figure>
+<table>
+<caption>주 흐름에서 스킬이 주고받는 것</caption>
+<thead><tr><th scope="col">스킬</th><th scope="col">받는 것</th><th scope="col">남기는 것</th></tr></thead>
+<tbody>
+<tr><th scope="row">grill-with-docs</th><td>사람이 가져온 생각</td><td>합의된 이해(대화 안), 갱신된 GLOSSARY.md와 ADR <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup></td></tr>
+<tr><th scope="row">to-spec</th><td>같은 컨텍스트 창의 대화와 코드 이해</td><td>이슈 트래커의 명세 이슈, ready-for-agent 라벨 <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup></td></tr>
+<tr><th scope="row">to-tickets</th><td>대화, 명세, 또는 이슈 번호</td><td>막는 관계를 밝힌 티켓 이슈들, 로컬이면 티켓마다 파일 하나 <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></td></tr>
+<tr><th scope="row">implement</th><td>티켓 하나 또는 작은 일</td><td>현재 브랜치의 커밋, code-review를 거친 수정 커밋 <sup><a href="#ref-28" aria-label="참고문헌 28">28)</a></sup></td></tr>
+<tr><th scope="row">implement-spec</th><td>명세와 티켓 전체</td><td>통합 브랜치 하나, 닫힌 티켓, 경우에 따라 초안 PR <sup><a href="#ref-29" aria-label="참고문헌 29">29)</a></sup></td></tr>
+<tr><th scope="row">code-review</th><td>고정점 이후의 변경과 원래 명세</td><td>코딩 표준과 명세 두 축으로 따로 쓴 보고 <sup><a href="#ref-30" aria-label="참고문헌 30">30)</a></sup></td></tr>
+</tbody>
+</table>
+<p>표에서 to-spec이 받는 것이 “같은 컨텍스트 창의 대화”라는 점이 중요합니다. to-spec은 사용자를 다시 인터뷰하지 않고 이미 나눈 대화를 합성합니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> ask-matt가 질문부터 티켓까지를 끊기지 않은 컨텍스트 창 하나에서 진행하라고 하는 것도 이 때문입니다. 그 뒤의 implement는 티켓을 보고 새로 시작합니다. <sup><a href="#ref-27" aria-label="참고문헌 27">27)</a></sup> <span class="claim reading">해석</span> 앞 단계의 출력이 파일로 저장되지 않고 대화 안에만 있으므로 창을 비우면 to-spec이 읽을 입력이 사라집니다. 티켓이 이슈로 저장된 뒤에는 대화가 없어도 됩니다.</p>
+<p>이 길이 유일한 길은 아닙니다. 한 세션에 끝날 일이면 to-spec과 to-tickets를 건너뛰고 같은 자리에서 implement로 갑니다. <sup><a href="#ref-26" aria-label="참고문헌 26">26)</a></sup> 들어온 버그 보고는 triage가 에이전트가 맡을 수 있는 이슈로 만들어 implement로 넘기는데, to-tickets가 만든 티켓은 triage하지 않습니다. 너무 커서 안개 낀 일은 wayfinder가 결정을 먼저 정리한 뒤 to-spec에서 합류합니다. <sup><a href="#ref-31" aria-label="참고문헌 31">31)</a></sup></p>
+</section>
+
+<aside class="tradeoff" id="tradeoff">
+<h3>비용과 한계: 순서를 사람이 들고 다닌다</h3>
+<p><span class="claim author">원문</span> 원문은 이 구조가 사람의 판단에 기댄다는 것을 숨기지 않습니다. 단계 사이에서 계속할지, 창을 비울지, 넘길지 고르는 일을 “이 지도 전체에서 가장 흐릿한 결정”이라 부릅니다. 그 질문들이 객관적이지 않다고도 적습니다. <sup><a href="#ref-32" aria-label="참고문헌 32">32)</a></sup> setup 안내도 결과가 틀려지는 스킬에만 넣는다고 스스로 제한합니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></p>
+<p><span class="claim reading">해석</span> 스킬끼리 서로 부르지 않으니 사람은 단계마다 직접 고를 수 있는 대신 다음 스킬과 창을 비울 시점을 기억해야 합니다. 질문을 마치고 습관처럼 창을 비우면 to-spec은 합성할 대화를 잃습니다. 저장소 관리 기록이 꼽은 setup 의존 스킬 셋과 실제 원문의 여섯이 어긋나 있는 것도, 손으로 관리하는 연결은 문서와 쉽게 어긋난다는 신호로 읽힙니다.</p>
+<p>판단 단계에서 다룰 질문: 다음 스킬을 사람이 입력하게 한 설계는 어떤 일에서 통제력이 되고 어떤 일에서 빠뜨림의 원인이 되나? 대화가 길어져 중간에 압축해야 할 때도 “to-spec은 묻지 않고 합성한다”는 전제가 성립하나?</p>
+</aside>
+
+<section id="calls">
+<h2>스킬끼리의 호출 관계 전수 조사 <span class="level deep">심화</span></h2>
+<p>처음 읽을 때는 건너뛰어도 됩니다. 핵심의 그림과 규칙이 실제 원문 전체와 맞는지 확인한 기록입니다.</p>
+<details class="deep" id="calls-table"><summary>Skill 도구 호출 18건과 setup 안내 6건</summary>
+<p><b>조사 방법.</b> plugin.json에 등록된 27개 스킬 폴더의 마크다운 파일 전부에서 다른 스킬 이름과 “Skill tool”을 grep으로 찾은 뒤 걸린 줄을 하나씩 읽어 실제로 부르는 지시인지 이름만 나오는지 나눴습니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> Skill 도구로 다른 스킬을 부르는 지시는 아래 18건입니다.</p>
+<table class="catalog compact">
+<caption>Skill 도구로 다른 스킬을 부르는 지시 (원문, 전수)</caption>
+<thead><tr><th scope="col">부르는 스킬</th><th scope="col">불리는 스킬</th><th scope="col">조건</th><th scope="col">근거</th></tr></thead>
+<tbody>
+<tr><th scope="row">grill-me</th><td>grilling</td><td>본문 전체가 이 한 줄</td><td>grill-me/SKILL.md:7</td></tr>
+<tr><th scope="row">grill-with-docs</th><td>grilling, domain-modeling</td><td>본문 전체가 이 한 줄</td><td>grill-with-docs/SKILL.md:7</td></tr>
+<tr><th scope="row">triage</th><td>grilling, domain-modeling</td><td>요청을 더 다듬어야 할 때만</td><td>triage/SKILL.md:76</td></tr>
+<tr><th scope="row">improve-codebase-architecture</th><td>codebase-design, grilling, domain-modeling</td><td>어휘는 처음부터, grilling은 후보를 고른 뒤, 다른 인터페이스를 볼 때 codebase-design 한 번 더</td><td>improve-codebase-architecture/SKILL.md:13·64·66·71</td></tr>
+<tr><th scope="row">wayfinder</th><td>grilling, domain-modeling, research, prototype</td><td>지도 그리기와 grilling 티켓에는 앞의 둘, research 티켓은 하위 에이전트가 research, prototype 티켓은 prototype</td><td>wayfinder/SKILL.md:77·78·79·111·115·124</td></tr>
+<tr><th scope="row">implement</th><td>tdd, code-review</td><td>tdd는 “가능한 곳에서”, code-review는 커밋 뒤</td><td>implement/SKILL.md:11·17</td></tr>
+<tr><th scope="row">implement-spec</th><td>tdd, code-review</td><td>tdd는 구현 하위 에이전트가, code-review는 모든 티켓이 끝난 뒤 한 번</td><td>implement-spec/SKILL.md:31·38</td></tr>
+<tr><th scope="row">retro</th><td>writing-for-agents</td><td>첫 단계에서 문체 안내로</td><td>retro/SKILL.md:11</td></tr>
+<tr><th scope="row">tdd</th><td>codebase-design</td><td>인터페이스 모양 자체가 문제일 때만</td><td>tdd/SKILL.md:26</td></tr>
+</tbody>
+</table>
+<p>부르는 쪽 9개 가운데 8개가 사용자 호출 스킬입니다. 불리는 쪽 8개(grilling, domain-modeling, codebase-design, research, prototype, tdd, code-review, writing-for-agents)는 모두 모델 호출 스킬입니다. 사용자 호출 스킬이 다른 사용자 호출 스킬을 부르는 지시는 없었습니다. 예외는 모델 호출 스킬끼리의 tdd→codebase-design 한 건입니다.</p>
+<p><b>이름만 나오고 부르지는 않는 경우.</b> tdd는 리팩터링을 “code-review 스킬 참고”라고만 적습니다(tdd/SKILL.md:38). implement-spec의 설명은 “/to-spec과 /to-tickets의 결과를 구현한다”고 입력을 밝힐 뿐입니다(implement-spec/SKILL.md:3). to-spec과 to-tickets는 prototype이 만든 코드 조각을 명세에 넣어도 된다고 합니다(to-spec/SKILL.md:57, to-tickets/SKILL.md:105). setup이 씨앗으로 쓰는 domain.md는 domain-modeling이 grill-with-docs와 improve-codebase-architecture를 거쳐 불린다고 적는데(domain.md:11), 실제로는 triage와 wayfinder도 부릅니다. ask-matt는 모든 스킬의 이름을 들지만 사람에게 고르라고 보여 주는 지도라서 부르는 지시가 아닙니다. handoff는 다음 에이전트가 부를 스킬을 문서에 적으라고 합니다(handoff/SKILL.md:10).</p>
+<p><b>아무 스킬도 부르지 않는 스킬</b>은 ask-matt, setup-matt-pocock-skills, to-spec, to-tickets, handoff, teach, to-questionnaire, wait-what, diagnosing-bugs, pr, wizard, grilling, domain-modeling, codebase-design, code-review, research, prototype, writing-for-agents입니다. 이 가운데 diagnosing-bugs, pr, wizard는 어느 스킬에게서도 불리지 않습니다.</p>
+<table class="catalog compact">
+<caption>setup 안내 문장이 있는 스킬 (원문 대조)</caption>
+<thead><tr><th scope="col">스킬</th><th scope="col">ADR 0001의 분류</th><th scope="col">원문의 안내</th></tr></thead>
+<tbody>
+<tr><th scope="row">to-spec</th><td>강한 의존</td><td>있음 · to-spec/SKILL.md:9</td></tr>
+<tr><th scope="row">to-tickets</th><td>강한 의존</td><td>있음 · to-tickets/SKILL.md:11·60</td></tr>
+<tr><th scope="row">triage</th><td>강한 의존</td><td>있음 · triage/SKILL.md:43</td></tr>
+<tr><th scope="row">wayfinder</th><td>언급 없음</td><td>있음, 없으면 로컬 마크다운으로 진행 · wayfinder/SKILL.md:25</td></tr>
+<tr><th scope="row">implement-spec</th><td>언급 없음</td><td>있음(이슈 트래커만) · implement-spec/SKILL.md:9</td></tr>
+<tr><th scope="row">code-review</th><td>언급 없음</td><td>있음(이슈 트래커만). 모델 호출 스킬인데도 사람에게 setup을 권합니다 · code-review/SKILL.md:13</td></tr>
+<tr><th scope="row">implement</th><td>언급 없음</td><td>없음. 그런데 티켓 참조를 받으면 이슈 트래커에서 가져옵니다 · implement/SKILL.md:9</td></tr>
+</tbody>
+</table>
+<p><b>GLOSSARY.md와 ADR을 읽는 스킬</b>은 to-spec(13), to-tickets(21), triage(70), tdd(10), diagnosing-bugs(10), improve-codebase-architecture(14·25), pr(37), wait-what(7)입니다. 괄호는 각 SKILL.md의 줄 번호입니다. codebase-design은 DESIGN-IT-TWICE.md 30번째 줄에서 하위 에이전트에게 주는 지시문에 용어집 어휘를 넣으라고 합니다. 쓰는 스킬은 domain-modeling 하나이며 grill-with-docs, triage, improve-codebase-architecture, wayfinder가 그것을 부릅니다.</p>
+</details>
+</section>
+
+<section id="all-skills">
+<h2>27개 스킬의 입력과 출력 <span class="level deep">심화</span></h2>
+<p>주 흐름 밖의 스킬까지 모두 모은 표입니다. “다음”은 원문이 이름으로 이어 둔 스킬입니다. 원문에 없이 우리가 이은 곳은 “(우리 연결)”이라고 적었습니다.</p>
+<details class="deep" id="all-skills-table"><summary>27개 전체 표</summary>
+<table class="catalog compact">
+<caption>스킬별 입력, 남기는 것, 다음 단계 (플러그인 등록 27개)</caption>
+<thead><tr><th scope="col">스킬</th><th scope="col">받는 것</th><th scope="col">남기는 것</th><th scope="col">다음과 근거</th></tr></thead>
+<tbody>
+<tr><th scope="row">setup-matt-pocock-skills<small>사용자 호출</small></th><td>저장소의 git remote, CLAUDE.md, 기존 문서</td><td><code>## Agent skills</code> 블록, <code>docs/agents/</code> 파일 2~3개, 트래커 라벨</td><td>엔지니어링 흐름 전에 한 번 · ask-matt:97, setup:104–116</td></tr>
+<tr><th scope="row">ask-matt<small>사용자 호출</small></th><td>지금 처한 상황</td><td>맞는 스킬과 흐름 안내(파일 없음)</td><td>사람이 고른 스킬 · ask-matt:9–13</td></tr>
+<tr><th scope="row">grill-me<small>사용자 호출</small></th><td>계획이나 생각</td><td>합의된 이해. 아무것도 저장하지 않음</td><td>작업 폴더가 있으면 grill-with-docs를 쓰라고 함 · ask-matt:85</td></tr>
+<tr><th scope="row">grill-with-docs<small>사용자 호출</small></th><td>생각</td><td>합의된 이해, GLOSSARY.md·ADR</td><td>to-spec 또는 implement · ask-matt:19–28</td></tr>
+<tr><th scope="row">to-spec<small>사용자 호출</small></th><td>같은 창의 대화, 코드 이해</td><td>명세 이슈 또는 <code>.scratch/&lt;기능&gt;/spec.md</code></td><td>to-tickets · ask-matt:25, issue-tracker-local:8</td></tr>
+<tr><th scope="row">to-tickets<small>사용자 호출</small></th><td>대화, 명세, 이슈 번호</td><td>티켓 이슈들과 막는 관계</td><td>implement 또는 implement-spec · ask-matt:25–27</td></tr>
+<tr><th scope="row">implement<small>사용자 호출</small></th><td>티켓 참조 또는 대화</td><td>현재 브랜치 커밋</td><td>tdd, code-review를 부름 · implement:11·17. PR을 올린다면 pr(우리 연결)</td></tr>
+<tr><th scope="row">implement-spec<small>사용자 호출</small></th><td>명세와 티켓</td><td>통합 브랜치, 하위 에이전트 worktree(끝나면 정리), 초안 PR</td><td>tdd, code-review를 부름 · implement-spec:31·38·42</td></tr>
+<tr><th scope="row">triage<small>사용자 호출</small></th><td>트래커의 들어온 이슈와 외부 PR</td><td>분류 라벨, 에이전트용 지시 댓글, 거절 기록 <code>.out-of-scope/</code></td><td>implement가 집어 감 · ask-matt:46, triage:79–85</td></tr>
+<tr><th scope="row">wayfinder<small>사용자 호출</small></th><td>안개 낀 큰 생각, 또는 기존 지도</td><td><code>wayfinder:map</code> 이슈와 결정 티켓, research 브랜치</td><td>to-spec에서 합류 · ask-matt:54, wayfinder:113–115</td></tr>
+<tr><th scope="row">improve-codebase-architecture<small>사용자 호출</small></th><td>코드베이스, 최근 커밋 기록</td><td>OS 임시 폴더의 HTML 보고서, GLOSSARY.md·ADR</td><td>고른 후보를 grill-with-docs로 · ask-matt:60, improve:39</td></tr>
+<tr><th scope="row">retro<small>사용자 호출</small></th><td>세션 기록</td><td>심각한 순서의 환경 개선안</td><td>다음 작업 · ask-matt:34, retro:25</td></tr>
+<tr><th scope="row">handoff<small>사용자 호출</small></th><td>지금의 대화</td><td>OS 임시 폴더의 인계 문서, 추천 스킬 목록</td><td>새 세션 · handoff:8–10</td></tr>
+<tr><th scope="row">to-questionnaire<small>사용자 호출</small></th><td>혼자 답할 수 없는 결정</td><td>현재 폴더의 <code>to-questionnaire-&lt;slug&gt;.md</code></td><td>답이 오면 grill-with-docs나 to-spec · ask-matt:89, to-questionnaire:16</td></tr>
+<tr><th scope="row">wait-what<small>사용자 호출</small></th><td>이해되지 않은 직전 메시지</td><td>GLOSSARY.md 어휘로 다시 쓴 설명(파일 없음)</td><td>하던 스킬로 복귀 · ask-matt:91, wait-what:7</td></tr>
+<tr><th scope="row">teach<small>사용자 호출</small></th><td>배우고 싶은 주제</td><td>현재 폴더의 학습 작업공간(MISSION.md, lessons/ 등)</td><td>주 흐름 밖 · ask-matt:92, teach:12–20</td></tr>
+<tr><th scope="row">grilling<small>모델 호출</small></th><td>계획, 결정</td><td>합의된 이해(대화 안)</td><td>부른 스킬로 복귀 · grilling:30</td></tr>
+<tr><th scope="row">domain-modeling<small>모델 호출</small></th><td>설계 대화, 기존 GLOSSARY.md</td><td>GLOSSARY.md, <code>docs/adr/</code></td><td>부른 스킬로 복귀 · domain-modeling:40·62</td></tr>
+<tr><th scope="row">codebase-design<small>모델 호출</small></th><td>설계할 모듈</td><td>깊은 모듈 어휘와 설계 결정(파일 없음)</td><td>tdd·improve가 참고 · ask-matt:67</td></tr>
+<tr><th scope="row">tdd<small>모델 호출</small></th><td>합의한 테스트 경계</td><td>테스트와 구현</td><td>리팩터링은 리뷰 단계로 · tdd:22·38</td></tr>
+<tr><th scope="row">code-review<small>모델 호출</small></th><td>고정점 이후 변경, 명세 출처</td><td>Standards·Spec 두 보고(파일 없음)</td><td>부른 쪽이 수정 · code-review:76–80, implement:17</td></tr>
+<tr><th scope="row">research<small>모델 호출</small></th><td>질문</td><td>저장소 안의 출처 달린 마크다운 파일</td><td>grill-with-docs로 가져감 · ask-matt:88, research:12</td></tr>
+<tr><th scope="row">prototype<small>모델 호출</small></th><td>설계 질문 하나</td><td>버릴 코드, main 밖 브랜치, 구현 이슈의 포인터</td><td>handoff로 원래 흐름에 복귀 · ask-matt:20–23, prototype:26</td></tr>
+<tr><th scope="row">diagnosing-bugs<small>모델 호출</small></th><td>버그 보고</td><td>수정과 회귀 테스트</td><td>같은 세션에서 retro · ask-matt:50</td></tr>
+<tr><th scope="row">pr<small>모델 호출</small></th><td>올릴 변경</td><td>PR 본문(요약, 증거, 병합 위험)</td><td>없음 · ask-matt:32</td></tr>
+<tr><th scope="row">wizard<small>모델 호출</small></th><td>사람만 할 수 있는 절차</td><td>대화형 bash 스크립트(기본은 일회용)</td><td>없음 · ask-matt:90, wizard:12</td></tr>
+<tr><th scope="row">writing-for-agents<small>모델 호출</small></th><td>에이전트가 읽을 문서</td><td>문서 작성 지침(파일 없음)</td><td>retro가 부름 · retro:11</td></tr>
+</tbody>
+</table>
+<p>남기는 곳이 스킬마다 다르다는 점도 일반화를 막습니다. handoff와 improve-codebase-architecture는 일부러 저장소 밖 OS 임시 폴더에 씁니다. research는 저장소 안에 남기고 grill-me와 wait-what은 아무 파일도 남기지 않습니다.</p>
+</details>
+</section>
+
+<section id="summary">
+<h2>이 장에서 읽은 것 <span class="level core">핵심</span></h2>
+<p>설치한 뒤 저장소마다 setup을 한 번 돌리면 이슈 트래커, triage 라벨, 도메인 문서 위치가 <code>docs/agents/</code> 파일과 CLAUDE.md(또는 AGENTS.md)의 안내 블록으로 남습니다. 스킬 파일은 어디서나 같습니다. 스킬은 사람이 입력하는 16개와 모델도 부를 수 있는 11개로 나뉩니다. 사용자 호출 스킬은 Skill 도구로 모델 호출 스킬만 부르므로 grill-with-docs, to-spec, to-tickets, implement로 이어지는 주 흐름은 사람이 다음 스킬을 입력해 잇습니다. 단계 사이에는 대화, 이슈 트래커의 명세와 티켓, GLOSSARY.md와 ADR, 브랜치와 커밋이 오갑니다. to-spec은 대화를 합성하므로 질문부터 티켓까지는 한 컨텍스트 창에서 이어 가고 구현은 티켓마다 새로 시작합니다.</p>
+</section>
+
+<section class="recall" id="recall">
+<h2>한 가지 질문으로 정리</h2>
+<p id="recall-question">동료가 이렇게 말합니다. “/grill-with-docs로 한참 이야기했으니 /clear로 창을 깨끗이 비우고 /to-spec을 부를게. 그러면 to-tickets가 끝나는 대로 /implement까지 알아서 이어 불러 주겠지.” (1) 앞 문장의 순서가 왜 문제인지 to-spec이 무엇을 입력으로 삼는지를 근거로 설명하세요. (2) 뒷 문장이 틀린 이유를 스킬의 두 종류와 호출 규칙으로 설명한 뒤 to-tickets 다음에 동료가 무엇을 해야 하는지 쓰세요. (3) 이 저장소에서 setup을 한 번도 돌리지 않았다면 to-spec은 어떻게 하나요?</p>
+<details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
+<li><a href="#flow">요청 하나의 흐름</a><span class="review-excerpt">to-spec은 묻지 않고 같은 창의 대화를 합성한다. 질문부터 티켓까지 한 컨텍스트 창.</span></li>
+<li><a href="#layers">구성</a><span class="review-excerpt">사용자 호출 스킬은 다른 사용자 호출 스킬을 부르지 않는다. 다음 스킬은 사람이 입력한다.</span></li>
+<li><a href="#setup">설치와 설정</a><span class="review-excerpt">설정이 주어지지 않았으면 사용자에게 setup을 실행하라고 말한다.</span></li>
+</ul></details>
+<label for="reader-answer">내 답</label>
+<textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
+<details><summary>쓴 뒤에 예시 답과 비교하기</summary>
+<p>(1) to-spec은 사용자를 다시 인터뷰하지 않고 지금 대화의 맥락과 코드 이해를 합성해 명세를 만들어. 질문 세션의 결론은 GLOSSARY.md와 ADR에 일부 남지만 합의한 내용의 대부분은 대화 안에 있어. /clear로 창을 비우면 to-spec이 합성할 재료가 사라져. ask-matt도 질문, 명세, 티켓을 끊기지 않은 컨텍스트 창 하나에서 하고 /to-tickets가 끝날 때까지 clear나 compact를 하지 말라고 해. 비우는 건 티켓이 이슈로 저장된 다음이야.</p>
+<p>(2) to-tickets와 implement는 둘 다 사용자 호출 스킬이야. 원문 규칙은 사용자 호출 스킬이 모델 호출 스킬은 부를 수 있어도 다른 사용자 호출 스킬은 절대 부르지 않는다는 거야. 그러니 to-tickets가 implement를 이어 부르는 일은 없어. 동료가 직접 다음 스킬을 입력해야 해. 티켓마다 창을 비우고 /implement를 부르거나, /implement-spec으로 한 번에 처리하면 돼. 그 안에서 tdd와 code-review는 모델 호출 스킬이라 implement가 Skill 도구로 불러.</p>
+<p>(3) to-spec은 이슈 트래커와 라벨 어휘가 이미 주어졌어야 하고 아니라면 사용자에게 /setup-matt-pocock-skills를 실행하라고 말하라고 적혀 있어. setup도 사용자 호출 스킬이라 to-spec이 대신 부를 수는 없어. 명세를 어디에 어떤 라벨로 올릴지 모르면 결과가 틀리기 때문에 to-spec은 설정이 꼭 필요한 강한 의존 쪽으로 분류돼 있어.</p>
+<p><small>이 답이 좋은 이유: (1)은 to-spec의 입력이 파일이 아니라 대화라는 원문(“Do NOT interview”)과 ask-matt의 한 컨텍스트 창 지시를 함께 썼습니다. (2)는 일반 규칙에서 결론을 끌어낸 뒤, 그 안의 tdd·code-review 호출은 규칙에 맞는 예라고 구분했습니다. (3)은 setup을 부르지 않고 사람에게 말하는 이유를 호출 규칙으로 설명했습니다. 설정 없이는 결과가 틀리는 조건까지 다뤘습니다.</small></p>
+</details>
+</section>
+
+<section id="next">
+<h2>다음에 읽을 장 고르기</h2>
+<p>이 장으로 전체 구조를 봤습니다. 다음 장은 학습자가 고릅니다. 과정 목차는 <a href="../reference/mattpocock-course.html">전체 목차</a>에 있습니다.</p>
+<p><b>더 읽을 1차 자료:</b> <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/SKILL.md">ask-matt의 SKILL.md</a>입니다. 이 장의 주 흐름, 진입로, 단계 경계가 모두 이 한 파일에 있고 100줄이 안 됩니다.</p>
+<p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
+</section>
+
+<nav aria-label="관련 자료"><a href="../reference/mattpocock-course.html">전체 목차</a><a href="../reference/0017-mattpocock-architecture.html">복습 노트</a><a href="../reference/mattpocock-glossary.html">용어집</a><a href="../02-analysis/0017-mattpocock-architecture.md">Obsidian 노트</a></nav>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 버전 미표기 · Matt Pocock Skills 플러그인 버전 1.3.2 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 fe3b143d</a>. 원본 링크는 보관본과 고정 커밋 fe3b143d813e0d9f0b22531e4e4c5f239745d643을 가리킵니다.</p>
+<p id="ref-1"><b>1) 설치는 한 가지 길로</b><br><q lang="en">A plugin updates itself. skills.sh copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.</q> · 플러그인은 스스로 업데이트된다. skills.sh는 고칠 수 있는 파일을 프로젝트에 복사하고, 업데이트는 손으로 한다. 에이전트마다 하나만 골라라. 둘 다 설치하면 모든 스킬이 두 번씩 생긴다.<br>27번째 줄 전체(링크 표기는 줄임). <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/README.md">README.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/README.md#L27">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) 설치 다음은 setup 한 번</b><br><q lang="en">In your agent, run it once per repo. It will:</q> · 에이전트에서 저장소마다 한 번 실행하라. 이 스킬은 다음을 묻는다. (101번째 줄) 이어지는 103·104·105번째 줄의 세 항목: 쓸 이슈 트래커(GitHub, GitLab, 로컬 파일, 직접 설명하는 다른 것), triage할 때 티켓에 붙이는 라벨(<code>/triage</code>가 라벨을 쓴다), 만든 문서를 저장할 위치.<br>99번째 줄부터 105번째 줄까지. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/README.md">README.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/README.md#L99-L105">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) 저장소마다 다른 것은 이 파일들뿐</b><br><q lang="en">Those files are the only thing that varies between repos. The skills themselves are identical everywhere. They read `docs/agents/issue-tracker.md` at run time and do what it says.</q> · 저장소마다 달라지는 것은 이 파일들뿐이다. 스킬 자체는 어디서나 똑같다. 스킬은 실행할 때 docs/agents/issue-tracker.md를 읽고 거기 적힌 대로 한다.<br>5번째 줄의 첫째·둘째·셋째 문장. 사람이 읽도록 쓴 문서 페이지다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/setup-matt-pocock-skills.md">docs/engineering/setup-matt-pocock-skills.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/setup-matt-pocock-skills.md#L5">인용 위치 열기</a></p>
+<p id="ref-4"><b>4) setup이 묻는 세 가지</b><br><q lang="en">Record the choice in `docs/agents/issue-tracker.md`.</q> · 고른 답을 docs/agents/issue-tracker.md에 기록하라. (49번째 줄의 첫 문장)<br><q lang="en">Skip this section entirely if the `triage` skill isn't installed (exploration told you), since an uninstalled skill needs no labels.</q> · triage 스킬이 설치되어 있지 않으면 이 절을 통째로 건너뛰어라. 설치되지 않은 스킬에는 라벨이 필요 없다. (53번째 줄의 둘째 문장)<br><q lang="en">Default to **single-context** (one `GLOSSARY.md` + `docs/adr/` at the repo root). This fits almost every repo; write it without asking.</q> · 기본은 맥락 하나(저장소 맨 위에 GLOSSARY.md 하나와 docs/adr/)다. 거의 모든 저장소에 맞으니 묻지 말고 써라. (61번째 줄의 둘째·셋째 문장)<br>34번째 줄은 절마다 답 하나를 받고 다음으로 가라고 하고, 36번째 줄은 추천 답을 앞세우되 탐색으로 이미 정해진 절은 건너뛰라고 한다. 42번째 줄은 git remote가 GitHub이면 GitHub를, GitLab이면 GitLab을 추천하라고 하고, 106번째 줄은 GitHub·GitLab이면 없는 라벨을 만들라고 한다. 63번째 줄은 여러 패키지로 된 큰 저장소의 신호가 있을 때만 GLOSSARY-MAP.md 방식을 제안하라고 한다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/setup-matt-pocock-skills/SKILL.md">skills/engineering/setup-matt-pocock-skills/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/setup-matt-pocock-skills/SKILL.md#L34-L63">인용 위치 열기</a></p>
+<p id="ref-5"><b>5) 어느 파일에 블록을 쓰나</b><br><q lang="en">If `CLAUDE.md` exists, edit it.</q> · <q lang="en">Else if `AGENTS.md` exists, edit it.</q> · <q lang="en">If neither exists, ask the user which one to create; don't pick for them.</q> · CLAUDE.md가 있으면 그것을 고쳐라. 없고 AGENTS.md가 있으면 그것을 고쳐라. 둘 다 없으면 무엇을 만들지 사용자에게 묻고 대신 고르지 마라.<br>78번째 줄부터 80번째 줄까지 세 줄. 89번째 줄부터 101번째 줄까지의 블록은 소제목마다 한 줄 요약과 <code>See `docs/agents/…`</code>만 담는다. 104번째 줄은 triage가 설치되지 않았으면 Triage labels 소제목과 triage-labels.md를 둘 다 빼라고 한다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/setup-matt-pocock-skills/SKILL.md">skills/engineering/setup-matt-pocock-skills/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/setup-matt-pocock-skills/SKILL.md#L76-L104">인용 위치 열기</a></p>
+<p id="ref-6"><b>6) 설정은 이미 받았어야 한다</b><br><q lang="en">The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.</q> · 이슈 트래커와 triage 라벨 어휘는 이미 너에게 주어졌어야 한다. 아니라면 사용자에게 /setup-matt-pocock-skills를 실행하라고 말하라.<br>9번째 줄 전체. to-tickets 11번째 줄에도 같은 문장이 있다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/to-spec/SKILL.md">skills/engineering/to-spec/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/to-spec/SKILL.md#L9">인용 위치 열기</a></p>
+<p id="ref-7"><b>7) CLAUDE.md는 모든 에이전트의 컨텍스트 창에 들어간다</b><br><q lang="en">`CLAUDE.md`/`AGENTS.md`: these files are pushed to the context window of any agent working in this repo. They should be used incredibly sparingly, usually only for **navigation pointers** to other files.</q> · CLAUDE.md와 AGENTS.md는 이 저장소에서 일하는 모든 에이전트의 컨텍스트 창에 들어간다. 아주 아껴 써야 하고, 보통은 다른 파일을 가리키는 안내만 둔다.<br>41번째 줄 전체. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/retro/SKILL.md">skills/engineering/retro/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/retro/SKILL.md#L41">인용 위치 열기</a></p>
+<p id="ref-8"><b>8) setup 안내는 꼭 필요한 스킬에만</b><br><q lang="en">**Hard dependency** (`to-tickets`, `to-spec`, `triage`): include an explicit one-liner</q> · 강한 의존(to-tickets, to-spec, triage)에는 한 줄 안내를 명시한다. (7번째 줄 앞부분)<br><q lang="en">**Soft dependency** (`diagnose`, `tdd`, `improve-codebase-architecture`): reference "the project's domain glossary" and "ADRs in the area you're touching" in vague prose only. If the docs aren't there, the skill still works; output is just less sharp.</q> · 약한 의존(diagnose, tdd, improve-codebase-architecture)은 “프로젝트의 도메인 용어집”과 “건드리는 영역의 ADR”을 느슨한 문장으로만 언급한다. 문서가 없어도 스킬은 돌아가고 결과가 덜 날카로울 뿐이다. (8번째 줄)<br>저장소 관리용 결정 기록이다. <code>diagnose</code>는 지금의 diagnosing-bugs를 옛 이름으로 부른 것으로 보인다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/.agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md">.agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/.agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md#L5-L8">인용 위치 열기</a></p>
+<p id="ref-9"><b>9) wayfinder는 설정이 없으면 로컬 파일로</b><br><q lang="en">If no tracker has been provided, default to the local-markdown tracker.</q> · 트래커가 주어지지 않았으면 로컬 마크다운 트래커를 기본으로 써라.<br>25번째 줄의 마지막 문장. 같은 줄 앞부분에는 to-spec과 같은 setup 안내가 있다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/wayfinder/SKILL.md">skills/engineering/wayfinder/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/wayfinder/SKILL.md#L25">인용 위치 열기</a></p>
+<p id="ref-10"><b>10) 플러그인에 등록된 27개</b><br>plugin.json의 <code>skills</code> 배열은 22번째 줄부터 48번째 줄까지 27개 경로를 적는다. engineering 20개, productivity 7개다. 이 가운데 머리말에 <code>disable-model-invocation: true</code>가 있는 사용자 호출 스킬은 16개(ask-matt, grill-with-docs, triage, improve-codebase-architecture, setup-matt-pocock-skills, to-spec, to-tickets, wayfinder, implement, implement-spec, retro, grill-me, handoff, teach, to-questionnaire, wait-what), 없는 모델 호출 스킬은 11개(diagnosing-bugs, tdd, prototype, research, domain-modeling, codebase-design, code-review, pr, wizard, grilling, writing-for-agents)다. 2026-12-13 보관본에서 grep으로 확인. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/.claude-plugin/plugin.json">.claude-plugin/plugin.json</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/.claude-plugin/plugin.json#L22-L48">인용 위치 열기</a></p>
+<p id="ref-11"><b>11) 사용자 호출 스킬과 모델 호출 스킬</b><br><q lang="en">**User-invoked** skills are reachable only when you type them (e.g. `/grill-me`); their job is to orchestrate. **Model-invoked** skills can be invoked by you _or_ reached for automatically by the agent when the task fits; they hold the reusable discipline. A user-invoked skill may invoke model-invoked skills, but never another user-invoked one.</q> · 사용자 호출 스킬은 사람이 이름을 입력할 때만 불리고 일의 순서를 지휘한다. 모델 호출 스킬은 사람이 부를 수도 있고 일이 맞으면 에이전트가 스스로 꺼내 쓸 수도 있으며, 되풀이해 쓰는 규율을 담는다. 사용자 호출 스킬은 모델 호출 스킬을 부를 수 있지만 다른 사용자 호출 스킬은 절대 부르지 않는다.<br>211번째 줄의 둘째·셋째·넷째 문장. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/README.md">README.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/README.md#L211">인용 위치 열기</a></p>
+<p id="ref-12"><b>12) 부를 때는 Skill 도구를 이름으로</b><br><q lang="en">Dependencies are expressed as an explicit instruction to **call the Skill tool** with the named skill</q> · 스킬 사이의 의존은 이름을 댄 스킬로 Skill 도구를 부르라는 명시적 지시로 적는다. (16번째 줄 첫 문장 앞부분)<br><q lang="en">When a step's precondition is a user-invoked skill (e.g. `setup-matt-pocock-skills`), phrase it as an instruction for the human to act on</q> · 어떤 단계의 전제가 사용자 호출 스킬(예: setup-matt-pocock-skills)이면 사람이 하도록 하는 지시로 써라. (22번째 줄 마지막 문장 앞부분) 저장소 관리용 문서다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/.agents/invocation.md">.agents/invocation.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/.agents/invocation.md#L16-L22">인용 위치 열기</a></p>
+<p id="ref-13"><b>13) to-spec은 묻지 않고 합성한다</b><br><q lang="en">This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.</q> · 이 스킬은 지금 대화의 맥락과 코드 이해를 받아 명세를 만든다. 사용자를 인터뷰하지 마라. 이미 아는 것을 합성만 하라. (7번째 줄)<br>15번째 줄부터 17번째 줄까지는 테스트할 경계(seam)를 그려 사용자와 맞는지 확인하라고 하고, 19번째 줄은 명세를 이슈 트래커에 게시하고 ready-for-agent 라벨을 붙이라고 한다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/to-spec/SKILL.md">skills/engineering/to-spec/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/to-spec/SKILL.md#L7-L19">인용 위치 열기</a></p>
+<p id="ref-14"><b>14) to-tickets가 남기는 것</b><br><q lang="en">Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.</q> · 계획, 명세, 대화를 티켓 묶음으로 나눈다. 티켓은 추적탄처럼 끝까지 관통하는 수직 조각이고, 저마다 자기를 막는 티켓을 밝힌다. (9번째 줄)<br>17번째 줄은 명세 경로나 이슈 번호를 받으면 본문과 댓글을 읽으라고 하고, 56번째 줄은 사용자가 나눈 결과를 승인할 때까지 고치라고 한다. 62번째 줄은 로컬이면 <code>.scratch/&lt;feature-slug&gt;/issues/&lt;NN&gt;-&lt;slug&gt;.md</code>에 티켓마다 파일 하나를, 63번째 줄은 실제 트래커면 막는 티켓부터 차례로 이슈 하나씩 게시하고 ready-for-agent 라벨을 붙이라고 한다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/to-tickets/SKILL.md">skills/engineering/to-tickets/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/to-tickets/SKILL.md#L9-L63">인용 위치 열기</a></p>
+<p id="ref-15"><b>15) 용어집과 ADR은 필요할 때 만든다</b><br><q lang="en">Create files lazily: only when you have something to write.</q> · 파일은 미뤄서 만들어라. 쓸 것이 생겼을 때만 만든다. (40번째 줄의 첫 문장)<br>8번째 줄은 GLOSSARY.md를 읽기만 하는 것은 이 스킬이 아니고, 모델을 바꿀 때 쓰는 스킬이라고 구분한다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/domain-modeling/SKILL.md">skills/engineering/domain-modeling/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/domain-modeling/SKILL.md#L8-L40">인용 위치 열기</a></p>
+<p id="ref-16"><b>16) 읽되 없으면 조용히 넘어간다</b><br><q lang="en">If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront.</q> · 이 파일들이 없으면 조용히 진행하라. 없다고 알리지도 말고 미리 만들자고 제안하지도 마라.<br>11번째 줄의 첫째·둘째 문장. 5번째 줄부터 9번째 줄까지는 탐색하기 전에 GLOSSARY.md(또는 GLOSSARY-MAP.md)와 docs/adr/를 읽으라고 한다. setup이 docs/agents/domain.md의 씨앗으로 쓰는 파일이다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/setup-matt-pocock-skills/domain.md">skills/engineering/setup-matt-pocock-skills/domain.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/setup-matt-pocock-skills/domain.md#L5-L11">인용 위치 열기</a></p>
+<p id="ref-17"><b>17) 사람이 목차가 된다</b><br><q lang="en">Most of these skills are **user-invoked**: the agent will never fire them for you, so *you* are the index that has to remember they exist and when to reach for them.</q> · 이 스킬들 대부분은 사용자 호출 스킬이다. 에이전트가 대신 불러 주지 않으므로 그런 스킬이 있다는 것과 언제 꺼낼지를 기억하는 목차는 바로 당신이다.<br>5번째 줄 첫 문장. 저장소 관리용 문서다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/.agents/writing-docs.md">.agents/writing-docs.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/.agents/writing-docs.md#L5">인용 위치 열기</a></p>
+<p id="ref-18"><b>18) 모델 호출 스킬끼리의 유일한 호출</b><br><q lang="en">call the Skill tool with "codebase-design" for the vocabulary.</q> · 어휘가 필요하면 codebase-design으로 Skill 도구를 불러라.<br>26번째 줄 첫 문장의 끝부분. 앞부분은 인터페이스의 모양 자체가 문제일 때라는 조건을 단다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/tdd/SKILL.md">skills/engineering/tdd/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/tdd/SKILL.md#L26">인용 위치 열기</a></p>
+<p id="ref-19"><b>19) pr은 아무 스킬도 부르지 않는다</b><br><q lang="en">It's model-invoked, so the agent reaches for it whenever it writes a PR.</q> · 모델 호출 스킬이라 에이전트가 PR을 쓸 때마다 스스로 꺼내 쓴다.<br>32번째 줄의 마지막 문장. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/SKILL.md">skills/engineering/ask-matt/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/SKILL.md#L32">인용 위치 열기</a></p>
+<p id="ref-20"><b>20) CONTEXT.md는 옛 이름</b><br><q lang="en">If a legacy file exists, offer to `git mv` it to its `GLOSSARY` name</q> · 옛 이름의 파일이 있으면 GLOSSARY 이름으로 옮기자고 제안하라.<br>25번째 줄의 둘째 문장 앞부분. 같은 줄 첫 문장이 옛 이름 CONTEXT.md와 CONTEXT-MAP.md를 든다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/setup-matt-pocock-skills/SKILL.md">skills/engineering/setup-matt-pocock-skills/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/setup-matt-pocock-skills/SKILL.md#L25">인용 위치 열기</a></p>
+<p id="ref-21"><b>21) 배경지식: ADR</b><br><q lang="en">One of the hardest things to track during the life of a project is the motivation behind certain decisions.</q> · 프로젝트를 진행하는 동안 가장 추적하기 어려운 것 가운데 하나는 어떤 결정의 동기다.<br><q lang="en">We will keep a collection of records for "architecturally significant" decisions</q> · 아키텍처에 중요한 결정들의 기록을 모아 둔다.<br><q lang="en">ADRs will be numbered sequentially and monotonically. Numbers will not be reused.</q> · ADR에는 차례대로 번호를 매기고 번호를 다시 쓰지 않는다. 같은 글은 뒤집힌 결정도 지우지 않고 “대체됨”으로 표시해 남긴다고 적는다.<br>Michael Nygard, “Documenting Architecture Decisions”, 2011년 11월 15일. 2026-12-13 열어 확인. <a href="https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions">Cognitect 블로그</a></p>
+<p id="ref-22"><b>22) Pocock의 ADR 형식</b><br><q lang="en">That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why*, not in filling out sections.</q> · 그게 전부다. ADR은 한 문단이어도 된다. 가치는 결정을 했다는 사실과 이유를 남기는 데 있지, 절을 채우는 데 있지 않다. (15번째 줄)<br><q lang="en">When the code moves on from an ADR, write a new ADR for the new decision, list the old approach in its Considered Options ("we did this, and dropped it, because..."), and delete the old ADR. Git keeps it.</q> · 코드가 ADR에서 멀어지면 새 결정으로 새 ADR을 쓰고, 옛 방식은 고려한 대안에 적은 뒤 옛 ADR은 지워라. Git이 보관한다. (26번째 줄의 셋째·넷째 문장) <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/domain-modeling/ADR-FORMAT.md">skills/engineering/domain-modeling/ADR-FORMAT.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/domain-modeling/ADR-FORMAT.md#L15-L26">인용 위치 열기</a></p>
+<p id="ref-23"><b>23) ADR을 제안하는 세 조건</b><br><q lang="en">Only offer to create an ADR when all three are true:</q> · 세 가지가 모두 참일 때만 ADR을 만들자고 제안하라. (68번째 줄) 세 조건은 되돌리기 어렵다(70), 맥락 없이는 의외다(71), 실제로 저울질한 결과다(72). 74번째 줄은 하나라도 빠지면 ADR을 건너뛰라고 한다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/domain-modeling/SKILL.md">skills/engineering/domain-modeling/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/domain-modeling/SKILL.md#L68-L74">인용 위치 열기</a></p>
+<p id="ref-24"><b>24) 주 흐름과 진입로</b><br><q lang="en">A **flow** is a path through the skills. Most paths run along one **main flow**, and two **on-ramps** merge onto it.</q> · 흐름은 스킬을 지나는 길이다. 대부분은 주 흐름 하나를 따라가고, 진입로 둘이 거기 합류한다.<br>13번째 줄의 첫째·둘째 문장. 실제 On-ramps 절(44번째 줄부터 54번째 줄까지)에는 triage, diagnosing-bugs, wayfinder 세 가지가 나온다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/SKILL.md">skills/engineering/ask-matt/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/SKILL.md#L13">인용 위치 열기</a></p>
+<p id="ref-25"><b>25) grill-with-docs는 두 스킬을 부른다</b><br><q lang="en">Call the Skill tool twice, for "grilling" and "domain-modeling".</q> · grilling과 domain-modeling으로 Skill 도구를 두 번 불러라. (grill-with-docs 7번째 줄, 본문 전체) <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/grill-with-docs/SKILL.md">skills/engineering/grill-with-docs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/grill-with-docs/SKILL.md#L7">인용 위치 열기</a><br><q lang="en">The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.</q> · 지금 물을 수 있는 질문이 더 없을 때 끝난다. 설계 나무의 가지를 모두 다녀왔고 말없이 가정한 것이 남지 않은 상태다. 사용자가 같은 이해에 이르렀다고 확인하기 전에는 그 결과로 행동하지 마라. (grilling 30번째 줄) <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/productivity/grilling/SKILL.md">skills/productivity/grilling/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/grilling/SKILL.md#L30">인용 위치 열기</a></p>
+<p id="ref-26"><b>26) 주 흐름의 갈림길</b><br><q lang="en">Branch: is this a multi-session build?</q> · 갈림길: 여러 세션이 걸리는 일인가? (24번째 줄)<br>25번째 줄은 그렇다면 /to-spec 다음 /to-tickets로, 26번째 줄은 티켓마다 /implement하고 사이사이 /clear하는 길을, 27번째 줄은 /implement-spec으로 한 번에 처리하는 길을, 28번째 줄은 아니면 같은 컨텍스트 창에서 바로 /implement하는 길을 적는다. 20번째 줄부터 23번째 줄까지는 말로 못 정하는 질문이면 /handoff, /prototype, /handoff로 돌아오는 우회로를, 34번째 줄은 /retro로 마무리하는 단계를 적는다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/SKILL.md">skills/engineering/ask-matt/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/SKILL.md#L19-L34">인용 위치 열기</a></p>
+<p id="ref-27"><b>27) 한 컨텍스트 창에서 이어 가기</b><br><q lang="en">Keep steps 1–3 in **one unbroken context window** (don't compact or clear until after `/to-tickets`) so the grilling, spec, and tickets all build on the same thinking. Each `/implement` then starts fresh, working from the ticket.</q> · 1~3단계는 끊기지 않은 컨텍스트 창 하나에서 진행하라(/to-tickets가 끝날 때까지 compact나 clear를 하지 마라). 그래야 질문, 명세, 티켓이 모두 같은 생각 위에 쌓인다. 그 뒤 /implement는 각자 티켓을 보고 새로 시작한다.<br>38번째 줄의 첫째·둘째 문장. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/SKILL.md">skills/engineering/ask-matt/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/SKILL.md#L38">인용 위치 열기</a></p>
+<p id="ref-28"><b>28) implement의 순서</b><br><q lang="en">Call the Skill tool with "tdd" where possible, at pre-agreed seams.</q> · 가능한 곳에서는 미리 합의한 경계에서 tdd로 Skill 도구를 불러라. (11번째 줄)<br><q lang="en">Then call the Skill tool with "code-review" to review the work. Commit any fixes on top.</q> · 그다음 code-review로 Skill 도구를 불러 작업을 검토하라. 고친 것은 그 위에 커밋하라. (17번째 줄)<br>9번째 줄은 티켓 참조를 받으면 이슈 트래커에서 가져와 제목을 말하라고, 15번째 줄은 현재 브랜치에 커밋하라고 한다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/implement/SKILL.md">skills/engineering/implement/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/implement/SKILL.md#L9-L17">인용 위치 열기</a></p>
+<p id="ref-29"><b>29) implement-spec의 순서</b><br><q lang="en">The tickets are not a list of steps. They are a **task graph** with blocking relationships between them.</q> · 티켓은 단계 목록이 아니다. 서로 막는 관계로 이어진 작업 그래프다. (13번째 줄 첫째·둘째 문장)<br>15번째 줄은 하위 에이전트를 모두 새 컨텍스트 창으로 시작하라고 한다. 29번째 줄부터 32번째 줄까지는 티켓마다 새 구현 하위 에이전트를 각자의 worktree에서 돌리고 tdd로 Skill 도구를 부르게 한다. 38번째 줄은 모든 티켓이 끝나면 통합 브랜치에 code-review를 부르라고 하고, 27번째 줄은 트래커가 PR로 일을 닫거나 사용자가 원하면 초안 PR을 열라고 한다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/implement-spec/SKILL.md">skills/engineering/implement-spec/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/implement-spec/SKILL.md#L13-L38">인용 위치 열기</a></p>
+<p id="ref-30"><b>30) code-review의 두 축</b><br><q lang="en">Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.</q> · 두 축은 서로의 맥락을 더럽히지 않게 병렬 하위 에이전트로 돌리고, 이 스킬이 결과를 모은다.<br>11번째 줄의 첫 문장. 8번째 줄과 9번째 줄은 두 축을 저장소의 코딩 표준(Standards)과 원래 이슈나 명세(Spec)로 정의한다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/code-review/SKILL.md">skills/engineering/code-review/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/code-review/SKILL.md#L6-L11">인용 위치 열기</a></p>
+<p id="ref-31"><b>31) 진입로 두 가지의 규칙</b><br><q lang="en">Tickets that `/to-tickets` produced are already agent-ready, so **don't triage them**.</q> · to-tickets가 만든 티켓은 이미 에이전트가 맡을 수 있는 상태이므로 triage하지 마라. (48번째 줄의 둘째 문장)<br><q lang="en">When the map clears, **it hands off, it doesn't build**: merge onto the main flow at **`/to-spec`**</q> · 지도가 걷히면 직접 만들지 않고 넘긴다. /to-spec에서 주 흐름에 합류하라. (54번째 줄 첫 문장 앞부분) <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/SKILL.md">skills/engineering/ask-matt/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/SKILL.md#L46-L54">인용 위치 열기</a></p>
+<p id="ref-32"><b>32) 단계 경계의 판단</b><br><q lang="en">picking between them is the fuzziest decision in this whole map</q> · 그중에서 고르는 일이 이 지도 전체에서 가장 흐릿한 결정이다. (ask-matt 71번째 줄 둘째 문장 끝부분) <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/SKILL.md">skills/engineering/ask-matt/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/SKILL.md#L71">인용 위치 열기</a><br><q lang="en">The questions are not objective: each has taste in it, and the same boundary can go two ways on two days.</q> · 이 질문들은 객관적이지 않다. 저마다 취향이 들어 있고, 같은 경계라도 날에 따라 다르게 갈 수 있다. (PHASE-BOUNDARIES 55번째 줄 첫 문장) <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/PHASE-BOUNDARIES.md">skills/engineering/ask-matt/PHASE-BOUNDARIES.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/PHASE-BOUNDARIES.md#L55">인용 위치 열기</a></p>
+</section>
+
+</main></body></html>

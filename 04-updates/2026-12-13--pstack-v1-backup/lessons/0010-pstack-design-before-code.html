@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8장 · 코드보다 먼저 설계하기</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+
+<header>
+<p class="byline">pstack · 도구 편 · 8장</p>
+<h1>코드보다 먼저 설계하기: architect, arena, swarm, interrogate</h1>
+<p><a href="0003-pstack-how-much-to-build.html#laziness">1장</a>에서 arena는 후보 가운데 바탕을 고를 때 laziness-protocol을 따른다는 대목으로 나왔습니다. <a href="0008-pstack-entry-and-playbooks.html#rules">6장</a>에서는 poteto-mode의 고정 규칙 한 줄이 설계 일을 네 스킬로 나눠 보내는 것을 봤습니다. 이번 장은 그 네 스킬과 설계를 다루는 플레이북 두 개를 펼칩니다.</p>
+<p>이 장이 답할 질문은 이것입니다. 네 스킬은 각각 어떤 설계 문제를 맡고 여러 모델을 나란히 돌리는 방식은 한 번의 시도와 무엇이 다를까요? 이 장을 마치면 작업에 맞는 도구를 고르고 arena와 swarm을 가를 수 있습니다. Claude Code에서 무엇이 달라지는지도 설명할 수 있습니다.</p>
+<nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#ladder">설계 사다리</a><a href="#architect">architect</a><a href="#arena">arena</a><a href="#judge">다른 회사 채점자</a><a href="#swarm">swarm</a><a href="#interrogate">interrogate</a><a href="#prototype">Prototype</a><a href="#plan">Multi-phase plan</a><a href="#summary">정리</a></nav>
+</header>
+
+<section id="terms">
+<h2>먼저 알아 둘 말</h2>
+<p>보조 에이전트, 워크트리, 검토단, 모델 역할, 시제품, 할 일 목록은 <a href="../reference/pstack-glossary.html">용어집</a>에, 팬아웃과 불변식은 <a href="0003-pstack-how-much-to-build.html#terms">1장</a>에, 운영자와 트렁크, 컨트롤 스킬은 <a href="0008-pstack-entry-and-playbooks.html#terms">6장</a>에 있습니다. 이 장에 처음 나오는 말은 아래와 같습니다.</p>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row" id="term-signature">시그니처와 모듈 경계</th><td>시그니처는 함수의 이름과 받는 값, 돌려주는 값의 모양입니다. 그 함수를 가져다 쓰는 코드가 호출하는 쪽(caller)입니다. 모듈 경계는 코드를 파일이나 패키지로 나눈 선으로 무엇을 밖에 보여 줄지가 여기서 정해집니다.</td></tr>
+<tr><th scope="row" id="term-rubric">채점 기준</th><td>rubric. 결과물에 항목별로 점수를 매길 수 있게 적은 기준 목록입니다.</td></tr>
+<tr><th scope="row" id="term-candidate">후보, 바탕, 옮겨 심기</th><td>arena에서 보조 에이전트 하나가 만든 결과물이 후보이고 뼈대로 고른 후보가 바탕(base)입니다. 진 후보의 좋은 부분을 바탕에 손으로 합치는 일은 옮겨 심기(graft)입니다.</td></tr>
+<tr><th scope="row" id="term-judge">채점자</th><td>cross-judge. 후보들을 채점 기준으로 점수 매기는 읽기 전용 보조 에이전트입니다.</td></tr>
+<tr><th scope="row" id="term-vendor">벤더</th><td>vendor. 모델을 만든 회사입니다. Fable과 Opus는 둘 다 Claude 모델이라 같은 벤더입니다.</td></tr>
+<tr><th scope="row" id="term-partition-race">조각 나누기와 경주</th><td>일을 겹치지 않는 조각으로 나눠 작업자마다 하나씩 맡기는 것이 조각 나누기입니다. 같은 지시를 여러 작업자에게 주고 겨루게 하는 것이 경주이고 경주에 나선 작업자 하나를 갈래(arm)라고 합니다.</td></tr>
+<tr><th scope="row" id="term-gap">빈칸과 이탈</th><td>끝내 결과를 받지 못한 조각이 빈칸(gap)이고 아무것도 내지 못하고 빠진 보조 에이전트가 이탈(dropout)입니다.</td></tr>
+<tr><th scope="row" id="term-adversary">공격자와 발견</th><td>interrogate에서 변경을 깨뜨려 보는 보조 에이전트가 공격자이고 그들이 찾은 문제 하나가 발견(finding)입니다.</td></tr>
+<tr><th scope="row" id="term-repro">재현</th><td>repro. 문제가 실제로 일어나는 것을 다시 보여 주는 명령이나 짧은 스크립트입니다.</td></tr>
+<tr><th scope="row" id="term-merge-base">머지 베이스</th><td>지금 브랜치가 기본 브랜치에서 갈라져 나온 지점의 커밋입니다.</td></tr>
+<tr><th scope="row" id="term-dependency-graph">의존 그래프</th><td>어떤 PR이 어떤 PR을 기다려야 하는지 이어 놓은 관계도입니다.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="ladder">
+<h2>어느 도구를 언제 쓰나: 설계 사다리</h2>
+<p>네 도구를 읽기 전에 언제 필요 없는지부터 봅니다. 이걸 알아야 작은 수정에 검토단을 돌리느라 시간과 비용을 쓰지 않습니다. 가이드 4장은 문제를 이렇게 적습니다.</p>
+<blockquote lang="en">One attempt at a hard design locks in the first shape the model thought of. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></blockquote>
+<p class="opening"><strong>어려운 설계를 한 번만 시도하면 모델이 처음 떠올린 모양이 굳어 버린다.</strong></p>
+<p>다음 문단은 흔한 실수 두 가지를 꼽습니다. 에이전트의 첫 설계를 그대로 받는 것과 코드로 시험하지 않은 계획을 다듬는 것입니다. 가이드의 답은 코드로 계획하는 것입니다. 시제품이 열린 질문에 답하고 글로 쓴 계획은 맨 마지막에 옵니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> 그렇다고 모든 변경에 이 도구가 필요하지는 않습니다. 가이드는 대부분의 변경에는 하나도 필요 없다며 대략의 사다리를 줍니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></p>
+<table class="inventory">
+<caption>설계 사다리(가이드 4장의 일곱 칸 전부)</caption>
+<thead><tr><th scope="col">상황</th><th scope="col">쓸 것</th></tr></thead>
+<tbody>
+<tr><td>끝난 작은 변경인데 확신이 서지 않을 때</td><td><a href="#interrogate">interrogate</a>만</td></tr>
+<tr><td>함수 경계를 넘거나 상태의 주인을 옮기는 변경</td><td><a href="#architect">architect</a>. 크거나 의견이 갈리는 설계면 arena가 따라온다.</td></tr>
+<tr><td>이름, 형식, 알고리즘처럼 독립된 시도 여럿이 도움이 되는 단독 결정</td><td><a href="#arena">arena</a>를 바로</td></tr>
+<tr><td>확인할 칸이 많은 표, 나란한 검사 여러 개, 갈래를 정해 둔 경주</td><td><a href="#swarm">swarm</a></td></tr>
+<tr><td>배치, 타이밍, 접근 방식처럼 돌려 보면 답이 나오는 열린 질문</td><td>토론이 아니라 <a href="#prototype">시제품</a></td></tr>
+<tr><td>의견이 갈리고 뒤집기 비싼 설계</td><td>architect 다음, 내보내기 전에 interrogate</td></tr>
+<tr><td>PR 여러 개에 걸치는 일</td><td>설계가 정해진 뒤에 쓰는 <a href="#plan">계획</a></td></tr>
+</tbody>
+</table>
+<p>poteto-mode는 이 사다리를 이미 따릅니다. 그래서 이 도구들을 직접 부르는 때는 기본보다 더 꼼꼼히 보거나 덜 보고 싶을 때입니다. poteto-mode의 고정 규칙도 함수 경계를 넘으면 architect, 팬아웃이면 swarm, 겨루기면 arena, 의견이 갈리는 설계면 interrogate라고 나눕니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
+</section>
+
+<section id="architect">
+<h2>architect: 코드 전에 모양 두 개</h2>
+<p>에이전트가 바로 코드를 쓰면 함수 이름과 인자, 파일 나눔이 처음 떠오른 대로 정해집니다. 나중에 바꾸려면 호출하는 곳을 모두 고쳐야 합니다. architect는 그 모양을 코드보다 먼저 정합니다. 본문은 두 문단뿐입니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
+<blockquote lang="en">Before writing code, trace every system the change touches, then sketch two different shapes for it (types, signatures, module boundaries) and pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if workarounds repeat.</blockquote>
+<p class="opening"><strong>코드를 쓰기 전에 변경이 닿는 시스템을 모두 따라가 보라. 그다음 서로 다른 모양 두 가지(타입, 시그니처, 모듈 경계)를 그리고 상태마다 주인이 하나이고 일마다 방법이 하나이며 호출하는 쪽이 알아야 할 것이 가장 적은 쪽을 골라라. 우회가 되풀이되면 덧대지 말고 다시 설계하라.</strong></p>
+<p>순서는 따라가기, 모양 두 개 그리기, 고르기입니다. 고르는 기준은 같은 상태를 두 곳에서 고치지 않는지, 같은 일을 하는 길이 둘이 아닌지, 호출하는 쪽이 안쪽 사정을 몰라도 되는지입니다. 마지막 문장대로 설계는 구현 중에도 바뀔 수 있습니다. 둘째 문단은 크거나 의견이 갈리는 설계라면 혼자 그리지 말고 arena를 돌리라고 합니다. <small>해석입니다. 세 기준은 1장의 minimize-reader-load와 laziness-protocol을 설계 단계로 옮긴 것으로 읽힙니다.</small></p>
+<p><b>어떻게 쓰나.</b> 가이드의 예시 요청입니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></p>
+<blockquote lang="en">/architect design the import pipeline before writing any code. i care most about how callers use it.</blockquote>
+<p>“코드 전에 가져오기 파이프라인을 설계해. 호출하는 쪽이 어떻게 쓰는지가 제일 중요해.”라는 요청입니다. 주 대화가 직접 모양을 그리고 설계 스케치와 고른 이유를 냅니다. 코드 전에 설계를 보고 싶으면 요청에 그렇게 말하라고 가이드는 권합니다. 머리말 설명대로 architect는 설계 뒤에도 구현이 채워지는 동안 곁에 남습니다(<q lang="en">then stay in the loop while implementation fills in</q>).</p>
+</section>
+
+<section id="arena">
+<h2>arena: 같은 과제를 여러 후보에게</h2>
+<p>architect가 크거나 의견이 갈리는 설계를 넘기는 곳이 arena입니다. 한 번의 시도와 여러 시도의 차이가 가장 잘 드러납니다. 같은 과제에 후보 N개를 띄우고 바탕을 고른 뒤 진 후보의 강한 부분을 옮겨 심습니다. 첫 단계의 첫 문장이 전체를 받칩니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></p>
+<blockquote lang="en">Every candidate gets the same prompt, so the prompt is the contract.</blockquote>
+<p class="opening"><strong>모든 후보는 같은 지시를 받는다. 그러니 지시가 곧 계약이다.</strong></p>
+<p>지시에서 빠진 것은 모든 후보에게서 함께 빠집니다. 여섯 단계는 지시를 정하는 틀 잡기로 시작합니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></p>
+<table class="inventory">
+<caption>arena의 여섯 단계</caption>
+<tbody>
+<tr><th scope="row">A 틀 잡기</th><td>① 만들 결과물을 밝힌다. ② 성공을 판정할 구체적 채점 기준 3~6개를 뽑는다. 기준은 D단계에서 고르는 쪽이 쓰고 후보는 과제만 본다. ③ 후보 모델을 <code>arena runners</code> 줄에서 고른다. 기본은 Fable 5.2, Opus 5.5, Gemini 4 Neon이다. 거부된 모델은 같은 계열로 바꾸거나 빼되 후보를 둘 이상 남긴다. ④ 후보마다 따로 쓸 워크트리나 폴더를 준다(3장 separate-before-serializing-shared-state).</td></tr>
+<tr><th scope="row">B 띄우기</th><td>후보 N개를 한꺼번에 백그라운드로 띄우고 결과물과 함께 검토한 대안과 버린 것을 적은 근거를 쓰게 한다. 결과가 없는 후보는 이탈로 기록하고 N-1개로 간다.</td></tr>
+<tr><th scope="row">C 교차 채점</th><td>읽기 전용 채점자 하나가 후보를 기준마다 채점하고 바탕을 추천한다(<a href="#judge">다음 절</a>).</td></tr>
+<tr><th scope="row">D 바탕 고르기</th><td>후보를 모두 끝까지 읽고 기준별로 채점해 채점자와 견준다. 앞으로 관리할 사람이 불변식을 깨지 않고 가장 쉽게 넓힐 것을 고른다.</td></tr>
+<tr><th scope="row">E 옮겨 심기</th><td>진 후보에서 한두 가지를 손으로 합친다(2장 redesign-from-first-principles). 후보들이 한 모양으로 모이면 그 모양을 내고 크게 갈라지면 평균을 내지 말고 틀을 다시 잡는다.</td></tr>
+<tr><th scope="row">F 검증</th><td>합친 결과를 검증한다(4장 prove-it-works). 놓친 문제가 나오면 틀을 다시 잡거나 E로 돌아간다.</td></tr>
+</tbody>
+</table>
+<p>D단계가 한 번의 시도와 가장 다른 곳입니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></p>
+<blockquote lang="en">Score each against the rubric criterion by criterion, not on holistic feel, and compare with the cross-judge when Phase C ran one. Agreement on the base confirms the pick. Disagreement means one of you is biased or the rubric was ambiguous.</blockquote>
+<p class="opening"><strong>전체적인 느낌이 아니라 채점 기준 하나하나로 점수를 매기고 C단계에 채점자가 있었다면 그 결과와 견줘라. 바탕이 일치하면 고른 것이 확인된다. 어긋나면 둘 중 하나가 치우쳤거나 채점 기준이 모호했던 것이다.</strong></p>
+<p>어긋나면 양쪽 근거를 다 읽고 정합니다. 결과물은 합친 결과물 하나와 종합 메모입니다. 메모에는 바탕과 이유, 채점자의 판정이나 건너뛴 사실, 옮겨 심은 것과 출처, 버린 것, 합의나 이탈, 검증 결과가 들어갑니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> <small>해석입니다. 채점 기준을 띄우기 전에 정하고 후보에게 보여 주지 않으므로 결과를 본 뒤에 기준이 바뀌는 길이 막힙니다.</small></p>
+<p><b>어떻게 쓰나.</b> 가이드의 예시 요청입니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></p>
+<blockquote lang="en">/arena this, 5 candidates. the cache key format is expensive to change later.</blockquote>
+<p>우리말로는 “후보 5개로 arena 해. 캐시 키 형식은 나중에 바꾸기 비싸.”입니다. 결정이 중요할수록 후보를 늘립니다. 쓰는 것은 할 일 목록, 보조 에이전트, 후보마다 워크트리, setup-pstack이 쓴 모델 규칙 파일입니다.</p>
+</section>
+
+<section id="judge">
+<h2>채점자는 다른 회사 모델로</h2>
+<p>C단계의 채점자 규칙 때문에 Claude Code에서는 arena의 모양이 달라집니다. 이 규칙을 따로 살펴봅니다.</p>
+<blockquote lang="en">The judge is never from the parent's vendor, and Fable counts as Claude for that check, so use the first entry from another vendor. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></blockquote>
+<p class="opening"><strong>채점자는 절대 주 대화 모델과 같은 벤더에서 고르지 않는다. 이 검사에서 Fable은 Claude로 친다. 그러니 다른 벤더의 첫 항목을 써라.</strong></p>
+<p>채점자 목록의 기본값은 Opus 5.5, Gemini 4 Neon 순입니다. 주 대화가 Claude 모델이면 Gemini가 채점합니다. poteto-mode도 두 번째 의견을 다른 벤더 모델에 같은 지시를 주는 것으로 정의하고 show-me-your-work는 자기 검토로 이를 대신할 수 없다고 적습니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> <small>해석입니다. D단계의 “어긋나면 둘 중 하나가 치우쳤다”와 이어 읽어 봅니다. 같은 벤더의 모델끼리는 같은 곳에서 치우칠 수 있으니 다른 벤더를 데려와 그 치우침을 드러내려는 것으로 보입니다.</small></p>
+<p><b>Claude Code에서는.</b> Claude Code의 보조 에이전트는 모델로 <code>opus</code>, <code>sonnet</code>, <code>haiku</code>, <code>fable</code>만 받습니다. 대응표는 Gemini 모델 이름을 만나면 모델을 비워 세션 모델로 돌리고 그렇다고 밝히라고 합니다(<q lang="en">so the agent runs on the session model, and say so.</q>). 기본값의 Gemini 자리도 <code>inherit-parent</code>, 곧 주 대화 모델이 됩니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup> setup-pstack은 이 값이 채점하지 않는다고 적습니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> 남은 Opus는 주 대화와 같은 벤더라 다른 벤더 채점자가 없습니다. 가이드는 이 경우를 직접 다룹니다.</p>
+<blockquote lang="en">When no model from another vendor can run, the coordinator skips the judge and picks the base itself. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></blockquote>
+<p class="opening"><strong>다른 벤더 모델을 돌릴 수 없으면 주 대화가 채점자를 건너뛰고 바탕을 직접 고른다.</strong></p>
+<p>기본 설정의 Claude Code에서 arena는 C단계 없이 돌고 종합 메모에 채점을 건너뛰었다고 적습니다. 후보도 Fable, Opus, 세션 모델로 모두 Claude 모델이 되고 interrogate의 공격자도 같습니다. <small>해석입니다. 후보를 비교하는 이점은 남지만 다른 벤더의 시각과 판정 맞춰 보기가 빠집니다. 채점 기준을 더 구체적으로 적어 두세요.</small></p>
+</section>
+
+<section id="swarm">
+<h2>swarm: 나눠 훑거나 경주시키기</h2>
+<p>arena가 좋은 결과물 하나를 만든다면 swarm은 일을 넓게 퍼뜨려 빠짐없이 확인합니다.</p>
+<blockquote lang="en">Fan out N parallel workers, drain them, and return one report. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></blockquote>
+<p class="opening"><strong>작업자 N개를 나란히 띄우고 모두 끝날 때까지 받아 낸 뒤 보고서 하나를 돌려줘라.</strong></p>
+<p>발동 조건은 나란한 범위 확인, 경주, 관문 검사, 탐색입니다. 네 단계를 할 일 목록에 적고 시작합니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup></p>
+<table class="inventory">
+<caption>swarm의 네 단계</caption>
+<tbody>
+<tr><th scope="row">A 틀 잡기</th><td>① 완료 조건과 돌려줄 보고서를 밝힌다. ② 조각 나누기, 경주, 둘의 혼합 가운데 모양을 고른다. 경주가 들어가면 띄우기 전에 고르는 규칙을 <code>first pass</code>(먼저 통과), <code>rank all</code>(전체 순위), <code>best-of</code>(최고 하나) 가운데 정한다. ③ 작업자 모델은 <code>swarm workers</code> 줄, 없으면 Opus 5.5다. ④ 쓰는 작업자에게는 따로 쓸 자리를 준다. 커밋을 검증하거나 재면 정확한 SHA를, 재는 일이면 방법(표본 수, 표본 하나, 순서)도 지시에 적는다.</td></tr>
+<tr><th scope="row">B 띄우기</th><td>작업자를 한꺼번에 띄운다. 지시마다 목표, 범위, 맡은 조각이나 갈래, 확인 방법, 보고할 것을 넣는다. 보고는 PASS(통과), ISSUES(문제 있음), BLOCKED(막힘) 가운데 하나와 증거다. 증명한 문제는 모두 적는다. 이탈은 기록하고 N-1개로 간다.</td></tr>
+<tr><th scope="row">C 모으기</th><td>SHA와 방법을 기록하지 않은 결과는 버리고 한 번 다시 띄운다. 두 번째도 빠지면 빈칸이다. 경주면 정해 둔 규칙을 적용한다. 날 출력을 붙이지 않는다.</td></tr>
+<tr><th scope="row">D 보고</th><td>결과 표, 문제마다 한 줄, 빈칸과 이탈, 경주 규칙을 담은 보고서 하나를 낸다.</td></tr>
+</tbody>
+</table>
+<p>C단계의 핵심 규칙입니다.</p>
+<blockquote lang="en">After a second miss, record a gap. A gap does not count as a pass. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup></blockquote>
+<p class="opening"><strong>두 번째도 빠지면 빈칸으로 기록하라. 빈칸은 통과로 치지 않는다.</strong></p>
+<p>열 개 가운데 하나가 결과 없이 끝났다면 보고서는 그 하나를 빈칸으로 보여 줘서 “문제없음”에 섞이지 않게 합니다. 가이드는 arena와의 차이를 이렇게 적습니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
+<blockquote lang="en">It does not use the base-selection and grafting ceremony.</blockquote>
+<p class="opening"><strong>swarm은 바탕 고르기와 옮겨 심기 절차를 쓰지 않는다.</strong></p>
+<table class="inventory">
+<caption>arena와 swarm</caption>
+<thead><tr><th scope="col"></th><th scope="col">arena</th><th scope="col">swarm</th></tr></thead>
+<tbody>
+<tr><th scope="row">지시</th><td>모든 후보에게 같은 지시</td><td>조각마다 다른 지시, 또는 갈래마다 같은 지시</td></tr>
+<tr><th scope="row">목적</th><td>좋은 결과물 하나를 합쳐 만들기</td><td>빠짐없는 확인, 또는 규칙에 따른 승자</td></tr>
+<tr><th scope="row">기본 모델</th><td>벤더가 섞인 모델 셋</td><td>한 모델(Opus 5.5)</td></tr>
+<tr><th scope="row">판정과 마무리</th><td>기준별 채점, 바탕 고르기, 옮겨 심기, 검증</td><td>PASS, ISSUES, BLOCKED 모으기, 빈칸 기록</td></tr>
+<tr><th scope="row">돌려주는 것</th><td>합친 결과물과 종합 메모</td><td>결과 표가 있는 보고서 하나</td></tr>
+</tbody>
+</table>
+<p><b>어떻게 쓰나.</b> <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
+<blockquote lang="en">/swarm check every package under packages/ against its check.sh. one worker per package. one report.</blockquote>
+<p>“packages/ 아래 패키지를 각자의 check.sh로 확인해. 패키지마다 작업자 하나, 보고서는 하나.” 조각 나누기의 전형입니다. Claude Code에서는 Cursor의 클라우드 환경 대신 워크트리로 격리하고 작업자가 꺼낼 브랜치나 커밋을 지시에 적습니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+</section>
+
+<section id="interrogate">
+<h2>interrogate: 돌려서 증명된 것만</h2>
+<p>앞의 도구들은 무언가를 만들거나 확인했고 interrogate는 만든 것을 깨뜨리려 합니다. 이 규칙을 알면 에이전트의 검토 의견 가운데 무엇을 믿을지 기준이 생깁니다.</p>
+<blockquote lang="en">Adversaries try to break a change or a design. A finding survives only when a run proves it. Report the findings. Do not apply fixes. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup></blockquote>
+<p class="opening"><strong>공격자들이 변경이나 설계를 깨뜨리려 한다. 발견은 실행으로 증명될 때만 살아남는다. 발견을 보고하라. 고치지는 마라.</strong></p>
+<table class="inventory">
+<caption>interrogate의 네 단계</caption>
+<tbody>
+<tr><th scope="row">틀 잡기</th><td>범위는 사용자가 말한 것, 없으면 머지 베이스부터 작업 트리까지의 브랜치 변경이다. in-your-own-words로 의도를 다시 말하고 불분명하면 묻는다.</td></tr>
+<tr><th scope="row">띄우기</th><td>arena A단계 3·4번과 B단계를 네 가지만 바꿔 돌린다. <code>interrogate reviewers</code> 줄을 읽는다. 커밋하지 않은 변경을 각 워크트리에 복사한다. 공격자는 일반 보조 에이전트로 띄운다. 과제 대신 범위, 의도, 공격 지시를 준다.</td></tr>
+<tr><th scope="row">검증</th><td>발견마다 명령을 다시 돌려 실패가 보이고 의도를 깨면 남기고 나머지는 버린다. 원인이 같으면 합친다. arena C, D, E단계는 건너뛴다.</td></tr>
+<tr><th scope="row">보고</th><td>의도, 검증된 발견(명령, 출력, 의도를 깨는 방식, 찾은 공격자. 없으면 “검증된 발견 없음”), 공격자마다 버린 수와 이유.</td></tr>
+</tbody>
+</table>
+<p>공격 지시는 발견마다 실패하는 테스트, 재현 스크립트, 잘못된 동작을 보여 주는 명령 출력처럼 실제 코드에 대고 돌린 실행으로 증명하라고 합니다. 그리고 뺄 것을 적습니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup></p>
+<blockquote lang="en">Leave out anything you did not run. That covers style, naming, structure, and risks that need a future change to matter. No findings is a valid result.</blockquote>
+<p class="opening"><strong>돌려 보지 않은 것은 빼라. 스타일, 이름 짓기, 구조, 앞으로 무언가 바뀌어야 문제가 되는 위험이 여기에 든다. 발견이 없는 것도 올바른 결과다.</strong></p>
+<p>그래서 보고서에는 “이 이름은 헷갈린다” 같은 지적이 남지 않고 명령 하나로 다시 보여 줄 수 있는 실패만 남습니다. 원문은 이 규칙의 이유를 따로 적지 않습니다. <small>해석입니다. 4장의 prove-it-works처럼 실행으로 얻은 증거를 기준으로 삼아 사람이 읽을 것을 확인된 실패로 줄이려는 것으로 보입니다.</small> C, D, E단계를 건너뛰는 까닭은 원문에 있습니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
+<blockquote lang="en">Adversaries find different failures, so the verdict keeps every verified finding, not one adversary's list.</blockquote>
+<p class="opening"><strong>공격자들은 서로 다른 실패를 찾는다. 그러니 판정은 공격자 한 명의 목록이 아니라 검증된 발견 전부를 남긴다.</strong></p>
+<p><b>어떻게 쓰나.</b> <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></p>
+<blockquote lang="en">/interrogate the whole branch, but skeptically. no nitpicks unless it's an actual bug or regression.</blockquote>
+<p>“브랜치 전체를 의심하며 봐. 진짜 버그나 퇴행이 아니면 사소한 지적은 빼.”라고 맡기는 요청입니다. 보고서는 고치지 않은 채 돌아오므로 고칠지는 내가 정하고 판정을 뒤집어도 됩니다. 가이드는 추상적인 계획에는 공격자를 쓰지 말라고 합니다(<q lang="en">Don't spend adversaries on an abstract plan.</q>). 증명되지 않은 발견은 버려지므로 코드 없는 계획에는 깨뜨릴 것이 거의 없습니다.</p>
+</section>
+
+<section id="prototype">
+<h2>Prototype 플레이북: 토론 대신 돌려 보기</h2>
+<p>interrogate 절의 마지막 조언은 계획을 따지기 전에 시제품으로 답하라는 것이었습니다. 그 일을 Prototype 플레이북이 맡습니다. 가이드는 이 절을 이렇게 엽니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></p>
+<blockquote lang="en">Never take the first design. Ask for a few, and pick from evidence you can see</blockquote>
+<p class="opening"><strong>첫 설계를 받지 마라. 몇 개를 요청하고 눈으로 볼 수 있는 증거로 골라라.</strong></p>
+<p>플레이북은 시제품을 쓰고 버리는 도구로 정하고 책임질 것은 코드가 아니라 설계 결정이라고 합니다(<q lang="en">You own the design decision, not the code.</q>). 진짜 구현은 Feature가 이어받고 여기서는 laziness-protocol과 검증 기준이 뒤집힙니다(<a href="0003-pstack-how-much-to-build.html#meet">1장</a>). 여섯 단계는 아래와 같습니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></p>
+<table class="inventory">
+<caption>Prototype 플레이북의 여섯 단계</caption>
+<tbody>
+<tr><th scope="row">1</th><td>시제품이 내릴 결정(배치, 상호작용, 밀도, 또는 동작, 타이밍, 접근)을 정한다. 결정할 것이 없으면 Feature로 보낸다.</td></tr>
+<tr><th scope="row">2</th><td>설계 공간이 열려 있으면 앞선 사례와 무드보드를 모아 사용자가 방향을 고르게 한다. 방향이 정해졌으면 건너뛴다.</td></tr>
+<tr><th scope="row">3</th><td>제품 코드와 떨어진 임시 폴더에 만든다. 화면이면 순수 HTML/CSS/JS 같은 가장 가벼운 도구, 동작이면 가장 작은 스크립트. 제품 프레임워크, 테스트, 추상화는 없다.</td></tr>
+<tr><th scope="row">4</th><td>변형들을 이름 붙여 전환 장치 하나(버튼이나 키) 뒤에 둔다(2장 exhaust-the-design-space).</td></tr>
+<tr><th scope="row">5</th><td>화면이면 컨트롤 스킬로 변형마다 스크린숏을 찍고 조작한다. 동작이면 타이밍이나 출력을 기록한다. 단언문이 아니라 관찰이 시험이다.</td></tr>
+<tr><th scope="row">6</th><td>대안, 장단점, 추천을 내놓고 고른 방향을 Feature(모양은 architect)로 넘긴다. 결과물은 결정과 버릴 시안이다.</td></tr>
+</tbody>
+</table>
+<p>가이드는 시제품을 이렇게 정의합니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></p>
+<blockquote lang="en">Prototypes are planning with code. They let the agent answer its own open questions by running something instead of asking you, and they leave room for an option you wouldn't have thought of.</blockquote>
+<p class="opening"><strong>시제품은 코드로 하는 계획이다. 에이전트가 사람에게 묻는 대신 무언가를 돌려서 자기의 열린 질문에 답하게 하고 사람이 떠올리지 못했을 선택지가 들어설 자리도 남긴다.</strong></p>
+<p><b>어떻게 쓰나.</b> 플레이북은 스킬이 아니어서 <code>/poteto-mode</code>에 맡기면 poteto-mode가 고릅니다.</p>
+<blockquote lang="en">/poteto-mode prototype a few options for the new dropdown menu. take screenshots or videos for me to compare.</blockquote>
+<p>새 드롭다운 메뉴 시안을 몇 개 만들고 비교하게 스크린숏이나 영상을 찍어 달라는 요청입니다.</p>
+</section>
+
+<section id="plan">
+<h2>Multi-phase plan 플레이북: 계획은 설계가 정해진 뒤에</h2>
+<p>에이전트에게 “계획부터 세워 줘”라고 하고 싶을 때 이 절이 그 요청의 때와 모양을 바꿉니다.</p>
+<blockquote lang="en">pstack has no planning skill, on purpose. When you do want a written plan, ask for it once the design is settled <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></blockquote>
+<p class="opening"><strong>pstack에는 일부러 계획 스킬이 없다. 글로 쓴 계획이 필요하면 설계가 정해진 다음에 요청하라.</strong></p>
+<p>그때 쓰는 Multi-phase plan 플레이북은 책임질 것이 코드가 아니라 계획이고 계획이 결과물이니 구현하지 말라고 합니다(<q lang="en">The plan is the deliverable. Do not implement.</q>). 다섯 단계는 아래와 같습니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup></p>
+<table class="inventory">
+<caption>Multi-phase plan 플레이북의 다섯 단계</caption>
+<tbody>
+<tr><th scope="row">1</th><td>한두 파일에 접근이 뻔하면 계획을 건너뛴다고 말하고 멈춘다.</td></tr>
+<tr><th scope="row">2</th><td>열린 질문은 쓰기 전에 시제품으로 정한다. 운영자에게는 실행으로 정할 수 없는 제품 판단이나 취향만 묻는다.</td></tr>
+<tr><th scope="row">3</th><td>계획 파일을 무엇이 바뀌는지, 병합 순서의 PR 번호, 의존 그래프(독립 PR, 기다리는 PR, PR마다 건드릴 파일)로 시작한다. PR마다 절 하나를 두고 기다리는 것, 고칠 파일, 변경 하나, 보게 될 결과, 검증을 체크박스로 둔다(4장 sequence-verifiable-units).</td></tr>
+<tr><th scope="row">4</th><td>테스트만으로는 부족하다. 단위, 실제 화면, 성능 칸이 모두 체크돼야 검증된 PR이다. 화면 칸은 시나리오와 통과 조건, 성능 칸은 지표, 재는 방법, 먼저 잰 트렁크 기준값, 실패 수치를 적는다. 상호작용을 바꾸는 PR은 운영자 검토를 기다린다.</td></tr>
+<tr><th scope="row">5</th><td>계획 경로를 넘기고 멈춘다. 실행은 운영자가 시작하라고 할 때 한다.</td></tr>
+</tbody>
+</table>
+<p><small>해석입니다. 2단계가 쓰기 전에 시제품으로 질문을 닫게 하므로 가이드 첫머리의 실수인 “코드로 시험하지 않은 계획 다듬기”가 막힙니다.</small></p>
+<p><b>어떻게 쓰나.</b> <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></p>
+<blockquote lang="en">/poteto-mode turn this design into a plan. small verifiable PRs, each with its own verification steps.</blockquote>
+<p>설계를 검증할 수 있는 작은 PR로 나눈 계획으로 바꾸고 PR마다 검증 단계를 붙이라는 요청입니다. 이전 작업이라면 결과가 버그까지 원본과 같아야 한다고 요청에 못 박으라고 합니다.</p>
+<blockquote lang="en">&quot;bugs included&quot; keeps the migration from quietly fixing things on the way, which would make the old and new output impossible to compare.</blockquote>
+<p class="opening"><strong>“버그까지 포함”이라는 말은 이전 작업이 도중에 슬쩍 무언가를 고치지 못하게 막는다. 그렇게 고치면 옛 출력과 새 출력을 비교할 수 없게 된다.</strong></p>
+</section>
+
+<section id="summary">
+<h2>한 문단으로 정리</h2>
+<p>설계 도구 넷과 플레이북 둘은 한 번의 시도가 첫 모양을 굳히는 문제를 서로 다른 자리에서 막고 poteto-mode가 사다리에 따라 알아서 부릅니다. architect는 코드 전에 모양 두 개를 그려 상태의 주인이 하나이고 호출하는 쪽이 알 것이 가장 적은 쪽을 고릅니다. arena는 같은 지시를 후보 여럿에게 주고 미리 정한 채점 기준으로 바탕을 고른 뒤 진 후보에서 한두 가지를 옮겨 심습니다. 채점자는 주 대화와 벤더가 달라야 해서 그런 모델이 없는 Claude Code 기본 설정에서는 주 대화가 채점 없이 직접 고릅니다. swarm은 일을 조각이나 경주로 나누고 PASS, ISSUES, BLOCKED 보고를 모아 보고서 하나로 돌려줍니다. 바탕 고르기와 옮겨 심기는 없고 빠진 결과는 빈칸으로 남깁니다. interrogate는 실행으로 증명된 실패만 모두 더해 보고하고 고치지 않습니다. Prototype은 버릴 시안으로 결정을 내리게 하고 Multi-phase plan은 설계가 정해진 뒤에 PR마다 증거 칸이 있는 계획을 씁니다.</p>
+</section>
+
+<section class="recall" id="recall">
+<h2>내 말로 설명해 보기</h2>
+<p id="recall-question">동료가 할 일 네 가지를 들고 왔습니다. (가) 나중에 바꾸기 비싼 캐시 키 형식을 정한다. (나) packages/ 아래 패키지 열두 개가 각자의 check.sh를 통과하는지 확인한다. (다) 다 만든 작은 PR이 미덥지 않다. (라) 새 드롭다운 메뉴를 세 모양 가운데 무엇으로 할지 회의로 정하려 한다. 일마다 쓸 도구나 플레이북과 근거 구절을 말해 보세요. (가)와 (나)에 arena와 swarm을 바꿔 쓰면 무엇이 어긋나는지, Claude Code 기본 설정에서 (가)의 어느 단계가 어떻게 달라지는지도 설명해 보세요.</p>
+<details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
+<li><a href="#ladder">설계 사다리</a><span class="review-excerpt">단독 결정은 arena, 확인할 칸이 많은 표는 swarm, 끝난 작은 변경은 interrogate만, 돌려 보면 답이 나오는 질문은 시제품.</span></li>
+<li><a href="#swarm">swarm</a><span class="review-excerpt">arena와 swarm 비교표. 바탕 고르기와 옮겨 심기 절차를 쓰지 않는다. 빈칸은 통과가 아니다.</span></li>
+<li><a href="#judge">채점자는 다른 회사 모델로</a><span class="review-excerpt">inherit-parent는 채점하지 않는다. 다른 벤더 모델이 없으면 주 대화가 바탕을 직접 고른다.</span></li>
+<li><a href="#prototype">Prototype</a><span class="review-excerpt">첫 설계를 받지 말고 전환 장치 뒤의 변형을 눈으로 비교한다.</span></li>
+</ul></details>
+<label for="reader-answer">내 답</label>
+<textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
+<details><summary>쓴 뒤에 예시 답과 대조하기</summary>
+<p>(가)는 arena야. 사다리에 형식 같은 단독 결정은 arena를 바로 쓰라고 돼 있고 가이드 예시가 “캐시 키 형식은 바꾸기 비싸니까 후보 5개”야. (나)는 swarm. 패키지마다 작업자를 하나씩 두고 PASS, ISSUES, BLOCKED를 모아 보고서 하나로 받아. 결과가 안 온 패키지는 빈칸으로 남아. (나)에 arena를 쓰면 열두 개 중 하나를 바탕으로 고르게 되는데 필요한 건 열두 개 모두의 결과야. (가)에 swarm을 쓰면 바탕 고르기와 옮겨 심기가 없어서 여러 안의 좋은 점을 못 합쳐.</p>
+<p>(다)는 interrogate만 써. 돌려서 증명한 실패만 남고 고치지는 않아. (라)는 회의 대신 Prototype이야. 세 모양을 전환 장치 하나 뒤에 두고 스크린숏으로 비교해. Claude Code 기본 설정이면 (가)의 C단계가 빠져. 채점자 목록의 Gemini가 inherit-parent로 바뀌는데 그건 채점을 안 하고 Opus는 주 대화와 같은 벤더야. 그래서 주 대화가 바탕을 직접 고르고 메모에 채점을 건너뛰었다고 적어.</p>
+<p><small>이 답이 좋은 이유: 일마다 사다리의 칸과 가이드 예시를 근거로 들었고 arena와 swarm을 “하나를 골라 합치는가, 모두를 확인하는가”로 갈랐습니다. Claude Code의 변화도 대응표와 inherit-parent 규칙으로 이었습니다.</small></p>
+</details>
+</section>
+
+<section id="next">
+<h2>다음에 읽을 장 고르기</h2>
+<p>관련 원칙과 이어지는 플레이북은 아래 장에서 읽습니다.</p>
+<ul>
+<li><a href="0004-pstack-when-to-redesign.html">2장 · 언제 설계를 다시 볼 것인가</a></li>
+<li><a href="0005-pstack-where-state-lives.html">3장 · 상태와 검사, 호환성을 어디에 둘 것인가</a></li>
+<li><a href="0006-pstack-what-counts-as-proof.html">4장 · 무엇을 증거로 삼을 것인가</a></li>
+<li><a href="0011-pstack-build-and-clean.html">9장 · 만들고 다듬기</a></li>
+<li><a href="0014-pstack-make-it-yours.html">12장 · 내 것으로 만들기</a></li>
+</ul>
+<p><b>더 읽을 1차 자료:</b> <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/04-design.md">가이드 4장 “Design before you write code”</a>입니다. 네 도구와 두 플레이북, 설계 사다리가 모두 들어 있습니다.</p>
+<p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
+</section>
+
+<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0010-pstack-design-before-code.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../reference/pstack-glossary.html">용어집</a><a href="../02-analysis/0010-pstack-design-before-code.md">Obsidian 노트</a></nav>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 문서 버전 미표기 · pstack 플러그인 0.15.50 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 398a4386</a></p>
+<p id="ref-1"><b>1) 한 번의 시도는 첫 모양을 굳힌다</b><br><q lang="en">One attempt at a hard design locks in the first shape the model thought of.</q> · 어려운 설계를 한 번만 시도하면 모델이 처음 떠올린 모양이 굳어 버린다.<br>3번째 줄의 첫 문장. 두 실수와 코드로 계획하라는 말은 5번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/04-design.md">docs/guide/04-design.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/04-design.md#L3-L5">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) 설계 사다리</b><br><q lang="en">Most changes need none of it.</q> · 대부분의 변경에는 하나도 필요 없다.<br>115번째 줄의 셋째 문장. 사다리는 117번째 줄부터 123번째 줄까지, poteto-mode 설명은 125번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/04-design.md">docs/guide/04-design.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/04-design.md#L113-L125">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) poteto-mode의 설계 규칙</b><br><q lang="en">Code → name the data shape first.</q> · 코드라면 데이터 모양부터 이름 붙여라.<br>22번째 줄의 첫 문장. 같은 줄의 나머지 네 문장이 함수 경계는 architect, 팬아웃은 swarm, 겨루기는 arena, 의견이 갈리는 설계는 interrogate로 보낸다. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L22">인용 위치 열기</a></p>
+<p id="ref-4"><b>4) architect 전문</b><br><q lang="en">non-trivial work where jumping to code would lock in the wrong shape</q> · 바로 코드로 뛰어들면 잘못된 모양이 굳을 사소하지 않은 일.<br>3번째 줄 설명의 끝부분. 본문은 9번째 줄과 11번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/architect/SKILL.md">skills/architect/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/architect/SKILL.md#L1-L11">인용 위치 열기</a></p>
+<p id="ref-5"><b>5) 가이드의 architect 절</b><br><q lang="en">If you want to see the design before any code, say so in the prompt.</q> · 코드 전에 설계를 보고 싶으면 요청에 그렇게 말하라.<br>15번째 줄의 마지막 문장. 예시 요청은 12번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/04-design.md">docs/guide/04-design.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/04-design.md#L9-L17">인용 위치 열기</a></p>
+<p id="ref-6"><b>6) arena 머리말과 A단계</b><br><q lang="en">pick a base, graft the strongest parts of the losers into it.</q> · 바탕을 고르고 진 후보의 가장 강한 부분을 옮겨 심어라.<br>3번째 줄 설명의 첫 문장 뒷부분. 계약 문장은 13번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/arena/SKILL.md">skills/arena/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/arena/SKILL.md#L1-L18">인용 위치 열기</a></p>
+<p id="ref-7"><b>7) arena B·C단계</b><br><q lang="en">If a candidate produces no output, proceed with N-1 and note the dropout.</q> · 결과를 내지 못한 후보가 있으면 N-1개로 진행하고 이탈을 기록하라.<br>24번째 줄. 채점자 규칙은 28번째 줄의 둘째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/arena/SKILL.md">skills/arena/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/arena/SKILL.md#L20-L28">인용 위치 열기</a></p>
+<p id="ref-8"><b>8) arena D단계</b><br><q lang="en">Read every candidate end to end before picking.</q> · 고르기 전에 후보를 모두 끝까지 읽어라.<br>32번째 줄의 첫 문장. 본문 인용은 같은 줄의 둘째부터 넷째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/arena/SKILL.md">skills/arena/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/arena/SKILL.md#L30-L34">인용 위치 열기</a></p>
+<p id="ref-9"><b>9) arena E·F단계와 결과물</b><br><q lang="en">Reframe and re-run rather than averaging the divergence.</q> · 갈라진 결과의 평균을 내지 말고 틀을 다시 잡아 다시 돌려라.<br>40번째 줄의 마지막 문장. 결과물은 48번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/arena/SKILL.md">skills/arena/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/arena/SKILL.md#L36-L48">인용 위치 열기</a></p>
+<p id="ref-10"><b>10) 가이드의 arena 절</b><br><q lang="en">A read-only judge from a different model vendor scores every candidate against a rubric.</q> · 다른 벤더의 읽기 전용 채점자가 모든 후보를 채점 기준으로 점수 매긴다.<br>25번째 줄의 셋째 문장. 본문 인용은 넷째 문장, 예시 요청은 44번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/04-design.md">docs/guide/04-design.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/04-design.md#L19-L45">인용 위치 열기</a></p>
+<p id="ref-11"><b>11) 두 번째 의견은 다른 벤더 모델에게</b><br><q lang="en">A second opinion is the same prompt on another vendor's model.</q> · 두 번째 의견이란 같은 지시를 다른 벤더의 모델에 주는 것이다. (98번째 줄의 셋째 문장) <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L98">인용 위치 열기</a><br><q lang="en">Self-review is not a substitute.</q> · 자기 검토는 이를 대신하지 못한다. (67번째 줄의 둘째 문장) <a href="../01-originals/cursor--pstack/files/pstack/skills/show-me-your-work/SKILL.md">skills/show-me-your-work/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/show-me-your-work/SKILL.md#L67">인용 위치 열기</a></p>
+<p id="ref-12"><b>12) Claude Code의 모델 대응표</b><br><q lang="en">so the agent runs on the session model, and say so.</q> · 그러면 에이전트가 세션 모델로 돈다. 그렇다고 말하라.<br>36번째 줄의 뒷부분. 모델 값은 35번째 줄, 기본값 대응은 46번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/harness/claude-code.md">docs/harness/claude-code.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/harness/claude-code.md#L31-L46">인용 위치 열기</a></p>
+<p id="ref-13"><b>13) setup-pstack의 검토단 규칙</b><br><q lang="en">Fable and the other Claude models are one vendor.</q> · Fable과 다른 Claude 모델은 한 벤더다.<br>40번째 줄의 여덟째 문장. 다음 문장이 inherit-parent는 채점하지 않는다고 적는다. 기본값은 64번째 줄부터 67번째 줄까지. <a href="../01-originals/cursor--pstack/files/pstack/skills/setup-pstack/SKILL.md">skills/setup-pstack/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/setup-pstack/SKILL.md#L40-L67">인용 위치 열기</a></p>
+<p id="ref-14"><b>14) swarm 머리말, A·B단계</b><br><q lang="en">Partition into slices, race N workers on identical briefs, or mix both.</q> · 조각으로 나누거나, 같은 지시로 작업자 N개를 경주시키거나, 둘을 섞어라.<br>21번째 줄의 둘째 문장. 머리말은 3번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/swarm/SKILL.md">skills/swarm/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/swarm/SKILL.md#L1-L33">인용 위치 열기</a></p>
+<p id="ref-15"><b>15) swarm C·D단계</b><br><q lang="en">For coverage, every required slice needs a result.</q> · 범위 확인이면 필요한 조각마다 결과가 있어야 한다.<br>37번째 줄의 다섯째 문장. 빈칸 규칙은 같은 줄의 셋째·넷째 문장, 보고서는 41번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/swarm/SKILL.md">skills/swarm/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/swarm/SKILL.md#L35-L41">인용 위치 열기</a></p>
+<p id="ref-16"><b>16) 가이드의 swarm 절</b><br><q lang="en">Reach for it when parallelism buys coverage or lets independent checks race.</q> · 병렬로 돌려 범위를 넓히거나 독립된 검사를 경주시킬 수 있을 때 써라.<br>55번째 줄의 첫 문장. 본문 인용은 같은 줄의 마지막 문장, 예시 요청은 50번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/04-design.md">docs/guide/04-design.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/04-design.md#L47-L55">인용 위치 열기</a></p>
+<p id="ref-17"><b>17) Claude Code에서 작업자 격리</b><br><q lang="en">Name the branch or commit the worker checks out.</q> · 작업자가 꺼낼 브랜치나 커밋을 적어라.<br>24번째 줄 오른쪽 칸의 둘째 문장. <a href="../01-originals/cursor--pstack/files/pstack/docs/harness/claude-code.md">docs/harness/claude-code.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/harness/claude-code.md#L24">인용 위치 열기</a></p>
+<p id="ref-18"><b>18) interrogate 머리와 공격 지시</b><br><q lang="en">Prove each finding with a run against the real code, such as a failing test, a repro script, or command output that shows the wrong behavior.</q> · 발견마다 실패하는 테스트, 재현 스크립트, 잘못된 동작을 보여 주는 명령 출력처럼 실제 코드에 대고 돌린 실행으로 증명하라.<br>19번째 줄의 둘째 문장. 첫 문단은 9번째 줄, 틀 잡기는 13번째 줄, 띄우기는 17번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/interrogate/SKILL.md">skills/interrogate/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/interrogate/SKILL.md#L1-L19">인용 위치 열기</a></p>
+<p id="ref-19"><b>19) interrogate 검증과 보고</b><br><q lang="en">Keep a finding when the output shows the failure and the failure breaks the intent.</q> · 출력에 실패가 보이고 그 실패가 의도를 깨면 남겨라.<br>23번째 줄의 둘째 문장. 본문 인용은 25번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/interrogate/SKILL.md">skills/interrogate/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/interrogate/SKILL.md#L21-L31">인용 위치 열기</a></p>
+<p id="ref-20"><b>20) 가이드의 interrogate 절</b><br><q lang="en">Read the Dropped list too. You can override the verdict.</q> · 버린 목록도 읽어라. 판정을 뒤집어도 된다.<br>65번째 줄. 예시 요청은 60번째 줄, 계획에 관한 말은 83번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/04-design.md">docs/guide/04-design.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/04-design.md#L57-L83">인용 위치 열기</a></p>
+<p id="ref-21"><b>21) Prototype 플레이북 전문</b><br><q lang="en">The prototype is a throwaway instrument.</q> · 시제품은 쓰고 버리는 도구다.<br>3번째 줄의 둘째 문장. 본문 인용은 3번째 줄의 첫 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/prototype.md">skills/poteto-mode/playbooks/prototype.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/prototype.md#L1-L14">인용 위치 열기</a></p>
+<p id="ref-22"><b>22) 가이드의 시제품 절</b><br><q lang="en">It also works for behavior and algorithms, not just UI.</q> · 화면만이 아니라 동작과 알고리즘에도 쓴다.<br>75번째 줄의 둘째 문장. 첫 설계 문장은 69번째 줄, 예시 요청은 72번째와 80번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/04-design.md">docs/guide/04-design.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/04-design.md#L67-L81">인용 위치 열기</a></p>
+<p id="ref-23"><b>23) Multi-phase plan 플레이북 전문</b><br><q lang="en">Tests alone are not sufficient verification.</q> · 테스트만으로는 검증이 충분하지 않다.<br>8번째 줄의 첫 문장. 본문 인용은 3번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md">skills/poteto-mode/playbooks/multi-phase-plan.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md#L1-L11">인용 위치 열기</a></p>
+<p id="ref-24"><b>24) 가이드의 계획 절</b><br><q lang="en">A passing test suite alone doesn't count as that proof.</q> · 테스트 묶음이 통과한 것만으로는 그 증거로 치지 않는다.<br>103번째 줄의 둘째 문장. 계획 스킬 문장은 97번째 줄, 예시 요청은 100번째 줄, “bugs included” 설명은 111번째 줄의 첫 문장. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/04-design.md">docs/guide/04-design.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/04-design.md#L95-L111">인용 위치 열기</a></p>
+</section>
+
+</main></body></html>

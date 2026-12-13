@@ -1,0 +1,19 @@
+# 원본 파일은 저장소에 넣지 않는다. 각 스냅샷의 MANIFEST.json과 SOURCE.md만 올린다.
+# 복구: python tools/restore_originals.py
+01-originals/**/files/
+
+# humanize-korean 실행 중간 산출물
+_workspace/
+
+# 큰 실행 파일
+.agents/skills/impeccable/scripts/bin/
+
+# 개인 설정
+.claude/settings.local.json
+.obsidian/workspace*.json
+
+# 기타
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

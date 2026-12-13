@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "repository": "mattpocock/skills",
+  "commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+  "surveyed_on": "2026-11-01",
+  "scope": "SKILL.md names and descriptions; not a full dependency or behavior audit",
+  "skills": [
+    {
+      "path": "skills/engineering/ask-matt/SKILL.md",
+      "git_blob_sha1": "4bfeeb61dae548b8b7754c4fba7bd40ab3926099",
+      "frontmatter_text": "name: ask-matt\ndescription: Ask which skill or flow fits your situation. A router over the skills in this repo.\ndisable-model-invocation: true",
+      "role_summary_ko": "상황에 맞는 스킬 안내",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/ask-matt/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/code-review/SKILL.md",
+      "git_blob_sha1": "83183e0ad36fd0eef25d37c7e483284b7e34c1f0",
+      "frontmatter_text": "name: code-review\ndescription: \"Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \\\"review since X\\\".\"",
+      "role_summary_ko": "규칙 준수와 명세 충족 리뷰",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/code-review/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/codebase-design/SKILL.md",
+      "git_blob_sha1": "3f63c8146dd2604b419c929e9876b90c30d410e9",
+      "frontmatter_text": "name: codebase-design\ndescription: Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
+      "role_summary_ko": "모듈 경계와 인터페이스 설계",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/codebase-design/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "git_blob_sha1": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12",
+      "frontmatter_text": "name: diagnosing-bugs\ndescription: Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.",
+      "role_summary_ko": "버그와 성능 문제 진단",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/diagnosing-bugs/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/domain-modeling/SKILL.md",
+      "git_blob_sha1": "a4438c6879c517d1a08e2b5fbca049b632688dfe",
+      "frontmatter_text": "name: domain-modeling\ndescription: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.",
+      "role_summary_ko": "용어집과 설계 결정 기록",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/domain-modeling/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/grill-with-docs/SKILL.md",
+      "git_blob_sha1": "62b9efb6f991d1b229adee7506962f13ced0c499",
+      "frontmatter_text": "name: grill-with-docs\ndescription: A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.\ndisable-model-invocation: true",
+      "role_summary_ko": "질문과 용어·결정 문서화",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/grill-with-docs/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/implement-spec/SKILL.md",
+      "git_blob_sha1": "73d36c23958bd04423ba3ded1c90ff0d0b858b72",
+      "frontmatter_text": "name: implement-spec\ndescription: \"Implement the result of /to-spec and /to-tickets in code.\"\ndisable-model-invocation: true",
+      "role_summary_ko": "명세와 티켓을 구현",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/implement-spec/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/implement/SKILL.md",
+      "git_blob_sha1": "bd49e472984c7b99aac40286fdae749bb955a842",
+      "frontmatter_text": "name: implement\ndescription: \"Implement a piece of work based on a spec or set of tickets.\"\ndisable-model-invocation: true",
+      "role_summary_ko": "개별 작업 구현",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/implement/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "git_blob_sha1": "f1eabb568464f03ae79a3346fc1918fdde6d8285",
+      "frontmatter_text": "name: improve-codebase-architecture\ndescription: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.\ndisable-model-invocation: true",
+      "role_summary_ko": "구조 개선 후보 조사",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/improve-codebase-architecture/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/pr/SKILL.md",
+      "git_blob_sha1": "84dd4fb2f068e9f6282690235d20dd505b418119",
+      "frontmatter_text": "name: pr\ndescription: \"Use when writing a PR body.\"\nmetadata:\n  credits:\n    skill: show-me\n    author: Dex Horthy\n    organisation: Humanlayer\n    url: \"https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md\"",
+      "role_summary_ko": "PR 본문 구성",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/pr/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/prototype/SKILL.md",
+      "git_blob_sha1": "a0044501fe0d385b4d8575b610188ede9b236ccf",
+      "frontmatter_text": "name: prototype\ndescription: Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.",
+      "role_summary_ko": "설계 질문용 시제품",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/prototype/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/research/SKILL.md",
+      "git_blob_sha1": "ffc9eb89849cc4cf74962ce93d786ffd17c6a5dc",
+      "frontmatter_text": "name: research\ndescription: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
+      "role_summary_ko": "일차 자료 조사와 기록",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/research/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/retro/SKILL.md",
+      "git_blob_sha1": "12149acf2dd23b4514dec57b04a6293eaa1352fa",
+      "frontmatter_text": "name: retro\ndescription: \"Conduct a retrospective on a coding session.\"\ndisable-model-invocation: true",
+      "role_summary_ko": "작업 과정 회고",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/retro/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+      "git_blob_sha1": "2df0b07981718fa5d9a51526dfbcaee87e3a543d",
+      "frontmatter_text": "name: setup-matt-pocock-skills\ndescription: \"Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.\"\ndisable-model-invocation: true",
+      "role_summary_ko": "추적기·라벨·문서 위치 설정",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/setup-matt-pocock-skills/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/tdd/SKILL.md",
+      "git_blob_sha1": "01eadaa34e7c9a63a67d6dc3cce1cc81b0e49985",
+      "frontmatter_text": "name: tdd\ndescription: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.",
+      "role_summary_ko": "테스트 우선 개발",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/tdd/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/to-spec/SKILL.md",
+      "git_blob_sha1": "3f52599ae2a4347aee5a07432c2707518e691a7f",
+      "frontmatter_text": "name: to-spec\ndescription: \"Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.\"\ndisable-model-invocation: true",
+      "role_summary_ko": "대화를 명세로 정리",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/to-spec/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/to-tickets/SKILL.md",
+      "git_blob_sha1": "9b77a01db9460c99c22d03c910c349f890f12c0e",
+      "frontmatter_text": "name: to-tickets\ndescription: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).\ndisable-model-invocation: true",
+      "role_summary_ko": "계획을 의존관계 있는 티켓으로 분해",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/to-tickets/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/triage/SKILL.md",
+      "git_blob_sha1": "3fd5617e906cf9b71a6b17424791adb905fc248b",
+      "frontmatter_text": "name: triage\ndescription: Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.\ndisable-model-invocation: true",
+      "role_summary_ko": "이슈와 PR 분류·검증",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/triage/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/wayfinder/SKILL.md",
+      "git_blob_sha1": "975d6bf9c0a49d18a651f3335e0b4dcf8650fe31",
+      "frontmatter_text": "name: wayfinder\ndescription: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.\ndisable-model-invocation: true",
+      "role_summary_ko": "장기 작업의 결정 지도",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/wayfinder/SKILL.md"
+    },
+    {
+      "path": "skills/engineering/wizard/SKILL.md",
+      "git_blob_sha1": "c4294ad8298b9b95fc727496b1b802b1f7363fba",
+      "frontmatter_text": "name: wizard\ndescription: Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.",
+      "role_summary_ko": "사람이 수행할 단계 안내",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/wizard/SKILL.md"
+    },
+    {
+      "path": "skills/in-progress/chief-of-staff/SKILL.md",
+      "git_blob_sha1": "22f0b6626f07bfdfa78b70d006742dfa2260e9c4",
+      "frontmatter_text": "name: chief-of-staff\ndescription: Pursue a long-running goal in a single session by co-ordinating subagents.\ndisable-model-invocation: true",
+      "role_summary_ko": "장기 목표와 하위 에이전트 조정",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/in-progress/chief-of-staff/SKILL.md"
+    },
+    {
+      "path": "skills/in-progress/claude-handoff/SKILL.md",
+      "git_blob_sha1": "77f82fc59c89c3a83ed5a92521dc2869f0533724",
+      "frontmatter_text": "name: claude-handoff\ndescription: Hand the current conversation off to a fresh background agent that picks up the work immediately.\nargument-hint: \"What will the next session be used for?\"\ndisable-model-invocation: true",
+      "role_summary_ko": "새 에이전트에 대화 인계",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/in-progress/claude-handoff/SKILL.md"
+    },
+    {
+      "path": "skills/in-progress/loop-me/SKILL.md",
+      "git_blob_sha1": "e58a474ca80feffdeb28842bc3bdee37da6510e7",
+      "frontmatter_text": "name: loop-me\ndescription: Grill me about specs for the workflows I want to build, within this workspace.\ndisable-model-invocation: true\nargument-hint: \"A workflow to design, or nothing to go find one\"",
+      "role_summary_ko": "워크플로 설계 질문",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/in-progress/loop-me/SKILL.md"
+    },
+    {
+      "path": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
+      "git_blob_sha1": "7e30047eaeda175de5d93886596a37baf365bb90",
+      "frontmatter_text": "name: setup-ts-deep-modules\ndescription: Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked.\ndisable-model-invocation: true",
+      "role_summary_ko": "TypeScript 모듈 경계 검사 설정",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/in-progress/setup-ts-deep-modules/SKILL.md"
+    },
+    {
+      "path": "skills/in-progress/software-factory/SKILL.md",
+      "git_blob_sha1": "c60583aa2030d3eea42a3bbb85126c79c8a6eaea",
+      "frontmatter_text": "name: software-factory\ndescription: Shared language for designing a software factory: the tasks it runs and the services it plugs into.\ndisable-model-invocation: true",
+      "role_summary_ko": "작업 자동화 설계 용어",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/in-progress/software-factory/SKILL.md"
+    },
+    {
+      "path": "skills/in-progress/writing-beats/SKILL.md",
+      "git_blob_sha1": "3d3b25b605491adc5c62ae5423127717a94b9632",
+      "frontmatter_text": "name: writing-beats\ndescription: Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it.\ndisable-model-invocation: true",
+      "role_summary_ko": "글의 전개 구성",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/in-progress/writing-beats/SKILL.md"
+    },
+    {
+      "path": "skills/in-progress/writing-fragments/SKILL.md",
+      "git_blob_sha1": "c7c889b880cf9c8d289119dea5ff240641b615ca",
+      "frontmatter_text": "name: writing-fragments\ndescription: \"Writing, explore: mine raw fragments, no structure yet.\"\ndisable-model-invocation: true",
+      "role_summary_ko": "글의 소재 수집",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/in-progress/writing-fragments/SKILL.md"
+    },
+    {
+      "path": "skills/in-progress/writing-shape/SKILL.md",
+      "git_blob_sha1": "02f2866d13e72504e010f2ad3458eb9b36b876db",
+      "frontmatter_text": "name: writing-shape\ndescription: \"Writing, exploit: shape raw material into an article, paragraph by paragraph.\"\ndisable-model-invocation: true",
+      "role_summary_ko": "글의 문단 구조화",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/in-progress/writing-shape/SKILL.md"
+    },
+    {
+      "path": "skills/misc/git-guardrails-claude-code/SKILL.md",
+      "git_blob_sha1": "58bcdd875b164093b95f436fa32a65c6cb5eb572",
+      "frontmatter_text": "name: git-guardrails-claude-code\ndescription: Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Claude Code.",
+      "role_summary_ko": "위험한 Git 명령의 훅 제어",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/misc/git-guardrails-claude-code/SKILL.md"
+    },
+    {
+      "path": "skills/misc/migrate-to-shoehorn/SKILL.md",
+      "git_blob_sha1": "ae4f965e204fc93cedbc4e2c306e92829d93f800",
+      "frontmatter_text": "name: migrate-to-shoehorn\ndescription: Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.",
+      "role_summary_ko": "테스트 타입 단언 교체",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/misc/migrate-to-shoehorn/SKILL.md"
+    },
+    {
+      "path": "skills/misc/scaffold-exercises/SKILL.md",
+      "git_blob_sha1": "d87df28e7d8abb4e57ecc6e47d71c274d16054c7",
+      "frontmatter_text": "name: scaffold-exercises\ndescription: Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section.",
+      "role_summary_ko": "교육용 연습 폴더 구성",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/misc/scaffold-exercises/SKILL.md"
+    },
+    {
+      "path": "skills/misc/setup-pre-commit/SKILL.md",
+      "git_blob_sha1": "1b9708168263067adb4684d06ebb8f4ccfe9682c",
+      "frontmatter_text": "name: setup-pre-commit\ndescription: Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/typechecking/testing.",
+      "role_summary_ko": "커밋 전 검사 설정",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/misc/setup-pre-commit/SKILL.md"
+    },
+    {
+      "path": "skills/productivity/grill-me/SKILL.md",
+      "git_blob_sha1": "3947ff9c4ad980d14fc07fccbf659d47c114e81d",
+      "frontmatter_text": "name: grill-me\ndescription: A relentless interview to sharpen a plan or design.\ndisable-model-invocation: true",
+      "role_summary_ko": "사용자 호출 인터뷰 진입점",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/productivity/grill-me/SKILL.md"
+    },
+    {
+      "path": "skills/productivity/grilling/SKILL.md",
+      "git_blob_sha1": "d2f09a18e6a6c65c55f1271ba08dfeaf06f0bed3",
+      "frontmatter_text": "name: grilling\ndescription: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+      "role_summary_ko": "의존관계 기반 질문 절차",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/productivity/grilling/SKILL.md"
+    },
+    {
+      "path": "skills/productivity/handoff/SKILL.md",
+      "git_blob_sha1": "a224edc643a20ddb989f9bca1547440169159810",
+      "frontmatter_text": "name: handoff\ndescription: Compact the current conversation into a handoff document for another agent to pick up.\nargument-hint: \"What will the next session be used for?\"\ndisable-model-invocation: true",
+      "role_summary_ko": "다음 에이전트용 인계 문서",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/productivity/handoff/SKILL.md"
+    },
+    {
+      "path": "skills/productivity/teach/SKILL.md",
+      "git_blob_sha1": "493fa3bae0dada971c4dfb965790e56920b1dced",
+      "frontmatter_text": "name: teach\ndescription: Teach the user a new skill or concept, within this workspace.\ndisable-model-invocation: true\nargument-hint: \"What would you like to learn about?\"",
+      "role_summary_ko": "상태를 유지하며 개념 교육",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/productivity/teach/SKILL.md"
+    },
+    {
+      "path": "skills/productivity/to-questionnaire/SKILL.md",
+      "git_blob_sha1": "dadd0c00d6a350acaa15bb9ca1b96b20ead684ca",
+      "frontmatter_text": "name: to-questionnaire\ndescription: Turn a decision you can't fully answer into a questionnaire for someone else to fill in.\ndisable-model-invocation: true",
+      "role_summary_ko": "다른 사람이 답할 질문지",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/productivity/to-questionnaire/SKILL.md"
+    },
+    {
+      "path": "skills/productivity/wait-what/SKILL.md",
+      "git_blob_sha1": "9b15cd1a7dda0854ca093e29e3e0de57e241b2ac",
+      "frontmatter_text": "name: wait-what\ndescription: \"Stop. That last message did not land: re-pitch it.\"\ndisable-model-invocation: true",
+      "role_summary_ko": "이해되지 않은 설명 다시 전달",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/productivity/wait-what/SKILL.md"
+    },
+    {
+      "path": "skills/productivity/writing-for-agents/SKILL.md",
+      "git_blob_sha1": "a37608daf6e835e767deecfb498facecaaba82ba",
+      "frontmatter_text": "name: writing-for-agents\ndescription: Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
+      "role_summary_ko": "AI가 읽는 지시·문서 작성",
+      "source_url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/productivity/writing-for-agents/SKILL.md"
+    }
+  ]
+}

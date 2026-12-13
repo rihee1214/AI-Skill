@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-25",
+  "date_timezone": "Asia/Seoul",
+  "operation": "initial_installation",
+  "manager": {
+    "name": "uv",
+    "version": "0.13.10",
+    "invocation": "python -m uv",
+    "isolation": "one uv tool environment per package"
+  },
+  "tools": [
+    {
+      "tool_id": "panniantong--agent-reach",
+      "name": "Agent-Reach",
+      "version": "1.6.1",
+      "official_repository": "https://github.com/Panniantong/Agent-Reach",
+      "install_source": "https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip",
+      "source_commit": null,
+      "source_commit_status": "not_verified_for_installed_release",
+      "environment": "C:/Users/rihee/AppData/Roaming/uv/tools/agent-reach",
+      "executable": "C:/Users/rihee/.local/bin/agent-reach.exe",
+      "skill_path": "D:/SymLinks/.agents/skills/agent-reach/SKILL.md",
+      "default_channels": [
+        "github",
+        "youtube",
+        "bilibili",
+        "v2ex",
+        "web"
+      ],
+      "optional_channels": "not_added",
+      "checks": {
+        "dependencies": "passed",
+        "skill_detection": "passed_codex_and_opencode",
+        "public_web_read": "passed",
+        "all_platform_live_checks": "not_run"
+      },
+      "setup_report": "04-updates\\2026-11-25--agent-reach-setup.json",
+      "evidence_paths": [
+        "04-updates\\2026-11-25--agent-reach-channels.json",
+        "04-updates\\2026-11-25--agent-reach-doctor.json",
+        "04-updates\\2026-11-25--agent-reach-read.json"
+      ],
+      "maintenance_note": "Official setup/update may reject existing .agents symlink; see setup report."
+    },
+    {
+      "tool_id": "d4vinci--scrapling",
+      "name": "Scrapling",
+      "version": "0.5.1",
+      "official_repository": "https://github.com/D4Vinci/Scrapling",
+      "official_docs": "https://scrapling.readthedocs.io/en/latest/",
+      "install_source": "PyPI scrapling[all]",
+      "source_commit": null,
+      "source_commit_status": "not_verified_for_installed_release",
+      "environment": "C:/Users/rihee/AppData/Roaming/uv/tools/scrapling",
+      "executables": [
+        "C:/Users/rihee/.local/bin/scrapling.exe",
+        "C:/Users/rihee/.local/bin/scrapling-mcp.exe"
+      ],
+      "browser": "Patchright Chromium 1248, Chrome for Testing 156.0.8078.4",
+      "checks": {
+        "version": "0.5.1",
+        "selector": true,
+        "http": {
+          "status": 200,
+          "title": null
+        },
+        "browser": {
+          "status": 200,
+          "title": "Example Domain",
+          "body_length": 2373
+        }
+      },
+      "dependencies": "passed",
+      "mcp_registration": "not_configured",
+      "evidence_paths": [
+        "04-updates\\2026-11-25--scrapling-check.json",
+        "04-updates\\2026-11-25--scrapling-install.log"
+      ]
+    }
+  ],
+  "path_status": "C:/Users/rihee/.local/bin already present in persistent user PATH",
+  "credentials_configured": false
+}

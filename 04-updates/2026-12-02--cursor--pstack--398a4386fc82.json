@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "source_id": "cursor--pstack",
+  "material_name": "pstack",
+  "checked_at": "2026-12-02T21:52:35+09:00",
+  "base_commit": null,
+  "observed_commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+  "tracking_scope": {
+    "exact_paths": [],
+    "directory_rules": [
+      {
+        "prefix": "pstack/",
+        "extensions": null
+      }
+    ]
+  },
+  "comparison_complete": false,
+  "result": "comparison_incomplete",
+  "evidence_urls": [
+    "https://github.com/cursor/plugins/tree/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack",
+    "https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/.cursor-plugin/plugin.json"
+  ],
+  "changes": [],
+  "reason_search_status": "not_checked",
+  "upstream_reasons": [],
+  "inferences": [],
+  "impacts": [],
+  "disposition": {
+    "status": "applied",
+    "reason": "공식 main에서 고정한 pstack 프로젝트 전체를 초기 기준으로 수집했다. 개인 스킬 반영은 요청 범위 밖이다.",
+    "applied_paths": [
+      "01-originals/cursor--pstack",
+      "02-analysis/LEARNING-PLAN.md",
+      "SOURCES.md",
+      "sources.json"
+    ],
+    "verification": [
+      "공식 Git 트리와 보관 파일 642개 일치",
+      "모든 파일의 Git blob SHA-1 및 SHA-256 일치",
+      "Cursor 플러그인 명세의 선언 버전 0.15.50 확인"
+    ],
+    "remaining_actions": []
+  },
+  "new_snapshot_id": "398a4386fc824cb5e5aa538b156fccc93c73857a",
+  "baseline_advanced": false,
+  "errors": [
+    {
+      "stage": "comparison",
+      "code": "no_local_baseline",
+      "message": "학습 목록에 이름만 있었고 로컬 원본 및 버전 기록이 없어 이전 버전과 비교할 수 없었다."
+    }
+  ]
+}

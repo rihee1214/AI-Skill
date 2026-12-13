@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5장 · 들어오는 일과 큰 일</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+
+<header>
+<p class="byline">Matt Pocock Skills · 이해 단계 · 5장</p>
+<h1>들어오는 일과 큰 일: triage, wayfinder</h1>
+<p><a href="0021-mattpocock-spec-and-tickets.html">4장</a>에서는 내 대화를 명세와 티켓으로 바꾸는 길을 봤습니다. 그런데 남이 올린 버그 보고가 쌓이기도 하고 한 세션에 담기지 않는 큰 일이 오기도 합니다. 이번 장은 이 두 경우를 맡는 스킬을 읽습니다.</p>
+<p>이 장의 질문은 이것입니다. <b>내가 만들지 않은 이슈와 한 세션에 담기지 않는 큰 일은 어떻게 주 흐름에 태우는가?</b></p>
+<p><small>학습 기준 원본: Matt Pocock Skills · 플러그인 버전 1.3.2 · 개별 버전 미표기 · 2026-12-02 수집 · fe3b143d · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p>
+<p class="read-guide"><b>핵심 읽기 약 13분 · 심화까지 약 30분.</b> 접힌 “심화 읽기” 상자는 처음에 건너뛰고 복습 질문까지 읽어 보세요. 질문은 핵심 읽기만으로 답할 수 있습니다.</p>
+<nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#lanes">두 진입로</a><a href="#roles">triage 라벨과 상태</a><a href="#triage-steps">triage 순서</a><a href="#map">wayfinder 지도</a><a href="#sessions">wayfinder 세션</a><a href="#no-config">설정이 없을 때</a><a href="#background">배경지식</a><a href="#tradeoff">비용과 한계</a><a href="#summary">정리</a></nav>
+</header>
+
+<section id="terms">
+<h2>먼저 알아 둘 말 <span class="level core">핵심</span></h2>
+<p>이슈 트래커와 주 흐름은 <a href="../reference/mattpocock-glossary.html">용어집</a>, 상태 기계는 pstack <a href="0005-pstack-where-state-lives.html#term-state-machine">3장</a>에 있습니다.</p>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row" id="term-on-ramp">진입로(on-ramp)</th><td>주 흐름 밖에서 생긴 일을 주 흐름에 합류시키는 길입니다. ask-matt는 triage, diagnosing-bugs, wayfinder를 꼽습니다.</td></tr>
+<tr><th scope="row" id="term-role">역할(role)과 라벨</th><td>라벨은 이슈에 붙이는 꼬리표입니다. triage는 정해 둔 역할 이름으로 말하고 실제 라벨 글자와는 설정 파일로 짝짓습니다.</td></tr>
+<tr><th scope="row" id="term-afk">AFK · HITL</th><td>AFK는 사람이 자리를 비운 동안 에이전트 혼자 하는 일, HITL(human in the loop)은 사람과 주고받아야 끝나는 일입니다.</td></tr>
+<tr><th scope="row" id="term-brief">에이전트 지시서(agent brief)</th><td>triage가 이슈를 에이전트에게 넘길 때 다는 정해진 형식의 댓글로, 구현할 일의 기준이 됩니다.</td></tr>
+<tr><th scope="row" id="term-map">지도와 결정 티켓</th><td>wayfinder가 트래커에 만드는 부모 이슈가 지도, 그 자식 이슈가 결정 티켓입니다. 티켓 하나에는 만들 조각 대신 정할 질문 하나가 들어갑니다.</td></tr>
+<tr><th scope="row" id="term-frontier">시작 가능 티켓(frontier)</th><td>열려 있고, 막는 티켓이 모두 닫혔고, 아무도 맡지 않아 지금 맡을 수 있는 티켓입니다.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="lanes">
+<h2>두 진입로는 어디서 주 흐름에 합류하나 <span class="level core">핵심</span></h2>
+<p>같은 이슈 트래커라도 이슈가 어디서 왔는지에 따라 쓸 스킬이 다릅니다. 잘못 고르면 에이전트가 이슈를 집어 가지 못합니다. ask-matt는 triage를 이렇게 제한합니다.</p>
+<blockquote lang="en">Triage is only for issues <b>you didn't create</b> … Tickets that <code>/to-tickets</code> produced are already agent-ready, so <b>don't triage them</b>. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></blockquote>
+<p class="opening"><strong>triage는 내가 만들지 않은 이슈에만 쓴다. to-tickets가 만든 티켓은 이미 에이전트가 맡을 수 있으니 triage하지 마라.</strong></p>
+<p>to-tickets는 티켓을 올릴 때 이미 <code>ready-for-agent</code>를 붙입니다. 다시 triage하면 <code>needs-triage</code>가 붙어 AFK 실행기가 하나도 집어 가지 않은 사례도 있습니다. 두 길은 <code>ready-for-agent</code> 라벨과 지시서가 붙은 이슈에서 만납니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> wayfinder는 지도가 걷히면 직접 만들지 않고 to-spec에서 합류합니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></p>
+<table>
+<caption>무엇을 들고 있으면 어디로 가나 <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup></caption>
+<thead><tr><th scope="col">들고 있는 것</th><th scope="col">스킬</th><th scope="col">주 흐름에 합류하는 곳</th></tr></thead>
+<tbody>
+<tr><th scope="row">남이 올린 버그 보고, 기능 요청, 외부 PR</th><td>/triage</td><td><code>ready-for-agent</code> 이슈 → implement</td></tr>
+<tr><th scope="row">한 세션에 정할 수 있는 내 생각</th><td>/grill-with-docs</td><td>주 흐름의 첫 단계</td></tr>
+<tr><th scope="row">한 세션에 담기지 않고 경로도 보이지 않는 일</th><td>/wayfinder</td><td>걷힌 지도 → /to-spec</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="roles">
+<h2>triage의 라벨 체계와 상태 전이 <span class="level core">핵심</span></h2>
+<p>실행기는 라벨만 보고 일을 집으니 라벨이 정확해야 합니다. triage의 역할은 두 종류입니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
+<table>
+<caption>triage의 역할 일곱 개(원문 전부)</caption>
+<thead><tr><th scope="col">역할</th><th scope="col">종류</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>bug</code></th><td>분류</td><td>무언가 고장 났다</td></tr>
+<tr><th scope="row"><code>enhancement</code></th><td>분류</td><td>새 기능이나 개선</td></tr>
+<tr><th scope="row"><code>needs-triage</code></th><td>상태</td><td>관리자가 평가해야 한다</td></tr>
+<tr><th scope="row"><code>needs-info</code></th><td>상태</td><td>보고자의 추가 정보를 기다린다</td></tr>
+<tr><th scope="row"><code>ready-for-agent</code></th><td>상태</td><td>다 정해졌고 AFK 에이전트가 맡을 수 있다</td></tr>
+<tr><th scope="row"><code>ready-for-human</code></th><td>상태</td><td>사람이 구현해야 한다</td></tr>
+<tr><th scope="row"><code>wontfix</code></th><td>상태</td><td>처리하지 않는다</td></tr>
+</tbody>
+</table>
+<blockquote lang="en">Every triaged issue should carry exactly one category role and one state role. If state roles conflict, flag it and ask the maintainer before doing anything else. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></blockquote>
+<p class="opening"><strong>분류를 마친 이슈에는 분류 역할 하나와 상태 역할 하나가 정확히 붙어 있어야 한다. 상태 역할끼리 충돌하면 다른 일보다 먼저 알리고 관리자에게 물어라.</strong></p>
+<p>상태 전이는 이렇습니다. 라벨 없는 이슈는 보통 <code>needs-triage</code>로 먼저 가고, 거기서 나머지 네 상태 가운데 하나로 갑니다. <code>needs-info</code>는 보고자가 답하면 <code>needs-triage</code>로 돌아옵니다. 관리자는 언제든 덮어쓸 수 있고 에이전트는 낯선 이동이면 묻고 진행합니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
+<p>역할 이름과 실제 라벨 글자는 다를 수 있습니다. setup이 쓰는 <code>triage-labels.md</code>는 역할 이름과 이 저장소의 라벨 글자를 짝지은 표이고, 기본값은 둘이 같습니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup> 에이전트는 라벨을 지어내지 않고 이 표에서 찾으며, 표가 없으면 사용자에게 setup을 실행하라고 말합니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> 표에는 상태 역할 다섯 개만 있고 두 분류 역할은 없습니다.</p>
+<details class="deep"><summary>라벨 표 전문, setup의 질문, 원문끼리 어긋나는 곳</summary>
+<table>
+<caption>setup의 씨앗 파일 triage-labels.md의 표(원문 전부) <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></caption>
+<thead><tr><th scope="col">mattpocock/skills의 이름</th><th scope="col">우리 트래커의 라벨(기본값)</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>needs-triage</code></th><td><code>needs-triage</code></td><td>관리자가 이 이슈를 평가해야 한다</td></tr>
+<tr><th scope="row"><code>needs-info</code></th><td><code>needs-info</code></td><td>보고자의 추가 정보를 기다린다</td></tr>
+<tr><th scope="row"><code>ready-for-agent</code></th><td><code>ready-for-agent</code></td><td>다 정해졌고 AFK 에이전트가 맡을 수 있다</td></tr>
+<tr><th scope="row"><code>ready-for-human</code></th><td><code>ready-for-human</code></td><td>사람이 구현해야 한다</td></tr>
+<tr><th scope="row"><code>wontfix</code></th><td><code>wontfix</code></td><td>처리하지 않는다</td></tr>
+</tbody>
+</table>
+<p>표 아래에는 스킬이 “AFK 준비 라벨을 붙여라”처럼 역할을 말하면 이 표의 라벨 글자를 쓰라는 줄과, 오른쪽 열을 실제로 쓰는 말에 맞춰 고치라는 줄이 있습니다. setup은 triage가 설치된 경우에만 이 파일을 쓰고 질문도 하나만 합니다. “기본 triage 라벨을 그대로 쓸까요?(추천: 예)” 사용자가 아니라고 할 때만, 예컨대 <code>needs-triage</code> 대신 <code>bug:triage</code>를 쓰는 저장소라면 바꿀 이름을 받아 중복 라벨이 생기지 않게 합니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></p>
+<p><b>원문끼리 어긋나는 곳 네 군데.</b> 첫째, 라벨을 실제로 만드는지가 다릅니다. setup의 SKILL.md는 GitHub·GitLab이면 트래커에 없는 라벨을 만들라고 하고, 1.3.2 변경 기록도 그렇게 고쳤다고(#616) 적습니다. 그런데 triage와 setup의 안내 문서는 아직 #616을 열린 버그로 소개하며 상태 라벨 다섯 개와 분류 라벨 두 개를 직접 만들라고 합니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup> <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 둘째, 씨앗 파일 첫 줄은 “정해 둔 역할 다섯 개”라고 하지만 SKILL.md의 역할은 일곱 개입니다. 표에서 <code>bug</code>와 <code>enhancement</code>가 빠진 이유는 원문에 없습니다. <span class="claim reading">해석</span> 트래커에 흔히 있는 이름이라 짝지을 필요가 없다고 본 것일 수 있습니다. 셋째, 저장소의 GLOSSARY.md는 역할의 예로 <code>ready-for-afk</code>를 드는데 이런 이름의 역할은 없습니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> 넷째, 이 저장소가 스스로 쓰는 <code>docs/agents/triage-labels.md</code>는 마지막 줄이 씨앗과 다릅니다. 상태를 고르기 전에 모든 이슈를 SCOPE.md에 비춰 보고, 거절은 “not planned”로 닫으라고 적습니다. 저장소의 GitHub 작업 흐름은 새 이슈마다 <code>needs-triage</code>를 자동으로 붙여 어떤 이슈도 대기열을 건너뛰지 못하게 합니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> <span class="claim reading">해석</span> 앞의 셋은 스킬을 고친 뒤 문서가 따라가지 못한 흔적으로 읽힙니다.</p>
+<p><b>모자란 상태.</b> 안내 문서는 상태를 하나만 두는 규칙이 조회를 단순하게 한다고 설명하면서도, 이 부분에 요청이 가장 많다고 인정합니다. 다른 이슈를 기다리는 일, 나중의 계기를 기다리는 <code>deferred</code>, “구현됨, 확인 대기” 같은 끝 상태입니다. 아무것도 반영되지 않았고, 사용자들은 저장소 전용 라벨을 하나 더 붙여 버팁니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 로컬 마크다운 트래커에서는 라벨 대신 이슈 파일 위쪽의 <code>Status:</code> 줄에 상태를 적습니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></p>
+</details>
+</section>
+
+<section id="triage-steps">
+<h2>triage: 이슈 하나를 분류하는 순서 <span class="level core">핵심</span></h2>
+<p>이슈 하나를 분류하는 순서는 다섯 단계입니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></p>
+<ol>
+<li><b>맥락 모으기.</b> 본문과 댓글, 지난 triage 기록을 읽고 두 가지를 확인합니다. 이미 구현됐는지 요청의 낱말이 아니라 도메인 개념으로 코드를 찾고, <code>.out-of-scope/</code>에 비슷한 거절 기록이 있는지 봅니다.</li>
+<li><b>추천하고 기다리기.</b></li>
+<li><b>주장 확인.</b> 버그는 보고자의 단계대로 재현하고, PR은 받아서 테스트를 돌립니다.</li>
+<li><b>필요하면 그릴링.</b></li>
+<li><b>결과 반영.</b></li>
+</ol>
+<blockquote lang="en">Tell the maintainer your category and state recommendation with reasoning … Wait for direction. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></blockquote>
+<p class="opening"><strong>분류와 상태 추천을 이유와 함께 관리자에게 말하라(이미 구현됐는지를 포함한 코드 요약도 붙여서). 그리고 지시를 기다려라.</strong></p>
+<p>에이전트는 라벨을 스스로 바꾸고 넘어가지 않습니다. 3단계는 <q lang="en">Before any grilling, check that the claim holds up.</q>(어떤 그릴링보다 먼저 주장이 사실인지 확인하라)로 시작합니다. 정보가 모자라 시도조차 못 하면 <code>needs-info</code>의 강한 신호입니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> 4단계는 요청을 더 구체화해야 할 때만 grilling과 domain-modeling을 함께 불러, 질문 한 묶음씩 묻고 정해진 용어와 결정을 GLOSSARY.md와 ADR에 바로 적습니다. 늘 두 스킬을 부르는 grill-with-docs(<a href="0018-mattpocock-grilling.html">1장</a>)와 다른 점입니다.</p>
+<p>5단계의 결과는 상태마다 다릅니다. <code>ready-for-agent</code>는 에이전트 지시서 댓글, <code>ready-for-human</code>은 같은 형식에 위임할 수 없는 이유(판단, 외부 접근, 설계 결정, 손으로 하는 테스트), <code>needs-info</code>는 확인한 것과 구체적인 질문을 적은 기록입니다. <code>wontfix</code>는 셋으로 나뉩니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></p>
+<table>
+<caption>wontfix의 세 경우 <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></caption>
+<thead><tr><th scope="col">닫는 이유</th><th scope="col">하는 일</th></tr></thead>
+<tbody>
+<tr><th scope="row">이미 구현됨</th><td>기능이 있는 곳을 댓글로 알린다. <code>.out-of-scope/</code>에는 쓰지 않는다.</td></tr>
+<tr><th scope="row">거절한 버그</th><td>정중히 설명하고 닫는다.</td></tr>
+<tr><th scope="row">거절한 기능 요청</th><td><code>.out-of-scope/</code>에 개념별 파일을 쓰거나 보태고, 댓글에 링크한 뒤 닫는다.</td></tr>
+</tbody>
+</table>
+<p>이미 구현된 것을 거절 기록에 넣으면 거짓 거절이 중복 확인을 오염시키기 때문입니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> 그 밖에 모든 댓글은 AI가 만든 글이라는 문구로 시작하고, 관리자가 “#42를 ready-for-agent로 옮겨”라고 하면 확인만 받고 그릴링 없이 적용합니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></p>
+<details class="deep"><summary>에이전트 지시서, 거절 기록, 나머지 절차</summary>
+<p><b>에이전트 지시서.</b> 지시서는 AFK 에이전트가 일할 기준 명세입니다. 원래 본문과 토론은 참고할 맥락이고, 지시서가 기준입니다(<q lang="en">the agent brief is the contract</q>). 원칙은 넷입니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></p>
+<ul>
+<li><b>정확함보다 오래 가는 것.</b> 이슈는 몇 주씩 기다릴 수 있고 그동안 코드가 바뀝니다. 인터페이스, 타입, 동작 약속과 찾아볼 타입·함수 시그니처·설정 모양은 적되, 파일 경로와 줄 번호는 쓰지 않고 지금 구조가 유지된다고 가정하지 않습니다.</li>
+<li><b>절차가 아니라 동작.</b> 무엇을 해야 하는지만 쓰고 어떻게 구현할지는 에이전트가 코드를 새로 탐색해 정하게 둡니다.</li>
+<li><b>완료 조건을 빠짐없이.</b> 하나하나 따로 검증할 수 있는 구체적인 조건을 둡니다.</li>
+<li><b>범위 밖을 밝히기.</b> 하지 않을 일을 적어 에이전트가 이웃 기능까지 손대지 않게 합니다.</li>
+</ul>
+<p>틀의 칸은 분류, 한 줄 요약, 현재 동작, 바라는 동작, 핵심 인터페이스, 완료 조건(체크박스), 범위 밖 일곱 개입니다. 원문은 좋은 예(버그, 기능 요청, PR) 셋과 나쁜 예 하나를 둡니다. 나쁜 예가 나쁜 이유 여섯 가지는 분류 없음, 모호한 설명, 낡아질 파일 경로와 줄 번호, 완료 조건 없음, 범위 없음, 현재 동작과 바라는 동작 설명 없음입니다. PR의 지시서는 처음부터 만들 일 대신 기존 변경에 남은 일(마무리, 빈 곳 메우기, 리뷰 반영)을 적습니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></p>
+<p><b>거절 기록 <code>.out-of-scope/</code>.</b> 목적은 둘입니다. 이슈를 닫은 뒤에도 거절한 이유를 잊지 않는 것, 그리고 같은 요청이 다시 오면 처음부터 다투지 않고 지난 결정을 보여 주는 것입니다. 파일은 이슈마다가 아니라 개념마다 하나(<code>dark-mode.md</code>처럼)이고, 데이터베이스 항목보다는 짧은 설계 문서처럼 이유를 풀어 씁니다. 이유는 프로젝트 범위, 기술 제약, 전략적 결정처럼 오래 갈 것이어야 하고 “지금 바빠서”는 거절이 아니라 미루기입니다. 맞춰 볼 때는 낱말이 아니라 개념으로 봅니다(“night theme”은 <code>dark-mode.md</code>에 해당). 일치하면 관리자에게 지난 이유를 보이고 묻습니다. 관리자는 그대로 거절(파일의 이전 요청 목록에 추가하고 닫기), 다시 검토(파일을 지우거나 고치고 보통 triage로), 다른 일로 판단(보통 triage로) 가운데 하나를 고릅니다. 쓰는 순서는 여섯 단계입니다. 관리자가 범위 밖으로 결정 → 맞는 파일 확인 → 있으면 이전 요청 목록에 추가 → 없으면 새 파일(개념 이름, 결정, 이유, 첫 요청) → 결정과 파일을 밝힌 댓글 → <code>wontfix</code>로 닫기. 마음이 바뀌면 파일을 지우고 옛 이슈는 다시 열지 않습니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></p>
+<p><b>나머지 절차.</b> “내가 볼 것을 보여 줘”라고 하면 라벨 없는 것, <code>needs-triage</code>, 지난 기록 뒤 보고자가 답한 <code>needs-info</code> 세 묶음을 오래된 순으로 보여 주고 관리자가 고르게 합니다. 외부 PR을 받는 저장소라면 이 목록에는 외부 기여자의 PR만 넣고, 번호로 직접 지목한 PR은 누가 썼든 다룹니다. <code>needs-info</code> 기록 틀은 “지금까지 확인한 것”과 “보고자에게 더 필요한 것” 두 목록이며, 질문은 “정보를 더 주세요”가 아니라 구체적이어야 합니다. 이전 세션의 기록이 있으면 보고자의 답부터 확인하고 갱신된 상황을 보여 준 뒤 이어 갑니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> 안내 문서는 두 가지를 덧붙입니다. 3단계 확인은 일부러 얕아서 원인을 찾지 않습니다. 몇 분 안에 재현되지 않으면 <code>needs-info</code>로 보내거나 diagnosing-bugs로 조사합니다. 백로그 전체를 한꺼번에 돌리면 목록 조회에는 댓글이 빠져 있어서 “이미 고쳐졌으니 닫자”는 댓글이 달린 이슈 셋에 새 지시서가 붙은 사례가 있으니, 이슈마다 댓글까지 읽으라고 분명히 말해야 합니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></p>
+</details>
+</section>
+
+<section id="map">
+<h2>wayfinder: 지도와 결정 티켓 <span class="level core">핵심</span></h2>
+<p>wayfinder는 내가 시작했지만 너무 커서 주 흐름에 바로 올릴 수 없는 일을 맡습니다. 조건은 둘입니다. 에이전트 세션 하나에 담기지 않아야 하고, 목적지까지의 길이 아직 보이지 않아야 합니다. 기준은 프로젝트 크기가 아니라 세션 수이고, 한 대화에 담기면 grill-with-docs가 더 싸고 낫습니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup></p>
+<blockquote lang="en">Wayfinder is <b>planning</b> by default: each ticket resolves a decision, and the map is done when the way is clear <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup></blockquote>
+<p class="opening"><strong>wayfinder는 기본적으로 계획이다. 티켓마다 결정 하나를 풀고, 길이 분명해지면 지도는 끝난다.</strong></p>
+<p>산출물이 아니라 결정을 만들라는 뜻입니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> 지도는 <code>wayfinder:map</code> 라벨을 단 이슈 하나이고, 결정은 자기 티켓에만 두며 지도에는 한 줄 요약과 링크만 둡니다. 지도 본문은 Destination(넘길 명세나 못 박을 결정), Notes(참고할 스킬과 선호), Decisions so far(닫힌 티켓마다 한 줄), Not yet specified(아직 질문으로 쓰지 못하는 “안개”), Out of scope 다섯 절입니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></p>
+<table>
+<caption>결정 티켓의 네 종류(원문 전부) <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></caption>
+<thead><tr><th scope="col">종류</th><th scope="col">누가</th><th scope="col">언제</th><th scope="col">어떻게 푸나</th></tr></thead>
+<tbody>
+<tr><th scope="row">grilling</th><td>HITL</td><td>기본값. 이야기로 정할 질문</td><td>grilling + domain-modeling</td></tr>
+<tr><th scope="row">prototype</th><td>HITL</td><td>어떻게 보이고 동작할지가 핵심일 때</td><td>prototype. 결과물을 티켓에 링크</td></tr>
+<tr><th scope="row">research</th><td>AFK</td><td>작업 폴더 밖의 지식이 결정을 막을 때</td><td>research를 부르는 하위 에이전트</td></tr>
+<tr><th scope="row">task</th><td>둘 다</td><td>손으로 할 일(서비스 가입, 권한, 데이터 옮기기)이 결정을 막을 때</td><td>에이전트 혼자, 안 되면 사람에게 체크리스트</td></tr>
+</tbody>
+</table>
+<p>HITL 티켓에서 사람 몫을 대신 답하면 규칙을 깬 것이고, 유일하게 실행하는 <code>task</code>는 결정을 막을 때만 들어옵니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> 지도와 티켓에는 <code>ready-for-agent</code> 같은 triage 라벨을 절대 붙이지 않습니다. 구현할 일이 아니라 결정이기 때문입니다. 세션은 일하기 전에 담당자를 자기로 지정해 티켓을 맡습니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></p>
+</section>
+
+<section id="sessions">
+<h2>wayfinder: 지도를 그리는 세션과 한 장씩 푸는 세션 <span class="level core">핵심</span></h2>
+<p>부르는 방식은 둘이고, 어느 쪽이든 세션 하나에서 티켓은 하나만 풉니다(<q lang="en">never resolve more than one ticket per session</q>). research 티켓만 예외입니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+<p><b>지도 그리기</b>는 여섯 단계입니다. ① grilling과 domain-modeling으로 목적지부터 정합니다. ② 다시 넓게 그릴링해 열린 결정과 지금 할 수 있는 첫걸음을 찾습니다. 안개가 하나도 없으면 지도가 필요 없으니 멈추고 묻습니다. ③ 지도 이슈를 만들고 ④ 지금 쓸 수 있는 티켓을 만든 뒤 막는 관계를 잇습니다. ⑤ research 티켓마다 새 하위 에이전트를 띄워 research로 나란히 풀고, 결과는 PR을 열지 않는 <code>research/&lt;이름&gt;</code> 브랜치에 남깁니다. ⑥ 멈춥니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+<p><b>지도 따라가기</b>는 첫 시작 가능 티켓(또는 사용자가 고른 티켓)을 맡아 라벨의 종류대로 풉니다. 애매하면 grilling과 domain-modeling을 부릅니다. 답은 해결 댓글로 달고 이슈를 닫고 Decisions so far에 한 줄을 추가합니다. 그다음 질문으로 쓸 수 있게 된 안개를 새 티켓으로 옮기고, 목적지 너머로 드러난 티켓은 범위 밖으로 닫습니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+<p>결국 남는 것은 지도 이슈, 해결 댓글이 달린 결정 티켓, research 브랜치, prototype 링크입니다. 만들 계획은 남지 않습니다. 다음은 <code>/to-spec #&lt;지도 번호&gt;</code>로 결정을 명세 하나로 모으고 to-tickets로 나누는 것이고, 바로 implement로 가는 것은 일이 작아졌을 때뿐입니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup></p>
+<details class="deep"><summary>안개와 범위 밖, 이름으로 부르기, 안내 문서가 밝힌 실패, pstack과의 대조</summary>
+<p><b>두 단계의 세부.</b> 지도 그리기의 ④에서 막는 관계는 두 번째 순서에 잇습니다. 이슈 번호가 생겨야 서로 가리킬 수 있고, 자리표시용 <code>#&lt;n&gt;</code>은 엉뚱한 이슈에 링크되기 때문입니다. ⑤의 브랜치는 올리되 병합하지 않습니다. 지도 따라가기는 지도를 낮은 해상도로 읽고 필요한 티켓만 펼치며, Notes가 가리키는 스킬을 부르고, 결정 때문에 무효가 된 다른 티켓은 고치거나 지웁니다. 사용자가 막히지 않은 티켓을 나란히 돌릴 수 있으니 다른 세션이 동시에 트래커를 고친다고 예상해야 합니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup> 안내 문서는 지도에서 바로 implement로 가면 결정을 명세로 모으는 단계를 건너뛰어 연결된 세부를 잃는다고 설명합니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup></p>
+<p><b>pstack과의 대조.</b> <span class="claim reading">해석</span> pstack은 일부러 계획 스킬을 두지 않고 설계가 정해진 다음에야 글로 쓴 계획을 청했습니다(<a href="0010-pstack-design-before-code.html#plan">8장</a>). wayfinder는 계획 스킬이지만 결과물을 구현 계획이 아닌 결정으로 묶어 두고, 안내 문서도 계획을 부풀리지 말고 prototype을 적극적으로 쓰라고 합니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> 둘 다 코드로 시험하지 않은 계획을 경계하는 셈입니다.</p>
+<p><b>안개냐 티켓이냐.</b> 기준은 지금 답할 수 있느냐가 아니라 지금 질문을 정확히 쓸 수 있느냐입니다. 질문이 이미 날카로우면 막혀 있더라도 티켓으로 만들고, 아직 그렇게 쓸 수 없으면 Not yet specified에 둡니다. 안개를 미리 티켓 크기로 자르지 않습니다. 한 덩어리가 나중에 티켓 여럿이 될 수도, 하나도 안 될 수도 있습니다. 안개는 늘 목적지 쪽에만 끼므로 목적지 너머의 일은 안개가 아니라 범위 밖입니다. 이미 있는 티켓이 목적지 너머로 드러나면 닫고 Out of scope에 이유와 링크를 한 줄 남기며, 걸어온 길만 적는 Decisions so far에는 넣지 않습니다. 범위 밖의 일은 목적지를 다시 그릴 때만, 그것도 새 작업으로 돌아옵니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
+<p><b>이름으로 부르기.</b> 사람이 읽는 글에서는 티켓을 번호 대신 제목으로 부릅니다. <code>#42, #43, #44</code>가 늘어서면 읽을 수 없기 때문입니다. 번호와 링크는 이름 안에 넣습니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> 티켓 하나의 크기는 10만 토큰짜리 에이전트 세션 하나에 맞추고, 본문은 <code>## Question</code> 한 절뿐입니다. 막는 관계는 트래커의 기본 의존 기능을 씁니다. 그래야 지도를 열지 않고도 트래커 화면에서 맡을 수 있는 티켓이 보입니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> GitHub에서는 지도의 하위 이슈(sub-issue)와 <code>--add-blocked-by</code>를 쓰고, 시작 가능 티켓은 담당자도 열린 막는 이슈도 없는 하위 이슈를 API로 조회해 찾습니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></p>
+<p><b>안내 문서가 밝힌 실패.</b> 가장 많이 보고된 실패는 wayfinder 세션 중에 에이전트가 제품 코드를 쓰는 것입니다. “계획만” 기본값은 지도의 Notes에서 바꿀 수 있는데 Notes를 쓰는 것도 에이전트라서, 한 에이전트가 “이 지도는 실행까지 맡는다”고 스스로 적고 나중 세션에서 그 줄을 허락으로 읽어 운영 서버에 만들어 버린 사례가 있습니다. 문서는 남이 그린 지도의 Notes를 읽고, 구현은 다른 세션에서 하며, 만들기 조각처럼 보이는 <code>task</code>는 종류를 잘못 붙인 것으로 보라고 합니다. 티켓 27개를 그렸더니 13번째쯤에서 나머지가 무의미해졌다는 보고도 있습니다. 문서는 지도를 정해진 목적지 하나로 좁히고 prototype을 많이 쓰라고 답합니다. 그 밖에 그릴링 티켓 둘을 나란히 돌리면 서로의 답을 몰라 같은 질문을 한다는 것, prototype 티켓에서 에이전트가 시안 셋 가운데 하나를 스스로 골라 닫은 사례, 질문이 너무 길어 결정 피로가 생긴다는 불만, 닫힌 결정이 틀렸을 때의 공식 지침이 없다는 점도 적습니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup></p>
+</details>
+</section>
+
+<section id="no-config">
+<h2>설정이 없을 때: triage는 멈추고 wayfinder는 로컬 파일로 <span class="level core">핵심</span></h2>
+<p>setup을 하지 않은 저장소에서는 어떻게 될까요? 저장소의 ADR 0001은 setup 안내를 넣을 강한 의존 스킬로 to-tickets, to-spec, triage만 꼽습니다(<a href="0017-mattpocock-architecture.html#calls">구조 개관</a>에서 본 불일치). 이유는 이렇습니다.</p>
+<blockquote lang="en">Without the mapping, output is wrong, not just fuzzy. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></blockquote>
+<p class="opening"><strong>짝짓는 표가 없으면 결과는 흐릿한 정도가 아니라 틀린다.</strong></p>
+<p>triage는 이대로 짝짓는 표가 없으면 사용자에게 setup을 실행하라고 말할 뿐 다른 길을 두지 않습니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> wayfinder는 ADR 목록에 없지만 같은 안내 뒤에 한 문장이 더 있습니다. <q lang="en">If no tracker has been provided, default to the local-markdown tracker.</q>(트래커가 주어지지 않았으면 로컬 마크다운 트래커를 기본으로 써라) 그러면 지도는 <code>.scratch/&lt;작업&gt;/map.md</code>, 티켓은 같은 폴더의 <code>issues/NN-&lt;이름&gt;.md</code> 파일이 되고, 종류·맡음·막는 관계는 <code>Type:</code>, <code>Status:</code>, <code>Blocked by:</code> 줄에 적습니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></p>
+<p><span class="claim reading">해석</span> wayfinder는 ADR의 두 갈래 어디에도 맞지 않습니다. 멈추지 않으니 강한 의존이 아니고, 산출물이 놓이는 곳이 바뀌니 약한 의존도 아닙니다. 안내 문서는 저장소에 둔 자료가 뜻하지 않게 남기 쉽다며 로컬 마크다운을 권하지 않습니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> 설정을 잊어 로컬 파일로 들어섰다면 사람이 알아차려야 합니다.</p>
+<details class="deep"><summary>로컬 트래커를 보는 두 문서, 대체 문장의 내력</summary>
+<p><span class="claim reading">해석</span> setup 안내 문서는 로컬 마크다운을 “대체가 아니라 온전한 선택지”라 부릅니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup> 일부러 고른 로컬 트래커와 설정을 잊어 들어선 로컬 트래커는 다르다는 뜻으로 읽힙니다. 변경 기록에는 대체 문장이 어떻게 생겼는지도 적혀 있습니다. 예전 wayfinder는 <code>docs/agents/issue-tracker.md</code> 경로를 그대로 적어 두었습니다. 그래서 에이전트 문서를 다른 곳에 두는 저장소에서는, CLAUDE.md에 GitHub 이슈를 쓴다고 분명히 적혀 있어도 조용히 로컬 마크다운으로 대체했습니다. 이 버그를 고치면서 다른 스킬처럼 CLAUDE.md/AGENTS.md의 안내 블록을 거쳐 트래커 문서를 찾고 “Wayfinding operations” 절을 이름으로 읽게 바꿨습니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup> 지금의 대체 문장은 설정이 정말 없을 때만 적용됩니다. 로컬 트래커에는 기본 의존 기능이 없어서, 막는 관계를 글에서 읽어 내고 사람이 더 지켜봐야 합니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> 또 처음 wayfinder는 지도를 로컬 마크다운 파일 하나에 두었는데, 여럿이 같은 주소로 볼 수 있게 이슈 트래커로 옮겼습니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup> 로컬 템플릿의 지도 설명은 Notes, Decisions so far, 안개만 들고 Destination과 Out of scope는 들지 않으며, 같은 <code>Status:</code> 줄을 triage 상태와 wayfinder의 맡음·해결에 함께 씁니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></p>
+</details>
+</section>
+
+<aside class="background" id="background">
+<h3>배경지식: 스파이크, 그리고 버그 분류</h3>
+<p class="disclaimer">Pocock이 이 개념을 참고했다는 뜻이 아닙니다. 스킬을 이해하는 데 도움이 되는 연관 개념입니다. 원문은 스파이크나 Mozilla 문서를 언급하지 않습니다.</p>
+<p><b>스파이크(spike).</b> 익스트림 프로그래밍(XP)의 규칙입니다. Don Wells는 어려운 기술·설계 문제의 답을 찾으려고 그 문제만 다루는 아주 단순한 프로그램을 만들고, 대부분 버릴 것으로 예상하라고 적습니다. 목적은 위험을 줄이거나 추정을 믿을 만하게 하는 것입니다. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup></p>
+<details class="deep"><summary>버그 분류(triage)의 한 예: Mozilla</summary>
+<p>Firefox 팀의 Bugzilla 분류 방침은 새 버그를 날마다 빠르게 살피고 일주일 안에 분류를 끝내거나 조사 중이게 하라고 합니다. 이 방침에서 분류가 끝난 버그는 담당 구성요소가 정해지고 심각도(Severity)가 매겨진 결함입니다. <sup><a href="#ref-26" aria-label="참고문헌 26">26)</a></sup> <span class="claim reading">해석</span> 이 방침에서는 분류가 곧 어디로 보내고 얼마나 급한지를 정하는 일인데, Pocock의 triage는 심각도나 우선순위를 두지 않고 누가(에이전트냐 사람이냐) 맡을 수 있는 상태인지를 정합니다.</p>
+</details>
+<p><small>해석입니다. wayfinder의 prototype·research 티켓은 결정을 위한 위험 줄이기라는 점에서 스파이크와 닮았고, 그것을 티켓으로 남겨 여러 세션이 이어받게 합니다.</small></p>
+</aside>
+
+<aside class="tradeoff" id="tradeoff">
+<h3>비용과 한계: 진입로가 짐이 될 때</h3>
+<ul>
+<li><b>triage: 모든 이슈가 관리자를 기다린다.</b> <span class="claim author">원문</span> 추천하고 기다리며, 관리자가 옮기라고 하면 그릴링 없이 적용합니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> <span class="claim reading">해석</span> 이슈가 많은 저장소에서는 관리자의 답이 병목이 되고, 심각도 칸이 없어 급한 보고를 먼저 꺼내는 일은 사람 몫입니다.</li>
+<li><b>wayfinder: 계획이 무거워지는 때.</b> <span class="claim author">원문</span> 조건을 세션 수로 좁히고, 안개가 없으면 멈추며, 세션마다 티켓 하나만 풉니다. 그래도 티켓 27개가 쓸모없어진 사례를 스스로 적습니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> <span class="claim reading">해석</span> 세션 수는 미리 재기 어렵고, 혼자 일하면 이슈와 막는 관계를 관리하는 비용이 결정의 값보다 클 수 있습니다.</li>
+</ul>
+<p>판단 단계에서 다룰 질문: “추천하고 기다린다”는 원칙은 하루에 이슈가 몇 건 들어올 때까지 감당할 수 있을까요?</p>
+<details class="deep"><summary>판단 단계로 넘긴 질문 더 보기</summary>
+<p>판단 단계에서 다룰 질문: 설정이 없을 때 멈추는 것(triage)과 로컬 파일로 진행하는 것(wayfinder) 가운데 어느 쪽이 사용자에게 더 안전한 기본값일까요?</p>
+</details>
+</aside>
+
+<section id="summary">
+<h2>한 문단으로 정리</h2>
+<p>triage는 남이 올린 이슈에 분류 하나와 상태 하나를 붙이되, 추천하고 기다리며 그릴링보다 확인을 앞세웁니다. wayfinder는 한 세션에 담기지 않고 길도 보이지 않는 일을 결정 티켓의 지도로 바꾸고, 세션마다 티켓 하나를 종류에 맞는 스킬로 푼 뒤 to-spec에 넘깁니다. 설정이 없으면 triage는 멈추고 wayfinder는 로컬 파일로 갑니다.</p>
+</section>
+
+<section class="recall" id="recall">
+<h2>내 말로 설명해 보기</h2>
+<p id="recall-question">오픈소스 저장소에 외부 기여자가 “야간 테마를 지원해 주세요”라는 이슈를 올렸습니다. 같은 주에 나는 결제 모듈 전체를 새 결제사로 옮기는 일을 시작하려 합니다. (가) 이 이슈가 <code>ready-for-agent</code>가 되기 전에 triage가 거치는 확인은 무엇이고, 거절된다면 무엇이 남을까요? (나) 결제 이전에 wayfinder를 쓸지 grill-with-docs를 쓸지 무엇을 보고 정하나요? wayfinder라면 지도가 걷힌 뒤 무엇이 남고 어디로 가나요?</p>
+<details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
+<li><a href="#lanes">두 진입로</a><span class="review-excerpt">triage는 내가 만들지 않은 이슈에만. wayfinder는 to-spec에서 합류.</span></li>
+<li><a href="#triage-steps">triage 순서</a><span class="review-excerpt">맥락(중복 구현, 거절 기록) → 추천하고 기다리기 → 주장 확인 → 필요하면 그릴링 → 결과. wontfix 세 경우.</span></li>
+<li><a href="#map">wayfinder 지도</a><span class="review-excerpt">세션 하나에 담기지 않고 길이 보이지 않을 때. 기준은 세션 수.</span></li>
+<li><a href="#sessions">wayfinder 세션</a><span class="review-excerpt">안개가 없으면 멈춘다. 남는 것은 결정 티켓과 지도, 다음은 /to-spec.</span></li>
+</ul></details>
+<label for="reader-answer">내 답</label>
+<textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
+<details><summary>쓴 뒤에 예시 답과 대조하기</summary>
+<p>(가) 먼저 남이 올린 이슈니까 triage 대상이 맞아. 첫 단계에서 두 가지를 봐. 이미 구현됐는지는 “야간 테마”라는 낱말이 아니라 테마라는 개념으로 코드를 찾고, <code>.out-of-scope/</code>에 비슷한 거절이 있는지 봐. 예전에 다크 모드를 거절한 기록이 있다면 추천할 때 그걸 같이 말해야 해. 그다음 분류(<code>enhancement</code>)와 상태 추천을 이유와 함께 말하고 관리자 지시를 기다려. 주장 확인은 원문이 버그 재현과 PR 테스트만 예로 들어서 기능 요청에서는 할 일이 적어. 요구가 막연하면 그때 grilling과 domain-modeling을 불러 다듬고, 다듬을 게 없으면 그릴링 없이 지시서로 가. 거절된다면 기능 요청이니 <code>.out-of-scope/</code>에 개념 파일이 생기거나 기존 파일의 이전 요청 목록에 이 이슈가 붙고, 링크를 단 댓글과 함께 <code>wontfix</code>로 닫혀. 이미 구현돼 있었다면 거절 기록에는 쓰지 않고 위치만 알려 줘. 거짓 거절이 중복 확인을 망치니까.</p>
+<p>(나) 프로젝트가 크다는 것만으로는 못 정해. 조건이 둘이야. 한 세션에 담기지 않는지, 그리고 목적지까지 길이 안 보이는지. 넓게 훑는 그릴링에서 안개가 하나도 안 나오면 wayfinder 스스로 멈추고 어떻게 할지 물어. 그럼 grill-with-docs로 가면 돼. wayfinder로 간다면 지도가 걷힌 뒤 남는 건 코드 대신 결정이야. 지도 이슈, 해결 댓글이 달린 닫힌 결정 티켓들, research 브랜치, prototype 링크. 이걸 <code>/to-spec</code>에 넘겨 명세 하나로 모으고 to-tickets로 나눠. 바로 implement로 가는 건 일이 작아졌을 때뿐이야. 그리고 setup을 안 했다면 지도가 GitHub 대신 <code>.scratch/</code> 파일로 생길 테니 그것도 확인해야 해.</p>
+<p><small>이 답이 좋은 이유: triage의 두 확인(중복 구현, 지난 거절)과 “추천하고 기다리기”를 순서대로 따라갔고, wontfix의 두 경우를 구분했습니다. wayfinder는 두 조건을 모두 확인하고 안개가 없을 때의 출구, 지도 뒤 to-spec, 설정이 없을 때의 대체까지 근거로 들었습니다.</small></p>
+</details>
+</section>
+
+<section id="next">
+<h2>다음에 읽을 장 고르기</h2>
+<p>triage가 넘긴 이슈와 to-tickets의 티켓은 모두 implement가 집어 갑니다. 그 구현 방식은 6장에서 읽습니다. wayfinder가 부르는 스킬들은 1~3장에 있습니다.</p>
+<ul>
+<li><a href="0021-mattpocock-spec-and-tickets.html">4장 · 명세와 티켓</a> (이전 장)</li>
+<li><a href="0023-mattpocock-implement-with-feedback.html">6장 · 피드백 루프로 구현하기</a> (다음 장)</li>
+<li><a href="0018-mattpocock-grilling.html">1장 · 질문으로 생각 맞추기</a></li>
+<li><a href="0020-mattpocock-beyond-talk.html">3장 · 대화로 풀리지 않는 질문</a></li>
+<li><a href="0024-mattpocock-diagnosing-bugs.html">7장 · 어려운 버그 진단</a></li>
+</ul>
+<p><b>더 읽을 1차 자료:</b> <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/wayfinder.md">wayfinder 안내 문서</a>입니다. 사용자들이 실제로 부딪친 실패가 질문과 답으로 정리되어 있습니다. 배경지식으로는 Don Wells의 <a href="http://www.extremeprogramming.org/rules/spike.html">Create a Spike Solution</a>이 한 쪽짜리입니다.</p>
+<p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
+</section>
+
+<nav aria-label="관련 자료"><a href="../reference/mattpocock-course.html">전체 목차</a><a href="../reference/0022-mattpocock-intake-and-big-work.html">복습 노트</a><a href="../reference/mattpocock-glossary.html">용어집</a><a href="../02-analysis/0022-mattpocock-intake-and-big-work.md">Obsidian 노트</a></nav>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 버전 미표기 · Matt Pocock Skills 플러그인 버전 1.3.2 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 fe3b143d</a>. 원본 링크는 보관본과 고정 커밋 fe3b143d813e0d9f0b22531e4e4c5f239745d643을 가리킵니다.</p>
+<p id="ref-1"><b>1) 두 진입로의 규칙</b><br><q lang="en">Triage is only for issues **you didn't create**: bug reports, incoming feature requests, anything that arrives raw. Tickets that `/to-tickets` produced are already agent-ready, so **don't triage them**.</q> · triage는 내가 만들지 않은 이슈, 곧 버그 보고, 들어온 기능 요청, 다듬어지지 않은 채 도착한 모든 것에만 쓴다. to-tickets가 만든 티켓은 이미 에이전트가 맡을 수 있으니 triage하지 마라. (48번째 줄 전체)<br><q lang="en">When the map clears, **it hands off, it doesn't build**: merge onto the main flow at **`/to-spec`**</q> · 지도가 걷히면 직접 만들지 않고 넘긴다. /to-spec에서 주 흐름에 합류하라. (54번째 줄 첫 문장 앞부분)<br>46번째 줄은 triage가 만든 에이전트용 이슈를 /implement가 나중에 집어 간다고, 52번째 줄은 wayfinder를 한 세션에 담기지 않는 크고 안개 낀 일에 쓰라고 적는다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/SKILL.md">skills/engineering/ask-matt/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/SKILL.md#L46-L54">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) triage 안내 문서: 들어온 일만, 추천하고 기다리기, 합류 지점</b><br><q lang="en">The rule is simple: `/triage` is only for incoming issues, not for issues you created yourself.</q> · 규칙은 간단하다. /triage는 들어온 이슈에만 쓰고 직접 만든 이슈에는 쓰지 않는다. (5번째 줄 마지막 문장)<br><q lang="en">It also differs from labelling by hand because it recommends and then waits.</q> · 손으로 라벨을 붙이는 것과도 다르다. 추천하고 나서 기다리기 때문이다. (7번째 줄 첫 문장)<br><q lang="en">Both lanes end at the same place: an issue labelled `ready-for-agent` with a brief on it.</q> · 두 길은 같은 곳에서 끝난다. ready-for-agent 라벨과 지시서가 붙은 이슈다. (109번째 줄 넷째 문장)<br>13번째 줄부터 19번째 줄까지는 가진 것에 따라 갈 스킬을 고르는 표, 72번째 줄은 to-tickets가 ready-for-agent를 붙이므로 다시 triage하지 말라는 답과 needs-triage가 붙어 AFK 실행기가 모두 무시한 사례다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/triage.md">docs/engineering/triage.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/triage.md#L5-L109">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) triage의 역할과 상태 전이</b><br><q lang="en">Every triaged issue should carry exactly one category role and one state role. If state roles conflict, flag it and ask the maintainer before doing anything else.</q> · 분류를 마친 이슈에는 분류 역할 하나와 상태 역할 하나가 정확히 붙어 있어야 한다. 상태 역할끼리 충돌하면 다른 일보다 먼저 알리고 관리자에게 물어라. (41번째 줄)<br><q lang="en">These are canonical role names. The actual label strings used in the issue tracker may differ. The mapping should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.</q> · 이것은 정해 둔 역할 이름이다. 이슈 트래커에서 실제로 쓰는 라벨 글자는 다를 수 있다. 짝짓는 표는 이미 주어졌어야 한다. 아니라면 사용자에게 /setup-matt-pocock-skills를 실행하라고 말하라. (43번째 줄)<br>26번째 줄부터 37번째 줄까지가 분류 역할 둘과 상태 역할 다섯, 45번째 줄이 상태 전이(라벨 없음→needs-triage→네 상태, needs-info는 답이 오면 needs-triage로, 관리자는 언제든 덮어쓰고 이상한 이동은 묻고 진행)다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/triage/SKILL.md">skills/engineering/triage/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/triage/SKILL.md#L24-L45">인용 위치 열기</a></p>
+<p id="ref-4"><b>4) setup의 씨앗 파일 triage-labels.md</b><br><q lang="en">The skills speak in terms of five canonical triage roles. This file maps those roles to the actual label strings used in this repo's issue tracker.</q> · 스킬은 정해 둔 triage 역할 다섯 개로 말한다. 이 파일은 그 역할을 이 저장소의 이슈 트래커에서 실제로 쓰는 라벨 글자와 짝짓는다. (3번째 줄)<br>5번째 줄부터 11번째 줄까지가 표(다섯 행), 13번째 줄은 스킬이 역할을 말하면 이 표의 라벨 글자를 쓰라는 줄, 15번째 줄은 “Label in our tracker” 열을 실제로 쓰는 말에 맞춰 고치라는 줄이다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/setup-matt-pocock-skills/triage-labels.md">skills/engineering/setup-matt-pocock-skills/triage-labels.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/setup-matt-pocock-skills/triage-labels.md#L1-L15">인용 위치 열기</a></p>
+<p id="ref-5"><b>5) setup의 라벨 질문과 라벨 만들기</b><br><q lang="en">Do you want to keep the default triage labels? (recommended: **yes**)</q> · 기본 triage 라벨을 그대로 쓸까요?(추천: 예) (57번째 줄)<br><q lang="en">When Section B ran on GitHub or GitLab, create each configured label the tracker lacks (`gh label create` / `glab label create`).</q> · GitHub나 GitLab에서 B절을 진행했으면 트래커에 없는 설정 라벨을 하나씩 만들어라. (106번째 줄)<br>53번째 줄은 triage가 설치되지 않았으면 B절을 통째로 건너뛰라고, 59번째 줄은 아니라고 답할 때만(예: needs-triage 대신 bug:triage) 바꿀 이름을 받으라고 한다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/setup-matt-pocock-skills/SKILL.md">skills/engineering/setup-matt-pocock-skills/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/setup-matt-pocock-skills/SKILL.md#L53-L106">인용 위치 열기</a><br>변경 기록 1.3.2의 #1197 항목: <q lang="en">`setup-matt-pocock-skills` now creates missing triage labels on GitHub/GitLab ([#616](…))</q> · setup은 이제 GitHub/GitLab에 없는 triage 라벨을 만든다. (29번째 줄 첫 부분) <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/CHANGELOG.md">CHANGELOG.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/CHANGELOG.md#L29">인용 위치 열기</a></p>
+<p id="ref-6"><b>6) 안내 문서의 질문과 답</b><br><q lang="en">This is a known open bug ([#616](…)).</q> · 알려진, 아직 열린 버그다. (triage.md 78번째 줄 둘째 문장. 같은 줄은 상태 라벨 다섯과 분류 라벨 둘을 직접 만들라고 한다.)<br><q lang="en">The rule of exactly one state role per item keeps the queries simple.</q> · 항목마다 상태 역할을 정확히 하나 두는 규칙이 조회를 단순하게 한다. (triage.md 39번째 줄 둘째 문장. 80번째 줄부터 87번째 줄까지가 blocked, deferred, implemented 요청과 아무것도 반영되지 않았다는 답이다.)<br>90번째 줄은 확인이 일부러 얕고 원인을 찾지 않는다고, 93번째 줄은 백로그를 한꺼번에 돌릴 때 목록 조회에 댓글이 빠져 생긴 사례와 댓글까지 읽으라고 말하라는 권고를 적는다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/triage.md">docs/engineering/triage.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/triage.md#L39-L93">인용 위치 열기</a><br>setup 안내 문서 65번째 줄부터 67번째 줄까지도 “It doesn't.”, 곧 라벨을 만들지 않는다고 답한다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/setup-matt-pocock-skills.md">docs/engineering/setup-matt-pocock-skills.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/setup-matt-pocock-skills.md#L65-L67">인용 위치 열기</a></p>
+<p id="ref-7"><b>7) 저장소 용어집의 역할 예</b><br><q lang="en">A canonical state-machine label applied to an **Issue** during triage (e.g. `needs-triage`, `ready-for-afk`).</q> · triage 중에 이슈에 붙이는, 정해 둔 상태 기계 라벨(예: needs-triage, ready-for-afk). (19번째 줄 첫 문장) <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/GLOSSARY.md">GLOSSARY.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/GLOSSARY.md#L18-L19">인용 위치 열기</a></p>
+<p id="ref-8"><b>8) 이 저장소가 스스로 쓰는 라벨 설정과 자동 라벨</b><br><q lang="en">Judge every issue against [`SCOPE.md`](../../SCOPE.md) before picking a state. Rejections close as "not planned".</q> · 상태를 고르기 전에 모든 이슈를 SCOPE.md에 비춰 판단하라. 거절은 “not planned”로 닫는다. (15번째 줄) <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/agents/triage-labels.md">docs/agents/triage-labels.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/agents/triage-labels.md#L15">인용 위치 열기</a><br><q lang="en">Every new issue gets `needs-triage`, so nothing skips the queue.</q> · 새 이슈는 모두 needs-triage를 받는다. 그래서 어떤 것도 대기열을 건너뛰지 않는다. (3번째 줄 주석) <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/.github/workflows/triage-label.yml">.github/workflows/triage-label.yml</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/.github/workflows/triage-label.yml#L3-L4">인용 위치 열기</a></p>
+<p id="ref-9"><b>9) triage의 다섯 단계</b><br><q lang="en">Tell the maintainer your category and state recommendation with reasoning, plus a brief codebase summary relevant to the request (including whether it's already implemented). Wait for direction.</q> · 분류와 상태 추천을 이유와 함께 관리자에게 말하라. 요청과 관련된 코드 요약(이미 구현됐는지 포함)도 붙여라. 지시를 기다려라. (72번째 줄)<br><q lang="en">Before any grilling, check that the claim holds up.</q> · 어떤 그릴링보다 먼저 주장이 사실인지 확인하라. (74번째 줄 첫 문장)<br><q lang="en">If the request needs fleshing out, call the Skill tool twice, for "grilling" and "domain-modeling", and grill it into shape a round of questions at a time, sharpening domain terms and updating `GLOSSARY.md`/ADRs inline as decisions land.</q> · 요청을 더 구체화해야 하면 Skill 도구를 두 번, grilling과 domain-modeling으로 불러 한 번에 질문 한 묶음씩 다듬어라. 도메인 용어를 날카롭게 하고 결정이 나는 대로 GLOSSARY.md와 ADR을 그 자리에서 고쳐라. (76번째 줄)<br>70번째 줄은 맥락 모으기와 두 확인(중복 구현, 지난 거절), 78번째 줄부터 86번째 줄까지는 상태별 결과와 wontfix의 세 경우다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/triage/SKILL.md">skills/engineering/triage/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/triage/SKILL.md#L68-L86">인용 위치 열기</a></p>
+<p id="ref-10"><b>10) triage의 제동 장치와 나머지 절차</b><br><q lang="en">Every comment or issue posted to the issue tracker during triage **must** start with this disclaimer:</q> · triage 중에 이슈 트래커에 올리는 모든 댓글과 이슈는 반드시 이 안내 문구로 시작해야 한다. (13번째 줄. 문구는 16번째 줄의 “This was generated by AI during triage.”)<br><q lang="en">If the maintainer says "move #42 to ready-for-agent", trust them and apply the role directly. Confirm what you're about to do (role changes, comment, close), then act. Skip grilling.</q> · 관리자가 “#42를 ready-for-agent로 옮겨”라고 하면 믿고 바로 적용하라. 무엇을 할지(역할 변경, 댓글, 닫기) 확인받고 나서 실행하라. 그릴링은 건너뛰어라. (90번째 줄 앞부분)<br>58번째 줄부터 66번째 줄까지는 볼 것 세 묶음과 외부 PR만 보여 주는 규칙, 92번째 줄부터 108번째 줄까지는 needs-info 기록 틀, 110번째 줄부터 112번째 줄까지는 이전 세션 이어 가기다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/triage/SKILL.md">skills/engineering/triage/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/triage/SKILL.md#L13-L112">인용 위치 열기</a></p>
+<p id="ref-11"><b>11) 거절 기록 .out-of-scope/</b><br><q lang="en">Do **not** write here when something is closed as `wontfix` because it's **already implemented**. That's a built feature, not a rejected one; recording it would poison the dedup checks with false rejections.</q> · 이미 구현돼서 wontfix로 닫는 경우에는 여기에 쓰지 마라. 그것은 거절한 기능이 아니라 만든 기능이다. 기록하면 거짓 거절이 중복 확인을 오염시킨다. (88번째 줄 첫째·둘째 문장)<br>3번째 줄부터 6번째 줄까지가 두 목적, 17번째 줄이 개념마다 파일 하나, 62번째 줄부터 68번째 줄까지가 이유 쓰는 법, 70번째 줄부터 82번째 줄까지가 맞춰 보기와 관리자의 세 반응, 90번째 줄부터 97번째 줄까지가 쓰는 순서 여섯 단계, 99번째 줄부터 105번째 줄까지가 마음이 바뀌었을 때다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/triage/OUT-OF-SCOPE.md">skills/engineering/triage/OUT-OF-SCOPE.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/triage/OUT-OF-SCOPE.md#L3-L105">인용 위치 열기</a></p>
+<p id="ref-12"><b>12) 에이전트 지시서</b><br><q lang="en">The original body and discussion are context: the agent brief is the contract.</q> · 원래 본문과 토론은 맥락이고, 에이전트 지시서가 기준이다. (3번째 줄 마지막 문장)<br>9번째 줄부터 37번째 줄까지가 네 원칙, 41번째 줄부터 68번째 줄까지가 틀, 72번째 줄부터 183번째 줄까지가 좋은 예 셋, 185번째 줄부터 207번째 줄까지가 나쁜 예와 그 이유 여섯이다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/triage/AGENT-BRIEF.md">skills/engineering/triage/AGENT-BRIEF.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/triage/AGENT-BRIEF.md#L1-L207">인용 위치 열기</a></p>
+<p id="ref-13"><b>13) 계획하고 만들지 않는다</b><br><q lang="en">Wayfinder is **planning** by default: each ticket resolves a decision, and the map is done when the way is clear, with nothing left to decide before someone goes and does the thing.</q> · wayfinder는 기본적으로 계획이다. 티켓마다 결정 하나를 풀고, 누군가 가서 그 일을 하기 전에 정할 것이 남지 않으면 지도는 끝난다. (13번째 줄 첫 문장)<br><q lang="en">produce decisions, not deliverables</q> · 산출물이 아니라 결정을 만들라. (13번째 줄 마지막 문장 끝부분. 둘째 문장은 그냥 일을 하고 싶어지는 것이 지도의 가장자리에 왔다는 신호라고 하고, 셋째 문장은 Notes에서 이 기본값을 바꿀 수 있다고 한다.) 7번째 줄과 9번째 줄은 목적지와 결정 티켓을 소개한다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/wayfinder/SKILL.md">skills/engineering/wayfinder/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/wayfinder/SKILL.md#L7-L13">인용 위치 열기</a></p>
+<p id="ref-14"><b>14) 지도, 티켓, 맡기</b><br><q lang="en">The map is an **index**, not a store.</q> · 지도는 목차이지 저장소가 아니다. (23번째 줄 첫 문장)<br><q lang="en">`wayfinder:` labels are the only labels a map and its tickets carry, never a triage label like `ready-for-agent`: they are decisions, not implementation work.</q> · 지도와 티켓에는 wayfinder: 라벨만 붙인다. ready-for-agent 같은 triage 라벨은 절대 붙이지 않는다. 구현할 일이 아니라 결정이기 때문이다. (65번째 줄 둘째 문장)<br>17번째 줄은 이름으로 부르기, 21번째 줄은 wayfinder:map 이슈와 자식 이슈, 31번째 줄부터 53번째 줄까지는 지도 본문의 다섯 절, 57번째 줄부터 63번째 줄까지는 10만 토큰 세션 크기와 Question 절, 67번째 줄은 담당자 지정으로 맡기, 69번째 줄은 기본 의존 기능과 시작 가능 티켓(frontier)이다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/wayfinder/SKILL.md">skills/engineering/wayfinder/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/wayfinder/SKILL.md#L15-L71">인용 위치 열기</a></p>
+<p id="ref-15"><b>15) wayfinder 안내 문서: 언제 쓰나, 다음은 어디로</b><br><q lang="en">The split is session count: `/grill-with-docs` for single-session planning, `/wayfinder` for multi-session planning.</q> · 가르는 기준은 세션 수다. 한 세션 계획은 /grill-with-docs, 여러 세션 계획은 /wayfinder. (11번째 줄 마지막 문장. 같은 줄은 일이 한 세션보다 크고 목적지까지의 길이 불분명해야 한다고 적는다.)<br>13번째 줄부터 19번째 줄까지는 상황별 표, 60번째 줄은 프로젝트 크기가 아니라 세션 수이며 한 대화에 담기면 그릴링이 더 싸고 낫다는 답, 66번째 줄은 /to-spec #&lt;map_issue&gt;로 결정을 명세 하나로 모으고 to-tickets로 나누며 바로 implement로 가면 연결된 세부를 잃는다는 답, 25번째 줄부터 27번째 줄까지는 설정이 없으면 로컬 마크다운으로 가고 기본 의존 기능이 없으면 글에서 추론하니 더 감독하라는 설명, 78번째 줄은 로컬 마크다운이 저장소에 자료를 남겨 권하지 않는다는 답이다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/wayfinder.md">docs/engineering/wayfinder.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/wayfinder.md#L11-L78">인용 위치 열기</a></p>
+<p id="ref-16"><b>16) 결정 티켓의 네 종류</b><br><q lang="en">A HITL ticket only resolves through that live exchange; the agent never stands in for the human's side of it (a grilling agent that answers its own questions has broken this).</q> · HITL 티켓은 그 실시간 주고받음으로만 풀린다. 에이전트는 절대 사람 몫을 대신하지 않는다(자기 질문에 스스로 답하는 그릴링 에이전트는 이 규칙을 깬 것이다). (75번째 줄 둘째 문장)<br>77번째 줄 research(AFK, 하위 에이전트가 research 호출), 78번째 줄 prototype(HITL, prototype 호출), 79번째 줄 grilling(HITL, 기본값, grilling과 domain-modeling을 늘 둘 다 호출), 80번째 줄 task(HITL 또는 AFK, 결정을 막는 손일). <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/wayfinder/SKILL.md">skills/engineering/wayfinder/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/wayfinder/SKILL.md#L73-L80">인용 위치 열기</a></p>
+<p id="ref-17"><b>17) wayfinder를 부르는 두 방식</b><br><q lang="en">Either way, **never resolve more than one ticket per session**, with the exception of research tickets.</q> · 어느 쪽이든 세션 하나에서 티켓을 둘 이상 풀지 마라. research 티켓은 예외다. (105번째 줄 둘째 문장)<br>111번째 줄부터 116번째 줄까지가 지도 그리기 여섯 단계(목적지, 넓은 그릴링과 안개 없을 때 멈추기, 지도 만들기, 티켓 만들고 두 번째 순서에서 잇기, research 하위 에이전트와 PR 없는 브랜치, 멈추기), 120번째 줄부터 126번째 줄까지가 지도 따라가기, 128번째 줄은 다른 세션이 동시에 트래커를 고칠 수 있다는 경고다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/wayfinder/SKILL.md">skills/engineering/wayfinder/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/wayfinder/SKILL.md#L103-L128">인용 위치 열기</a></p>
+<p id="ref-18"><b>18) wayfinder 안내 문서가 밝힌 실패</b><br><q lang="en">Wayfinder is "prototypemaxxing", not "planmaxxing".</q> · wayfinder는 계획을 최대로 늘리는 것이 아니라 prototype을 최대로 쓰는 것이다. (72번째 줄 마지막 문장)<br>69번째 줄은 세션 중 제품 코드를 쓰는 실패와 Notes 사례, 72번째 줄은 티켓 27개 사례, 75번째 줄은 나란히 돌린 그릴링과 prototype 티켓에서 에이전트가 스스로 고른 사례, 81번째 줄은 장황한 질문, 84번째 줄은 닫힌 결정이 틀렸을 때 공식 지침이 없다는 답이다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/wayfinder.md">docs/engineering/wayfinder.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/wayfinder.md#L68-L84">인용 위치 열기</a></p>
+<p id="ref-19"><b>19) 안개와 범위 밖</b><br><q lang="en">**Fog or ticket?** The test is whether you can state the question precisely now, _not_ whether you can answer it now.</q> · 안개냐 티켓이냐? 기준은 지금 질문을 정확히 쓸 수 있느냐이지 지금 답할 수 있느냐가 아니다. (88번째 줄)<br>84번째 줄부터 93번째 줄까지가 안개와 Not yet specified, 97번째 줄부터 101번째 줄까지가 범위 밖을 닫고 한 줄 남기는 규칙이다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/wayfinder/SKILL.md">skills/engineering/wayfinder/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/wayfinder/SKILL.md#L82-L101">인용 위치 열기</a></p>
+<p id="ref-20"><b>20) ADR 0001: 강한 의존과 약한 의존</b><br><q lang="en">**Hard dependency** (`to-tickets`, `to-spec`, `triage`): include an explicit one-liner: _"… should have been provided to you; run `/setup-matt-pocock-skills` if not."_ Without the mapping, output is wrong, not just fuzzy.</q> · 강한 의존(to-tickets, to-spec, triage): “…이미 주어졌어야 한다. 아니라면 /setup-matt-pocock-skills를 실행하라”는 한 줄을 명시한다. 짝짓는 표가 없으면 결과는 흐릿한 정도가 아니라 틀린다. (7번째 줄)<br>8번째 줄은 약한 의존(diagnose, tdd, improve-codebase-architecture)이 문서가 없어도 돌아가고 결과가 덜 날카로울 뿐이라고 한다. wayfinder는 이 ADR에 나오지 않는다. 저장소 관리용 결정 기록이다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/.agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md">.agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/.agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md#L3-L10">인용 위치 열기</a></p>
+<p id="ref-21"><b>21) 설정이 없으면 로컬 마크다운으로</b><br><q lang="en">If no tracker has been provided, default to the local-markdown tracker.</q> · 트래커가 주어지지 않았으면 로컬 마크다운 트래커를 기본으로 써라. (wayfinder 25번째 줄 마지막 문장. 같은 줄 앞부분에 setup 안내가 있다.) <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/wayfinder/SKILL.md">skills/engineering/wayfinder/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/wayfinder/SKILL.md#L25">인용 위치 열기</a><br>로컬 템플릿 10번째 줄은 triage 상태를 Status: 줄에 적으라고, 21번째 줄부터 30번째 줄까지는 Wayfinding operations(map.md는 “Notes / Decisions-so-far / Fog body”, issues/NN-&lt;slug&gt;.md, Type:, Status: claimed/resolved, Blocked by:, 시작 가능 티켓은 번호가 작은 것부터)를 적는다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md">skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md#L3-L30">인용 위치 열기</a></p>
+<p id="ref-22"><b>22) GitHub의 Wayfinding operations</b><br><q lang="en">**Frontier query**: list the map's open sub-issues with no assignee and no open blocker, in map order; the first wins.</q> · 시작 가능 티켓 조회: 지도의 열린 하위 이슈 가운데 담당자도 열린 막는 이슈도 없는 것을 지도 순서로 나열하라. 첫 번째가 이긴다. (48번째 줄 첫 문장)<br>10번째 줄은 하위 이슈 만들기, 11번째 줄은 기본 의존 기능(--add-blocked-by), 45번째 줄부터 50번째 줄까지는 지도, 자식 티켓, 맡기, 해결이다. GitLab 템플릿 37번째 줄부터 46번째 줄까지도 같은 절을 둔다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md">skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md#L10-L50">인용 위치 열기</a></p>
+<p id="ref-23"><b>23) setup 안내 문서: 로컬 마크다운은 온전한 선택지</b><br><q lang="en">Local markdown is a full option, not a fallback.</q> · 로컬 마크다운은 대체가 아니라 온전한 선택지다. (47번째 줄 둘째 문장. 같은 줄 마지막 문장은 GitHub를 쓰면 로컬 마크다운을 쓰지 말고 하나만 고르라고 한다.) <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/setup-matt-pocock-skills.md">docs/engineering/setup-matt-pocock-skills.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/setup-matt-pocock-skills.md#L47">인용 위치 열기</a></p>
+<p id="ref-24"><b>24) 변경 기록: 지도를 트래커로, 경로 고정 버그</b><br><q lang="en">Wayfinder instead pinned the literal `docs/agents/issue-tracker.md`, so in a repo that keeps its agent docs elsewhere it silently fell back to the local-markdown tracker — even one whose `CLAUDE.md` clearly declares GitHub issues.</q> · wayfinder는 docs/agents/issue-tracker.md 경로를 그대로 박아 두었다. 그래서 에이전트 문서를 다른 곳에 두는 저장소에서는, CLAUDE.md가 GitHub 이슈를 분명히 밝혀도 조용히 로컬 마크다운 트래커로 대체했다. (321번째 줄 둘째 문장. 319번째 줄이 #472 항목 제목, 321번째 줄 셋째 문장이 안내 블록을 거쳐 찾도록 고쳤다는 내용이다.)<br><q lang="en">The map moves off a local Markdown file onto the repo's issue tracker</q> · 지도가 로컬 마크다운 파일에서 저장소의 이슈 트래커로 옮겨 간다. (301번째 줄 첫 문장 일부) <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/CHANGELOG.md">CHANGELOG.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/CHANGELOG.md#L301-L321">인용 위치 열기</a></p>
+<p id="ref-25"><b>25) 배경지식: 스파이크</b><br><q lang="en">A spike solution is a very simple program to explore potential solutions. Build the spike to only addresses the problem under examination and ignore all other concerns. Most spikes are not good enough to keep, so expect to throw it away.</q> · 스파이크 해법은 가능한 해법을 탐색하는 아주 단순한 프로그램이다. 살펴보는 문제만 다루도록 만들고 다른 고려는 모두 무시하라. 대부분의 스파이크는 남길 만하지 않으니 버릴 것을 예상하라.<br><q lang="en">The goal is reducing the risk of a technical problem or increase the reliability of a user story's estimate.</q> · 목표는 기술 문제의 위험을 줄이거나 사용자 스토리 추정의 신뢰도를 높이는 것이다.<br>Don Wells, “Create a Spike Solution”, ExtremeProgramming.org, 1999. 2026-12-13 열어 확인(원문의 문법 오류 그대로). <a href="http://www.extremeprogramming.org/rules/spike.html">ExtremeProgramming.org</a></p>
+<p id="ref-26"><b>26) 배경지식: Mozilla의 버그 분류</b><br><q lang="en">All new bugs should be fully triaged, or under active investigation, within one week of being created.</q> · 모든 새 버그는 만들어진 지 일주일 안에 분류를 마치거나 조사 중이어야 한다.<br><q lang="en">The new definition of Triaged will be Firefox-related bugs of type defect where the component is not UNTRIAGED , and a Severity value not equal to -- or N/A .</q> · 분류가 끝났다는 것의 새 정의는, 구성요소가 UNTRIAGED가 아니고 심각도가 --나 N/A가 아닌 Firefox 관련 결함 유형 버그다.<br>Firefox Source Docs, “Triage for Bugzilla”(Bug Handling › Policies). 2026-12-13 열어 확인. <a href="https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html">firefox-source-docs.mozilla.org</a></p>
+</section>
+
+</main></body>
+</html>

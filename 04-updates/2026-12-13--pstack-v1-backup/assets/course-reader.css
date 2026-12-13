@@ -1,0 +1,119 @@
+/* Course reader. The same HTML remains usable offline and in print. */
+:root {
+  --ink: #23372f;
+  --forest: #173e34;
+  --paper: #fcfbf7;
+  --rule: #d3d9ce;
+  --muted: #506357;
+  --note: #f2efe2;
+  background: var(--paper);
+  color: var(--ink);
+  scroll-padding-top: 1rem;
+}
+::selection { background: #d1e4d3; color: #18352a; }
+a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 3px solid #996118; outline-offset: 3px; }
+.skip-reader { position: absolute; left: 1rem; top: -8rem; z-index: 30; background: white; padding: .65rem 1rem; }
+.skip-reader:focus { top: .5rem; }
+.reader-shell { display: grid; grid-template-columns: minmax(13.5rem, 17rem) minmax(0, 52rem); gap: clamp(2rem, 5vw, 6rem); max-width: 89rem; margin: auto; align-items: start; padding-right: clamp(1rem, 4vw, 5rem); }
+.course-rail { background: var(--forest); color: #f2f4e9; padding: 2.3rem clamp(1rem, 1.8vw, 2rem); min-height: 100vh; min-height: 100dvh; max-height: 100vh; overflow-y: auto; position: sticky; top: 0; box-sizing: border-box; }
+.course-rail a { color: inherit; text-decoration: none; }
+.course-rail a:focus-visible, .course-rail summary:focus-visible { outline-color: #ffd893; }
+.course-brand { display: block; font-family: Georgia, serif; font-weight: 700; font-size: 2.1rem; line-height: 1.2; letter-spacing: -.035em; }
+.course-brand span { display: block; font: 400 .86rem/1.55 "Malgun Gothic", sans-serif; color: #ccded0; margin: .3rem 0 1.45rem; letter-spacing: 0; }
+.course-rail details { margin: 0; }
+.course-rail summary { color: #f4f5eb; border-top: 1px solid #59776a; padding: .85rem 0; }
+.course-rail nav { display: block; margin: 0; padding: 0; border: 0; }
+.course-rail .rail-stage { color: #b9d0bf; font-size: .78rem; font-weight: 700; margin: 1.3rem 0 .2rem; }
+.course-rail nav a { display: block; padding: .57rem .65rem; margin: .08rem -.15rem; line-height: 1.55; font-size: .92rem; border-radius: .16rem; }
+.course-rail nav a:hover, .course-rail nav a:focus-visible { background: #295246; }
+.course-rail nav a[aria-current="page"] { color: #173c31; background: #e4eedc; font-weight: 700; }
+.reader-shell main { margin: 0; max-width: 100%; min-width: 0; width: 100%; padding: clamp(1.8rem, 4vw, 4rem) 0 4rem; }
+main header { border: 0; padding: 0 0 1.65rem; border-bottom: 1px solid var(--rule); }
+main h1 { font-size: clamp(2rem, 3.8vw, 3.65rem); line-height: 1.26; letter-spacing: -.035em; text-wrap: balance; margin: 0 0 .8rem; }
+main header .byline { color: var(--muted); margin: 0 0 1rem; }
+main p { max-width: 42rem; line-height: 1.85; }
+main section { margin-block-start: 2.3rem; }
+main h2 { font-size: clamp(1.35rem,2.1vw,1.85rem); letter-spacing: -.022em; margin: 0 0 .65rem; }
+main h3 { margin-block-start: 1.55rem; }
+main .opening { padding: .85rem 1.15rem; background: var(--note); border: 0; font-size: 1.06rem; line-height: 1.75; }
+main details { padding-block: .25rem; }
+main summary { padding: .45rem 0; font-size: .95rem; }
+main details[open] > summary { margin-bottom: .6rem; }
+main .recall { background: #e8f0e6; border: 0; border-radius: .15rem; padding: clamp(1.15rem,3vw,2rem); margin: 2.8rem 0 1rem; }
+main .recall label { font-size: .88rem; font-weight: 700; }
+main .recall textarea { min-height: 6rem; background: #fffefa; color: var(--ink); caret-color: #225a43; }
+main .citations { margin: 2.75rem 0 0; padding-top: 1.4rem; }
+main .citations p[id] { padding-block: .55rem; border-bottom: 1px solid var(--rule); }
+main .citations q { font-size: 1.04em; }
+main a { text-decoration-thickness: .07em; }
+main .chapter-nav { border: 0; border-top: 1px solid var(--rule); padding: 1.1rem 0; align-items: center; }
+.chapter-nav a { display:inline-block; padding: .42rem .08rem; }
+.chapter-nav .forward, .start-reading { background: var(--forest); color: #fff; padding: .72rem 1rem; text-decoration: none; border-radius: .2rem; }
+main .study-tools { border: 0; margin: 0; padding: .4rem 0; }
+.course-index .stage-list { list-style: none; margin: 0; padding: 0; }
+.stage-list li { padding: 1.05rem 0; border-top: 1px solid var(--rule); }
+.stage-list a { display: inline-block; font-size: 1.14rem; font-weight: 700; text-decoration-thickness: 1px; }
+.stage-list p { margin: .35rem 0 0; color: var(--muted); font-size: .94rem; }
+.course-index header nav { border: 0; padding: 0; }
+.course-rail { font-family: "Malgun Gothic",sans-serif; }
+.course-rail nav a { display:flex; gap:.6rem; }
+.chapter-number { flex:0 0 2em; font-size:.85em; padding-top:.12em; opacity:.83; }
+.review-pane:empty,.review-dialog:not([open]) { display:none; }
+.review-open,.review-close { font:inherit; cursor:pointer; border:1px solid var(--forest); border-radius:.25rem; padding:.55rem 1rem; }
+.review-open { background:transparent; color:#f4f5eb; border-color:#8ea797; margin-bottom:1rem; font-size:.88rem; }
+.review-close { display:block; margin:0 0 0 auto; background:transparent; color:var(--forest); }
+button:focus-visible { outline:3px solid #a77324; outline-offset:3px; }
+.review-dialog { bottom:0; top:auto; width:min(34rem,100%); max-height:85vh; max-height:85dvh; border:1px solid var(--rule); border-radius:.55rem .55rem 0 0; padding:1.25rem; margin:0 auto; color:var(--ink); background:#eef3e9; }
+.review-dialog::backdrop { background:#152c2466; }
+.review-dialog .recall,.review-pane .recall { margin:0; border:0; background:transparent; padding:0; }
+.review-dialog h2,.review-pane h2 { font-size:1.25rem; margin:.5rem 0; }
+.review-dialog label,.review-pane label { font-weight:700; font-size:.85rem; }
+.review-pane { background:#edf2e7; padding:1rem 1.15rem; border-top:3px solid #517562; position:sticky; top:2rem; max-height:calc(100vh - 4rem); overflow:auto; font-size:.91rem; }
+.review-pane p { margin:.7rem 0; }
+.review-pane textarea { min-height:6rem; }
+.review-evidence summary { padding:.4rem 0; }
+.review-evidence ul { padding-left:1.25rem; }
+.review-evidence li { margin:.5rem 0; }
+.review-excerpt { display:block; font-size:.93em; line-height:1.65; margin:.15rem 0 .7rem; color:var(--muted); }
+.index-guide { color:var(--muted); margin-top:1.1rem; font-size:.92rem; }
+.section-guide { display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; border:0; margin-top:1rem; padding:0; }
+.section-guide a { font-size:.85rem; }
+.course-index .stage-list small { display:block; margin-top:.35rem; }
+.course-index .source-link { font-size:.87rem; margin-top:.9rem; }
+@media(min-width:1240px) {
+ .with-review { max-width:104rem; grid-template-columns:minmax(12rem,15rem) minmax(0,48rem) minmax(15rem,20rem); gap:clamp(1.7rem,2.8vw,3rem); padding-right:2vw; }
+ .review-open { display:none; }
+}
+@media(max-width:1239px) { .with-review main { padding-bottom:5rem; } }
+@media(min-width:861px) { .course-rail nav { padding-bottom:1.2rem; } }
+@media(max-width:860px) {
+ .reader-shell { display:block; padding:0; }
+ .course-rail { position:static; min-height:0; max-height:none; padding:.85rem max(1.1rem,calc((100vw - 43rem)/2)); }
+ .with-review .course-rail { position:sticky; z-index:5; max-height:55vh; overflow:auto; }
+ :root:has(.with-review) { scroll-padding-top:7rem; }
+ .course-rail .review-open { float:right; margin:0; padding:.35rem .65rem; }
+ .course-rail details { clear:both; }
+ .course-brand { display:inline; font-size:1.6rem; }
+ .course-brand span { display:inline; margin-left:.7rem; }
+ .course-rail summary { margin-top:.4rem; padding:.4rem 0; }
+ .reader-shell main { padding:1.6rem clamp(1.1rem,4vw,2rem) 3rem; max-width:46rem; margin:auto; }
+ main section { margin-block-start:1.85rem; }
+}
+@media print {
+ .review-open,.review-dialog,.review-pane,main .section-guide { display:none !important; }
+ :root { background:#fff; }
+ .reader-shell { display:block; max-width:none; padding:0; }
+ .course-rail,.skip-reader,main .chapter-nav,main .study-tools { display:none; }
+ .reader-shell main { max-width:none; padding:0; }
+ main h1 { font-size:24pt; }
+ main p { max-width:none; }
+ main section { margin-block-start:1.2rem; }
+ main .recall { break-inside:avoid; }
+}
+
+.course-rail nav .planned {
+  display: block;
+  padding: .35rem .5rem;
+  color: #8a8a8a;
+  font-size: .9em;
+}

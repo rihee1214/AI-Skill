@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pstack 스킬 카탈로그</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+<header>
+<p class="byline">pstack · 찾아보기 자료</p>
+<h1>pstack 스킬 카탈로그</h1>
+<p>pstack에 들어 있는 것을 빠짐없이 모은 찾아보기 자료입니다. 원칙이 아닌 스킬 35개, poteto-mode의 플레이북 22개, 보조 에이전트 정의 2개와 공통 규칙, 스크립트, 자동화 꾸러미를 담았습니다. 원칙 스킬 24개는 <a href="../lessons/0001-pstack-philosophy.html#map">개관의 원칙 지도</a>에 있습니다.</p>
+<p>모두 처음부터 읽을 필요는 없습니다. 보통은 <code>/poteto-mode</code>에 목표만 말하면 필요한 스킬을 대신 불러 줍니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> 이 자료는 “지금 이 단계에서 무엇이 불렸지?”가 궁금할 때나, 특정 스킬을 직접 부르고 싶을 때 찾아봅니다. 구조 전체는 <a href="../lessons/0002-pstack-architecture.html">구조 개관</a> 수업에서 설명합니다.</p>
+<nav class="section-guide" aria-label="카탈로그 목차"><a href="#entry">입구와 안내</a><a href="#asking">요청 다듬기</a><a href="#understand">코드 이해</a><a href="#catchup">따라잡기</a><a href="#design">설계</a><a href="#build">만들기와 다듬기</a><a href="#verify">검증</a><a href="#unattended">오래 맡기기</a><a href="#own">내 것으로</a><a href="#playbooks">플레이북 22개</a><a href="#agents">보조 에이전트와 스크립트</a><a href="#outside">pstack 밖의 것</a></nav>
+</header>
+
+<section id="how-to-read">
+<h2>이 표를 읽는 법</h2>
+<p>스킬은 가이드의 장 순서(이해 → 설계 → 만들기 → 검증 → 오래 맡기기 → 내 것으로)를 따라 아홉 묶음으로 나눴습니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> 각 줄은 네 칸입니다.</p>
+<ul>
+<li><b>스킬</b> · 이름과 원본 파일 링크입니다. 따로 적지 않으면 모델이 스스로 부르지 못하는 스킬(<code>disable-model-invocation: true</code>)입니다. 사용자가 직접 부르거나 poteto-mode가 단계에 따라 부릅니다.</li>
+<li><b>언제 쓰나</b> · README의 스킬 표와 각 스킬의 설명을 풀어 썼습니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></li>
+<li><b>어떻게 움직이나</b> · SKILL.md 본문의 단계와 쓰는 도구, 파일, 보조 에이전트를 줄였습니다.</li>
+<li><b>예시 요청</b> · 원문(README나 가이드)에 실린 예를 그대로 옮겼습니다. 원문에 예가 없으면 설명에 나오는 호출 문구를 적었습니다. Claude Code에서는 명령 앞에 <code>pstack:</code>을 붙입니다.</li>
+</ul>
+</section>
+
+<section id="entry">
+<h2>입구와 안내 · 3개</h2>
+<table class="catalog">
+<thead><tr><th scope="col">스킬</th><th scope="col">언제 쓰나</th><th scope="col">어떻게 움직이나</th><th scope="col">예시 요청</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>poteto-mode</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">SKILL.md</a></small></th><td>꼼꼼함이 필요한 모든 일의 시작점입니다.</td><td>첫 답에서 목표를 다시 말하고 원칙 목록을 읽은 뒤 플레이북 22개 가운데 하나를 골라 단계를 할 일 목록에 옮깁니다. 단계마다 스킬을 부릅니다. 일을 넘길 때는 <code>poteto-agent</code>를 띄우며 첫 줄로 <code>worker.md</code>를 읽게 합니다. 맞는 플레이북이 없거나 크고 넓은 일은 figure-it-out으로 보냅니다. 폴더에는 <code>playbooks/</code> 22개, <code>worker.md</code>, <code>references/bugbot-triage.md</code>, <code>scripts/</code>가 있습니다.</td><td><code>/poteto-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro first, then fix and verify.</code></td></tr>
+<tr><th scope="row"><code>poteto-help</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-help/SKILL.md">SKILL.md</a></small></th><td>pstack이 처음이거나 어떤 스킬, 플레이북, 원칙이 맞는지 모를 때 씁니다.</td><td>무엇이 필요한지 파악해 그 부분에 답한 뒤 보낼 요청 하나와 근거 파일 링크를 건넵니다. 일은 시작하지 않습니다. pstack 실행은 토큰이 실제로 들기 때문에 요청은 사용자가 보내게 둡니다. <code>references/prompting.md</code>와 <code>references/recipes.md</code>를 참고합니다.</td><td><code>/poteto-help which skill should i use to review this branch?</code></td></tr>
+<tr><th scope="row"><code>setup-pstack</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/setup-pstack/SKILL.md">SKILL.md</a> · 모델이 스스로 부를 수 있는 유일한 스킬</small></th><td>역할마다 어떤 모델을 쓸지, 추론 예산을 얼마로 할지 정할 때 씁니다.</td><td>쓸 수 있는 모델을 확인하고 예산(large, medium, small)을 물은 다음 역할 9개의 모델을 보여 준 뒤 확인을 받습니다. 그다음 규칙 파일 전체를 새로 씁니다. 마지막에 검증 스킬과 형식 검증 스킬을 만들어 줄지 한 번씩 묻습니다.</td><td><code>/setup-pstack</code></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="asking">
+<h2>요청 다듬기 · 3개</h2>
+<p>일을 시작하기 전에 요청이 제대로 겨눠졌는지 확인하는 스킬입니다. 셋 다 일은 하지 않고 말만 돌려줍니다.</p>
+<table class="catalog">
+<thead><tr><th scope="col">스킬</th><th scope="col">언제 쓰나</th><th scope="col">어떻게 움직이나</th><th scope="col">예시 요청</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>in-your-own-words</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/in-your-own-words/SKILL.md">SKILL.md</a></small></th><td>에이전트가 내 목표와 문제를 제대로 이해했는지 시작 전에 확인하고 싶을 때 씁니다.</td><td>본문은 한 문장입니다. 사용자의 목표와 풀려는 문제를 자기 말로 다시 말합니다. interrogate도 의도를 정리할 때 이 스킬을 씁니다.</td><td><code>/in-your-own-words</code></td></tr>
+<tr><th scope="row"><code>sharpen</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/sharpen/SKILL.md">SKILL.md</a></small></th><td>요청을 크게가 아니라 깊게 고쳐 쓰고 싶을 때 씁니다.</td><td>먼저 네 가지를 말합니다. 그 분야 최고 전문가라면 할 일, 가장 손대지 않은 원재료, 쓸 방법과 도구, 너와 나 말고 결과가 맞음을 보여 줄 것입니다. 그다음 요청을 다시 씁니다. 다시 쓴 요청은 실험으로 가릴 수 있는 선택은 시제품으로 정하게 하고, 제품이나 취향 선택은 사용자에게 남깁니다.</td><td><code>/sharpen write a migration guide for the v2 config format.</code></td></tr>
+<tr><th scope="row"><code>reframe</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/reframe/SKILL.md">SKILL.md</a></small></th><td>만들려는 것을 뭐라고 불러야 할지 몰라 에이전트에게 분명히 요청하지 못할 때 씁니다.</td><td>사용자의 파일과 설명에서 출발합니다. 설명이 여러 문제로 읽히면 후보 2~3개와 구별 신호를 먼저 듭니다. 이어서 전문 용어 8~12개를 만들 것이 많이 바뀌는 순서로 줍니다. 각 용어에는 실제 사용 사례 링크를 직접 열어 확인해 붙입니다. 이웃 분야 2~3개에서 빌린 말과 비유가 깨지는 곳도 짚은 뒤 설명을 새 말로 다시 씁니다.</td><td><code>/reframe the settings page saves some fields right away and others only on submit, and people lose edits.</code></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="understand">
+<h2>코드 이해 · 4개</h2>
+<p>고치기 전에 코드를 이해하는 스킬입니다. 가이드는 에이전트가 실패하는 두 가지 이유로 요청을 잘못 읽는 것과 일에 필요한 맥락이 없는 것을 듭니다. 이 묶음은 두 번째를 맡습니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
+<table class="catalog">
+<thead><tr><th scope="col">스킬</th><th scope="col">언제 쓰나</th><th scope="col">어떻게 움직이나</th><th scope="col">예시 요청</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>how</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/how/SKILL.md">SKILL.md</a></small></th><td>코드가 지금 어떻게 동작하는지, 새 코드를 어디에 둘지 알고 싶을 때 씁니다.</td><td>읽기 전용 보조 에이전트 하나가 코드를 탐색한 뒤 처음 보는 선배 엔지니어가 바로 일을 시작할 수 있을 정도의 구조 설명을 씁니다. 주 대화는 그 설명을 크게 고치지 않고 전합니다.</td><td><code>/how do we cancel runs? do we have an n+1 when we look up every run to cancel?</code></td></tr>
+<tr><th scope="row"><code>why</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/why/SKILL.md">SKILL.md</a></small></th><td>왜 이렇게 만들었는지 알고 싶을 때 씁니다.</td><td>코드가 아니라 기록에서 답합니다. 그 코드를 들여온 커밋과 PR 토론, 이후의 변경을 읽습니다. 저자가 쓴 것은 인용합니다. 자기 추론은 추론이라고 밝히고 기록이 답하지 않는 것도 말합니다.</td><td><code>/why is this feature flag not on yet?</code></td></tr>
+<tr><th scope="row"><code>teach</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/teach/SKILL.md">SKILL.md</a></small></th><td>요약으로는 부족하고 정말 이해하고 싶을 때 씁니다.</td><td>how와 why를 함께 돌려 결과를 하나의 쉬운 설명으로 엮습니다. 짧은 답부터 주고 묻는 만큼 깊이 들어갑니다. 부분이 셋 이상이면 그림을 한 장에 몰아 그리지 않고 하나씩 더해 가며 그립니다. why가 쓴 확신의 정도를 나타내는 말은 바꾸지 않습니다.</td><td><code>/teach me how this PR changes retries. convince me it fixes the cause and not the symptom.</code></td></tr>
+<tr><th scope="row"><code>recall</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/recall/SKILL.md">SKILL.md</a></small></th><td>지난 작업의 맥락을 되살려 일을 시작하거나 이어 갈 때 씁니다.</td><td>범위를 정하고(기본은 최근 7일, 현재 작업공간), 보조 에이전트 여러 개가 대화 기록을 나눠 찾습니다. 이슈, 지난 수정, 아직 나는 오류 같은 공유 기록도 함께 조사하고 git과 gh로 지금 상태를 확인합니다. 결과는 요약, 상태 태그가 붙은 작업 줄기, 되풀이되는 문제, 다음 할 일 하나로 돌려줍니다.</td><td><code>/recall catch me up on the export work from last week</code></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="catchup">
+<h2>따라잡기와 쉽게 말하기 · 3개</h2>
+<table class="catalog">
+<thead><tr><th scope="col">스킬</th><th scope="col">언제 쓰나</th><th scope="col">어떻게 움직이나</th><th scope="col">예시 요청</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>ketchup</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/ketchup/SKILL.md">SKILL.md</a></small></th><td>이 대화에서 내가 마지막으로 말한 뒤 무엇이 바뀌었는지 알고 싶을 때 씁니다.</td><td>읽기만 합니다. 쉬운 말과 작은 그림으로 바뀐 것을 보여 줍니다. 사용자가 결정할 일마다 추천안, 근거, 위험을 붙입니다. 답만 읽고 결정할 수 있어야 하므로 결정할 일이 많으면 답이 길어집니다.</td><td><code>/ketchup</code></td></tr>
+<tr><th scope="row"><code>ketchup-video</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/ketchup-video/SKILL.md">SKILL.md</a></small></th><td>ketchup의 내용을 짧은 영상으로 받고 싶을 때 씁니다.</td><td>ketchup을 따르되, 일어난 일을 자막 달린 슬라이드 영상(10장 이하)으로 만듭니다. 만든 뒤에는 프레임을 확인해 자막을 읽을 시간이 충분한지 잽니다. 결정할 일은 영상 아래 글로 둡니다.</td><td><code>/ketchup-video</code></td></tr>
+<tr><th scope="row"><code>bro</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/bro/SKILL.md">SKILL.md</a></small></th><td>마지막 답을 전문 용어 없이 다시 듣고 싶을 때 씁니다.</td><td>본문은 세 문장입니다. 마지막 메시지를 전문 용어 없이, 더 짧고 쉽게, 사람끼리 말하듯 다시 말합니다.</td><td><code>/bro</code></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="design">
+<h2>설계 · 4개</h2>
+<p>코드가 모양을 굳히기 전에 설계를 정하는 스킬입니다. 가이드는 흔한 설계 실수 두 가지로 에이전트의 첫 설계를 그대로 받는 것과 코드로 시험해 보지 않은 계획을 다듬는 것을 듭니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
+<table class="catalog">
+<thead><tr><th scope="col">스킬</th><th scope="col">언제 쓰나</th><th scope="col">어떻게 움직이나</th><th scope="col">예시 요청</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>architect</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/architect/SKILL.md">SKILL.md</a></small></th><td>함수 경계를 넘는 코드를 쓰기 전에, 호출하는 쪽의 사용법과 타입, 모듈 모양을 먼저 정할 때 씁니다.</td><td>변경이 닿는 시스템을 모두 따라가 본 뒤 서로 다른 모양 두 가지(타입, 시그니처, 모듈 경계)를 그립니다. 상태마다 주인이 하나, 일마다 방법이 하나이면서 호출하는 쪽이 알아야 할 것이 가장 적은 쪽을 고릅니다. 크거나 의견이 갈리는 설계는 arena로 넘기고, 같은 우회가 되풀이되면 덧대지 말고 다시 설계합니다.</td><td><code>/architect design the import pipeline before writing any code. i care most about how callers use it.</code></td></tr>
+<tr><th scope="row"><code>arena</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/arena/SKILL.md">SKILL.md</a></small></th><td>한 번의 시도로는 잘못된 모양이 굳을 것 같을 때, 여러 시도를 비교해 좋은 부분을 모으고 싶을 때 씁니다.</td><td>여섯 단계입니다. ① 틀 잡기: 산출물, 채점 기준 3~6개, 후보 모델, 후보마다 따로 쓸 폴더나 워크트리를 정합니다. ② 후보를 한꺼번에 띄웁니다. ③ 다른 회사 모델 하나가 채점합니다. ④ 주 대화가 후보를 모두 끝까지 읽고 기준별로 점수를 매겨 바탕을 고릅니다. ⑤ 진 후보에서 한두 가지를 손으로 옮겨 심습니다. ⑥ 결과를 검증합니다.</td><td><code>/arena take my prompt to the arena verbatim. i want to compare their proposals with yours.</code></td></tr>
+<tr><th scope="row"><code>swarm</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/swarm/SKILL.md">SKILL.md</a></small></th><td>일을 여러 조각으로 나눠 동시에 확인하거나, 같은 과제로 경주를 시킨 뒤 보고서 하나로 받고 싶을 때 씁니다.</td><td>완료 조건을 정한 뒤 나눌지 경주시킬지 정합니다. 경주라면 고르는 규칙(가장 먼저 통과, 전체 순위, 최고 하나)을 미리 정합니다. 작업자마다 범위와 확인 방법을 줍니다. 그리고 각자 PASS, ISSUES, BLOCKED 가운데 하나로 증거와 함께 보고하게 합니다. 결과가 빠진 조각은 통과가 아니라 빈칸으로 기록합니다. arena와 달리 바탕 고르기와 옮겨 심기는 하지 않습니다.</td><td><code>/swarm check every package under packages/ against its check.sh. one worker per package. one report.</code></td></tr>
+<tr><th scope="row"><code>interrogate</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/interrogate/SKILL.md">SKILL.md</a></small></th><td>변경이나 설계를 여러 모델이 깨뜨려 보게 하고 실행으로 증명된 문제만 받고 싶을 때 씁니다.</td><td>in-your-own-words로 변경의 의도를 정리한 뒤, 검토단 모델들이 각자 워크트리에서 실제 실행으로 문제를 증명합니다. 주 대화는 명령을 다시 돌려 의도를 깨는 실패가 보이는 것만 남깁니다. 고치지는 않습니다. 확인된 문제와 공격자별로 버린 것과 그 이유를 보고만 합니다.</td><td><code>/interrogate review this pr.</code></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="build">
+<h2>만들기와 다듬기 · 5개</h2>
+<table class="catalog">
+<thead><tr><th scope="col">스킬</th><th scope="col">언제 쓰나</th><th scope="col">어떻게 움직이나</th><th scope="col">예시 요청</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>tdd</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/tdd/SKILL.md">SKILL.md</a></small></th><td>버그를 고치는데 값싼 로컬 테스트 경로가 있을 때 씁니다.</td><td>실패하는 가장 작은 테스트를 먼저 쓰고 의도한 이유로 실패하는지 확인합니다. 그다음 가장 작은 수정을 하고 테스트를 다시 돌립니다. 테스트를 만들기가 비싸거나 불분명하면 가장 가까운 실행 확인으로 대신합니다. 나쁜 테스트보다는 테스트가 없는 편이 낫다고 봅니다.</td><td><code>/tdd implement</code></td></tr>
+<tr><th scope="row"><code>typescript-best-practices</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/typescript-best-practices/SKILL.md">SKILL.md</a> · <code>paths</code>로 .ts, .tsx 파일에 묶임</small></th><td>TypeScript 파일을 읽거나 고칠 때 씁니다. 저절로 불리지 않으니 직접 입력합니다.</td><td>type-system-discipline 원칙을 실제 문법으로 옮긴 규칙 표입니다. 판별 유니온, 브랜드 타입, <code>any</code> 대신 <code>unknown</code>, <code>as</code> 금지, 완전성 검사, 경계에서 검사하기 등이 있습니다. 자세한 예는 <code>references/patterns.md</code>에 있습니다.</td><td><code>/typescript-best-practices</code></td></tr>
+<tr><th scope="row"><code>unslop</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/unslop/SKILL.md">SKILL.md</a></small></th><td>글에서 AI 티를 뺄 때 씁니다. poteto-mode는 답변을 포함한 모든 글에 이 스킬을 적용합니다.</td><td>번호가 붙은 규칙 목록입니다. 긴 줄표 금지, 정해진 AI 어휘 금지, 한 대상에는 한 이름, 능동태, 한 문장에 한 생각 등이 있습니다. 번호는 다른 스킬이 인용하는 고정 번호여서, 지운 규칙의 번호는 비워 둡니다.</td><td><code>/unslop the readme changes, no emdashes</code></td></tr>
+<tr><th scope="row"><code>no-comments</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/no-comments/SKILL.md">SKILL.md</a></small></th><td>검토 전에 주석을 걷어낼 때 씁니다. 주석을 쓴 에이전트가 아니라 새 눈에게 맡깁니다.</td><td>Comment Sicko를 띄운 뒤 그 보고를 검사해 범위를 벗어난 수정 등은 되돌립니다. 받아들인 지적은 근본 원인에서 고칩니다. 모양을 바꿔야 하면 architect로 스케치만 합니다. “지우지 마” 같은 제약을 주장하는 주석은 타입, 테스트, 린트로 바꾸자고 제안하고, 어느 쪽이든 주석은 지웁니다.</td><td><code>/no-comments the diff</code></td></tr>
+<tr><th scope="row"><code>technical-writing</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/technical-writing/SKILL.md">SKILL.md</a></small></th><td>문서, RFC, README, PR 설명, 커밋 메시지를 쓰거나 검토할 때 씁니다.</td><td>지친 엔지니어도 한 번에 이해하는 글이 목표입니다. 먼저 Diátaxis의 네 갈래(튜토리얼, 방법 안내, 레퍼런스, 설명) 가운데 하나를 고릅니다. 그다음 문장 단위 규칙(Google 개발자 문서 문체, STE, Global English)을 적용합니다.</td><td><code>/technical-writing review the readme changes</code></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="verify">
+<h2>검증 · 7개</h2>
+<p>“컴파일된다”를 증거로 치지 않게 하는 스킬입니다. 가이드는 검증이 대개 사람을 기다리는 단계라서 가장 느리다고 말합니다. 에이전트가 직접 검증할 수 있으면 사람이 병목에서 빠집니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
+<table class="catalog">
+<thead><tr><th scope="col">스킬</th><th scope="col">언제 쓰나</th><th scope="col">어떻게 움직이나</th><th scope="col">예시 요청</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>blast-radius</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/blast-radius/SKILL.md">SKILL.md</a></small></th><td>작아 보이는 변경이 다른 곳에서 무엇을 깨뜨릴지 알고 싶을 때 씁니다.</td><td>호출하는 곳 목록을 늘어놓는 것이 목적이 아닙니다. 변경이 안전한 근거가 되는 사실 하나를 찾아 실제 코드를 돌려 증명합니다. 확신의 단계를 다섯으로 나눕니다(말했다, 해당 줄을 가리켰다, 나쁜 경우가 일어나지 않음을 보였다, 실행했다, 앱에서 재현했다). grep으로 안 보이는 곳(라이브러리 소스, 실행 시점, JSON, DB 열, 기능 플래그)까지 봅니다.</td><td>설명의 호출 문구: <q lang="en">blast radius of X</q>, <q lang="en">what could this break</q></td></tr>
+<tr><th scope="row"><code>benchmark-checklist</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/benchmark-checklist/SKILL.md">SKILL.md</a></small></th><td>측정한 수치를 보고하거나 근거로 삼기 전에 씁니다. explain-the-number 원칙을 실제로 쓰는 형태입니다.</td><td>일곱 질문에 실행 증거로 답합니다. 무엇이 수치를 제한하나, 운영 환경처럼 튜닝했나, 물리 한계를 넘지 않나, 오류는 없었나, 번갈아 5번 이상 돌려도 재현되나, 사용자가 기다리는 전체 경로에서 의미가 있나, 측정 구간 안에서 일이 실제로 일어났나. 판정은 빨라짐, 느려짐, 차이 없음, 판단 불가 가운데 하나입니다.</td><td><code>/benchmark-checklist vet the export speedup before it goes in the pr</code></td></tr>
+<tr><th scope="row"><code>create-verification-skill</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/create-verification-skill/SKILL.md">SKILL.md</a></small></th><td>앱 동작을 스크립트로 증명할 방법이 프로젝트에 없을 때 씁니다.</td><td>사람이 아니라 저장소를 인터뷰합니다(사용자가 만지는 면, 실행 방법, 조작 수단, 남길 증거, 동시에 두 개를 띄울 수 있는지). 그다음 <code>.cursor/skills/verify-&lt;app&gt;/</code>을 만듭니다. Launch, Doctor, Drive, Evidence, Cleanup 절과 기능 지도 <code>features/</code>가 들어갑니다. 넘기기 전에 실행부터 정리까지 한 번 끝까지 증명합니다.</td><td><code>/create-verification-skill</code></td></tr>
+<tr><th scope="row"><code>maintain-verification-skill</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/maintain-verification-skill/SKILL.md">SKILL.md</a></small></th><td>검증 스킬의 기능 지도가 앱과 어긋났을 때 씁니다. 가이드는 하루 한 번 이상 돌리기를 권합니다.</td><td>기능마다 읽기 전용 보조 에이전트가 소스를 확인한 뒤 모든 기능을 실제로 한 번씩 돌립니다. 결과는 clean, changed(검증 스킬 폴더 안의 수정 PR 하나), blocked 가운데 하나입니다. 제품 코드는 고치지 않습니다.</td><td><code>/maintain-verification-skill</code></td></tr>
+<tr><th scope="row"><code>create-formal-verification-skill</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/create-formal-verification-skill/SKILL.md">SKILL.md</a></small></th><td>경쟁 상태, 재시도, 상태 기계, 파서처럼 테스트가 닿기 어려운 곳의 버그가 비쌀 때 씁니다.</td><td>깨지면 사용자가 피해를 보는데 테스트로는 잘 닿지 않는 약속 하나를 골라 검증합니다. 도구는 질문에 맞춰 고릅니다. 사건의 순서가 문제라면 TLA+ 모델 검사가 기본입니다. 일부러 망가뜨린 코드에서 검사가 실패하는 것을 보여 줍니다. 다음 에이전트가 같은 검사를 다시 돌릴 프로젝트 스킬을 남깁니다.</td><td><code>/create-formal-verification-skill the job lease and retry logic. a job must never run twice at once.</code></td></tr>
+<tr><th scope="row"><code>maintain-formal-verification-skill</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/maintain-formal-verification-skill/SKILL.md">SKILL.md</a></small></th><td>형식 검증이 다루는 코드가 바뀐 뒤에 씁니다.</td><td>검증된 코드를 바꾼 커밋을 찾은 뒤 고치기 전에 검사를 그대로 한 번 돌립니다. 그다음 모델이나 하네스를 지금 코드에 맞게 고쳐 다시 돌립니다. 검사마다 in sync, updated, bug, blocked 가운데 하나로 판정합니다. 실패가 검증이 어긋난 탓인지 코드의 버그인지 구분하며 속성을 약하게 바꿔 통과시키지 않습니다.</td><td><code>/maintain-formal-verification-skill</code></td></tr>
+<tr><th scope="row"><code>statechart</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/statechart/SKILL.md">SKILL.md</a></small></th><td>동작이나 증명을 책임지는 사람이 명세를 읽지 않고 그림으로 봐야 할 때 씁니다.</td><td>TLA+ 모델을 TLC로 검사하거나 Lean 4 증명을 읽어 Mermaid 그림으로 그립니다. 규칙을 깨는 상태를 표시하고 그곳까지 가는 가장 짧은 경로를 사용자의 말로 알려 줍니다. 넘기기 전에 실제 코드에서 그 경로를 재현합니다. <code>scripts/statechart</code>는 Node, Bun, Deno로 돌리는 TypeScript 파이프라인입니다.</td><td><code>/statechart what the user sees when they edit a note offline</code></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="unattended">
+<h2>오래 맡기기 · 2개</h2>
+<table class="catalog">
+<thead><tr><th scope="col">스킬</th><th scope="col">언제 쓰나</th><th scope="col">어떻게 움직이나</th><th scope="col">예시 요청</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>figure-it-out</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/figure-it-out/SKILL.md">SKILL.md</a></small></th><td>맞는 플레이북이 없을 때, 큰 이전 작업처럼 여러 부분에 걸친 일, 자리를 비웠다 돌아와 검토할 일에 씁니다.</td><td>코드보다 먼저 작업 절차 자체를 설계합니다. 틀 잡기(통과와 실패가 갈리는 완료 조건, 범위, 엄격함 수준) 뒤에 절차를 설계합니다. 가장 위험한 미지수를 먼저 다루고 검증 장치를 먼저 만듭니다. 그다음 단위마다 가설, 작은 변경, 측정, 유지 또는 되돌림을 되풀이하고 show-me-your-work로 기록합니다. 판정은 VERIFIED, NOT VERIFIED, INCONCLUSIVE이고, 판단 불가는 통과가 아닙니다.</td><td><code>/poteto-mode i'm stepping away. migrate every caller from the synchronous store to the new async one, keeping behavior identical. i want to trust it was done right when i'm back.</code></td></tr>
+<tr><th scope="row"><code>show-me-your-work</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/show-me-your-work/SKILL.md">SKILL.md</a></small></th><td>오래 걸리거나 지켜보지 않는 작업에서, 나중에 검토할 결정 기록을 남기고 싶을 때 씁니다.</td><td>TSV 파일 하나에 결정 하나당 한 줄(시각, 단계, 결정, 이유, 증거 위치, 결과)을 덧붙입니다. <code>scripts/log.sh</code>가 줄을 붙이면서 탭과 줄바꿈을 지우고 스프레드시트 수식으로 읽히지 않게 막습니다. 기록은 덧붙이기만 하고 고치지 않습니다. 끝나면 대화 기록과 대조하고, 일을 한 모델과 다른 회사의 모델이 검토해 답변 끝에 Attention 절을 붙입니다.</td><td><code>/show-me-your-work catch me up on what you did last night</code></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="own">
+<h2>내 것으로 · 4개</h2>
+<table class="catalog">
+<thead><tr><th scope="col">스킬</th><th scope="col">언제 쓰나</th><th scope="col">어떻게 움직이나</th><th scope="col">예시 요청</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>automate-me</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/automate-me/SKILL.md">SKILL.md</a></small></th><td>내 작업 방식대로 움직이는 나만의 <code>-mode</code> 스킬을 만들고 싶을 때 씁니다.</td><td>현재 작업공간의 대화 기록에서 되풀이된 선호를 찾아 사용자에게 확인받습니다. 그다음 Cursor의 create-skill로 초안을 쓰고 unslop으로 다듬은 뒤 워크트리에서 PR을 엽니다. 다시 돌리면 그 스킬을 마지막으로 고친 뒤의 기록만 반영합니다.</td><td><code>/automate-me</code></td></tr>
+<tr><th scope="row"><code>reflect</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/reflect/SKILL.md">SKILL.md</a></small></th><td>긴 작업이 끝난 뒤 배운 것을 스킬 수정으로 남기고 싶을 때 씁니다.</td><td>대화 기록에서 여섯 달 뒤에도 맞고 다음 에이전트의 행동을 바꿀 교훈만 고릅니다. 이를 Accepted, Rejected, Backlog로 나눕니다. 승인 전에는 스킬을 고치지 않습니다. 린트나 스크립트로 강제할 수 있는 것은 글로 쓰지 않고 Backlog로 보냅니다.</td><td><code>/reflect that took too long. capture what we learned so the next run doesn't repeat it.</code></td></tr>
+<tr><th scope="row"><code>correct</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/correct/SKILL.md">SKILL.md</a></small></th><td>에이전트의 같은 실수를 계속 바로잡고 있을 때 씁니다.</td><td>최근 커밋, 되돌림, 리뷰 댓글에서 실수 유형을 찾습니다. 두 번 일어나면 유형으로 칩니다. 유형마다 가장 높은 수준에서 막습니다. 순서는 구조 → 타입·린트·CI → 테스트 → 문서이며 문서가 맨 마지막입니다. 새 검사가 실제 과거 실수에서 실패하는지 증명하고, 규칙과 그 규칙을 강제하는 장치를 짝지은 표를 관리합니다.</td><td><code>/correct agents keep calling the database client directly instead of going through the repository layer</code></td></tr>
+<tr><th scope="row"><code>make-bot-ui</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/make-bot-ui/SKILL.md">SKILL.md</a></small></th><td>버튼을 누르면 웹훅으로 Grok Bot을 깨우는 페이지나 대시보드를 만들 때 씁니다.</td><td>웹훅 루틴을 만들고 이 컴퓨터의 서버가 JSON을 보내게 합니다. 발신 키는 서버에만 두고 브라우저나 대화에는 넣지 않습니다. Tailscale로 페이지를 여는 방법도 다룹니다. Cursor 자동화 기능에 기대므로 Claude Code에서는 해당 단계를 건너뜁니다.</td><td>설명의 호출 상황: 웹훅으로 봇을 깨우는 UI를 만들 때</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="playbooks">
+<h2>poteto-mode의 플레이북 22개</h2>
+<p>플레이북은 스킬이 아니라 <code>skills/poteto-mode/playbooks/</code> 안의 단계 문서입니다. 슬래시 명령이 없습니다. poteto-mode에 일을 설명하면 그에 맞는 플레이북이 골라집니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup> 오른쪽 칸의 말을 요청에 넣으면 해당 플레이북을 직접 고를 수 있는 것도 있습니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></p>
+<table class="catalog compact">
+<thead><tr><th scope="col">플레이북</th><th scope="col">무엇을 하나</th><th scope="col">고르는 말</th></tr></thead>
+<tbody>
+<tr><th scope="row">Investigation</th><td>읽기만 하는 질문. X는 어떻게 동작하나, Y는 왜 이렇게 만들었나, 확실한가.</td><td>don't change any code yet</td></tr>
+<tr><th scope="row">Bug fix</th><td>결함을 재현하고 근본 원인을 찾아 실행 증거와 함께 고칩니다.</td><td>repro first, then fix and verify</td></tr>
+<tr><th scope="row">Perf issue</th><td>측정된 느림을 추적해 기준값 대비 개선합니다.</td><td>측정값과 trace 요청</td></tr>
+<tr><th scope="row">Hillclimb</th><td>지표 하나를 목표치까지 과학적으로 끌어올립니다. 가설마다 전후 측정을 하고 받아들인 개선마다 커밋 하나를 남깁니다.</td><td>지표, 목표치, 시도 횟수 하한</td></tr>
+<tr><th scope="row">Runtime forensics</th><td>메모리 누수, 쉬는 중의 CPU 점유, 화면 깨짐 같은 실시간 증상을 계측으로 진단합니다. 고치지 않고 진단만 돌려줍니다.</td><td>증상 설명과 함께 원인만 요청</td></tr>
+<tr><th scope="row">Trace forensics</th><td>이미 떠 둔 프로파일 결과물(cpuprofile, trace, spindump, 힙 스냅숏)을 진단합니다. 고치지 않고 진단만 돌려줍니다.</td><td>프로파일 첨부 + no fix yet</td></tr>
+<tr><th scope="row">Feature</th><td>이름 붙인 데이터 모양에서 출발해 새 동작을 만들거나 바꿉니다.</td><td>바뀌면 안 되는 것과 함께 새 동작 설명</td></tr>
+<tr><th scope="row">Refactoring</th><td>동작은 그대로 두고 구조나 모양만 바꿉니다.</td><td>zero behavior change</td></tr>
+<tr><th scope="row">Prototype</th><td>설계나 동작을 싸게 정하거나 실험으로 갈림길을 가리려고 버릴 시안을 만듭니다.</td><td>prototype a few options</td></tr>
+<tr><th scope="row">Visual parity</th><td>두 구현의 화면을 픽셀 단위로 똑같이 맞춥니다.</td><td>기준 이미지 첨부</td></tr>
+<tr><th scope="row">Authoring a skill</th><td>SKILL.md를 쓰거나 고칩니다.</td><td>write a skill for …</td></tr>
+<tr><th scope="row">Eval</th><td>스킬이나 프롬프트를 바꾸면 에이전트 행동이 어떻게 달라지는지 눈을 가리고 시험합니다.</td><td>run the eval playbook</td></tr>
+<tr><th scope="row">Babysit</th><td>PR이나 PR 묶음을 병합 직전까지 끌고 갑니다. 충돌, 리뷰 댓글, CI 순서로 처리하고 병합은 하지 않습니다.</td><td>babysit this pr · check on pr 123</td></tr>
+<tr><th scope="row">Shipping</th><td>초록불인 PR 묶음을 하나씩 따로 검증한 뒤, 아래부터 이어진 검증된 PR만 차례로 병합합니다.</td><td>land the stack</td></tr>
+<tr><th scope="row">Autonomous run</th><td>긴 작업을 멈추지 않고 끝까지 끌고 갑니다.</td><td>going to bed · run until done</td></tr>
+<tr><th scope="row">Autopilot-full</th><td>서로 독립된 PR들을 PR마다 담당 에이전트 하나를 두고 병합까지 진행합니다. 병합할 패치마다 새 검증을 거칩니다.</td><td>full autopilot on this queue</td></tr>
+<tr><th scope="row">Autopilot-stack</th><td>Autopilot-full에서 병합만 뺀 것입니다. 검증된 PR을 만들어 두면 사람이 검토하고 병합합니다.</td><td>autopilot, don't merge</td></tr>
+<tr><th scope="row">Session pickup</th><td>이전 에이전트가 하던 일을 이어받습니다.</td><td>take over this branch</td></tr>
+<tr><th scope="row">Pause safely</th><td>진행 중인 일을 나중에 이어 갈 수 있게 깔끔하게 멈춥니다.</td><td>pause safely</td></tr>
+<tr><th scope="row">Multi-phase plan</th><td>여러 단계나 이어지는 PR에 걸친 일의 계획을 씁니다. 계획만 쓰고 구현은 하지 않습니다.</td><td>turn this design into a plan</td></tr>
+<tr><th scope="row">Worktree cleanup</th><td>병합됐거나 버려진 워크트리와 오래된 iOS 시뮬레이터를 안전 확인을 거쳐 지워 디스크를 되찾습니다.</td><td>what's eating my disk?</td></tr>
+<tr><th scope="row">Opening a PR</th><td>작고 순서 있는 커밋으로 PR을 엽니다. 제목은 <code>type(scope): subject</code>, 본문은 1분 안에 읽히는 브리핑입니다. 다른 모든 플레이북의 마지막에 불립니다.</td><td>open the pr</td></tr>
+</tbody>
+</table>
+<p><small>‘고르는 말’ 칸은 poteto-help의 목록, 가이드의 예시 요청, README의 예시에서 가져왔습니다. 원문이 고르는 말을 정해 두지 않은 플레이북은 요청에 담을 내용을 적었습니다. 실제 선택은 poteto-mode가 요청 전체를 보고 합니다.</small></p>
+</section>
+
+<section id="agents">
+<h2>보조 에이전트, 공통 규칙, 스크립트, 자동화</h2>
+<table class="catalog compact">
+<thead><tr><th scope="col">이름</th><th scope="col">종류</th><th scope="col">하는 일</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>poteto-agent</code><small><a href="../01-originals/cursor--pstack/files/pstack/agents/poteto-agent.md">agents/poteto-agent.md</a></small></th><td>보조 에이전트 정의</td><td>poteto-mode 실행 중에 일을 넘겨받는 에이전트입니다. 일을 시작하기 전에 poteto-mode를 원칙 목록까지 끝까지 읽습니다. 플레이북 전체를 돌리는 용도가 아니라 넘겨받은 일만 합니다.</td></tr>
+<tr><th scope="row"><code>comment-sicko</code><small><a href="../01-originals/cursor--pstack/files/pstack/agents/comment-sicko.md">agents/comment-sicko.md</a></small></th><td>보조 에이전트 정의</td><td>주석을 미워하는 읽기 전용 검토자입니다. 라이선스 머리글, 공개 API 문서 주석, 바꿀 수 없는 외부 사정을 설명하는 주석 등 짧은 예외 목록 말고는 모두 지우라고 표시합니다. 우리 코드의 의외의 동작을 설명하는 주석은 코드를 고치라는 <code>MUST KILL</code> 표시로 바꿉니다. no-comments를 거쳐 부릅니다.</td></tr>
+<tr><th scope="row"><code>worker.md</code><small><a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/worker.md">skills/poteto-mode/worker.md</a></small></th><td>공통 규칙</td><td>모든 보조 에이전트가 맨 먼저 읽는 규칙입니다. 지시문에 적힌 기준이 기준의 전부입니다. 묻는 도구를 쓰지 않습니다. PR은 초안이 아니라 검토 준비 상태로 열며 정해진 제목과 본문 형식을 지킵니다.</td></tr>
+<tr><th scope="row"><code>scripts/watch-pr/</code><small>poteto-mode</small></th><td>스크립트</td><td>GitHub PR 상태를 감시하는 TypeScript 도구입니다. Babysit과 Shipping 플레이북이 씁니다.</td></tr>
+<tr><th scope="row"><code>scripts/worktree-audit.sh</code><small>poteto-mode</small></th><td>스크립트</td><td>워크트리마다 병합 상태와 커밋하지 않은 작업을 점검합니다. Worktree cleanup 플레이북이 씁니다.</td></tr>
+<tr><th scope="row"><code>scripts/log.sh</code><small>show-me-your-work</small></th><td>스크립트</td><td>결정 기록 TSV에 한 줄을 안전하게 덧붙입니다.</td></tr>
+<tr><th scope="row"><code>scripts/statechart</code><small>statechart</small></th><td>스크립트</td><td>TLA+ 모델과 Lean 4 증명을 Mermaid 그림으로 바꾸는 파이프라인입니다.</td></tr>
+<tr><th scope="row"><code>automations/benny/</code><small><a href="../01-originals/cursor--pstack/files/pstack/automations/benny/README.md">README.md</a></small></th><td>자동화 꾸러미(꺼진 상태)</td><td>Slack에 올라온 문제 보고를 분류하는 자동화와, 확인된 버그를 재현하고 작은 수정 초안을 만드는 자동화 두 개입니다. 슬래시 스킬로 등록되지 않으며 Cursor 자동화에서만 돌아갑니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></td></tr>
+<tr><th scope="row"><code>docs/harness/claude-code.md</code><small><a href="../01-originals/cursor--pstack/files/pstack/docs/harness/claude-code.md">원본</a></small></th><td>대응표</td><td>스킬 속 Cursor 이름을 Claude Code 이름으로 바꿔 읽는 표입니다. <a href="../lessons/0002-pstack-architecture.html#claude-code">구조 개관</a>에서 설명합니다.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="outside">
+<h2>pstack 밖의 것</h2>
+<p>poteto-mode가 언급하지만 pstack에 들어 있지 않은 것들입니다. 없어도 pstack은 돌아가지만 해당 단계는 다른 방법으로 대신해야 합니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></p>
+<ul>
+<li><code>/deslop</code> · 커밋 전에 코드에서 군더더기를 걷어냅니다. <code>cursor-team-kit</code> 플러그인에 있습니다. 없으면 설명하는 주석, 근거 없는 방어 코드, 죽은 호환 경로, 관계없는 수정을 지워 달라고 평범한 말로 부탁하면 됩니다.</li>
+<li><code>control-cli</code>, <code>control-ui</code> · CLI·TUI와 브라우저·Electron 앱을 조작하는 스킬입니다. <code>cursor-team-kit</code>에 있습니다.</li>
+<li><code>/loop</code>, <code>/create-skill</code> · Cursor에 내장된 기능입니다.</li>
+</ul>
+</section>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 문서 버전 미표기 · pstack 플러그인 0.15.50 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 398a4386</a> · 각 스킬 줄의 원본 링크는 표 안에 있습니다.</p>
+<p id="ref-1"><b>1) 나머지는 poteto-mode가 대신 쓴다</b><br><q lang="en">that's it. the other skills are situational, and the mode skill uses them for you as needed.</q> · 그게 전부다. 다른 스킬은 상황에 따라 쓰는 것이며 필요할 때 모드 스킬이 대신 써 준다.<br>43번째 줄의 첫째·둘째 문장. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L43">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) README의 스킬 표</b><br><q lang="en">the table below is for when you want one directly</q> · 아래 표는 스킬 하나를 직접 쓰고 싶을 때를 위한 것이다. (111번째 줄)<br>스킬 35개의 이름과 쓰는 때가 126번째 줄부터 160번째 줄까지 35줄에 있습니다. 위 카탈로그의 이름은 이 표와 skills/ 폴더 목록에 대조했습니다. 예시 요청은 175번째 줄부터 208번째 줄까지의 예시 모음과 가이드 각 장에서 가져왔습니다. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L109-L211">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) 가이드의 장 구성과 묶음별 첫 문단</b><br>장 목록은 가이드 README 7번째 줄부터 16번째 줄까지. 코드 이해 묶음의 설명은 3장 3번째 줄, 설계 묶음은 4장 5번째 줄, 검증 묶음은 6장 5번째 줄에서 가져왔습니다.<br><q lang="en">Verification is the slowest step in most agent work, because it's the step that usually waits on a human.</q> · 검증은 대부분의 에이전트 작업에서 가장 느린 단계다. 대개 사람을 기다리는 단계이기 때문이다. (6장 5번째 줄의 첫 문장) <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/README.md">docs/guide/README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/06-verify-and-ship.md#L5">6장 인용 위치 열기</a></p>
+<p id="ref-4"><b>4) README의 플레이북 표</b><br><q lang="en">it comes with twenty-two playbooks</q> · 플레이북 22개가 함께 들어 있다. (53번째 줄)<br>플레이북 이름과 용도는 70번째 줄부터 91번째 줄까지 22줄. 위 표의 ‘무엇을 하나’는 이 표를 옮겼습니다. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L53-L91">인용 위치 열기</a></p>
+<p id="ref-5"><b>5) 플레이북을 직접 고르는 말</b><br><q lang="en">Playbooks are step lists inside `/poteto-mode`, not skills, so they have no slash command.</q> · 플레이북은 /poteto-mode 안의 단계 목록이지 스킬이 아니어서 슬래시 명령이 없다. (122번째 줄의 첫 문장)<br>고르는 말 목록은 124번째 줄부터 129번째 줄까지. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-help/SKILL.md">skills/poteto-help/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-help/SKILL.md#L122-L129">인용 위치 열기</a></p>
+<p id="ref-6"><b>6) benny 자동화</b><br><q lang="en">pstack also ships a dormant benny automation pack. benny triages slack issue reports, then reproduces and fixes confirmed bugs with real ui evidence. its files are not registered as slash skills.</q> · pstack에는 꺼진 상태의 benny 자동화 꾸러미도 있다. benny는 Slack 문제 보고를 분류한 뒤 확인된 버그를 실제 UI 증거와 함께 재현하고 고친다. 이 파일들은 슬래시 스킬로 등록되지 않는다.<br>285번째 줄 전체(링크 표기는 줄임). <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L283-L287">인용 위치 열기</a></p>
+<p id="ref-7"><b>7) pstack에 들어 있지 않은 것</b><br><q lang="en">a few things `poteto-mode` references but doesn't bundle</q> · poteto-mode가 언급하지만 함께 묶어 내지 않은 것 몇 가지. (261번째 줄)<br>목록은 263번째 줄부터 265번째 줄까지. /deslop이 없을 때 평범한 말로 부탁하는 방법은 가이드 5장 59번째 줄에서 가져왔습니다. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L259-L267">인용 위치 열기</a></p>
+</section>
+
+<nav aria-label="관련 자료"><a href="pstack-course.html">전체 목차</a><a href="../lessons/0002-pstack-architecture.html">구조 개관 수업</a><a href="pstack-glossary.html">용어집</a></nav>
+</main></body></html>

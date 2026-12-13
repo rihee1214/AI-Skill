@@ -1,0 +1,136 @@
+{
+  "source_id": "addyosmani--agent-skills",
+  "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+  "skills": [
+    {
+      "name": "accessibility-engineering",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/accessibility-engineering/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "api-and-interface-design",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/api-and-interface-design/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "browser-testing-with-devtools",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/browser-testing-with-devtools/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "ci-cd-and-automation",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/ci-cd-and-automation/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "code-review-and-quality",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/code-review-and-quality/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "code-simplification",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/code-simplification/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "constraint-driven-development",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/constraint-driven-development/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "context-engineering",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/context-engineering/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "debugging-and-error-recovery",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/debugging-and-error-recovery/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "deprecation-and-migration",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/deprecation-and-migration/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "documentation-and-adrs",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/documentation-and-adrs/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "doubt-driven-development",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/doubt-driven-development/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "frontend-ui-engineering",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/frontend-ui-engineering/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "git-workflow-and-versioning",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/git-workflow-and-versioning/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "idea-refine",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/idea-refine/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "incremental-implementation",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/incremental-implementation/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "interview-me",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/interview-me/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "observability-and-instrumentation",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/observability-and-instrumentation/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "performance-optimization",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/performance-optimization/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "planning-and-task-breakdown",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/planning-and-task-breakdown/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "security-and-hardening",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/security-and-hardening/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "shipping-and-launch",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/shipping-and-launch/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "source-driven-development",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/source-driven-development/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "spec-driven-development",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/spec-driven-development/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "test-driven-development",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/test-driven-development/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    },
+    {
+      "name": "using-agent-skills",
+      "path": "01-originals/addyosmani--agent-skills/2026-11-25--e997ac5b9a74/files/skills/using-agent-skills/SKILL.md",
+      "review_status": "catalogued_not_fully_reviewed"
+    }
+  ]
+}

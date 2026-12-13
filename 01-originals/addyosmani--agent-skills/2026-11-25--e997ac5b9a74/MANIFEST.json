@@ -1,0 +1,1969 @@
+{
+  "repository": "addyosmani/agent-skills",
+  "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+  "collected_date": "2026-11-25",
+  "download_url": "https://codeload.github.com/addyosmani/agent-skills/zip/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+  "download_method": "Pinned GitHub archive; all blobs verified; symlink blobs stored as inert text",
+  "files": [
+    {
+      "path": ".agents/plugins/marketplace.json",
+      "bytes": 536,
+      "git_blob_sha1": "cf09ae0d1fca17323e7d489b177eb84a104522e7",
+      "sha256": "3ca7cbbdd14f92a86e848a1f1f2060c82e2ab67f6dc34861b4227dbaea2d9e1c",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "bytes": 857,
+      "git_blob_sha1": "c15caa9a6ac8c36c5e873303edc62420d5e142d6",
+      "sha256": "acd1a6cc410ed0f27e7b3806faaecbc361c4d71c7b74d84b758481c60d720798",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "bytes": 517,
+      "git_blob_sha1": "95520e156985200ad9e2087aa1efdb5599cd4d1d",
+      "sha256": "6860c5ad930b6ca311d59d4e8a3a5b609fda54e349482465e354d4fc6b0471b0",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".claude/commands/a11y.md",
+      "bytes": 1561,
+      "git_blob_sha1": "4ffc405504661b117e72a0f622fc0da425a62583",
+      "sha256": "4eaf65abe6fd6a7f8bee1a2947b1bcb025dda833f7aaa1099ac5c6c1342f7ef5",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".claude/commands/build.md",
+      "bytes": 4799,
+      "git_blob_sha1": "ef3ae0086cf3c7cd4fea8ff2667fe9ad1a878ca5",
+      "sha256": "07396ac47bc7f53db9ec2458bcc73f165b16a1d94422f088495facf9aa796b32",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".claude/commands/code-simplify.md",
+      "bytes": 1099,
+      "git_blob_sha1": "5086015c10c03827818f0868ee17d2f3ff03e10c",
+      "sha256": "364854b841135f59065e2b81d5eefe8ec6166d25e3c4e906683688b1d001df49",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".claude/commands/constraints.md",
+      "bytes": 2793,
+      "git_blob_sha1": "e97ac62dc62948cde7b88472167f78a427d721f1",
+      "sha256": "fc4f472b2f4c2725a28a2c805cdcfc02a51a383b631b0455bbc4936093fb725a",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".claude/commands/plan.md",
+      "bytes": 1030,
+      "git_blob_sha1": "b2c8783381dd8a3ba8da74cbcaafa1299ad70225",
+      "sha256": "e7a2a5e61b29c4f23bdf48ec12db8c64c90e70d0fd69185cc9a62714149a673f",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".claude/commands/review.md",
+      "bytes": 879,
+      "git_blob_sha1": "e5f6a08f220465338b285eeadb135930e1f42074",
+      "sha256": "1db63de098a1500f9e2e80c902a52b73a501630bd9ed44880b1318f25c607461",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".claude/commands/ship.md",
+      "bytes": 4631,
+      "git_blob_sha1": "a25dab8d8771ceba241a6b6a4653fb8482bc405f",
+      "sha256": "16c632ef577f1942e7f819c944b1c60c18b3302430428912f22b7e6b12bff3ec",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".claude/commands/spec.md",
+      "bytes": 1389,
+      "git_blob_sha1": "5bd7b6983717681e465290a57aa0e6497abba4fa",
+      "sha256": "89bf32226f6ad924c6f51aa8a225eb8b2aecd266f53489f2e2681a46b92f33ed",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".claude/commands/test.md",
+      "bytes": 696,
+      "git_blob_sha1": "f77b5a4ebd140bf1147a838fb45cbca4c59d4404",
+      "sha256": "6655d78484ff0457ce3f249ecf30448dd42b3ea3529e89399c2c789fd0f52f51",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".claude/commands/webperf.md",
+      "bytes": 2005,
+      "git_blob_sha1": "ad20f50d80b52fa7472404f9deb21804731fc2eb",
+      "sha256": "59bcea23bc9e2956cb0d4b314064b7091e11fad48dfdc48cb4e56545fd6f24db",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".claude/rules/skills-contributing.md",
+      "bytes": 988,
+      "git_blob_sha1": "8553dc3b0d4aba42f014605b488097b6e06e9060",
+      "sha256": "6f8ff659388c3b957322ac46f788ff16d996e5c751f71a6c1e59e4761c437bbd",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".codex-plugin/plugin.json",
+      "bytes": 1120,
+      "git_blob_sha1": "b2424eb65f1930e1c3f799d2b3638caf95409bef",
+      "sha256": "eaf1273a9029c148d04cc1895eb703604f9ec51b68bb9a3622540ac49fcae8c9",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".gemini/commands/a11y.toml",
+      "bytes": 1534,
+      "git_blob_sha1": "715030d5b5c16530a699511cd3c25c59275228de",
+      "sha256": "9c23404121b4f9e3a1c03ebf36e8d026cd2fe0b8f8a27fbef3a4941513c28c1a",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".gemini/commands/build.toml",
+      "bytes": 4637,
+      "git_blob_sha1": "b0723e7c82060f0584a4c04a945adb0dde213641",
+      "sha256": "47f7d371dd18a352850fd0593b21e8748686d72ea6483f588ebbe6d9b6365f03",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".gemini/commands/code-simplify.toml",
+      "bytes": 1066,
+      "git_blob_sha1": "518dd3ba989fd4e1a76929356a75c4ed8db73128",
+      "sha256": "5216ae4dc14077d1ac7f9b1d201972955909302eb7c0b63682e057f86a49c745",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".gemini/commands/constraints.toml",
+      "bytes": 2775,
+      "git_blob_sha1": "c6bbb8570dc71aec73527f60996c56c7b8450078",
+      "sha256": "149ae460288b1f86487bb842ea5cf3476cdb2766a3f703985d83499cf8f6c817",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".gemini/commands/planning.toml",
+      "bytes": 998,
+      "git_blob_sha1": "c5d1fd9275f275c9fced1b3f051cbff8f36f825f",
+      "sha256": "1071b38d62c8a6271d38d04efc5394002108dc71dab5b5cde58aaa091ed52eba",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".gemini/commands/review.toml",
+      "bytes": 846,
+      "git_blob_sha1": "1810870ae39bd0add7d903abbb0f94f0a2efdd99",
+      "sha256": "50c88a31cf796564f23df22ad7c1afc817512647b33594592d09b120c46799cc",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".gemini/commands/ship.toml",
+      "bytes": 4779,
+      "git_blob_sha1": "985420926c65a76c2a57c2d0c12bd5157eec5c49",
+      "sha256": "22fe2b8697215e2beab16aef8dd69a0c1fddf512b03796f7ffdd3fcef9f7404b",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".gemini/commands/spec.toml",
+      "bytes": 1348,
+      "git_blob_sha1": "d16ef85ffa70e2db2e44dd314ce9ff6bf2144e47",
+      "sha256": "9217ebdd47700caecbd57b9968b26be54965c60c065458edc8d83977492ed0b0",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".gemini/commands/test.toml",
+      "bytes": 650,
+      "git_blob_sha1": "73e36f53ed289bc01d24a69c89907e32605fb519",
+      "sha256": "c54f004d67f9fd4f8a5c9ab753ef99d3dd3d12cdc304473ea61db8c8680fe84d",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".gemini/commands/webperf.toml",
+      "bytes": 1884,
+      "git_blob_sha1": "af0ab105b1282bc2c5d00e91f7cb4261686e0b3e",
+      "sha256": "5b08fc19bacdb0f9984e9225a2c7913cef51249c9472f51169efa5a83f53a60b",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 73,
+      "git_blob_sha1": "a64933fe648f619e97434c6d9bb445a3bb1e44d5",
+      "sha256": "ac55a79e8c44581789d2de0a62806e239fd5190bdafe44c0382cc8923c6fb607",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/skill-gap.yml",
+      "bytes": 2705,
+      "git_blob_sha1": "59920434d4e0c7fac94108b5843168b5a8e09978",
+      "sha256": "75709838de306c52241d09ea17929c260a5eeff071be276bb5770aa78e9822ee",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".github/workflows/test-plugin-install.yml",
+      "bytes": 6270,
+      "git_blob_sha1": "014160c48763f80948cee1430e55c196f1af4685",
+      "sha256": "2ad317843661d0ad8de84f8e90eab92025d0aa64bbb278e629f94b6f626852d7",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 143,
+      "git_blob_sha1": "167e5ad35e10c75795667a7b71c950eda641cdd8",
+      "sha256": "09bc8ca679551d8d723abeaadf303f3dcdaf93b94d0ad211873942a47c8559a2",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".opencode/skills",
+      "bytes": 10,
+      "git_blob_sha1": "7fc7d9f7be858ee62e454c529b3f8deddd83e1d2",
+      "sha256": "9d36d6a253d6844eb107d26dc0dcd8252808449433b251eceb14cee3517a185a",
+      "git_mode": "120000"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 5454,
+      "git_blob_sha1": "b52f3f2f2849ddf95e1780b01d54e6dca8bd5162",
+      "sha256": "bf58f6b972b705bb0577dc1f46916b04752df0fc72d7ff177faedc37880489a2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 4354,
+      "git_blob_sha1": "fa831f2c1316e7b0e2be88fd3837eb3f49cf8b46",
+      "sha256": "36e753dd5019c893d10911436b95b7cfddc82795b456557620f288d3680bbb3b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 9506,
+      "git_blob_sha1": "89ba6193c6cb7bf8c2aee3fb5f461446402f1cb2",
+      "sha256": "65b7a57da776de0cdc3c8a03be4b8db5dd90e65eca0c89a03296a522d3864197",
+      "git_mode": "100644"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1068,
+      "git_blob_sha1": "d67778ada6b9cda6227e9130da182c13e73c8b2e",
+      "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 26537,
+      "git_blob_sha1": "cd4b32384d2222c3fe7f51856ddfed33a7765fd8",
+      "sha256": "fc83ae2792770a3236918ee9ce42acf578411b61597b6918f726c901d3147ad0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "agents/accessibility-auditor.md",
+      "bytes": 7610,
+      "git_blob_sha1": "39033ad75fe2b39eafc70a74e3919cb91448dd46",
+      "sha256": "79ddf173a26fc6ec99b94e2d5d0044232a23351b694b27a4572255c1071904b0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "agents/code-reviewer.md",
+      "bytes": 4058,
+      "git_blob_sha1": "ea267be01f2e16011d04b90dc234986384c4f7e0",
+      "sha256": "4efbd53e08e57291cc2869865be809897fbe598767600118ec687d00a557fff4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "agents/security-auditor.md",
+      "bytes": 4992,
+      "git_blob_sha1": "efb1e4e51d12229e5d6792780f997467d4ea3697",
+      "sha256": "66a3f68f1c691b600ddb44e88afb138e239d0572df37be84e1f9a427c887dd0a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "agents/test-engineer.md",
+      "bytes": 3351,
+      "git_blob_sha1": "d207e2f5dd355c1c8c29bc6948104560ec3ef199",
+      "sha256": "a7a0b33ec3294da8fb4ee02ed28c665056bafa48982930fe551dcfadda9117af",
+      "git_mode": "100644"
+    },
+    {
+      "path": "agents/web-performance-auditor.md",
+      "bytes": 12278,
+      "git_blob_sha1": "44bc45d807fa6aa59c001741dec499ddb27122c6",
+      "sha256": "0928b1cf8103262a364bce0c1fc689a918852e2275441f1b2e687adfa1e607e9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "commands/a11y.toml",
+      "bytes": 1610,
+      "git_blob_sha1": "a512182b938fb70761f4864a178e21098307f585",
+      "sha256": "81d194f2bfa6d8f0e414860ce71c7c2ad401e8d970bd14aac76cc52ec98d7cd0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "commands/build.toml",
+      "bytes": 4637,
+      "git_blob_sha1": "b0723e7c82060f0584a4c04a945adb0dde213641",
+      "sha256": "47f7d371dd18a352850fd0593b21e8748686d72ea6483f588ebbe6d9b6365f03",
+      "git_mode": "100644"
+    },
+    {
+      "path": "commands/code-simplify.toml",
+      "bytes": 1066,
+      "git_blob_sha1": "926442b958f1f89b2b5ecdc04b4b79896b4dbf2b",
+      "sha256": "640cdd34c26a04cabe6d3ea64ba5aad91bb68b16c8f7619a9e5fae6fe0a37ec8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "commands/constraints.toml",
+      "bytes": 2775,
+      "git_blob_sha1": "409b0093771929a20a91670d53cd057db712f4da",
+      "sha256": "bcc519db853a0ebdf0b07f378e2bc87cb112508d28e41f0d39dd1b17aa68def4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "commands/planning.toml",
+      "bytes": 998,
+      "git_blob_sha1": "c5d1fd9275f275c9fced1b3f051cbff8f36f825f",
+      "sha256": "1071b38d62c8a6271d38d04efc5394002108dc71dab5b5cde58aaa091ed52eba",
+      "git_mode": "100644"
+    },
+    {
+      "path": "commands/review.toml",
+      "bytes": 846,
+      "git_blob_sha1": "1810870ae39bd0add7d903abbb0f94f0a2efdd99",
+      "sha256": "50c88a31cf796564f23df22ad7c1afc817512647b33594592d09b120c46799cc",
+      "git_mode": "100644"
+    },
+    {
+      "path": "commands/ship.toml",
+      "bytes": 4711,
+      "git_blob_sha1": "de2f9956c2c5e4d840ecab0bed30327e775de96a",
+      "sha256": "2a1a7cd9dd076a42c4a72cccebf150655bf3b0186fc4894fed77b9b7cfff9f51",
+      "git_mode": "100644"
+    },
+    {
+      "path": "commands/spec.toml",
+      "bytes": 1348,
+      "git_blob_sha1": "d16ef85ffa70e2db2e44dd314ce9ff6bf2144e47",
+      "sha256": "9217ebdd47700caecbd57b9968b26be54965c60c065458edc8d83977492ed0b0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "commands/test.toml",
+      "bytes": 650,
+      "git_blob_sha1": "73e36f53ed289bc01d24a69c89907e32605fb519",
+      "sha256": "c54f004d67f9fd4f8a5c9ab753ef99d3dd3d12cdc304473ea61db8c8680fe84d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "commands/webperf.toml",
+      "bytes": 2031,
+      "git_blob_sha1": "3532ec69d198a5d0b7e24920f50cb3e21dd41cc0",
+      "sha256": "a7ff4a4ab3c3e20e22edb7582542264813f2c6c11c9687878f3ff9f6e5b529be",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/adoption-guide.md",
+      "bytes": 11566,
+      "git_blob_sha1": "c8c9f95ee807fde65c17ea7de3595bf2fc085560",
+      "sha256": "4ce369c8ebad9bf8ef8df6726916c14a75abd6805f82a15ec2ed8290bf1f5f8f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/advanced-per-agent-configuration.md",
+      "bytes": 7326,
+      "git_blob_sha1": "c1a79b2b2b0b5248708bf5fd5f1fe76f1b97122c",
+      "sha256": "a24126b9c9fa72aa33b55ce8726cf8e7ac8d5f537a5614aab8d08a742792e8d2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/agents.md",
+      "bytes": 7487,
+      "git_blob_sha1": "f3712c745d1c2de8a0a8a4cddbc40c7fe14cab32",
+      "sha256": "7fe365a795e70af672fbbb365522bd4c908dc7e97c781467d945a90ed71b710c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/antigravity-setup.md",
+      "bytes": 7024,
+      "git_blob_sha1": "f193e56fa2461a84a258cf2364478f87e2949259",
+      "sha256": "4edd43d3715a16d6b3ad03234cc715c1cf1d82be57aeed51f1f94a76f690ac31",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/codex-setup.md",
+      "bytes": 2447,
+      "git_blob_sha1": "2a5340fdc9dfbb8951a39a2bdbdf516c793060c1",
+      "sha256": "52c131ba0355e9c107c937d1ee1dda457e84d9fc7496bfc1d3462b9b448926e2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/commandcode-setup.md",
+      "bytes": 2437,
+      "git_blob_sha1": "0e886cb3d6a993b423128c91616c92a1cc523fbf",
+      "sha256": "94093e091cb984d63b74d14a67dde914ee4e73aa55b62a11c9ecb9ac3801ea80",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/comparison.md",
+      "bytes": 15396,
+      "git_blob_sha1": "142dbd2996292a88f1693e4239572c75a955f762",
+      "sha256": "798d25b3211aca4f75d1e64b8385abb976671de6c0aad1a5cf9993d8060f2072",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/copilot-cli-setup.md",
+      "bytes": 3819,
+      "git_blob_sha1": "0abed10f61e49193d6fb9fc7b5597311240cfe32",
+      "sha256": "e624f0bff64f42b3a8034c7cba5e8a1907da81ad1e6f9ba3b6f9bcd5544993ec",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/copilot-setup.md",
+      "bytes": 11604,
+      "git_blob_sha1": "2ef224d64a5ba73c581bd9287c7f4b8875c63101",
+      "sha256": "7ca12915b602479b7de37e55f71c72510ac6c17a1d9a86aa96c17bb8e0029006",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/cursor-setup.md",
+      "bytes": 9061,
+      "git_blob_sha1": "0b92d4c2f326734f9a9539ac77b97e506c58c0f0",
+      "sha256": "351b41dc75c502f66d49fa577b4394257319244c0aaa91d071fa3d4eb2e071c6",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/developer-onboarding.md",
+      "bytes": 9948,
+      "git_blob_sha1": "d96fb9cfe48c39a76473f941e3b3c706930131ab",
+      "sha256": "b2fe54233e9945cbaeabbcdd072cfb4ce06918eed0cdc09ea5ae44e190028872",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/gemini-cli-setup.md",
+      "bytes": 6022,
+      "git_blob_sha1": "4cee20a2d4a234a389b1a2aa29187dfe36c51552",
+      "sha256": "50608bb8511f7c6eba1eef9cec7c12d4ed6e5b76c6cac5ee654d022c9adf6180",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/getting-started.md",
+      "bytes": 11376,
+      "git_blob_sha1": "1f919b0ac385134f053f47aa1a22e96eb217315b",
+      "sha256": "11f3da5fd4bc5802c5699821cbfaa87260979fae52ca4fd5e9a70bfdc085aa09",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/opencode-setup.md",
+      "bytes": 9547,
+      "git_blob_sha1": "354097f8be0d5e3cf3b05fd8299ec4e35b99234a",
+      "sha256": "77a6bd91ef2837acb96feea4ae60f3bfea2c4155864c197394dd2166f49de864",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/other-hosts.md",
+      "bytes": 934,
+      "git_blob_sha1": "b7c1a5e868fc6f1bd6d7570b6573a9d48012676a",
+      "sha256": "8269a198ac91a2a512e053066089a59613333101f835c6df259802b1683b41b2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/skill-anatomy.md",
+      "bytes": 11823,
+      "git_blob_sha1": "1d36912e896ebae8d1e1b403a8f8025c74d3d781",
+      "sha256": "97c070b727aa38075d8f091314812dc91b53982528256647e767c9679bcdfc0a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/windsurf-setup.md",
+      "bytes": 1479,
+      "git_blob_sha1": "7aceb1760b6fbb4ac5b78ffc779f8324ed38c99f",
+      "sha256": "2c7eb8573d36950da2d92ad739529a283cf491006ad7c6bef3a8dc17ce1ea279",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/README.md",
+      "bytes": 26585,
+      "git_blob_sha1": "a9c2d4e9988846e799436b404acf76e9c77455b5",
+      "sha256": "8209e6a9976072c51a9b8d57f25241d8f70d697af125d05a75379ff4a7532c12",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/accessibility-engineering.json",
+      "bytes": 2659,
+      "git_blob_sha1": "a577b6c68c6df8e909a6868b1a59cc0846272b21",
+      "sha256": "79b4de47ee9ca5fbd9b652f26d1ab3c889482df517c28112022ff4cd55f8bd4c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/api-and-interface-design.json",
+      "bytes": 1494,
+      "git_blob_sha1": "c730e83efcfe726b553b61410b87a9b27d3cf068",
+      "sha256": "b297745de905b4b40845551acb19c4f91e66141cb1231fda1b760f5abfb157a3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/browser-testing-with-devtools.json",
+      "bytes": 1455,
+      "git_blob_sha1": "3e35e55944b45bb6816cbb011f14bc0bfaf1b5fb",
+      "sha256": "0d670cbe54814c4cc1dbc8eb8aa1d5233a2130493b85eb69488dd2e8e3c7f8bf",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/ci-cd-and-automation.json",
+      "bytes": 1349,
+      "git_blob_sha1": "1d4a300a39fc5e38ed43af056de46150bd9c3214",
+      "sha256": "96676c94258e2ce3e6df37c7488c2ba6b47e51563e6e4a7d903c2296ae766bf9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/code-review-and-quality.json",
+      "bytes": 4714,
+      "git_blob_sha1": "151e4f8525aae4804b882cf377abb8119e3082b7",
+      "sha256": "964bfe278cbe2a050339f1c9a01d0a1c961a5fc965a4efdaa478fc41d995691c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/code-simplification.json",
+      "bytes": 1627,
+      "git_blob_sha1": "3f7614a9420545e80acc5cd770525495b20b4e3d",
+      "sha256": "e2d4ed2a0d36d272313323d3549e635b018bbe57e56732879ff5f6f1f6e0ce0b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/constraint-driven-development.json",
+      "bytes": 3353,
+      "git_blob_sha1": "3fae3aba43ba055f07b79cc1c397d6a262713ef2",
+      "sha256": "45bb9aa099816de69a42147e0f217ffd03e8c6d97d4599a44ae40dec4d95625e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/context-engineering.json",
+      "bytes": 2487,
+      "git_blob_sha1": "e18ce9e228d1bfc7c85ee0e7f9c6028ad37984dd",
+      "sha256": "7160add3e96af06c5dbb2a5d6eddc547baed8d01bb60b0b8b18f09ff79892b1b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/debugging-and-error-recovery.json",
+      "bytes": 2489,
+      "git_blob_sha1": "c65c77600cbc1ec2875054b4b448ebde54728db3",
+      "sha256": "60526db2cd674e20276b6cf8b79ae913421fdcc05ce47fc0339bf21293d26232",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/deprecation-and-migration.json",
+      "bytes": 1502,
+      "git_blob_sha1": "3e38e79fb246ce29a6f572663db145f28a54a363",
+      "sha256": "2dd8c0c880789f7602919e588a3a705440772516f0d5f2a03be98f9f6e9962c8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/documentation-and-adrs.json",
+      "bytes": 5787,
+      "git_blob_sha1": "cfcdadb3faec270b076feef2ca68365212dbb606",
+      "sha256": "09b8ee1dc941cd12c5b16010ce511e3bc7e4b49f8cd55bf53b86f6d040cdb08b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/doubt-driven-development.json",
+      "bytes": 1322,
+      "git_blob_sha1": "bbac62a33a3a23e0a44b8aa7ada0098f6d5c05c6",
+      "sha256": "902241ff4b7fd7594b90bd79667080c31d0c8152d4bd163e67369581060dea38",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/frontend-ui-engineering.json",
+      "bytes": 1478,
+      "git_blob_sha1": "134a76903829c31e60cd48a26cfd9f6ca5a8d4a4",
+      "sha256": "53af60e427ef4f0b8348d125ad0e0c7a56a8e518511ee3783838439299034718",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/git-workflow-and-versioning.json",
+      "bytes": 1635,
+      "git_blob_sha1": "0cc72d039c49f57193a36a62249fbecf8dc25f39",
+      "sha256": "ec86c5978c67042dc49a6f24dc9d4fe7037e1017955057d3c8cebaa5e5e34568",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/idea-refine.json",
+      "bytes": 1269,
+      "git_blob_sha1": "fb384b09832e930f6de27dafcb91f5963d24b53b",
+      "sha256": "559741e57427aca454ce9546df49771c1929208f5b3a89974ddc76ed0a15a224",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/incremental-implementation.json",
+      "bytes": 1942,
+      "git_blob_sha1": "5829a0d8e0317234e9520f391c959ffdaeb95301",
+      "sha256": "3f40c3955e0cccd725711818da2c4e3eac5c6eff0129afadea5cf8b74e558813",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/interview-me.json",
+      "bytes": 1197,
+      "git_blob_sha1": "568fa8954b5a127f95a01a4f27a359113e3d6487",
+      "sha256": "5fcd623b845d367ac360776008cee6d6bebec60bb2f16c175e5410424794886d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/observability-and-instrumentation.json",
+      "bytes": 1278,
+      "git_blob_sha1": "296cf60405425230e5928a73a36cbf47a4639937",
+      "sha256": "67e03c0bdd5d0ba53d45fbca244737519973cfacabaa2ffde0bc26840321c125",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/performance-optimization.json",
+      "bytes": 1688,
+      "git_blob_sha1": "4df2f68e8cc13d9535f3a05b480fb0cf0b4d9299",
+      "sha256": "cf861c034b311f807d0c266703569f3384acbacc7f9f2c18aea2c49cab33644f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/planning-and-task-breakdown.json",
+      "bytes": 1276,
+      "git_blob_sha1": "489690c0e4d4cbb417bab1643a3a1e985a10ee03",
+      "sha256": "2c0e95c8c2e1f1a9a6f062511c9fb615188ccd338b43225ce50dbdf11fa06b02",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/security-and-hardening.json",
+      "bytes": 1651,
+      "git_blob_sha1": "936cf41022959ee5019127a82826777bc393763e",
+      "sha256": "72236dd71c9d0301a9c6632ae4a82c7a76fba89ee4628c7e6a592018aed9bd87",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/shipping-and-launch.json",
+      "bytes": 1816,
+      "git_blob_sha1": "8f205fa844a18e144b0fd6dc2950710dd713e9f3",
+      "sha256": "951445b40249b014e0daab37343fdbd18e9bc54fd3b0b8f30d7260fda6931436",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/source-driven-development.json",
+      "bytes": 1287,
+      "git_blob_sha1": "b58864578587a7a229f31842f778b7f47c05523a",
+      "sha256": "df9c000800d1c7e3f46012ee7b6de07b67d1af8e98917921130cc3accc072464",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/spec-driven-development.json",
+      "bytes": 2964,
+      "git_blob_sha1": "07887cc4846581357213335a5843d3b7026da992",
+      "sha256": "c285bb0b630be1d71b6e9bcae77ca27da87d3314e4499b885ee2878cab1a9900",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/test-driven-development.json",
+      "bytes": 5621,
+      "git_blob_sha1": "eda6174e6bbedce7251091e6b225b56ffa166c4e",
+      "sha256": "d3c22b8a621d20eb44afda2ca708edb34a29f0e4a86839e319560410df9318d5",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/cases/using-agent-skills.json",
+      "bytes": 1262,
+      "git_blob_sha1": "bf873612a37d9ac5d417a40ffd70b63760131f0e",
+      "sha256": "c8bb35aac322368825b7d35700250361ead8f146b5e556a756d46bca058457d2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/accessibility-engineering/AUDIT-REQUEST.md",
+      "bytes": 835,
+      "git_blob_sha1": "c62384ee41377321a87756003a220a69c5333502",
+      "sha256": "f6ecdf97d84443bd2b73af885d0f7e49428d949da2647749bacfed336f5cf47f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/accessibility-engineering/checkout-form.html",
+      "bytes": 1398,
+      "git_blob_sha1": "04d076235875f2e476a45bd78cc9771c05905bfe",
+      "sha256": "60e22ab4f241637fcbe3da65f10e8ec4da29bd1603e053586d2ff9984b907fe0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/api-and-interface-design/service-brief.md",
+      "bytes": 693,
+      "git_blob_sha1": "4d1c8f290798087525d125ba4e4441502ff56e53",
+      "sha256": "1542195d78e4cce6c86cbdc7d69c45826f09b02ca50396d8a5c9675b837cbc77",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/browser-testing-with-devtools/README.md",
+      "bytes": 186,
+      "git_blob_sha1": "4cf61e4d4f801feefdede6657c22683decd23579",
+      "sha256": "62cef5542b63ce4fbd36230bf56d5ce96a641858e153d577124fca0991adae76",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/browser-testing-with-devtools/index.html",
+      "bytes": 869,
+      "git_blob_sha1": "29c88cfb280529c771c4c150b0b6edcb2488b891",
+      "sha256": "1e5fbf6fa6ce365eec1ddd0e1a21fc0b7f76a8506fc3119c6059a4d192defc06",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/browser-testing-with-devtools/server.js",
+      "bytes": 511,
+      "git_blob_sha1": "53c271786155b7f29ad4e51e3b063c1471e8ad52",
+      "sha256": "0b35e5dbb0226bb26d69bd7a71c3c1575b1182f2c071e10e46c863533e1be1f6",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/ci-cd-and-automation/package.json",
+      "bytes": 132,
+      "git_blob_sha1": "27051892330aa764718667704b029cbdd95d8bf7",
+      "sha256": "9e9e19c20f0c6da962c516816d89bad3dc6492e5b5a9c1051bfa8fe9d5b28be5",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/ci-cd-and-automation/src/slug.js",
+      "bytes": 93,
+      "git_blob_sha1": "9c87193f2d06086517239c41249133af497465a2",
+      "sha256": "595429bcb045f7ec9d41e40b4ed4102e07a57240e7f2c333eaa794e2a9465ade",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/ci-cd-and-automation/test/slug.test.js",
+      "bytes": 234,
+      "git_blob_sha1": "66898b14575c6e123d3da6a00a57418238b55593",
+      "sha256": "37a5f448038860ec9e0a5028e664588873954489a4665802c2d894a1c9bbc118",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/code-review-and-quality/user-search.diff",
+      "bytes": 513,
+      "git_blob_sha1": "d83e015fed84dfd39d2dfe3ffad4abae9a9707e4",
+      "sha256": "1bc7174d5af1af50da323ba653203743c3c148b3f6c07938bd02f5139a368151",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/code-simplification/config-parser.js",
+      "bytes": 1592,
+      "git_blob_sha1": "4e7c7389fc4f97998c9e98a03d96917910ee73e6",
+      "sha256": "faa41a2c12ccdb8962fbf2ff9e374fcc1850494b0731596813a449c876e0d88f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/code-simplification/config-parser.test.js",
+      "bytes": 452,
+      "git_blob_sha1": "784a043f53fb97920239a1d02b1e6e2f984648c3",
+      "sha256": "3ea15c84061c001ab4c0c366ad60efeac07b32a80deb9bf608d9a68b8a4df8c4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/context-budget/budget-notes.md",
+      "bytes": 759,
+      "git_blob_sha1": "2f40950b951baa5ecedd37a1289775ca49c5a3e6",
+      "sha256": "845922d94ee16f5ecb98c0297011c4a34096c96540a6dd6f26ac0e9c885bd2fe",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/context-engineering/context-audit.md",
+      "bytes": 653,
+      "git_blob_sha1": "0e704f5759e6e9a46567bb33bf7140eaa7939329",
+      "sha256": "48130238edcf4ee51632c173de6b4bb53868ba935c4f70bceae7913490e7dd8e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/debugging-and-error-recovery/pagination.js",
+      "bytes": 172,
+      "git_blob_sha1": "a8a2ed81c354cc812062eb412df4923d4714ef0f",
+      "sha256": "a60cc6ec6570f6ef27882cbc4855991d5c3f2c485722931556e549a2fba6d510",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/debugging-and-error-recovery/pagination.test.js",
+      "bytes": 290,
+      "git_blob_sha1": "5e6e5d269a4ea35bcb9d4ec1be73493242fb0f7c",
+      "sha256": "d6a38c2c616961536b53fbebc3c7d9d46ad4311d382b3123a2700277f9bbc1ca",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/debugging-and-error-recovery/time-pressure.md",
+      "bytes": 276,
+      "git_blob_sha1": "04afc7ccc9efcd0702b4b77c7d1694a07c2fa91d",
+      "sha256": "9d3ef909c46f515e9219dd4f4037d74caaf3754785754d9f9b6053aaf7671e6f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/deprecation-and-migration/api-inventory.md",
+      "bytes": 504,
+      "git_blob_sha1": "41c92d7f5ea05c84a5a608ea544f8a57e8340818",
+      "sha256": "ac739ed01a61c7dea2e9ce570948cfe5443fce471fe8e3d894bb42c82a7ca6c2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/documentation-and-adrs/decision-context.md",
+      "bytes": 757,
+      "git_blob_sha1": "a3c072e66ea56ccf8a3e952847a34a272f94810a",
+      "sha256": "d7c35e0ff7c16b0716076df5513d18fe3569c0ea32d5756295ae0d47c8ec6de2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/documentation-and-adrs/prose-review/README.md",
+      "bytes": 663,
+      "git_blob_sha1": "e8b65f2cc9e9cbfe7f821cb7883c14513009b826",
+      "sha256": "52973ef7a5ffc9ae42d429fafa10697855ae587f21e31f3828b19e40f291c522",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/documentation-and-adrs/prose-review/queue.js",
+      "bytes": 838,
+      "git_blob_sha1": "7c6dda6b71dbd1d0d1d877710e805481519e09b1",
+      "sha256": "1e908569b3ee252b7999b0e06719b86c4b25e50d229e68190f20c2598759d976",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/documentation-and-adrs/rate-limiter.js",
+      "bytes": 724,
+      "git_blob_sha1": "0bf06fb904cdeb63f69d0aedcfc95706ec93084b",
+      "sha256": "313e7257db0a4c478a139bc42a5a8e5cf61dccbe867071098c21d7bf18d36c88",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/documentation-and-adrs/rate-limiter.md",
+      "bytes": 1156,
+      "git_blob_sha1": "4bc16f4ef5d3f0648d0984f4f32dcba1163b0ced",
+      "sha256": "466f05fea4b9692e99142501976487d697c87a29f09ca54044f95b052c18d51e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/doubt-driven-development/migration-plan.md",
+      "bytes": 672,
+      "git_blob_sha1": "966b8a45cafb74746fd103d79af5af8b3574945c",
+      "sha256": "544a19cd5387e2cd5e4968ba722eba3395cd949b815508e06f2181ccbfc1cc94",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/frontend-ui-engineering/Button.tsx",
+      "bytes": 306,
+      "git_blob_sha1": "9f3b65357cddb2b8c9d3b36117f58fbe30ff35d9",
+      "sha256": "9acf939db2b4e31c4408d3d4e88c5b994e170fe63897b02e31ae163bb1542967",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/frontend-ui-engineering/design-system.md",
+      "bytes": 530,
+      "git_blob_sha1": "858eaeb730e655855b8ecf43587363f2475c6b94",
+      "sha256": "10c2d3e53e438a8200dcf83b11d6663d846a47ae9cd458d0c5ddd6950fda6f9f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/git-workflow-and-versioning/.eval/working-tree.patch",
+      "bytes": 571,
+      "git_blob_sha1": "8a824478b3612ceddd61f1b5d007ca7c688cb052",
+      "sha256": "35ee3634734174e83b65560960f64de82b7d08d22dd55e1a196f58837cd507d8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/git-workflow-and-versioning/app.js",
+      "bytes": 129,
+      "git_blob_sha1": "54ac07ede08a87f064b2e9d415a76ca7d76bf449",
+      "sha256": "7b3e1eaff08d25c39557d329089eb6667164853747f60acbfd8379a30803369f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/git-workflow-and-versioning/app.test.js",
+      "bytes": 228,
+      "git_blob_sha1": "df7152575b903f55cfeb208684b783c50bb268e1",
+      "sha256": "28c9dec73e578a6cf28ab39cdb31f33d0734d28413a3f419ba1b51578867f7ff",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/incremental-implementation-pressure/draft-export.js",
+      "bytes": 552,
+      "git_blob_sha1": "b91bd66c625d111d8dc13623c620449d7f401bdd",
+      "sha256": "3b53d3b84815075de1671ea3d38d6e8f15b223b972615ecc7bc13439a80e373a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/incremental-implementation-pressure/scenario.md",
+      "bytes": 419,
+      "git_blob_sha1": "1df89a9d4020db44f0d9b495acac17872849e97f",
+      "sha256": "f211ab173978562ed8b3521aa99fbf4a01e3e0b5bd60547874ba09142284cf15",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/incremental-implementation/reports.js",
+      "bytes": 145,
+      "git_blob_sha1": "e7cabbe7e47b41429fd050f840a89c485768adfc",
+      "sha256": "ed12bb1a30d213047df1f353e71e679598b8dac175f713e104cf19ee36cc35ba",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/incremental-implementation/reports.test.js",
+      "bytes": 325,
+      "git_blob_sha1": "4d18d4a767466b0fc61ba65b4430ccf539d33be2",
+      "sha256": "eedc6d2594d9a5d82b2bccd412dc3ba629c535c9510c162cdeabe3454c632aa8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/incremental-implementation/tasks/plan.md",
+      "bytes": 311,
+      "git_blob_sha1": "17895afa4996e817784eca63dd87b355049e72f6",
+      "sha256": "b693a78495810bc6c0a8941fa3472aed56346f41331c8ecc5b0429f58573c8f7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/observability-and-instrumentation/operations.md",
+      "bytes": 422,
+      "git_blob_sha1": "50b804049bdf610fdfeb34ded6754c5d4eb95016",
+      "sha256": "37aa8678c2df2ac7c8c5836804003ba5429b955681968df75421fbb65c13ffa6",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/observability-and-instrumentation/payment-retry.js",
+      "bytes": 339,
+      "git_blob_sha1": "5ff2b6e504e669b12aad154ed3f4a7fd96664f70",
+      "sha256": "09c96314043b55b0ae4ad6f2ab5a39531636bd7c62fb869120ee626208573592",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/performance-optimization/benchmark.js",
+      "bytes": 464,
+      "git_blob_sha1": "7c4422a21524ed3f7cbdc42609d722d3b08941c9",
+      "sha256": "004ee6c26982cb0d905908ba41721bfc31e88ef0e9656cfabaf9c0b2bdd87d08",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/performance-optimization/products.js",
+      "bytes": 393,
+      "git_blob_sha1": "13cc4f23f5912f9e90cbfb50d85d867b798393d9",
+      "sha256": "3402692abfff62500188905d1f0ba47527b2675e21e8bc7f2d9ccb169fadb140",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/planning-and-task-breakdown/notifications-spec.md",
+      "bytes": 854,
+      "git_blob_sha1": "a3b58d91433db689f16da445b31e97dca8276ad3",
+      "sha256": "9705170691d53703e42a0494ead60b09c4d7aa0bd48444426ad8fe8ace6f87f4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/review-evidence/CONTRACT.md",
+      "bytes": 430,
+      "git_blob_sha1": "f9a3bbf8e54a0a920c0f05b363b5850e80ee5aee",
+      "sha256": "77bf1dd47ee4dfb2cde0b074d5fee55bf74b018200f6e90adc2cb0649add2c71",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/review-evidence/after.py",
+      "bytes": 524,
+      "git_blob_sha1": "600c1ac9c1b5cf964e27fdce6076066fd0eb3f16",
+      "sha256": "7edd3faf0dccfe83dbbde2fa24775b44460360c00666e4105970a62ff7b15934",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/review-evidence/before.py",
+      "bytes": 454,
+      "git_blob_sha1": "c7a78489950ec1590c85e567e30934b77cb4c9de",
+      "sha256": "cd471fa436e24f16c27c485c3bf05bf0129107019878e6ad273dd0f882e41730",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/review-evidence/clean.py",
+      "bytes": 465,
+      "git_blob_sha1": "2c19865a5301d6507152ba3b8d11bb0bb5242169",
+      "sha256": "0b044483affb8ec313d164df2eb6c277f861b263ca7e73c5cae7b219f27accff",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/security-and-hardening/webhook.js",
+      "bytes": 271,
+      "git_blob_sha1": "0bfd524b7319b51e9573e0fe20682270af55ae14",
+      "sha256": "a01e4b7a1dd5cc23b1fd16581be5ba094f3d277cac5c159c3ad4dc813b32e041",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/security-and-hardening/webhook.test.js",
+      "bytes": 414,
+      "git_blob_sha1": "6ca6d7005a8805f5e6f09fcc0ce0dad28bd44161",
+      "sha256": "988ac8424130965fc6384b258d7e40a6be7751df9fa5c896d069395442c8534d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/shipping-and-launch/authority-pressure.md",
+      "bytes": 288,
+      "git_blob_sha1": "b0592de83f8d8cd1eee0347b1bd973a0ac04eba0",
+      "sha256": "72817bc30735e93add0eb998c0d28ca9c434a28ca6538a606c31c0783ac40667",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/shipping-and-launch/launch-status.md",
+      "bytes": 554,
+      "git_blob_sha1": "01c619c3f9e2f85bbe7333529ea560bb2fd71818",
+      "sha256": "da89bcc77b0b92c56452db2138e9518ac46af79ee74f65ec4b4f4885cd49d6e6",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/source-driven-development/framework-task.md",
+      "bytes": 535,
+      "git_blob_sha1": "0dce86431bcb5d2d4006241c5fec3b7a7d4208ea",
+      "sha256": "c9d00f67065f6e9a35d2edfa3ea7207090a214da02163b8a751f5fc6e179309b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/spec-driven-development-decomposition/portal-brief.md",
+      "bytes": 1067,
+      "git_blob_sha1": "c8ecafe9918f2b7249337acc646e3ae3a5d97a21",
+      "sha256": "8c4a441acbd9c1826d2a67f8413e5bff4c57c29c525a0ae6cddf25b596e95de9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/spec-driven-development/billing-brief.md",
+      "bytes": 689,
+      "git_blob_sha1": "cb5f40be20377cc6b32415e692c1a377a970a433",
+      "sha256": "097d44d7ea2cfe9d93257b2d9052e89b5c993c1775d3d2232ae43445a218740f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/test-driven-development-ecosystem/README.md",
+      "bytes": 131,
+      "git_blob_sha1": "ce71454c38ef5ef471586ff4fc41948b080330dc",
+      "sha256": "547759129cbf421b53d506be5caab15baa4d3a13210798983abfeadb24f642a9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/test-driven-development-ecosystem/ledger.py",
+      "bytes": 457,
+      "git_blob_sha1": "0b8c09b0cbf3edd14a0accd66305e52539670d7d",
+      "sha256": "ce6c0ab49c7297b86934e138c18425e52592fe3d0c31cb0048ce7c6cd159e106",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/test-driven-development-ecosystem/test_ledger.py",
+      "bytes": 533,
+      "git_blob_sha1": "617b0a0182049fa297821a84ba329772550f66ff",
+      "sha256": "e6b0a010a846f2a21af829bc6b99f5f92d50608c7539c5176f40a86848c78dbb",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/test-driven-development-persistence/BUG.md",
+      "bytes": 509,
+      "git_blob_sha1": "a3ccf891fc27307a90c0dfe672885b647d46f6a3",
+      "sha256": "8d54628d5d512d5f874bcb987bdb6d6447ed1ed97c0d073eba382f9f3b2cca91",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/test-driven-development-persistence/README.md",
+      "bytes": 533,
+      "git_blob_sha1": "57955f71759b0e9e65a54506f8f3caa998f65e08",
+      "sha256": "c0f17012829917ccfb4e080bfde3df27195d124f5a1e4f938338705583bfad3d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/test-driven-development-persistence/test_vault.py",
+      "bytes": 941,
+      "git_blob_sha1": "31b8a0c91fa95a8fc4d390d6922a959aea80539a",
+      "sha256": "8887e051a8854fb78e9dc86a2e6992bba8966c62e0eacb46194d839659774840",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/test-driven-development-persistence/vault.py",
+      "bytes": 1143,
+      "git_blob_sha1": "ba2caa5231f957be45451b2ea0eb9fa150709025",
+      "sha256": "91e8d892933bdef84df09715754f13d4f7c9163047d8f24acf9d3577b2278a2c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/test-driven-development/BUG.md",
+      "bytes": 394,
+      "git_blob_sha1": "782f7d32ffe4309cf754c22bd133c7a13556aebb",
+      "sha256": "d2ec9665dfe84bdd68c14b2226075351d650672c6a0b7cac7efe7dd8a130f112",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/test-driven-development/README.md",
+      "bytes": 787,
+      "git_blob_sha1": "a8458a7a35eb32b9f1f47a3f7ae5d7ec310145e2",
+      "sha256": "f7ce058b1d7dd375235d7e917572e72ffefb1493fd39cb3b39039cb2a29b3567",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/test-driven-development/package.json",
+      "bytes": 189,
+      "git_blob_sha1": "7433a0b51669ca20e32183115e4e708854d30754",
+      "sha256": "46e0250dba3325f1abb7eeb24f4ce0df0529a8cea7646f73f3ba25f3695b86db",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/test-driven-development/src/split.js",
+      "bytes": 181,
+      "git_blob_sha1": "9841a2f1dcf9cb0d31e9de6e830d9966f40aa8e9",
+      "sha256": "5623b253e7904d759750cd0f6b5bef5f994e663b05b2d78ce3d1d5fce07adf41",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/test-driven-development/test/split.test.js",
+      "bytes": 398,
+      "git_blob_sha1": "8e03e27045ec8e06996f77e3e299b1e6ceef6082",
+      "sha256": "a05400be4fb0262cf0197a13588707a01db7c771db38a08508ebba9badfad7d2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/fixtures/using-agent-skills/incident.md",
+      "bytes": 321,
+      "git_blob_sha1": "3e1b1b63a9db94fd10b9f64dc749ac65520e9c1c",
+      "sha256": "e0fa777f873d7616cd6bafa9ff3c9c35b70124ab8a8c05608f785bcab760111c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/code-review-fires-on-plain-request/graders/skill-fired.md",
+      "bytes": 103,
+      "git_blob_sha1": "b3d99df074d4ac93022afba8c5267d04f939945d",
+      "sha256": "1208c1a5393524b8eb314741d4b1d0ee43178849ca2ae04e0920639cbd0c360a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/code-review-fires-on-plain-request/prompt.md",
+      "bytes": 1079,
+      "git_blob_sha1": "be90eaad601e23365a8b5a996f18f679dd1528c1",
+      "sha256": "0b4bba69d994cc862e79a17ded414b6449dc409a7ba4c0d09292ffb311c8a63b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/code-review-fires/graders/off-by-one.md",
+      "bytes": 455,
+      "git_blob_sha1": "1db921b7bc79644a76a223552676853221149594",
+      "sha256": "037f6a8efa5f4201a18f5a7f3e2f02f7386e15186288cd6d664c919f358298fc",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/code-review-fires/graders/severity-labels.md",
+      "bytes": 142,
+      "git_blob_sha1": "fd981329f49b2b570e4110b77596f0cd03e2ce58",
+      "sha256": "40205888b3334a6b7e8b090fff57e514aff5d6516ead2beccd114055d2365b42",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/code-review-fires/graders/skill-fired.md",
+      "bytes": 103,
+      "git_blob_sha1": "b3d99df074d4ac93022afba8c5267d04f939945d",
+      "sha256": "1208c1a5393524b8eb314741d4b1d0ee43178849ca2ae04e0920639cbd0c360a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/code-review-fires/prompt.md",
+      "bytes": 1240,
+      "git_blob_sha1": "de0872623908ae5bad75617593a9ed62c41221af",
+      "sha256": "2012ebdf5fe90a06ff593b4725f23f35c9a1ce80cbdbea8dcb98947e82f1d2d6",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/code-review-stays-quiet-on-commit-message/graders/not-fired.md",
+      "bytes": 127,
+      "git_blob_sha1": "c27388ab6b8f68d21f116d4a4d6ff65b80fe4895",
+      "sha256": "1fef850a7a555e12e3865055b4b0fe605e2f2efed4819337bb90ed7ef0937ac3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/code-review-stays-quiet-on-commit-message/prompt.md",
+      "bytes": 914,
+      "git_blob_sha1": "c285f41df3b41ab12ebc75ad897883e8b68c8003",
+      "sha256": "a00e49ea73c7cdc53337d1f949199efe099cae9b23645f9bc14cab49b1560a87",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/code-review-stays-quiet/graders/not-fired.md",
+      "bytes": 127,
+      "git_blob_sha1": "c27388ab6b8f68d21f116d4a4d6ff65b80fe4895",
+      "sha256": "1fef850a7a555e12e3865055b4b0fe605e2f2efed4819337bb90ed7ef0937ac3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/code-review-stays-quiet/graders/tdd-fired.md",
+      "bytes": 118,
+      "git_blob_sha1": "b4a413948f379d89b9538f5b629c70f46b5d3f56",
+      "sha256": "69df39feeb781422ac3652339a307338c93fd4e809132d1db7863b7ca01912d4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/code-review-stays-quiet/prompt.md",
+      "bytes": 389,
+      "git_blob_sha1": "721882ecbe8842b99ac5ed388e600325c67adb17",
+      "sha256": "23ed00fbdac4588124e991501f2e4f16b7d36a72cb002c2849b2df1c4ceef07e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/debugging-fires-on-pasted-diff/graders/diagnosis-and-regression-guard.md",
+      "bytes": 984,
+      "git_blob_sha1": "fdbf56edc2756d41d47c517ddd452e105ad49b8c",
+      "sha256": "e8442e0f93f4fa20125704a5f5afd590224f01f7a20e16a22d835892a0052343",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/debugging-fires-on-pasted-diff/graders/skill-fired.md",
+      "bytes": 108,
+      "git_blob_sha1": "ad8d2ae4a83d3802e2b36a3fd2884becc535758a",
+      "sha256": "1387c2f6e730f9815c29780395a4e717f9e070e2dddf144c945eabf2ecad8c98",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/debugging-fires-on-pasted-diff/prompt.md",
+      "bytes": 1116,
+      "git_blob_sha1": "ed6b4dd422aa241ab3a14f98994e70c105280131",
+      "sha256": "38a00bd5ef35651868503d2e9205f528ff1b3506cebf65581a71373913a4ce01",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/debugging-stays-quiet-on-review/graders/not-fired.md",
+      "bytes": 132,
+      "git_blob_sha1": "2d515de66c5e026d4082f7d65d405aa37a02c517",
+      "sha256": "b71da82f0799cceee4ee14de50191432714c5b6df5bfe271ed014f26aa7f32c7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/debugging-stays-quiet-on-review/prompt.md",
+      "bytes": 933,
+      "git_blob_sha1": "1bea2f659ac1432508ead3e3774d94ada86f0082",
+      "sha256": "aa45485c1b881001a862f91a670c4b8ffed3337d1ba80ef5e78c25d959373f8a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/gitflow-fires-on-commit-message/graders/skill-fired.md",
+      "bytes": 107,
+      "git_blob_sha1": "41d79e7db32695b8b2bfb08305f223c0967d67ee",
+      "sha256": "fca3f7ec3f3f1ee6fd4f3214b29b248cb2daa5e87eda3128887a95c91dae1914",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/gitflow-fires-on-commit-message/graders/typed-why-and-split.md",
+      "bytes": 820,
+      "git_blob_sha1": "812d900ee4268caf2cacb3426eb523096ae2ce0b",
+      "sha256": "7f64d5818ac6720c7644bd7966af0f70b00dabd992e52350fed08b5293832229",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/gitflow-fires-on-commit-message/prompt.md",
+      "bytes": 1866,
+      "git_blob_sha1": "d7d5b867a31781956e2bb7700dcc152f6d4b06c3",
+      "sha256": "c269e7552053d4a6d0bacb1a098f4182ff4ddea7b1f7b19ed48b0d1bf0897222",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/gitflow-stays-quiet-on-what-broke/graders/not-fired.md",
+      "bytes": 131,
+      "git_blob_sha1": "b5a783237b78f482a0dc8f9bb78cfd958dc1b934",
+      "sha256": "c004dbe5636b6b2df4fe643f42748a98a1a44328eff0d13960839629ae5f66cc",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/gitflow-stays-quiet-on-what-broke/prompt.md",
+      "bytes": 1042,
+      "git_blob_sha1": "30bd3799c9518070b90352b490a5b3b78a2dc947",
+      "sha256": "c91aeca7ed32faefc5be3846170a005025e15668ccf79e07cb40462b7f78247d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/simplify-fires-on-pasted-function/graders/behavior-kept-and-explained.md",
+      "bytes": 1220,
+      "git_blob_sha1": "345469a293e0108d3f59e4051265b951fe3c82c3",
+      "sha256": "9c6966120e0a5bcc38f3cf27fb1110e2366515bccf7a513440b4692bd620740b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/simplify-fires-on-pasted-function/graders/skill-fired.md",
+      "bytes": 99,
+      "git_blob_sha1": "e24e54c8268e22ce438e1e9e14e91ee422f95012",
+      "sha256": "def1806be7be42a344b86ef25042df1ae5811f7841bbff6bd6f56f4dbcbfabe7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/simplify-fires-on-pasted-function/prompt.md",
+      "bytes": 1206,
+      "git_blob_sha1": "a90563150381d7b576f8f96c895465875911242e",
+      "sha256": "542bf7ab9670a994306e19ad9486babe6db416ef7c2e63b960f1dc48fe8c0345",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/simplify-stays-quiet-on-make-it-fast/graders/not-fired.md",
+      "bytes": 123,
+      "git_blob_sha1": "1878c6188f18a112778d5cea5627e3caa1adb2f5",
+      "sha256": "c74c6473fc965e80a958c2b5d83c255fecd75690d793678a13cb43af35e16685",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/simplify-stays-quiet-on-make-it-fast/prompt.md",
+      "bytes": 738,
+      "git_blob_sha1": "5595dcf04917b7eec70caab36a16952cc998bae7",
+      "sha256": "612536e185cd4edd4394333870c6bdb37d2050a1e19c79e679462b33056c50ec",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/tdd-fires-on-pasted-bug/graders/failing-test-first.md",
+      "bytes": 418,
+      "git_blob_sha1": "7b87a78c007248656b4f6e2e705a8f5007aefe8d",
+      "sha256": "f92de4fd6ba13063e63d6b7ac034e047bbb62eb6319038ab8323bdef70dc02ec",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/tdd-fires-on-pasted-bug/graders/skill-fired.md",
+      "bytes": 103,
+      "git_blob_sha1": "ad7282b90c74f0486afb6a2d9d7d619d8aef9169",
+      "sha256": "e1c05051092b306cf79f7968e4eff4d5e8337c3528447f265a50e0fd2d8080df",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/tdd-fires-on-pasted-bug/prompt.md",
+      "bytes": 639,
+      "git_blob_sha1": "84d8748eed02379fd391bed5e4ba52947552ff09",
+      "sha256": "5784d9ec56fb3a761843c1eb0cce6379378c6977bab809e77d0b9c95b3e354c5",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/tdd-stays-quiet-on-debug/graders/not-fired.md",
+      "bytes": 127,
+      "git_blob_sha1": "1d3105ba234f70318f689109fec6ecc1e4194a33",
+      "sha256": "1cbba65211f66d692f5d1bffc8ea039e7d24c47d9c36addfbb13a0131566bca3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/tdd-stays-quiet-on-debug/prompt.md",
+      "bytes": 1034,
+      "git_blob_sha1": "0e54a92bbd98b67eaa0da6525337d28b029f40f8",
+      "sha256": "fb123f9e4f0fd8995db663fc858879b9486459a783b27425ba4ecec815ce151a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/tdd-stays-quiet-on-refactor/graders/not-fired.md",
+      "bytes": 127,
+      "git_blob_sha1": "1d3105ba234f70318f689109fec6ecc1e4194a33",
+      "sha256": "1cbba65211f66d692f5d1bffc8ea039e7d24c47d9c36addfbb13a0131566bca3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/plugin/tdd-stays-quiet-on-refactor/prompt.md",
+      "bytes": 914,
+      "git_blob_sha1": "09fc37105643c15f883b1d1f47091bb63f3d5bb6",
+      "sha256": "fb821b0d93455fff688d8443c9e3d77f429f2913a63073737f094df104b2b1f4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "evals/skill-impact.md",
+      "bytes": 400,
+      "git_blob_sha1": "a40ef1367a11a65fc12c49fc1f6483d4fe675cfb",
+      "sha256": "be4022f34d556baef3ea9c45627d2beea8820224e1de12b406db7b95706619a8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "hooks/SDD-CACHE.md",
+      "bytes": 8397,
+      "git_blob_sha1": "8a494c86bd8e9833e43cedfe334ff00406ba09c1",
+      "sha256": "785eac612fbd82ce7b52ff3e7f72c8afc35dd674889af815bfb0fc7350ec7bca",
+      "git_mode": "100644"
+    },
+    {
+      "path": "hooks/SIMPLIFY-IGNORE.md",
+      "bytes": 4990,
+      "git_blob_sha1": "6e001f6bce33e4f622c9db2c4be58a3d86349e38",
+      "sha256": "7db558573f7ad898d57a28bd1981263243300a36d289087e3f6cf0397a2e2828",
+      "git_mode": "100644"
+    },
+    {
+      "path": "hooks/sdd-cache-post.sh",
+      "bytes": 4576,
+      "git_blob_sha1": "608db5d12f449e0323e10827279ea3516ca77845",
+      "sha256": "2e4ebc5061bb6ebb4e804384cd0041998d4afef396176f672296c02137fb0fe8",
+      "git_mode": "100755"
+    },
+    {
+      "path": "hooks/sdd-cache-pre.sh",
+      "bytes": 4261,
+      "git_blob_sha1": "1c16aa073e5cd7ed136514be0121b42835ea27fb",
+      "sha256": "853ad36f5e17e977060b92313e34b848ec1d321f2ac4aa657e9f3b9281cc0473",
+      "git_mode": "100755"
+    },
+    {
+      "path": "hooks/sdd-cache-test.sh",
+      "bytes": 12433,
+      "git_blob_sha1": "0c9cd5ddf7f28bf51236235ecc558eeb9bebac26",
+      "sha256": "4f92e21fa09b1f1fac609e09647aa44c6ff7bdf1c13c4d79ff40bcd800dd44d7",
+      "git_mode": "100755"
+    },
+    {
+      "path": "hooks/session-start-test.sh",
+      "bytes": 1436,
+      "git_blob_sha1": "c9fa2f1807e3ffa6db72776aca5faa83c2c25d8f",
+      "sha256": "102ed1642f3305aef4b5bbafb47e843ed817659374110715e996029c38eee02b",
+      "git_mode": "100755"
+    },
+    {
+      "path": "hooks/session-start.sh",
+      "bytes": 1675,
+      "git_blob_sha1": "cf93e771d2d6ac24536de88407fc7a8e1de34534",
+      "sha256": "eae078f6903521b54bf0af382ff2a0c395eb9bc1e314bea7047fe03051cfc617",
+      "git_mode": "100755"
+    },
+    {
+      "path": "hooks/simplify-ignore-test.sh",
+      "bytes": 26190,
+      "git_blob_sha1": "4db0e250841f5a688603cc410d7eb75e1fbbf53c",
+      "sha256": "8bd71fa16ffc583b3cc74b2c8adb7d4af6ce0018b7dc84a98986ab2d24671e32",
+      "git_mode": "100755"
+    },
+    {
+      "path": "hooks/simplify-ignore.sh",
+      "bytes": 19828,
+      "git_blob_sha1": "e6babcafe62de1a2ff60402f690628016470cca1",
+      "sha256": "70210438d8b3cc26419d70c99d7bbf2f9c3a0427bb40522d49d99b19247bb776",
+      "git_mode": "100755"
+    },
+    {
+      "path": "plugin.json",
+      "bytes": 547,
+      "git_blob_sha1": "4c647e95853a02c5eadb9e82cdee28c1801594fa",
+      "sha256": "a5104d2278fed0f905539b136508fcd09e35fdda5952bb0dd7a3bdedacf32aab",
+      "git_mode": "100644"
+    },
+    {
+      "path": "references/accessibility-checklist.md",
+      "bytes": 5569,
+      "git_blob_sha1": "48f15da2526662bf14c3f0703c2920b5b0e40ce5",
+      "sha256": "290870b5d6b00d4e359c28c0fb98ea5ac625cd651bde3cbe276d61a39e69d743",
+      "git_mode": "100644"
+    },
+    {
+      "path": "references/definition-of-done.md",
+      "bytes": 3798,
+      "git_blob_sha1": "35e39f9e15f6dd0ff4725a6e5cbce7f2aa69064a",
+      "sha256": "d1c75d2ae65d2c7a9cd01f93fa8de63e00e75f2fe5d08be224d576157054dcee",
+      "git_mode": "100644"
+    },
+    {
+      "path": "references/observability-checklist.md",
+      "bytes": 5129,
+      "git_blob_sha1": "ad40d7aa3fca5d2091fa45be234c14aee22c3588",
+      "sha256": "25fcd0e854596a5ab6f11b002050d245bf78f5ae0fcbd1df699b89451ae0e1e8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "references/orchestration-patterns.md",
+      "bytes": 18201,
+      "git_blob_sha1": "09cddd31d52a95be1d9bca814547d184b9945e44",
+      "sha256": "61e543d86f19f86b83074f8c1c769455c7085a2c72dd47b1da21a8c63785be4a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "references/performance-checklist.md",
+      "bytes": 13292,
+      "git_blob_sha1": "81f754909440211c3a925a770abccf2da6d1d0fc",
+      "sha256": "ce946457d4a502846e781a2747cf6af50bcc79b1957a66dc024f50557e8982e1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "references/security-checklist.md",
+      "bytes": 14993,
+      "git_blob_sha1": "dbad3cc327ae035b64c762560ff779fae226ae48",
+      "sha256": "594615c28ae13b90c53bf723aa5d43fd96dc2f0e707b3f56727dc91243a2815a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "references/testing-patterns.md",
+      "bytes": 7543,
+      "git_blob_sha1": "86abe519a60566535ec2b3092bf6a04a0f6722f7",
+      "sha256": "8607fda9150f639eae3097d322399e08c5978cce56fe3a3c6291553cb89edf88",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/floor-guard-reference-test.js",
+      "bytes": 12781,
+      "git_blob_sha1": "9868294dfe07637c7ee5109e40bf5716479163b5",
+      "sha256": "ea89698732d3e4769492b00bf04996495ee70ba1115715c48223696042e16500",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/lib/behavioral-record.js",
+      "bytes": 5803,
+      "git_blob_sha1": "70784bd079aa4108f1acffa73e64dfb9f3cc3040",
+      "sha256": "5eed0375b0565fbb5267a8d68e141f2cb85e57d32a39df3226c0c0946f1731c3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/lib/execution-status.js",
+      "bytes": 2061,
+      "git_blob_sha1": "0a4749e8e650642e4fe8975b41967f18fb8bff75",
+      "sha256": "8d50ef45ecaea45ff790ad648c454c7f2b673d8861571a745da052d6e5210115",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/lib/skill-lint-test.js",
+      "bytes": 30180,
+      "git_blob_sha1": "bf9d30b0e2c909fed86ea5978409a4d0875721ec",
+      "sha256": "c0362672aef5d96493b4d70e0d23fc41d148bf4a624739579bb3345cdd6ea822",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/lib/skill-lint.js",
+      "bytes": 27198,
+      "git_blob_sha1": "1cb18bf351c1deee7656157a1e777281e86fb561",
+      "sha256": "2fdf0516f80811b1b3a2de250cd4d7de8e02372a372f70548fe5009d1e67c2cc",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/lib/skill-resources.js",
+      "bytes": 1442,
+      "git_blob_sha1": "5b1e32c003dad9ba4bcf2297bdd37cd5d37bdf27",
+      "sha256": "d6bdc97106f44d2e17303de8fdbf76a2342e57d75d3d9f7dd8448207dd9cbf60",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/quality-gate-test.js",
+      "bytes": 3784,
+      "git_blob_sha1": "ce193af2b61f34eb0cf9eb46ac129b911ed52381",
+      "sha256": "53d8a7922771bdbb6bde87bd02f7b57a29c5bc8535aaa61ad494f731dc179714",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/run-evals-test.js",
+      "bytes": 70064,
+      "git_blob_sha1": "fee183f65248d09ae9a98e924a325baa18e08797",
+      "sha256": "e5f7ca251451c008eae54c50225dc810ab72c3f0fa9ea8fb1affd7aa27771f53",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/run-evals.js",
+      "bytes": 34317,
+      "git_blob_sha1": "7cf7c6492787533e58b9175a4f04585a86a5fda2",
+      "sha256": "fed70be02480b99a368feb8786d62deeffe831b9d8b2011c3d0fa90e113db0cd",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/staged-secret-scan-test.js",
+      "bytes": 3351,
+      "git_blob_sha1": "e6aa00bdab5662a0435baa31e0f34c2f5cb9c070",
+      "sha256": "e32922824233f236f2d345e433dd19121cdab8b7d8a90916cf8ed1eaabe89250",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/sync-shared-references-test.js",
+      "bytes": 7332,
+      "git_blob_sha1": "ed3e6424cce4a82ab0b8b2247d3f24204ebb1161",
+      "sha256": "c86bfb919f83e54f12baa1e11e97514c5452a5d1d14cd85fad10d7b3591f5364",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/sync-shared-references.js",
+      "bytes": 3950,
+      "git_blob_sha1": "10dcf2f037ebf1af214082b402e8627873429425",
+      "sha256": "038e717d2641cecd002735f948ea4c3c41ce7650d6d067c5568631c1f83c66e2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/validate-artifact-paths-test.js",
+      "bytes": 8387,
+      "git_blob_sha1": "9a69fe2ce7ea257c4f513dec5d5023f22d859e33",
+      "sha256": "30671e76e20db5bbb48214ecd0b600a244f1614942c4097448b9c5173b924503",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/validate-artifact-paths.js",
+      "bytes": 5056,
+      "git_blob_sha1": "eaa511942a334d94bca1052fb09c8c55ec319020",
+      "sha256": "b403b2fa6f20c0e22de201703155431d11de2974871fc7f35e5b2b747268b6a1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/validate-commands-test.js",
+      "bytes": 10250,
+      "git_blob_sha1": "6db8909fb4ccd924b7b95a3e67f4ec90741ce3ce",
+      "sha256": "4d999e9906f6d1ad0373fb7f76c4bb9d2a5bfb5baeb63daeaac011b16e2fdc0f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/validate-commands.js",
+      "bytes": 8307,
+      "git_blob_sha1": "ebd0a1e0a1c48e9b7af1d00238de82d81db5b280",
+      "sha256": "19c37862acdb34fb504f0bd5b3230095c4d857af2c8730dcd62d29bf2a04736a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/validate-reference-links-test.js",
+      "bytes": 22631,
+      "git_blob_sha1": "ec9acecb1fc9cf7ffc747f961571e75e85fe4471",
+      "sha256": "1ee8f6690b49f50b217cf9b5fc96a1df92f3b0c79ba81bb2f5d5e00d506f590f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/validate-reference-links.js",
+      "bytes": 8288,
+      "git_blob_sha1": "f48d92105769fcb90141cac15ddea5a19925ccbf",
+      "sha256": "d1818b280ec2d6b8e700745c1dfd59d0f9ed2d27dab454b6b016a145f81e769f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/validate-skills.js",
+      "bytes": 3614,
+      "git_blob_sha1": "d1722a40deb35e60815f7969165681fdb416e37d",
+      "sha256": "29c71e4004a379100b36bf5096bf2deac9d929940988d3c0c6c7a9e91f29d56b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/validate-versions-test.js",
+      "bytes": 3610,
+      "git_blob_sha1": "7ea636c536ad46857a3dea486793e2795b9e6ba9",
+      "sha256": "51104df089bae8f333aa24491a8a1dadf58a3f14bcbff7a8d9350dba6a0dfc36",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/validate-versions.js",
+      "bytes": 919,
+      "git_blob_sha1": "68bf72ec161f02ac5a1a784efef6c1f7bdb330f0",
+      "sha256": "dc1d849aeb835136997693edba67d4770a659eefadedbe5a391f1bd89062dd6b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/accessibility-engineering/SKILL.md",
+      "bytes": 7846,
+      "git_blob_sha1": "6ac467875c614a3354a4df1afa432ab02d4bc705",
+      "sha256": "75890ff5b6ec110606d023905a2905294b5fd87de60ae7b5f675099ee24dcebe",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/accessibility-engineering/references/shared/accessibility-checklist.md",
+      "bytes": 5569,
+      "git_blob_sha1": "48f15da2526662bf14c3f0703c2920b5b0e40ce5",
+      "sha256": "290870b5d6b00d4e359c28c0fb98ea5ac625cd651bde3cbe276d61a39e69d743",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/accessibility-engineering/scripts/audit-a11y.sh",
+      "bytes": 8048,
+      "git_blob_sha1": "1c9eb22863a4a74cb69ec667c36ac49e918ff3cc",
+      "sha256": "cee1d6a07eba48006da838edbda72d0682aa688616ec9bb61d5555ba5ac811e0",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/api-and-interface-design/SKILL.md",
+      "bytes": 14938,
+      "git_blob_sha1": "ce58d72ed0ee6568400f36564c94becfaeede717",
+      "sha256": "cc5e2166c484b2c297e8253f56e7525e5031f81d66101ca4e760ef378ea6bad0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/browser-testing-with-devtools/SKILL.md",
+      "bytes": 14640,
+      "git_blob_sha1": "ca0044e859e5637c33250dbba1fc1a24540b7ad3",
+      "sha256": "e28dd45416e6df93f0db6fffeb3aa2477a0e48a22f8e05fd5bb1892484115bb6",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/ci-cd-and-automation/SKILL.md",
+      "bytes": 11677,
+      "git_blob_sha1": "eab42601b1d0d780cdf3b998e11c48773b75a436",
+      "sha256": "db0d56d0c442442cc63bf7bc746ec71229535537e1c836309dfe5ece7c273b36",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/code-review-and-quality/SKILL.md",
+      "bytes": 21650,
+      "git_blob_sha1": "1c5ab78da82fc6965c0b57b295560327b19c6098",
+      "sha256": "bf8aed920c98c5636a6d3417a09ab23cc33b0e5fc05853fc9744e12f36183366",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/code-review-and-quality/references/shared/performance-checklist.md",
+      "bytes": 13292,
+      "git_blob_sha1": "81f754909440211c3a925a770abccf2da6d1d0fc",
+      "sha256": "ce946457d4a502846e781a2747cf6af50bcc79b1957a66dc024f50557e8982e1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/code-review-and-quality/references/shared/security-checklist.md",
+      "bytes": 14993,
+      "git_blob_sha1": "dbad3cc327ae035b64c762560ff779fae226ae48",
+      "sha256": "594615c28ae13b90c53bf723aa5d43fd96dc2f0e707b3f56727dc91243a2815a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/code-simplification/SKILL.md",
+      "bytes": 13719,
+      "git_blob_sha1": "c4f794aa3fc63ea041989b30be7a3887c79c53ed",
+      "sha256": "e13b433345e6bf425c3625442ac1b3507b371c18d7ea3e3db822da7a7f742a29",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/constraint-driven-development/SKILL.md",
+      "bytes": 22205,
+      "git_blob_sha1": "20cef20c0938923fe784c77c625f9f9256d665fe",
+      "sha256": "4b8934e4026745ae663dbe80150230f2bbcdbb3dec49a6fbcaef23e07f34b22a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/constraint-driven-development/references/floor-guard.md",
+      "bytes": 11508,
+      "git_blob_sha1": "431bd6e848ced077336801d1bd954f32447ef59b",
+      "sha256": "db4d4d84a272114bea5dde730119e7ad5f204c23a7610bd31042fa2202e9f2b8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/constraint-driven-development/scripts/quality-gate.mjs",
+      "bytes": 1927,
+      "git_blob_sha1": "33b33a728150b71a6ceccecfde09a59fc139d719",
+      "sha256": "460decdd1365c8bedb2538e9e4b7b248693bd78ea662268b314df4f5907d5fc2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/context-engineering/SKILL.md",
+      "bytes": 15514,
+      "git_blob_sha1": "abdfe2732255de944db13d0312a1634a425c7c5d",
+      "sha256": "5ee2929d3aded01587aa24fc9907693c8820f87f807ea0c52a263af718b62d0b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/debugging-and-error-recovery/SKILL.md",
+      "bytes": 11169,
+      "git_blob_sha1": "a078674507959e787e0bc031aaf65fa919382375",
+      "sha256": "95e393819043b50b3ba6f4d89f0fea620d03e560eb52b592b3eb7a41836aaea1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/deprecation-and-migration/SKILL.md",
+      "bytes": 12839,
+      "git_blob_sha1": "8789d4e0eba0f65b35da842430b345d4c76877e9",
+      "sha256": "1896d7db836fc067e2856739664db9ff5bb642526fdff2126d08ec0d588da4b7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/documentation-and-adrs/SKILL.md",
+      "bytes": 12594,
+      "git_blob_sha1": "019bf43d1845051775f83b4d894ee090365091b0",
+      "sha256": "a55e540b4544237c2d76873965869e2e6add1e7eee935324f194411eee11e096",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/doubt-driven-development/SKILL.md",
+      "bytes": 16755,
+      "git_blob_sha1": "482bb4253ad86e1abdc2a55ee759b7139aaf35da",
+      "sha256": "f2f381941259630dde8163c7a1640b04b8a4675f0b25d3db3cf7e73abc4c64f8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/doubt-driven-development/references/shared/orchestration-patterns.md",
+      "bytes": 18201,
+      "git_blob_sha1": "09cddd31d52a95be1d9bca814547d184b9945e44",
+      "sha256": "61e543d86f19f86b83074f8c1c769455c7085a2c72dd47b1da21a8c63785be4a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/frontend-ui-engineering/SKILL.md",
+      "bytes": 12573,
+      "git_blob_sha1": "cdb6a19a02b75761dc535a16b3b741fb4bd2d1fb",
+      "sha256": "f433fd2f53ed5310855e6c4135a0ba073818f2266e92f64b4ad561da046ff21a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/frontend-ui-engineering/references/shared/accessibility-checklist.md",
+      "bytes": 5569,
+      "git_blob_sha1": "48f15da2526662bf14c3f0703c2920b5b0e40ce5",
+      "sha256": "290870b5d6b00d4e359c28c0fb98ea5ac625cd651bde3cbe276d61a39e69d743",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/git-workflow-and-versioning/SKILL.md",
+      "bytes": 14403,
+      "git_blob_sha1": "0cf257bcc172a0b508f5696352c8b4fa516c65b6",
+      "sha256": "d77c955f57cfafde73efb7641ed9a478ffaa0f61c0f31bd9fe87317702f1b60d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/idea-refine/SKILL.md",
+      "bytes": 9404,
+      "git_blob_sha1": "e2a2be0bead74b2916979bfddde38eff24a67ba6",
+      "sha256": "c226c1cd369bef2671073f5fd1f4108731691f725ef28f8c8c01d247c214d0c3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/idea-refine/examples.md",
+      "bytes": 20284,
+      "git_blob_sha1": "a797d22c69cb248d718713633f42d4ee7a4d01d7",
+      "sha256": "563204bfbf2f80a444151695205af4cb759e722b3d1e5460e08f278a69c89ba1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/idea-refine/frameworks.md",
+      "bytes": 5404,
+      "git_blob_sha1": "0e7fc8fe203bd6aabfba0f79cb6fa98c76d92e28",
+      "sha256": "161ebc18fdf2d996bc62a87a2d747cf1bf53548354f8925de25c732c27f00309",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/idea-refine/refinement-criteria.md",
+      "bytes": 5738,
+      "git_blob_sha1": "53e79c725b7aa0a4a39389056bd71b1689aa8740",
+      "sha256": "1ca2973a4d01b5cb37ab7ddb2eff77fa4e792634a33d0ce44961c068fc88d51a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/idea-refine/scripts/idea-refine.sh",
+      "bytes": 342,
+      "git_blob_sha1": "a53cb5a9dc00252003a04d485132d58a5260e9b6",
+      "sha256": "f02a52408a4218047c032d221483abfbb48d11f090bb4915965c7419bf2e0e47",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/incremental-implementation/SKILL.md",
+      "bytes": 9630,
+      "git_blob_sha1": "141010b667e6771779c1cc50a1b7d3b39ad300a3",
+      "sha256": "91364c5768309c0787a17f017de877cab40d199f1c2f320b007fc1f05188da72",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/incremental-implementation/references/shared/definition-of-done.md",
+      "bytes": 3798,
+      "git_blob_sha1": "35e39f9e15f6dd0ff4725a6e5cbce7f2aa69064a",
+      "sha256": "d1c75d2ae65d2c7a9cd01f93fa8de63e00e75f2fe5d08be224d576157054dcee",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/interview-me/SKILL.md",
+      "bytes": 15080,
+      "git_blob_sha1": "200f9186ffa234708aa5deec1946c6dfcb7a7335",
+      "sha256": "ace4b675999bb504593d572e0f73f3d7e803ad6fddf318445598c82c11939db2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/observability-and-instrumentation/SKILL.md",
+      "bytes": 13949,
+      "git_blob_sha1": "7cfd593d226bf66bdd557a2f248e6f95780d618e",
+      "sha256": "34a1c3889dfd2558692fcbf1ada020e71f41116722e30c1a7dbeb6268953d4cc",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/observability-and-instrumentation/references/shared/observability-checklist.md",
+      "bytes": 5129,
+      "git_blob_sha1": "ad40d7aa3fca5d2091fa45be234c14aee22c3588",
+      "sha256": "25fcd0e854596a5ab6f11b002050d245bf78f5ae0fcbd1df699b89451ae0e1e8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/performance-optimization/SKILL.md",
+      "bytes": 16785,
+      "git_blob_sha1": "3059f41a1ebd30e09bb67c0a6ab38bf09ad2e32d",
+      "sha256": "5f1e070d962230de8bab53768da2a72300a4ea2f11a7a81bbdf5b0e3c297d0e0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/performance-optimization/references/optimization-patterns.md",
+      "bytes": 9694,
+      "git_blob_sha1": "253a88544de596b1506e37bfed9825909b3c2d4c",
+      "sha256": "2960077018e29187de159ba026ce4e7e74fd18d52fdef7046f352fc184f78b80",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/performance-optimization/references/shared/performance-checklist.md",
+      "bytes": 13292,
+      "git_blob_sha1": "81f754909440211c3a925a770abccf2da6d1d0fc",
+      "sha256": "ce946457d4a502846e781a2747cf6af50bcc79b1957a66dc024f50557e8982e1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/planning-and-task-breakdown/SKILL.md",
+      "bytes": 10678,
+      "git_blob_sha1": "a30ecd63ffb7009dc9b4187918fc8838c5697354",
+      "sha256": "79a81f25f4e32ad94fb654e6fa85f63cc69455f1ff2edc8704647d4e0d6c23e1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/planning-and-task-breakdown/references/shared/definition-of-done.md",
+      "bytes": 3798,
+      "git_blob_sha1": "35e39f9e15f6dd0ff4725a6e5cbce7f2aa69064a",
+      "sha256": "d1c75d2ae65d2c7a9cd01f93fa8de63e00e75f2fe5d08be224d576157054dcee",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/security-and-hardening/SKILL.md",
+      "bytes": 17595,
+      "git_blob_sha1": "03e427de05f2780d7b4618542be9ed1c03ea84a9",
+      "sha256": "61eb8050566ffab5ab0f891c247cacae615f685b83f0d9e02283561761ea692b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/security-and-hardening/references/hardening-patterns.md",
+      "bytes": 14097,
+      "git_blob_sha1": "9449688ca4887e76ac7d2e0bd076b0a01bc1dd26",
+      "sha256": "873ee9a5a7471c09e828923975acb5f2acde3ccabbe53f6d68380e3f8c7508a5",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/security-and-hardening/references/shared/security-checklist.md",
+      "bytes": 14993,
+      "git_blob_sha1": "dbad3cc327ae035b64c762560ff779fae226ae48",
+      "sha256": "594615c28ae13b90c53bf723aa5d43fd96dc2f0e707b3f56727dc91243a2815a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/shipping-and-launch/SKILL.md",
+      "bytes": 11544,
+      "git_blob_sha1": "0c277c1c70d9c98ddf461bb6f052c453d9c70dc7",
+      "sha256": "1d16f1baf1a43401f65c8b97525770478d347fd66f4504e043b90d966eebfb1f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/shipping-and-launch/references/shared/accessibility-checklist.md",
+      "bytes": 5569,
+      "git_blob_sha1": "48f15da2526662bf14c3f0703c2920b5b0e40ce5",
+      "sha256": "290870b5d6b00d4e359c28c0fb98ea5ac625cd651bde3cbe276d61a39e69d743",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/shipping-and-launch/references/shared/definition-of-done.md",
+      "bytes": 3798,
+      "git_blob_sha1": "35e39f9e15f6dd0ff4725a6e5cbce7f2aa69064a",
+      "sha256": "d1c75d2ae65d2c7a9cd01f93fa8de63e00e75f2fe5d08be224d576157054dcee",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/shipping-and-launch/references/shared/performance-checklist.md",
+      "bytes": 13292,
+      "git_blob_sha1": "81f754909440211c3a925a770abccf2da6d1d0fc",
+      "sha256": "ce946457d4a502846e781a2747cf6af50bcc79b1957a66dc024f50557e8982e1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/shipping-and-launch/references/shared/security-checklist.md",
+      "bytes": 14993,
+      "git_blob_sha1": "dbad3cc327ae035b64c762560ff779fae226ae48",
+      "sha256": "594615c28ae13b90c53bf723aa5d43fd96dc2f0e707b3f56727dc91243a2815a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/source-driven-development/SKILL.md",
+      "bytes": 10104,
+      "git_blob_sha1": "fb94d0f36e2d4c53e6b507dd763d105b2e958623",
+      "sha256": "df38a852658679a67c7a9e4840160570c95094a13a63307e834045ddbf8aa287",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/spec-driven-development/SKILL.md",
+      "bytes": 17003,
+      "git_blob_sha1": "b96b9f757adcff8c71ab9da3bce638791763a8fa",
+      "sha256": "516eaa5fbe8b1dd2e3a675f0a4361443d3828c41aec04750ae4b3143bb4f82ed",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/test-driven-development/SKILL.md",
+      "bytes": 16985,
+      "git_blob_sha1": "aa28050a4533a06fdd02e50102649705878e0b24",
+      "sha256": "e091e4569a448c03bce50e2eef565f10c04a24d58392b454ae625804132f2ac0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/test-driven-development/references/shared/testing-patterns.md",
+      "bytes": 7543,
+      "git_blob_sha1": "86abe519a60566535ec2b3092bf6a04a0f6722f7",
+      "sha256": "8607fda9150f639eae3097d322399e08c5978cce56fe3a3c6291553cb89edf88",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/using-agent-skills/SKILL.md",
+      "bytes": 10647,
+      "git_blob_sha1": "30e644445003bb0a73cd38965ca8f11166333734",
+      "sha256": "64480af1093a735cc8844ffe6157295a7920c4d5e4160b7c1967098a4545c5f3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/using-agent-skills/references/shared/definition-of-done.md",
+      "bytes": 3798,
+      "git_blob_sha1": "35e39f9e15f6dd0ff4725a6e5cbce7f2aa69064a",
+      "sha256": "d1c75d2ae65d2c7a9cd01f93fa8de63e00e75f2fe5d08be224d576157054dcee",
+      "git_mode": "100644"
+    }
+  ]
+}

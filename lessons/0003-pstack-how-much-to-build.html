@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1장 · 얼마나 만들 것인가</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+
+<header>
+<p class="byline">pstack · 원칙 편 · 1장</p>
+<h1>얼마나 만들 것인가: 덜 만들게 하는 다섯 원칙</h1>
+<p><a href="0001-pstack-philosophy.html#map">개관의 원칙 지도</a>에서 다섯 원칙의 뜻을 한 줄씩 봤고, <a href="0002-pstack-architecture.html#flow">구조 개관</a>에서는 poteto-mode가 적용할 원칙을 고른 뒤 해당 파일을 끝까지 읽는다고 배웠습니다. 이번에는 그중 다섯 개를 읽어 봅시다.</p>
+<p>다섯 원칙은 각각 어떤 상황에서 에이전트의 어떤 선택을 바꿀까요? 장을 마치면 에이전트의 계획을 보고 어떤 원칙을 적용할지 판단하고 원칙 이름을 한 줄로 적어 방향을 바꿔 달라고 요청할 수 있습니다.</p>
+<p class="source">학습 기준 원본: pstack 플러그인 0.15.50 · 개별 문서 버전 미표기 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 398a4386</a></p>
+<p class="read-guide"><b>핵심 읽기 약 15분 · 심화까지 약 30분.</b> 처음에는 접힌 “심화 읽기”를 건너뛰고 복습 질문까지 읽으세요. 질문은 핵심 읽기만으로 답할 수 있습니다. 규칙 목록 전체와 다른 스킬의 사용 사례는 심화 읽기에 있습니다.</p>
+<nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#core">다섯 원칙의 자리</a><a href="#laziness">laziness-protocol</a><a href="#subtract">subtract-before-you-add</a><a href="#reader-load">minimize-reader-load</a><a href="#experience">experience-first</a><a href="#lever">build-the-lever</a><a href="#meet">만나는 곳과 비용</a><a href="#summary">정리</a></nav>
+</header>
+
+<section id="terms">
+<h2>먼저 알아 둘 말</h2>
+<p>원칙 스킬, 원칙 목록, 플레이북, 보조 에이전트는 <a href="../reference/pstack-glossary.html">용어집</a>에 있습니다. 이 장의 핵심 읽기에 나오는 코드 설계 용어는 아래 여섯 가지입니다.</p>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr id="term-diff"><th scope="row">diff</th><td>고치기 전과 후의 코드를 비교해 바뀐 줄만 보여 주는 결과입니다.</td></tr>
+<tr id="term-abstraction-layer"><th scope="row">추상화 계층</th><td>세부 내용을 감추고 한 단계 위에서 다루게 해 주는 코드 층입니다.</td></tr>
+<tr id="term-wrapper"><th scope="row">래퍼(wrapper)</th><td>다른 함수를 감싸서 대신 불러 주는 함수입니다.</td></tr>
+<tr id="term-adapter"><th scope="row">어댑터(adapter)</th><td>모양이 다른 두 코드를 이어 주려고 한쪽의 입출력 모양을 바꿔 주는 코드입니다.</td></tr>
+<tr id="term-state-scope"><th scope="row">가변 상태와 범위</th><td>실행 중에 값이 바뀌는 변수가 가변 상태입니다. 범위(scope)는 그 변수를 보고 바꿀 수 있는 코드의 넓이로, 지역 변수는 좁고 전역 변수는 넓습니다.</td></tr>
+<tr id="term-codemod"><th scope="row">codemod</th><td>코드를 읽어 정해진 규칙대로 자동으로 고쳐 주는 프로그램입니다.</td></tr>
+</tbody>
+</table>
+<details class="deep"><summary>원문 인용과 심화 읽기에 나오는 말 여덟 가지</summary>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr id="term-source-of-truth"><th scope="row">단일 진실 공급원</th><td>source of truth. 어떤 값이나 결정을 정하는 단 한 곳입니다. 다른 곳은 그 결과를 받아 쓰기만 합니다.</td></tr>
+<tr id="term-validator"><th scope="row">검증 코드(validator, guard)</th><td>들어온 값이 올바른지 검사하고 아니면 막는 코드입니다.</td></tr>
+<tr id="term-boilerplate"><th scope="row">보일러플레이트</th><td>매번 같은 모양으로 써야 하는 틀 코드입니다.</td></tr>
+<tr id="term-signal-threading"><th scope="row">신호 전달(signal threading)</th><td>값이나 플래그 하나를 여러 함수의 인자로 계속 넘겨 아래까지 내려보내는 일입니다. 원문에 따로 정의는 없고 이 수업의 풀이입니다.</td></tr>
+<tr id="term-stub"><th scope="row">스텁(stub)</th><td>내용 없이 자리만 차지하는 빈 파일이나 함수입니다.</td></tr>
+<tr id="term-invariant"><th scope="row">불변식(invariant)</th><td>코드가 돌아가는 동안 언제나 참이어야 하는 조건입니다.</td></tr>
+<tr id="term-deterministic"><th scope="row">결정적(deterministic) 도구</th><td>같은 입력을 주면 언제나 같은 결과를 내는 도구입니다. 스크립트는 결정적이고 AI 에이전트는 그렇지 않습니다.</td></tr>
+<tr id="term-fan-out"><th scope="row">팬아웃(fan-out)</th><td>일을 나눠 보조 에이전트 여러 개에게 동시에 맡기는 것입니다.</td></tr>
+</tbody>
+</table>
+</details>
+</section>
+
+<section id="core">
+<h2>다섯 원칙의 자리 <span class="level core">핵심</span></h2>
+<p>먼저 이 다섯이 왜 한 장에 모였는지 짚겠습니다. 가이드 8장은 핵심 원칙 10개를 이렇게 소개합니다.</p>
+<blockquote lang="en">The core principles decide how much to build and when to rethink the design <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></blockquote>
+<p class="opening"><strong>핵심 원칙은 얼마나 만들지와 언제 설계를 다시 볼지를 정한다.</strong></p>
+<p>이 장은 앞쪽 질문인 “얼마나 만들지”에 답하는 다섯 원칙을 읽습니다. 뒤쪽 질문은 2장에서 다룹니다.</p>
+<p>poteto-mode의 원칙 목록은 머리에서 적용할 원칙의 파일을 끝까지 읽으라고 합니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> 목록은 “언제”만 알려 주고 “무엇을 어떻게”는 원칙 파일에 있습니다. 아래 표는 목록의 발동 조건과 원칙이 바꾸는 결정을 나란히 놓았습니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
+<table class="inventory">
+<caption>발동 조건(poteto-mode 원칙 목록)과 바뀌는 결정</caption>
+<thead><tr><th scope="col">원칙</th><th scope="col">발동 조건</th><th scope="col">바뀌는 결정</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#laziness">laziness-protocol</a></th><td>리팩터링할 때, diff 크기를 가늠할 때, 추상화·계층·신호 전달을 더하고 싶을 때</td><td>새 계층 대신 문제를 푸는 가장 작은 변경. 같은 판단은 한 곳에서.</td></tr>
+<tr><th scope="row"><a href="#subtract">subtract-before-you-add</a></th><td>기능 추가, 리팩터링, 재작성의 순서를 정할 때</td><td>덧붙이기 전에 지우기.</td></tr>
+<tr><th scope="row"><a href="#reader-load">minimize-reader-load</a></th><td>따라가기 어려운 코드를 검토하거나 다듬을 때</td><td>넘겨주기만 하는 계층을 접고 상태의 범위를 좁히기.</td></tr>
+<tr><th scope="row"><a href="#experience">experience-first</a></th><td>제품, 사용 경험, 기능 범위를 두고 무언가를 포기해야 할 때</td><td>구현의 편함보다 쓰는 사람의 경험. 기능은 덜, 더 잘.</td></tr>
+<tr><th scope="row"><a href="#lever">build-the-lever</a></th><td>사소하지 않은 모든 일</td><td>손으로 하는 대신 그 일을 하거나 증명하는 도구 만들기.</td></tr>
+</tbody>
+</table>
+<details class="deep"><summary>원칙을 따로 파일로 둔 까닭</summary>
+<p>원칙 목록 머리의 지시 원문은 <q lang="en">Read the leaf skill in full for any principle you apply. Each entry names when it applies.</q>입니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></p>
+<p>README는 원칙을 poteto-mode 안에만 두지 않고 따로 파일로 둔 까닭을 두 가지로 적습니다.</p>
+<blockquote lang="en">the standalone files are there so other skills can reference a principle by name, and so the index can point at the full rule for each. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></blockquote>
+<p>다른 스킬이 원칙을 이름으로 가리킬 수 있게 하고, 목록이 원칙마다 전체 규칙을 가리킬 수 있게 하려는 것입니다. 아래 각 절의 심화 읽기에서 다른 스킬과 플레이북이 원칙을 이름으로 부르는 사례를 볼 수 있습니다.</p>
+</details>
+</section>
+
+<section id="laziness">
+<h2>laziness-protocol: 가장 작은 변경 <span class="level core">핵심</span></h2>
+<p>에이전트는 고치는 김에 구조를 정리하거나 새 계층을 넣고 싶어 합니다. 그렇게 커진 diff를 검토하는 사람은 결국 나입니다. 이 원칙은 그럴 때 변경의 크기를 정합니다.</p>
+<blockquote lang="en">Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></blockquote>
+<p>조건은 추상화나 계층, 신호 전달(값 하나를 여러 함수의 인자로 계속 넘겨 내려보내는 일)을 더하고 싶어지는 그 순간입니다. 이미 더한 뒤에 꺼내는 원칙이 아닙니다. 본문 규칙은 두 줄뿐입니다.</p>
+<blockquote lang="en">Do not repeat the same choice in several places. Put it behind one source of truth and pass the result as a simple flag.</blockquote>
+<p>같은 조건을 여러 파일에서 따로 판단하면 조건이 바뀔 때 모든 곳을 고쳐야 합니다. 한 곳에서 판단하고 나머지는 참·거짓 값만 받아 쓰면 고칠 곳도 하나입니다.</p>
+<blockquote lang="en">Make the smallest change that solves the problem. Fewer lines beat "elegant" boilerplate. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></blockquote>
+<p class="opening"><strong>문제를 푸는 가장 작은 변경을 하라. 줄 수가 적은 코드가 “우아한” 틀 코드를 이긴다.</strong></p>
+<p>기준은 “문제를 푸는”입니다. 문제를 푸는 변경 가운데 가장 작은 것을 고르면 되고, 문제를 못 풀 만큼 줄여서는 안 됩니다. “elegant”에 친 따옴표에서, 보기에 깔끔해도 줄을 늘리는 틀 코드는 반기지 않는 태도가 보입니다. 파일은 이유를 더 밝히지 않습니다.</p>
+<details class="deep"><summary>다른 스킬이 laziness-protocol을 부르는 곳</summary>
+<p>arena는 후보 구현 여러 개 가운데 기반으로 삼을 것을 고를 때 이 원칙을 부릅니다.</p>
+<blockquote lang="en">When two feel tied, prefer the cleaner boundary or smaller API, per the Laziness Protocol. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></blockquote>
+<p>두 후보가 비슷해 보이면 경계가 더 깔끔하거나 API가 더 작은 쪽을 고릅니다. 큰 일을 계획하는 figure-it-out은 이미 정해진 설계에 arena를 한 번 더 돌리는 것을 과잉 설계라고 부르며 이 원칙을 근거로 듭니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> 지표를 끌어올리는 hillclimb 플레이북은 수치를 유지하는 단순화는 남기라고 하면서 이 원칙을 붙입니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> 세 곳 모두 더 할 수 있지만 덜 하는 쪽을 고르는 자리입니다.</p>
+<p><span class="claim reading">해석</span> 개관에서 본 README의 “더 적지만 더 좋은 코드”라는 목표를 작업 하나의 규칙으로 옮긴 것으로 읽힙니다. 원칙 파일이 직접 그렇게 말하지는 않습니다.</p>
+</details>
+</section>
+
+<section id="subtract">
+<h2>subtract-before-you-add: 코드를 추가하기 전에 덜어 낼 부분 찾기 <span class="level core">핵심</span></h2>
+<p>앞 원칙이 변경의 크기를 정했다면 이 원칙은 순서를 정합니다. 새 기능을 낡은 코드 위에 바로 덧붙일지, 먼저 걷어 낼지를 가릅니다.</p>
+<blockquote lang="en">When evolving a system, remove complexity first, then build. Default to subtraction. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></blockquote>
+<p class="opening"><strong>시스템을 바꿔 나갈 때는 복잡함부터 걷어 내고 그다음에 지어라. 기본값은 빼기다.</strong></p>
+<p>먼저 지울 것으로 원문은 죽은 코드, 중복된 검증 코드, 스텁 참조(내용 없이 자리만 남은 참조)를 꼽습니다. 여섯 규칙 가운데 무엇을 남길지를 가장 직접 정하는 것은 이 규칙입니다.</p>
+<blockquote lang="en">Design for observed usage, not speculative edge cases</blockquote>
+<p>설계는 실제로 관찰한 쓰임새에 맞추고, 일어날지 모를 예외 상황을 기준으로 삼지 않습니다. 바로 다음 규칙 <q lang="en">No speculative validators, parsers, or guards beyond what the spec demands</q>는 짐작으로 검증 코드를 넣지 말라고 하는데, “명세가 요구하는 것 이상으로”라는 조건이 붙어 있습니다. 명세가 요구하는 검사는 빼기 대상이 아닙니다.</p>
+<p>가이드 8장은 원칙 이름으로 방향을 바꾸는 첫 예로 이 원칙을 듭니다. 에이전트가 기존 어댑터 세 개 위에 새 어댑터를 하나 더 붙이려 할 때 이렇게 말하라고 합니다.</p>
+<blockquote lang="en">use subtract before you add. delete the obsolete adapters first, then design what's left. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></blockquote>
+<p>지울 대상을 더는 쓰지 않는(obsolete) 어댑터로 한정한 점도 봐 두세요. 가이드는 확인법도 정합니다. 에이전트의 답에 그 원칙이 바꾼 결정이 적혀 있어야 하고, 이름만 있으면 적용하지 않은 것입니다. 이 확인법은 다섯 원칙 모두에 쓸 수 있습니다.</p>
+<details class="deep"><summary>여섯 규칙 전체와 리팩터링 플레이북의 빼기 단계</summary>
+<p>머리말 다음 문단은 빼기를 한 번 하고 끝낼 일로 보지 않습니다. <q lang="en">Make simplification a continual investment.</q> 단순화를 꾸준한 투자로 삼으라고 하고, 이어서 설계를 처음 봤을 때보다 조금 더 단순하고 더 많은 일을 하게 남기되 바깥으로 드러나는 면은 같거나 더 작게 하라고 합니다(<q lang="en">Leave the design slightly simpler and more capable behind the same or smaller surface than you found it.</q>). 본문 규칙 여섯 가지 전체는 아래와 같습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></p>
+<table>
+<thead><tr><th scope="col">원문</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><td><q lang="en">Sequence removal before construction</q></td><td>짓기보다 지우기를 앞에 둔다.</td></tr>
+<tr><td><q lang="en">Cut before you polish (get to the minimum before investing in quality)</q></td><td>다듬기 전에 덜어 낸다. 최소한으로 줄인 뒤에 품질에 공을 들인다.</td></tr>
+<tr><td><q lang="en">Design for observed usage, not speculative edge cases</q></td><td>일어날지 모를 예외 상황이 아니라 실제로 관찰한 쓰임새에 맞춰 설계한다.</td></tr>
+<tr><td><q lang="en">No speculative validators, parsers, or guards beyond what the spec demands</q></td><td>명세가 요구하는 것 이상으로 짐작에 기댄 검증 코드, 파서, 방어 코드를 넣지 않는다.</td></tr>
+<tr><td><q lang="en">Simplify prompts (remove redundant instructions, excessive templates)</q></td><td>프롬프트도 단순하게 한다. 중복된 지시와 지나친 틀을 뺀다. 에이전트에게 주는 지시문에도 같은 기준을 적용한다.</td></tr>
+<tr><td><q lang="en">When a reference has no novel content, delete it rather than leaving a stub</q></td><td>새 내용이 없는 참조는 스텁으로 남기지 말고 지운다.</td></tr>
+</tbody>
+</table>
+<p>리팩터링 플레이북에서는 이 원칙이 한 단계를 통째로 차지합니다. 4단계는 새 모양을 들이기 전에 죽은 코드를 지우고, 호출하는 곳이 하나뿐인 래퍼를 접고, 중복된 검증 코드와 주인 없는 참조를 걷어 내라고 합니다. 8단계는 커밋 순서도 빼기 커밋을 맨 앞에 두게 합니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></p>
+</details>
+</section>
+
+<aside class="background" id="bg-yagni">
+<h3>배경지식: YAGNI</h3>
+<p>YAGNI는 “You Aren't Gonna Need It(그거 필요 없을 거야)”의 머리글자로, 익스트림 프로그래밍에서 나온 말입니다. 앞으로 필요할 것 같다고 짐작한 기능은 지금 만들지 말자는 원칙입니다. Martin Fowler는 그런 기능이 쓰이지 않으면 수고가 버려지고, 코드에 남아 있는 동안 다른 기능을 고치기 어렵게 만든다고 설명합니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup> 관찰한 쓰임새에 맞춰 설계하라는 규칙과 같은 방향입니다. Fowler는 조건도 붙입니다.</p>
+<blockquote lang="en">Yagni is only a viable strategy if the code is easy to change <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></blockquote>
+<p>나중에 쉽게 고칠 수 있어야 지금 덜 만들어도 됩니다. pstack 원문에는 이 말이 나오지 않습니다.</p>
+<p class="disclaimer">Tan이 이 개념을 참고했다는 뜻이 아닙니다. 원칙을 이해하는 데 도움이 되는 연관 개념입니다.</p>
+</aside>
+
+<section id="reader-load">
+<h2>minimize-reader-load: 코드를 읽는 사람의 부담 줄이기 <span class="level core">핵심</span></h2>
+<p>앞의 두 원칙은 만드는 쪽에서 양과 순서를 따졌습니다. 이 원칙은 에이전트가 쓴 코드를 읽는 쪽에서, 읽기가 얼마나 힘든지를 잽니다.</p>
+<blockquote lang="en">Reader load is the work a reader must do to understand code. It has two independent axes: layers to trace between the question and the answer, and hidden or mutable state to hold in their head. Guard both. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup></blockquote>
+<p>읽는 부담에는 두 축이 있습니다. 질문에서 답까지 거쳐 가야 하는 계층, 그리고 머릿속에 들고 있어야 하는 숨은 상태나 바뀌는 상태입니다. 둘은 서로 독립이어서, 계층을 다 접어도 전역 변수가 여기저기서 바뀌면 여전히 읽기 어렵습니다.</p>
+<p>계층 쪽 규칙은 호출하는 곳이 하나뿐인 래퍼, 구현이 하나뿐인 어댑터, 받은 것을 그대로 넘기는 메서드를 부르는 자리에 접어 넣으라고 합니다. 접을 대상은 모든 계층이 아니라 넘겨주기만 하는 계층입니다. 상태 쪽 규칙은 값을 바꾸기보다 돌려주고, 전역 변수보다 지역 변수처럼 범위가 좁은 쪽을 쓰라고 합니다. 파일은 시험 방법 하나로 끝납니다.</p>
+<blockquote lang="en">The test: can a new reader answer "where does X come from?" and "what can change X?" in under 30 seconds? If not, cut layers or cut state.</blockquote>
+<p class="opening"><strong>처음 보는 사람이 “X는 어디서 오나?”와 “무엇이 X를 바꿀 수 있나?”에 30초 안에 답할 수 있는가? 못 한다면 계층이나 상태를 덜어라.</strong></p>
+<p>앞 질문은 계층을, 뒤 질문은 상태를 묻습니다.</p>
+<details class="deep"><summary>세 규칙 원문과 리팩터링 플레이북의 성공 기준</summary>
+<table>
+<thead><tr><th scope="col">원문</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><td><q lang="en">Collapse layers that only forward: wrappers with one caller, adapters with no second implementation, pass-through methods. Inline them.</q></td><td>넘겨주기만 하는 계층은 접는다. 호출하는 곳이 하나뿐인 래퍼, 구현이 하나뿐인 어댑터, 받은 것을 그대로 넘기는 메서드가 여기에 해당한다. 부르는 자리에 내용을 직접 넣는다.</td></tr>
+<tr><td><q lang="en">Shrink state scope: returns over mutations, locals over fields, fields over module state, module state over globals. Derive instead of sync.</q></td><td>상태의 범위를 줄인다. 값을 바꾸기보다 돌려준다. 객체 필드보다 지역 변수를, 모듈 변수보다 필드를, 전역 변수보다 모듈 변수를 쓴다. 두 값을 맞춰 두려 하지 말고 하나에서 다른 하나를 계산해 낸다.</td></tr>
+<tr><td><q lang="en">Name an invariant once at the boundary, not in every consumer.</q></td><td>불변식은 쓰는 곳마다 적지 말고 경계에서 한 번만 밝힌다.</td></tr>
+</tbody>
+</table>
+<p>둘째 규칙에서는 왼쪽이 늘 더 좁은 범위입니다. 범위가 좁을수록 그 값을 바꿀 수 있는 코드가 적어서 읽는 사람이 살필 곳도 줄어듭니다.</p>
+<p>리팩터링 플레이북은 이 원칙을 성공 기준으로 씁니다. 7단계는 변경이 남길 만한지 확인하라고 하면서 성공의 척도는 줄어든 읽는 부담이라고 적고, 어디에서도 읽는 부담을 낮추지 못한 diff는 되돌리라고 합니다. 답변에도 읽는 부담이 얼마나 줄었는지를 적게 합니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></p>
+</details>
+</section>
+
+<aside class="background" id="bg-cognitive-load">
+<h3>배경지식: 작업 기억의 한계와 인지 부하</h3>
+<p>코드를 읽을 때 머릿속에 한꺼번에 들고 있어야 하는 부담을 소프트웨어 설계에서는 흔히 인지 부하라고 부릅니다. 『A Philosophy of Software Design』의 저자 John Ousterhout는 서로 얽힌 메서드는 함께 알아야 할 정보가 한곳에 있지 않아 읽기 어렵고 합쳐서 한곳에 두면 대개 나아진다고 봅니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> 한 호출자 래퍼를 접으라는 규칙과 같은 방향입니다. 다만 그는 복잡한 일을 단순한 인터페이스 뒤에 감추는 “깊은(deep)” 메서드는 인지 부하를 줄인다고 봅니다. 계층이 늘 짐은 아닙니다.</p>
+<details class="deep"><summary>작업 기억의 한계와 Ousterhout의 문장</summary>
+<p>심리학자 George Miller는 1956년 논문에서, 사람이 한 번에 받아들이고 처리하고 기억할 수 있는 정보의 양에 큰 제한이 있다고 정리했습니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> Ousterhout가 얽힌 메서드를 설명한 문장은 이렇습니다.</p>
+<blockquote lang="en">Entangled methods are hard to read because the information you need to have in your head at once isn't all in the same place. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup></blockquote>
+</details>
+<p class="disclaimer">Tan이 이 개념을 참고했다는 뜻이 아닙니다. 원칙을 이해하는 데 도움이 되는 연관 개념입니다.</p>
+</aside>
+
+<section id="experience">
+<h2>experience-first: 몇 개를 어떻게 낼까 <span class="level core">핵심</span></h2>
+<p>앞의 세 원칙은 코드의 크기와 모양을 다뤘습니다. 이 원칙은 한 단계 위에서 기능을 몇 개 만들지, 어디까지 다듬을지를 다룹니다.</p>
+<blockquote lang="en">When implementation convenience conflicts with user delight, choose delight. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></blockquote>
+<p>구현하기 편한 것과 사용자가 기뻐하는 것이 부딪히면 기쁨 쪽을 고릅니다. 다섯 규칙 가운데 “얼마나 만들지”와 가장 가까운 것은 <q lang="en">Ship less, ship better</q>입니다. 기능 열 개를 거칠게 내기보다 세 개를 다듬어 내고, 기능과 옵션 하나하나가 있어야 할 까닭을 갖추라고 합니다.</p>
+<p>파일은 “사용자”를 넓게 정합니다.</p>
+<blockquote lang="en">The user is whoever consumes the work.</blockquote>
+<p>결과물을 쓰는 사람이면 누구나 사용자입니다. 원문은 라이브러리나 내부 API를 가져다 쓰는 동료, 다음에 코드를 관리할 엔지니어도 사용자라고 적습니다. 그래서 화면이 없는 작업에도 이 원칙이 적용됩니다.</p>
+<details class="deep"><summary>다섯 규칙 전체와 기초 설계와의 관계</summary>
+<table>
+<thead><tr><th scope="col">원문</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><td><q lang="en">Every feature, control, and option must be justified</q></td><td>기능, 조작 요소, 옵션 하나하나가 있어야 할 까닭을 갖춰야 한다.</td></tr>
+<tr><td><q lang="en">Ship less, ship better (polished experience with three features beats rough one with ten)</q></td><td>덜 내고 더 잘 낸다. 기능이 열 개여도 쓰기 불편한 제품보다 기능이 세 개여도 쓰기 편한 제품이 낫다.</td></tr>
+<tr><td><q lang="en">Prototype before committing (design decisions are cheaper in throwaway HTML than production code)</q></td><td>확정하기 전에 시제품을 만든다. 설계 결정은 제품 코드보다 버릴 HTML에서 내리는 편이 싸다.</td></tr>
+<tr><td><q lang="en">Get the details right (transitions, alignment, spacing, feedback, error states)</q></td><td>세부를 바로잡는다. 화면 전환, 정렬, 간격, 조작에 대한 반응, 오류 상태가 여기에 든다.</td></tr>
+<tr><td><q lang="en">Tighten the core loop (every feature should serve the central workflow or get out of the way)</q></td><td>핵심 흐름을 조인다. 모든 기능은 중심 작업 흐름을 돕거나 아니면 비켜서야 한다.</td></tr>
+</tbody>
+</table>
+<p>셋째 규칙에는 Tan이 괄호 안에 이유를 직접 적었습니다. 결정을 버릴 HTML에서 내리면 제품 코드에서 내릴 때보다 싸다고 합니다.</p>
+<p>마지막 문단은 다른 원칙과의 관계를 직접 밝힙니다. 기초 설계는 경험을 위해 있어야 한다고 하고(<q lang="en">Foundations should serve the experience.</q>), 2장에서 읽을 foundational-thinking은 일의 순서를 정하고 이 원칙은 목표를 정한다고 나눕니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
+<p><span class="claim reading">해석</span> “다음에 코드를 관리할 엔지니어”를 사용자로 넣었기 때문에, minimize-reader-load의 읽는 부담도 이 원칙에서 보면 사용자 경험의 하나가 됩니다.</p>
+</details>
+</section>
+
+<section id="lever">
+<h2>build-the-lever: 손 대신 도구 <span class="level core">핵심</span></h2>
+<p>앞의 네 원칙은 덜 만들라고 했는데, 이 원칙은 도구를 따로 만들라고 합니다. 에이전트가 파일 수십 개를 하나씩 고치겠다고 할 때 이 원칙이 그 계획을 바꿉니다.</p>
+<blockquote lang="en">The bar is triviality, not repetition. Skip the tool only for a couple of obvious edits. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></blockquote>
+<p class="opening"><strong>기준은 반복이 아니라 사소함이다. 뻔한 수정 두어 개일 때만 도구를 건너뛰어라.</strong></p>
+<p>사소하지 않은 일이면 손 대신 그 일을 하는 도구(codemod, 스크립트, 코드 생성기, 다시 돌릴 수 있는 검사)를 만들어야 합니다. 한 번뿐인 일이라도 사소하지 않으면 도구를 만듭니다.</p>
+<p>규칙은 순서와 크기를 정합니다. 첫 단위는 손으로 하고, 그다음 도구를 만들어 그 단위에 다시 돌려 증명합니다. 도구는 가장 작은 스크립트로, 프레임워크는 만들지 않습니다. 확인법도 있습니다.</p>
+<blockquote lang="en">Applying this produces a file. No script, codemod, generator, or delegate skill in the diff means you didn't apply it.</blockquote>
+<p>diff에 도구 파일이 없으면 적용하지 않은 것입니다. 이유는 머리말 끝에 있습니다. 도구는 검토자가 다시 돌려 볼 수 있는 결과물이기 때문입니다.</p>
+<details class="deep"><summary>네 규칙 전체와 플레이북 속 사용 사례</summary>
+<table>
+<thead><tr><th scope="col">원문</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><td><q lang="en">Do the first unit by hand, then build the tool and prove it by rerunning it on that unit. Make it safe to rerun.</q></td><td>첫 단위는 손으로 한다. 그다음 도구를 만들고 그 단위에 다시 돌려 도구가 맞는지 증명한다. 몇 번을 다시 돌려도 안전하게 만든다.</td></tr>
+<tr><td><q lang="en">A deterministic tool beats fan-out. When you do fan out, write the recipe, the verification contract, and the fences as one skill the delegates read and cannot edit.</q></td><td>결정적 도구가 팬아웃보다 낫다. 팬아웃을 해야 한다면 작업 방법, 확인 기준, 넘지 말아야 할 선을 스킬 하나에 적는다. 일을 받은 에이전트는 그 스킬을 읽기만 하고 고칠 수 없다.</td></tr>
+<tr><td><q lang="en">Applying this produces a file. No script, codemod, generator, or delegate skill in the diff means you didn't apply it. Commit it when the work outlives the session.</q></td><td>이 원칙을 적용하면 파일이 생긴다. diff에 스크립트, codemod, 생성기, 위임용 스킬이 없다면 적용하지 않은 것이다. 일이 이번 세션보다 오래 이어지면 그 파일을 커밋한다.</td></tr>
+<tr><td><q lang="en">Build the smallest script that does or proves the job, never a framework.</q></td><td>일을 하거나 증명하는 가장 작은 스크립트를 만든다. 프레임워크는 절대 만들지 않는다.</td></tr>
+</tbody>
+</table>
+<p>가이드 8장은 매번 똑같이 할 수 있는 단계는 스크립트에 맡기고 에이전트는 판단이 필요한 일에 아껴 두라고 적습니다. 같은 줄에서는 에이전트가 같은 일을 손으로 되풀이하고 있으면 자기에게 있었으면 하는 도구나 스킬을 직접 쓰게 하라고도 합니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup></p>
+<p>플레이북에서도 이 원칙이 불립니다. hillclimb 플레이북 2단계는 측정 도구를 먼저 만들고 그 도구가 차이를 잡아내는지 증명한 뒤 고정하라고 합니다(<q lang="en">Build the measurement harness, prove its sensitivity, then freeze it</q>). <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> 워크트리 정리 플레이북 1단계는 워크트리를 손으로 살피지 않고 <code>scripts/worktree-audit.sh</code>를 돌리게 하며 이 원칙 이름을 붙입니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
+</details>
+</section>
+
+<section id="meet">
+<h2>원칙끼리 만나는 곳과 비용 <span class="level core">핵심</span></h2>
+<p>실제 작업에서는 다섯 원칙이 한꺼번에 걸리고 서로 당기기도 합니다. 원문이 정해 둔 자리와 판단이 남는 자리를 나눠 봅니다.</p>
+<aside class="tradeoff" id="tradeoff">
+<h3>비용과 한계: 덜 만들기가 손해가 될 때</h3>
+<ul>
+<li><span class="claim author">원문</span> 시제품 플레이북은 laziness-protocol의 “가장 작은 변경”과 검증 기준이 뒤집히는 유일한 플레이북이라고 밝힙니다. 결정을 싸게 내리는 것이 목적이기 때문입니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></li>
+<li><span class="claim author">원문</span> 기능 플레이북은 코드 작성을 보조 에이전트에게 맡기라는 규칙을 laziness-protocol도 이기지 못한다고 적습니다. 얻는 것이 줄 수 절약이 아니라 검토의 분리이기 때문입니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></li>
+<li><span class="claim author">원문</span> build-the-lever는 스스로 제동을 겁니다. 뻔한 수정 두어 개에는 도구를 건너뛰고, 프레임워크는 만들지 않습니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></li>
+<li><span class="claim reading">해석</span> 도구 파일은 diff를 키웁니다. “뻔한 수정 두어 개”와 “사소하지 않은 일” 사이의 선을 원문은 숫자로 정하지 않으므로, laziness-protocol과 build-the-lever 가운데 무엇이 앞서는지는 그때그때 판단해야 합니다.</li>
+<li><span class="claim reading">해석</span> 빼기와 작은 변경은 나중에 쉽게 고칠 수 있다는 전제에 기댑니다. YAGNI도 같은 조건을 답니다. 동작을 지켜 줄 테스트 없이 “죽은 것 같은” 코드를 지우면 나중에 비용이 커질 수 있습니다. 넘겨주기만 하는 계층이 아닌 계층까지 접으면 읽는 부담이 오히려 늘 수도 있습니다.</li>
+</ul>
+<p>판단 단계에서 다룰 질문: 내 저장소에서 “사소하지 않은 일”의 선은 어디일까요? 동작을 고정해 둘 테스트가 없는 코드에서 빼기는 어디까지 믿을 수 있을까요?</p>
+</aside>
+<details class="deep"><summary>원칙끼리 이어지는 곳</summary>
+<p>시제품 플레이북은 앞 상자의 문장을 이렇게 적습니다.</p>
+<blockquote lang="en">The one playbook where the Laziness Protocol's "smallest change" and the verification bar invert. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></blockquote>
+<p>시제품에서는 속도가 다듬기보다 앞서고 코드 품질은 따지지 않습니다. 원문은 시제품을 결정을 내리려고 쓰고 버리는 도구로 정의합니다. experience-first의 “확정하기 전에 시제품을 만든다”가 실제로 돌아가는 곳이 여기입니다.</p>
+<p>기능 플레이북의 문장은 이렇습니다.</p>
+<blockquote lang="en">Mandatory: no skip-with-reason escape, and Laziness Protocol does not override it (the gain is review separation, not lines saved). <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></blockquote>
+<p>laziness-protocol이 덜어 주는 것은 코드의 양이고, 확인 절차는 그대로 남습니다.</p>
+<p>리팩터링 플레이북은 이 장의 세 원칙을 차례로 엮습니다. 먼저 subtract-before-you-add로 덜어 내고, laziness-protocol에 따라 목표 모양에 이르는 가장 작은 변경만 내보내고, 마지막에 minimize-reader-load로 남길지 되돌릴지를 판정합니다. 그보다 앞선 1단계에서는 구조를 건드리기 전에 현재 동작을 테스트나 스냅숏으로 고정하라고 합니다. 앞 상자의 해석에서 걱정한 “테스트 없이 지우기”를 원문이 이 플레이북 안에서는 막아 둔 셈입니다. 같은 플레이북 2단계는 모양이 이미 분명하고 한곳에 모여 있으면 평범한 코드는 그대로 둔다고도 적습니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></p>
+<p><span class="claim reading">해석</span> laziness-protocol은 가장 작은 변경을 고르라고 하고, experience-first는 화면 전환, 간격, 오류 상태 같은 세부를 바로잡으라고 합니다. 세부를 다듬으면 줄이 늘 수 있지만 두 파일 어디에도 이 충돌을 다루는 문장은 없습니다. 다만 laziness-protocol의 기준이 “문제를 푸는” 가장 작은 변경이고 experience-first의 해법이 기능 수를 줄이는 “덜 내고 더 잘 낸다”라는 점에서, 두 원칙은 같은 쪽을 가리킨다고 읽을 수 있습니다.</p>
+</details>
+</section>
+
+<section id="summary">
+<h2>한 문단으로 정리</h2>
+<p>laziness-protocol은 더하고 싶을 때 결정을 한 곳에 모으고 문제를 푸는 가장 작은 변경을 고르게 합니다. subtract-before-you-add는 더하기 전에 죽은 코드부터 지우게 하되, 명세가 요구하는 검사는 남깁니다. minimize-reader-load는 계층과 상태 두 축을 30초 시험으로 잽니다. experience-first는 구현의 편함보다 쓰는 사람의 경험을 고릅니다. build-the-lever는 사소함을 기준으로 도구를 만들게 하고, diff에 도구 파일이 없으면 적용하지 않은 것으로 봅니다.</p>
+</section>
+
+<section class="recall" id="recall">
+<h2>내 말로 설명해 보기</h2>
+<p id="recall-question">에이전트가 결제 수단을 하나 더 붙이면서 이런 계획을 냈습니다. “기존 결제 어댑터 세 개는 그대로 두고 네 번째 어댑터를 추가한다. 그다음 파일 서른 곳의 import 경로를 손으로 하나씩 고친다.” (가) 계획의 두 부분에 각각 어느 원칙 이름으로 한 줄 요청을 보내겠습니까? 근거가 된 원문 구절과, 고친 뒤 에이전트의 답이나 diff에서 무엇을 확인할지도 말해 보세요. (나) 기존 어댑터 가운데 아직 쓰이는 것이 있는지 모른다면, 그리고 고칠 곳이 서른 곳이 아니라 두 곳이라면 (가)의 요청은 어떻게 달라지나요? 원문이 건 조건을 근거로 답해 보세요.</p>
+<details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
+<li><a href="#subtract">subtract-before-you-add</a><span class="review-excerpt">복잡함부터 걷어 내고 짓는다. 관찰한 쓰임새에 맞춰 설계한다. 가이드의 어댑터 예와 “obsolete”, 답에서 바뀐 결정을 말해야 한다는 문장.</span></li>
+<li><a href="#lever">build-the-lever</a><span class="review-excerpt">기준은 반복이 아니라 사소함. 뻔한 수정 두어 개만 예외. diff에 도구 파일이 없으면 적용하지 않은 것.</span></li>
+<li><a href="#reader-load">minimize-reader-load</a><span class="review-excerpt">“X는 어디서 오나?”라는 30초 시험의 첫 질문.</span></li>
+<li><a href="#meet">만나는 곳과 비용</a><span class="review-excerpt">build-the-lever의 제동 장치와, 그 선을 원문이 숫자로 정하지 않았다는 해석.</span></li>
+</ul></details>
+<label for="reader-answer">내 답</label>
+<textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
+<details><summary>쓴 뒤에 예시 답과 대조하기</summary>
+<p>(가) 어댑터 쪽은 “subtract before you add 적용해. 안 쓰는 어댑터부터 지우고 남은 걸 설계해.”라고 하면 돼. 원칙 파일이 짓기 전에 복잡함부터 걷어 내라고 하고(remove complexity first, then build), 가이드 8장 예가 거의 이 상황이야. import 경로 쪽은 “build the lever 적용해. 한 파일은 손으로 고치고 codemod를 만들어서 그 파일에 다시 돌려 맞는지 본 다음 나머지에 돌려.” 기준이 반복이 아니라 사소함이고(The bar is triviality, not repetition), 서른 곳은 뻔한 수정 두어 개가 아니니까. 확인할 건 둘이야. 답에 원칙마다 바뀐 결정이 적혀 있는지. 이름만 있으면 적용 안 한 거야. 그리고 diff에 codemod나 스크립트 파일이 실제로 있는지.</p>
+<p>(나) 지울 대상은 그냥 오래된 어댑터가 아니라 더는 안 쓰는(obsolete) 어댑터야. 원칙 파일 말로는 죽은 코드고, 설계는 관찰한 쓰임새에 맞추라고 했어. 그러니 지우라고 하기 전에 그 어댑터를 부르는 곳이 남아 있는지부터 확인해야 해. 30초 시험의 “X는 어디서 오나?”를 거꾸로 따라가는 거지. 쓰는 곳이 있으면 지울 대상이 아니니까 요청도 “안 쓰는 것만 지우고 나머지는 둔 채로 설계해”로 바꿔야 해. 고칠 곳이 두 곳이면 build-the-lever가 둔 예외(Skip the tool only for a couple of obvious edits)에 들 수 있어. 다만 그 두 곳이 정말 “뻔한” 수정인지는 따로 봐야 해. 원문이 그 선을 숫자로 정하지 않았거든. 뻔하면 손으로 고치고 diff에 도구 파일이 없어도 이상하지 않아.</p>
+<p><small>이 답이 좋은 이유: 계획마다 원칙 파일의 구체적인 구절(복잡함부터 걷어 내기, 사소함 기준)을 짝지었고, 가이드 8장의 “바뀐 결정을 말해야 한다”와 build-the-lever의 “diff에 파일이 없으면 적용하지 않은 것”으로 확인 방법까지 들었습니다. (나)에서는 원칙을 그대로 밀어붙이지 않고 원문이 건 조건(obsolete, 관찰한 쓰임새, 뻔한 수정 두어 개)을 먼저 확인했고, 정보가 모자란 곳은 무엇을 더 확인할지로 답했습니다.</small></p>
+</details>
+</section>
+
+<section id="next">
+<h2>다음에 읽을 장 고르기</h2>
+<p>핵심 원칙의 뒤쪽 질문인 “언제 설계를 다시 볼지”는 2장에서 이어집니다. experience-first가 짝으로 든 foundational-thinking도 2장에 있습니다. 다른 묶음부터 읽어도 됩니다.</p>
+<ul>
+<li><a href="0004-pstack-when-to-redesign.html">2장 · 언제 설계를 다시 볼 것인가</a></li>
+<li><a href="0005-pstack-where-state-lives.html">3장 · 상태와 검사, 호환성을 어디에 둘 것인가</a></li>
+<li><a href="0006-pstack-what-counts-as-proof.html">4장 · 무엇을 증거로 삼을 것인가</a></li>
+<li><a href="0007-pstack-delegation-and-lessons.html">5장 · 일을 나눠 맡기고 교훈을 남기는 법</a></li>
+<li><a href="0011-pstack-build-and-clean.html">9장 · 만들고 다듬기</a>(리팩터링과 시제품 플레이북을 자세히 읽습니다)</li>
+</ul>
+<p><b>더 읽을 1차 자료:</b> <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/refactoring.md">리팩터링 플레이북</a>입니다. 이 장의 원칙 셋이 한 작업 안에서 차례로 쓰이는 모습을 16줄 안에서 볼 수 있습니다. 배경지식으로는 Martin Fowler의 <a href="https://martinfowler.com/bliki/Yagni.html">“Yagni”</a>를 권합니다. 덜 만들기가 언제 통하고 언제 통하지 않는지를 짧게 정리한 글입니다.</p>
+<p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
+</section>
+
+<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0003-pstack-how-much-to-build.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../reference/pstack-glossary.html">용어집</a><a href="../02-analysis/0003-pstack-how-much-to-build.md">Obsidian 노트</a></nav>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 문서 버전 미표기 · pstack 플러그인 0.15.50 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 398a4386</a></p>
+<p id="ref-1"><b>1) 핵심 원칙이 정하는 것</b><br><q lang="en">The core principles decide how much to build and when to rethink the design</q> · 핵심 원칙은 얼마나 만들지와 언제 설계를 다시 볼지를 정한다.<br>31번째 줄 전체(끝의 쌍점 제외). 다섯 원칙의 한 줄 소개는 33번째, 37번째, 38번째, 40번째, 42번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/08-principles.md">docs/guide/08-principles.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/08-principles.md#L31-L42">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) 적용하는 원칙은 끝까지 읽는다</b><br><q lang="en">Read the leaf skill in full for any principle you apply. Each entry names when it applies.</q> · 적용하는 원칙은 그 원칙 스킬을 끝까지 읽어라. 목록의 각 항목은 그 원칙이 언제 적용되는지를 밝힌다.<br>33번째 줄의 첫째·둘째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L33">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) poteto-mode 원칙 목록의 발동 조건</b><br>표의 발동 조건은 각 항목의 첫 문장이다. laziness-protocol 37번째 줄, subtract-before-you-add 41번째 줄, minimize-reader-load 42번째 줄, experience-first 44번째 줄, build-the-lever 46번째 줄. “바뀌는 결정” 칸은 각 원칙 파일을 요약한 이 수업의 풀이다. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L35-L46">인용 위치 열기</a></p>
+<p id="ref-4"><b>4) 원칙을 따로 파일로 둔 까닭</b><br><q lang="en">the standalone files are there so other skills can reference a principle by name, and so the index can point at the full rule for each.</q> · 따로 둔 파일은 다른 스킬이 원칙을 이름으로 가리킬 수 있게 하고 목록이 원칙마다 전체 규칙을 가리킬 수 있게 하려는 것이다.<br>225번째 줄의 셋째 문장. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L225">인용 위치 열기</a></p>
+<p id="ref-5"><b>5) laziness-protocol 전문</b><br><q lang="en">Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading.</q> · 리팩터링할 때, diff 크기를 따질 때, 추상화나 계층이나 신호 전달을 더하고 싶을 때 적용하라. (3번째 줄 설명의 첫 문장)<br>결정 모으기 규칙은 9번째 줄, diff 줄이기 규칙은 10번째 줄. 본문은 이 두 줄이 전부다. <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-laziness-protocol/SKILL.md">skills/principle-laziness-protocol/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-laziness-protocol/SKILL.md#L1-L10">인용 위치 열기</a></p>
+<p id="ref-6"><b>6) arena에서 기반 고르기</b><br><q lang="en">Pick the base a future maintainer can extend most easily without breaking invariants.</q> · 앞으로 관리할 사람이 불변식을 깨지 않고 가장 쉽게 넓힐 수 있는 것을 기반으로 골라라.<br>34번째 줄의 첫째 문장. 본문의 인용은 같은 줄의 둘째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/arena/SKILL.md">skills/arena/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/arena/SKILL.md#L34">인용 위치 열기</a></p>
+<p id="ref-7"><b>7) 정해진 설계에 arena를 또 돌리지 않는다</b><br><q lang="en">A second arena over a settled design is over-engineering</q> · 이미 정해진 설계에 arena를 한 번 더 돌리는 것은 과잉 설계다.<br>30번째 줄의 마지막 문장 앞부분. 괄호 안에 laziness-protocol 원칙 스킬을 근거로 든다. <a href="../01-originals/cursor--pstack/files/pstack/skills/figure-it-out/SKILL.md">skills/figure-it-out/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/figure-it-out/SKILL.md#L30">인용 위치 열기</a></p>
+<p id="ref-8"><b>8) hillclimb 플레이북의 두 원칙</b><br><q lang="en">Correctness and simplicity outrank the number. Revert a win that breaks behavior, and keep a simplification that holds the number</q> · 정확성과 단순함이 수치보다 앞선다. 동작을 깨는 개선은 되돌리고 수치를 유지하는 단순화는 남겨라. (17번째 줄 6단계의 셋째·넷째 문장, 괄호 안에 laziness-protocol)<br><q lang="en">Build the measurement harness, prove its sensitivity, then freeze it</q> · 측정 도구를 만들고 그 민감도를 증명한 뒤 고정하라. (8번째 줄 2단계 첫 문장의 앞부분, 괄호 안에 build-the-lever) <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/hillclimb.md">skills/poteto-mode/playbooks/hillclimb.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/hillclimb.md#L8-L17">인용 위치 열기</a></p>
+<p id="ref-9"><b>9) subtract-before-you-add 전문</b><br><q lang="en">Remove dead code, redundant validators, and stub references first, then build on the simpler base.</q> · 죽은 코드, 중복된 검증 코드, 스텁 참조를 먼저 지우고 더 단순해진 바탕 위에 지어라. (3번째 줄 설명의 둘째 문장)<br>머리 문장은 9번째 줄 두 문장, 꾸준한 투자는 11번째 줄 두 문장, 규칙 여섯 줄은 13번째 줄부터 18번째 줄까지. 본문에서 따로 인용한 두 규칙은 15번째 줄과 16번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-subtract-before-you-add/SKILL.md">skills/principle-subtract-before-you-add/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-subtract-before-you-add/SKILL.md#L1-L18">인용 위치 열기</a></p>
+<p id="ref-10"><b>10) 원칙 이름으로 방향 바꾸기</b><br><q lang="en">Say the agent is about to bolt a new adapter onto three existing ones</q> · 에이전트가 기존 어댑터 세 개에 새 어댑터를 덧붙이려 한다고 하자. (9번째 줄, 예시 요청은 12번째 줄)<br>확인법은 27번째 줄의 둘째·셋째 문장: 그래도 에이전트는 답에서 그 규칙이 어떤 결정을 바꿨는지 말해야 한다. 바뀐 결정 없이 원칙을 인용했다면 규칙의 이름만 말하고 적용하지 않은 것이다. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/08-principles.md">docs/guide/08-principles.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/08-principles.md#L9-L27">인용 위치 열기</a></p>
+<p id="ref-11"><b>11) 리팩터링 플레이북의 세 원칙</b><br><q lang="en">The smallest change that reaches the target shape ships</q> · 목표 모양에 이르는 가장 작은 변경을 내보낸다. (10번째 줄 4단계의 셋째 문장, 같은 줄 첫째·둘째 문장이 subtract-before-you-add)<br><q lang="en">The success measure is reduced reader load</q> · 성공의 척도는 줄어든 읽는 부담이다. (13번째 줄 7단계의 둘째 문장)<br><q lang="en">Boring code stays when the shape is already clear and local.</q> · 모양이 이미 분명하고 한곳에 모여 있으면 평범한 코드는 그대로 둔다. (8번째 줄 2단계의 둘째 문장)<br>동작 고정은 7번째 줄 1단계, 빼기 커밋 순서는 14번째 줄 8단계, 답변 형식은 16번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/refactoring.md">skills/poteto-mode/playbooks/refactoring.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/refactoring.md#L7-L16">인용 위치 열기</a></p>
+<p id="ref-12"><b>12) Martin Fowler, “Yagni”, 2015년 5월 26일</b><br><q lang="en">Yagni only applies to capabilities built into the software to support a presumptive feature, it does not apply to effort to make the software easier to modify.</q> · YAGNI는 짐작한 기능을 위해 소프트웨어에 넣는 능력에만 적용되고, 소프트웨어를 고치기 쉽게 만드는 수고에는 적용되지 않는다.<br>본문 인용 <q lang="en">Yagni is only a viable strategy if the code is easy to change</q>는 바로 다음 문장의 앞부분. 쓰이지 않은 기능의 수고(cost of build)와 남아 있는 복잡함의 비용(cost of carry) 설명도 같은 글에 있다. 2026-12-13 열람. <a href="https://martinfowler.com/bliki/Yagni.html">martinfowler.com/bliki/Yagni.html</a></p>
+<p id="ref-13"><b>13) minimize-reader-load 전문</b><br><q lang="en">Apply when reviewing or shaping code that's hard to trace.</q> · 따라가기 어려운 코드를 검토하거나 다듬을 때 적용하라. (3번째 줄 설명의 첫 문장)<br>정의는 9번째 줄 세 문장, 규칙은 11번째 줄부터 13번째 줄까지 세 줄, 시험은 15번째 줄 두 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-minimize-reader-load/SKILL.md">skills/principle-minimize-reader-load/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-minimize-reader-load/SKILL.md#L1-L15">인용 위치 열기</a></p>
+<p id="ref-14"><b>14) George A. Miller, “The Magical Number Seven, Plus or Minus Two”, 1956</b><br><q lang="en">the span of absolute judgment and the span of immediate memory impose severe limitations on the amount of information that we are able to receive, process, and remember.</q> · 절대 판단의 폭과 즉시 기억의 폭은 우리가 받아들이고 처리하고 기억할 수 있는 정보의 양에 심한 제한을 건다.<br>Psychological Review 63권 81–97쪽. 끝의 Summary 절 둘째 문단 첫 문장의 뒷부분. Christopher D. Green이 운영하는 Classics in the History of Psychology 판, 2026-12-13 열람. <a href="https://psychclassics.yorku.ca/Miller/">psychclassics.yorku.ca/Miller/</a></p>
+<p id="ref-15"><b>15) John Ousterhout · Robert C. Martin, “A Philosophy of Software Design vs Clean Code”, 2024년 9월–2025년 2월 토론</b><br><q lang="en">Entangled methods are hard to read because the information you need to have in your head at once isn't all in the same place.</q> · 얽힌 메서드는 한꺼번에 머리에 들고 있어야 할 정보가 한곳에 있지 않아서 읽기 어렵다.<br><q lang="en">Entangled methods can usually be improved by combining them so that all the code is in one place.</q> · 얽힌 메서드는 대개 합쳐서 모든 코드를 한곳에 두면 나아진다.<br>“Method Length” 절의 Ousterhout 발언, README.md 121번째 줄부터 124번째 줄까지. “깊은” 메서드가 인지 부하를 줄인다는 설명은 같은 발언의 99번째 줄부터 102번째 줄까지(<q lang="en">I call these methods "deep".</q>). 2026-12-13 열람. <a href="https://github.com/johnousterhout/aposd-vs-clean-code">github.com/johnousterhout/aposd-vs-clean-code</a></p>
+<p id="ref-16"><b>16) experience-first 전문</b><br><q lang="en">Apply when product, UX, or feature-scope tradeoffs come up.</q> · 제품, 사용 경험, 기능 범위를 두고 무언가를 포기해야 할 때 적용하라. (3번째 줄 설명의 첫 문장)<br>9번째 줄 한 문장, 11번째 줄부터 15번째 줄까지 규칙 다섯 줄, 사용자의 범위는 17번째 줄 다섯 문장 가운데 앞의 네 문장, 기초 설계와의 관계는 19번째 줄 세 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-experience-first/SKILL.md">skills/principle-experience-first/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-experience-first/SKILL.md#L1-L19">인용 위치 열기</a></p>
+<p id="ref-17"><b>17) build-the-lever 전문</b><br><q lang="en">Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun.</q> · 손으로 일하지 말고 그 일을 하거나 증명하는 도구를 만들어라. 도구는 검토자가 다시 돌려 볼 수 있는 결과물이다. (3번째 줄 설명의 둘째·셋째 문장)<br>본문 인용은 9번째 줄의 둘째·셋째 문장, 규칙 네 줄은 11번째 줄부터 14번째 줄까지, 적용 확인은 13번째 줄의 첫째·둘째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-build-the-lever/SKILL.md">skills/principle-build-the-lever/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-build-the-lever/SKILL.md#L1-L14">인용 위치 열기</a></p>
+<p id="ref-18"><b>18) 가이드가 덧붙인 build-the-lever의 이유</b><br><q lang="en">If a script can do a step the same way every time, use the script, and save agents for the judgment calls.</q> · 스크립트가 어떤 단계를 매번 똑같이 할 수 있다면 스크립트를 쓰고 에이전트는 판단이 필요한 일에 아껴 두어라.<br>42번째 줄의 셋째 문장. 같은 줄의 둘째 문장: <q lang="en">When an agent keeps doing the same thing by hand, have it write the tool or skill it wishes it had.</q> <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/08-principles.md">docs/guide/08-principles.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/08-principles.md#L42">인용 위치 열기</a></p>
+<p id="ref-19"><b>19) 워크트리 정리는 스크립트로</b><br><q lang="en">Snapshot and audit.</q> · 현재 상태를 기록하고 점검하라.<br>3번째 줄 1단계. 같은 줄 둘째 문장이 <code>scripts/worktree-audit.sh</code>를 돌리게 하며 괄호 안에 principle-build-the-lever를 붙인다. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md">skills/poteto-mode/playbooks/worktree-cleanup.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md#L3">인용 위치 열기</a></p>
+<p id="ref-20"><b>20) 시제품 플레이북에서는 뒤집힌다</b><br><q lang="en">Speed over polish, code quality does not matter, no planning.</q> · 다듬기보다 속도, 코드 품질은 따지지 않으며 계획도 세우지 않는다.<br>5번째 줄의 둘째 문장. 심화 읽기의 인용은 같은 줄의 첫째 문장, 변형 제안은 넷째 문장, 시제품의 정의는 3번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/prototype.md">skills/poteto-mode/playbooks/prototype.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/prototype.md#L3-L5">인용 위치 열기</a></p>
+<p id="ref-21"><b>21) 기능 플레이북에서는 이기지 못한다</b><br><q lang="en">Delegate code-writing to a subagent</q> · 코드 작성은 보조 에이전트에게 맡겨라.<br>12번째 줄 4단계의 첫 문장 앞부분. 심화 읽기의 인용은 같은 줄의 넷째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/feature.md">skills/poteto-mode/playbooks/feature.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/feature.md#L12">인용 위치 열기</a></p>
+</section>
+
+</main></body></html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>판단 단계 개관 · 복습</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+<header><p class="byline">pstack · 판단 단계 · 개관 · 복습</p><h1>이 설계는 언제 이득이고 언제 짐이 되나</h1><p><small>학습 기준 원본: pstack 플러그인 0.15.50 · 개별 문서 버전 미표기 · 2026-12-02 수집 · Git 398a4386 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p></header>
+
+<section>
+<h2>한 문단 요약</h2>
+<p>판단 단계에서는 앞서 살펴본 설계가 언제 도움이 되고 언제 부담이 되는지 따집니다. 설계 하나를 두고 여섯 가지 질문을 던집니다. 판단의 근거는 원문이 밝힌 이유, 우리가 추론한 효과, 실제로 확인한 결과의 세 층으로 나눕니다. 아직 실제로 확인한 결과는 없습니다. 실행 기록을 정해 둔 기준과 비교해야 이 설계의 효과를 확인할 수 있습니다. 이해 단계에서 나온 질문 27개를 여섯 주제로 나눴습니다. 이 가운데 다음 수업에서 다룰 주제를 고를 수 있습니다.</p>
+</section>
+
+<section>
+<h2>판단의 틀</h2>
+<p><b>여섯 질문.</b> ① 문제: 이 설계가 없으면 무엇이 잘못되나. ② 배경지식: 분야의 어떤 생각과 닿아 있나. ③ 작성자의 선택: Tan은 무엇을 골랐나. ④ 구현: 어느 파일의 어떤 규칙으로 옮겼나. ⑤ 트레이드오프: 얻는 것과 치르는 것. ⑥ 판단: 어떤 조건에서 얻는 것이 더 큰가. ①~⑤는 이해 단계에서 대부분 답했고 판단 단계는 ⑥을 새로 답합니다.</p>
+<table>
+<caption>근거의 세 층</caption>
+<thead><tr><th scope="col">층</th><th scope="col">뜻과 출처</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="claim author">원문</span> 작성자가 밝힌 이유</th><td>원문에 직접 적힌 이유와 제동 장치. 스킬 파일, README, 가이드에서 옵니다.</td></tr>
+<tr><th scope="row"><span class="claim reading">해석</span> 우리가 추론한 효과</th><td>원문에서 이끌어 낸 이득과 비용. 그럴듯하지만 아직 재 보지 않았습니다.</td></tr>
+<tr><th scope="row">확인 · 실제로 확인한 결과</th><td>에이전트를 실행하면서 관찰하거나 측정한 결과. 실행 기록과 측정에서 옵니다.</td></tr>
+</tbody>
+</table>
+<p>poteto-mode가 답변의 주장마다 ‘측정함·추론함·추측’을 표시하게 하는 규칙과 닮았습니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> 이 틀은 그 규칙을 Tan의 설계에 돌려 씁니다(해석).</p>
+</section>
+
+<section>
+<h2>예: never-block-on-the-human</h2>
+<p><q lang="en">Since code changes are reversible and reviewable, a wrong decision usually costs less than blocking.</q> <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> 코드 변경은 되돌릴 수 있고 검토할 수 있으므로 잘못된 결정의 비용은 대개 멈춰 서는 비용보다 작다.</p>
+<table>
+<thead><tr><th scope="col">층</th><th scope="col">내용</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="claim author">원문</span></th><td>되돌릴 수 있고 검토할 수 있다는 사실과 ‘대개’ 더 싸다는 비교. 되돌릴 수 없는 행동과 제품 방향은 빠져 있고 <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup>, 몇 시간짜리 실행에는 확인 지점을 한 번 둡니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></td></tr>
+<tr><th scope="row"><span class="claim reading">해석</span></th><td>잘못된 방향으로 쓴 시간과 검토자의 주의는 되돌릴 수 없습니다. 방향이 분명하고 한 번 틀려도 피해가 작으며 나중에 검토할 시간이 있을 때 이득일 것으로 보입니다.</td></tr>
+<tr><th scope="row">확인</th><td>비어 있습니다. show-me-your-work 기록의 결과 칸(<code>reverted</code> 등)으로 묻지 않고 진행한 결정이 몇 번 되돌려졌는지 센 다음 ‘물었다면 기다렸을 시간’과 견주는 것이 앞으로의 과제입니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>판단 지도</h2>
+<p>각 장 ‘비용과 한계’ 상자의 질문을 그대로 모아 여섯 묶음으로 나눴습니다. 묶음은 원문의 분류가 아니라 이 과정의 해석입니다.</p>
+<table class="inventory">
+<caption>판단 단계로 넘긴 질문 27개</caption>
+<thead><tr><th scope="col">묶음</th><th scope="col">질문</th><th scope="col">출처</th></tr></thead>
+<tbody>
+<tr><th scope="row" rowspan="7">A · 얼마나 만들고 언제 무겁게 갈까</th><td>내 작업에서 이 보고 형식은 몇 단계짜리 일부터 비용보다 이득이 클까?</td><td><a href="../lessons/0001-pstack-philosophy.html#cost">개관</a></td></tr>
+<tr><td>내 저장소에서 “사소하지 않은 일”의 선은 어디일까요?</td><td><a href="../lessons/0003-pstack-how-much-to-build.html#tradeoff">1장</a></td></tr>
+<tr><td>어떤 변경이 “새 요구”라서 다시 짤 일인지, 작게 고칠 일인지 무엇으로 가를까요?</td><td><a href="../lessons/0004-pstack-when-to-redesign.html#tradeoff">2장</a></td></tr>
+<tr><td>시제품 여럿의 비용이 결정을 되돌리는 비용보다 클 때는 언제일까요?</td><td><a href="../lessons/0004-pstack-when-to-redesign.html#tradeoff">2장</a></td></tr>
+<tr><td>평범한 코드로 충분한 곳과 둘째 불리언이 이미 생긴 곳을 내 코드에서 어떻게 가를까요?</td><td><a href="../lessons/0005-pstack-where-state-lives.html#tradeoff">3장</a></td></tr>
+<tr><td>내가 이 코드를 이미 이해한다고 말하려면 무엇을 확인해야 할까요?</td><td><a href="../lessons/0009-pstack-understand-first.html#cost">7장</a></td></tr>
+<tr><td>내 작업에서 “뒤집기 비싼 결정”은 무엇이고, 그 비용이 후보 여럿을 돌리는 비용보다 정말 클까요?</td><td><a href="../lessons/0010-pstack-design-before-code.html#tradeoff">8장</a></td></tr>
+<tr><th scope="row" rowspan="6">B · 증거는 어디까지</th><td>적힌 ‘바뀐 선택’이 사실인지 확인하려면 답변 말고 무엇을 더 봐야 할까?</td><td><a href="../lessons/0001-pstack-philosophy.html#cost">개관</a></td></tr>
+<tr><td>동작을 고정해 둘 테스트가 없는 코드에서 빼기는 어디까지 믿을 수 있을까요?</td><td><a href="../lessons/0003-pstack-how-much-to-build.html#tradeoff">1장</a></td></tr>
+<tr><td>내 프로젝트에서 실제 확인이 어려운 변경은 무엇이고 그때는 어느 단계까지 내려간 증거로 내보낼 것인가요?</td><td><a href="../lessons/0006-pstack-what-counts-as-proof.html#tradeoff">4장</a></td></tr>
+<tr><td>재현이 어려운 버그에서 증거 요구는 어디까지가 적당할까요?</td><td><a href="../lessons/0011-pstack-build-and-clean.html#tradeoff">9장</a></td></tr>
+<tr><td>검증 스킬을 만들고 매일 유지하는 값이 그것으로 아끼는 사람의 확인 시간보다 커지는 프로젝트는 어떤 모습일까요?</td><td><a href="../lessons/0012-pstack-prove-and-ship.html#tradeoff">10장</a></td></tr>
+<tr><td>원문의 적용 조건만으로 형식 검증과 테스트 사이를 가를 수 있을까요?</td><td><a href="../lessons/0012-pstack-prove-and-ship.html#tradeoff">10장</a></td></tr>
+<tr><th scope="row" rowspan="4">C · 자율과 확인의 경계</th><td>묻지 않고 진행하는 자율이 잘못된 방향의 작업량을 늘리는 때는 언제일까요?</td><td><a href="../lessons/0007-pstack-delegation-and-lessons.html#tradeoff">5장</a></td></tr>
+<tr><td>조각이 독립적인지는 띄우기 전에 어떻게 알까요?</td><td><a href="../lessons/0010-pstack-design-before-code.html#tradeoff">8장</a></td></tr>
+<tr><td>방향이 틀렸음을 이른 반복에서 알아채려면 확인 지점을 어디에 둬야 할까요?</td><td><a href="../lessons/0013-pstack-run-unattended.html#tradeoff">11장</a></td></tr>
+<tr><td>아침 점검이 Attention 절 몇 줄로 끝나는 일과 diff 전체를 다시 읽어야 하는 일은 무엇이 가를까요?</td><td><a href="../lessons/0013-pstack-run-unattended.html#tradeoff">11장</a></td></tr>
+<tr><th scope="row" rowspan="3">D · 검사와 규칙을 얼마나 쌓을까</th><td>자동 검사 규칙이 너무 많아지면 어떤 문제가 생길까요?</td><td><a href="../lessons/0007-pstack-delegation-and-lessons.html#tradeoff">5장</a></td></tr>
+<tr><td>내 저장소에서 검사 하나를 더하는 비용과 같은 실수를 손으로 바로잡는 비용은 언제 뒤집힐까요?</td><td><a href="../lessons/0014-pstack-make-it-yours.html#tradeoff">12장</a></td></tr>
+<tr><td>작은 스킬 수정에도 눈가림 평가를 매번 돌려야 할까요?</td><td><a href="../lessons/0014-pstack-make-it-yours.html#tradeoff">12장</a></td></tr>
+<tr><th scope="row" rowspan="4">E · 입구 하나로 모을까</th><td>내 작업이 대부분 플레이북 22개 가운데 하나에 들어맞는가?</td><td><a href="../lessons/0002-pstack-architecture.html#tradeoff">구조 개관</a></td></tr>
+<tr><td>들어맞지 않는 일이 잦다면 입구 하나에 라우팅을 몰아준 구조가 여전히 이득인가?</td><td><a href="../lessons/0002-pstack-architecture.html#tradeoff">구조 개관</a></td></tr>
+<tr><td>내 요청 가운데 분류가 흔들릴 만한 것은 무엇이고, 그때 어떤 말을 넣어 고정할까?</td><td><a href="../lessons/0008-pstack-entry-and-playbooks.html#costs">6장</a></td></tr>
+<tr><td>플레이북 수가 늘어날 때 고르는 비용을 줄이는 쪽은 분류표일까, 지금처럼 요청을 읽는 방식일까?</td><td><a href="../lessons/0008-pstack-entry-and-playbooks.html#costs">6장</a></td></tr>
+<tr><th scope="row" rowspan="3">F · 이유와 옛것을 어디에 남길까</th><td>옛 API를 한 번에 지울 수 없으면 무엇을 남길까요?</td><td><a href="../lessons/0005-pstack-where-state-lives.html#tradeoff">3장</a></td></tr>
+<tr><td>why가 기록에 이유가 없다고 답하면 고쳐도 된다는 근거는 어디서 찾을까요?</td><td><a href="../lessons/0009-pstack-understand-first.html#cost">7장</a></td></tr>
+<tr><td>지운 주석이 담던 “왜”는 어디에 남겨야 할까요?</td><td><a href="../lessons/0011-pstack-build-and-clean.html#tradeoff">9장</a></td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>배경지식과 비용</h2>
+<p><b>배경지식</b> (Tan이 참고했다는 뜻이 아니라 이해를 돕는 연관 개념입니다)</p>
+<ul>
+<li>Nygard의 ADR: 결과 절에는 긍정적인 결과만이 아니라 모든 결과를 적는다. 이유를 모르면 결정을 무작정 받아들이거나 무작정 뒤집게 된다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></li>
+<li>Fowler의 설계 지구력 가설: 설계의 이득을 스스로 ‘가설’이라 불렀다. 생산성도 설계 품질도 잴 수 없어 시험하기 어려우며 보상선의 위치도 판단의 문제다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></li>
+</ul>
+<p><b>비용과 한계</b></p>
+<ul>
+<li><span class="claim author">원문</span> Tan은 poteto-mode를 “내 스타일”이라 부릅니다. 판단은 늘 ‘내 작업에서’라는 조건을 답니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></li>
+<li><span class="claim reading">해석</span> 원문만으로는 효과를 확인할 수 없습니다. 해석이 원문처럼 읽히거나 비용 쪽으로 기울 위험이 있습니다. 실행 기록도 몇 번의 관찰이라 넓히기 어렵습니다. 비교 기준이 없으면 숫자가 아무것도 말해 주지 않습니다.</li>
+</ul>
+</section>
+
+<p><a href="../lessons/0015-pstack-judgment-overview.html#recall">수업 질문</a> · <a href="pstack-course.html">전체 목차</a> · <a href="pstack-glossary.html">용어집</a></p>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p id="ref-1"><b>1) 주장마다 증거나 표시를</b><br><q lang="en">Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run.</q> · 주장마다 증거를 붙이거나 표시(측정함, 추론함, 추측)를 달아라. 네가 돌릴 수 있는 확인을 사람에게 넘기지 마라.<br>104번째 줄의 셋째·넷째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L104">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) never-block-on-the-human의 이유와 경계</b><br><q lang="en">Since code changes are reversible and reviewable, a wrong decision usually costs less than blocking.</q> · 코드 변경은 되돌릴 수 있고 검토할 수 있으므로, 잘못된 결정이 치르는 비용은 대개 멈춰 서는 비용보다 작다. (9번째 줄의 넷째 문장)<br><q lang="en">The human supervises asynchronously.</q> · 사람은 비동기로 감독한다. (9번째 줄의 첫째 문장)<br><q lang="en">Irreversible actions (force-push, delete production data, send external messages) still require confirmation.</q> · 되돌릴 수 없는 행동(강제 푸시, 운영 데이터 삭제, 외부로 메시지 보내기)은 여전히 확인을 받아야 한다. (13번째 줄 전체)<br><q lang="en">Product direction comes from the human.</q> · 제품의 방향은 사람이 정한다. (15번째 줄의 첫째 문장)<br>발동 조건은 3번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-never-block-on-the-human/SKILL.md">skills/principle-never-block-on-the-human/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-never-block-on-the-human/SKILL.md#L1-L15">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) 몇 시간짜리 실행에는 확인 지점 하나</b><br><q lang="en">Reversible work proceeds (the **never-block-on-the-human** principle skill), but a multi-hour run earns one checkpoint.</q> · 되돌릴 수 있는 일은 진행한다(never-block-on-the-human 원칙). 다만 몇 시간짜리 실행에는 확인 지점을 한 번 둔다.<br>23번째 줄의 둘째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/figure-it-out/SKILL.md">skills/figure-it-out/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/figure-it-out/SKILL.md#L23">인용 위치 열기</a></p>
+<p id="ref-4"><b>4) show-me-your-work의 결정 기록 형식</b><br><q lang="en">A single TSV file, one row per decision. Cells stay single-line. Evidence is a pointer, not prose.</q> · TSV 파일 하나에 결정 하나당 한 줄. 칸은 한 줄로 쓴다. 증거는 설명문이 아니라 가리키는 주소다. (13번째 줄 전체)<br><q lang="en">**result.** The outcome or predicate state: `tests green`, `reverted`, `pixel-diff 0`, `INCONCLUSIVE`, `open`.</q> · 결과: 결과나 술어의 상태. 예를 들어 tests green, reverted, pixel-diff 0, INCONCLUSIVE, open. (22번째 줄 전체)<br>여섯 열은 17번째 줄부터 22번째 줄까지. 되돌림을 그 계기와 함께 적으라는 문장은 40번째 줄의 첫 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/show-me-your-work/SKILL.md">skills/show-me-your-work/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/show-me-your-work/SKILL.md#L13-L40">인용 위치 열기</a></p>
+<p id="ref-5"><b>5) [배경지식] Nygard, ADR의 결과 절</b><br><q lang="en">This section describes the resulting context, after applying the decision. All consequences should be listed here, not just the "positive" ones.</q> · 이 절은 결정을 적용한 뒤의 상황을 적는다. ‘긍정적인’ 결과만이 아니라 모든 결과를 여기에 적어야 한다.<br><q lang="en">It's better to avoid either blind acceptance or blind reversal.</q> · 무작정 받아들이는 것도, 무작정 뒤집는 것도 피하는 편이 낫다.<br>Michael Nygard, “Documenting Architecture Decisions”, 2011년 11월 15일, ‘Consequences’ 절과 ‘Context’ 절. 형식은 제목·맥락·결정·상태·결과의 다섯 부분. 2026-12-13 열어 확인. <a href="https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions">원문 열기</a></p>
+<p id="ref-6"><b>6) [배경지식] Fowler, 설계 지구력 가설</b><br><q lang="en">I call this a hypothesis because it is a conjecture, there is no objective proof that this phenomenon actually occurs. In scientific terms it's not a very good hypothesis because it's hard to test.</q> · 이것을 가설이라 부르는 까닭은 추측이기 때문이다. 이 현상이 실제로 일어난다는 객관적 증거는 없다. 과학의 잣대로 보면 시험하기 어려우니 썩 좋은 가설도 아니다.<br><q lang="en">We CannotMeasureProductivity nor can we measure design quality.</q> · 우리는 생산성을 잴 수 없고 설계 품질도 잴 수 없다.<br><q lang="en">But again this can only be a judgment call.</q> · 그러나 이것도 판단의 문제일 수밖에 없다. (보상선의 위치를 두고)<br>Martin Fowler, “Design Stamina Hypothesis”, 2007년 6월 20일. 2026-12-13 열어 확인. <a href="https://martinfowler.com/bliki/DesignStaminaHypothesis.html">원문 열기</a></p>
+<p id="ref-7"><b>7) 내 스타일일 뿐</b><br><q lang="en">`poteto-mode` is my style. you may not want exactly that.</q> · poteto-mode는 내 스타일이다. 당신은 꼭 그대로를 원하지 않을 수도 있다.<br>275번째 줄 전체(두 문장). <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L275">인용 위치 열기</a></p>
+</section>
+</main></body></html>

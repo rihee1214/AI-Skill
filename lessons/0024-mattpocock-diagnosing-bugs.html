@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7장 · 어려운 버그 진단</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+
+<header>
+<p class="byline">Matt Pocock Skills · 이해 단계 · 7장</p>
+<h1>어려운 버그 진단: 가설보다 먼저, 이 버그가 있으면 실패하는 명령 하나</h1>
+<p><a href="0023-mattpocock-implement-with-feedback.html">6장</a>에서는 새 코드를 만들며 테스트로 결과를 확인했습니다. 이번 장은 잘 작동하던 코드가 고장 났을 때 쓰는 diagnosing-bugs 하나를 읽습니다.</p>
+<p>이 장의 질문은 이것입니다. <b>원인을 짐작하기 전에 실패를 재현하는 명령부터 만들게 하는 이유는 무엇이며, 그 명령을 끝내 만들 수 없으면 어떻게 하는가?</b></p>
+<p><small>학습 기준 원본: Matt Pocock Skills · 플러그인 버전 1.3.2 · 개별 버전 미표기 · 2026-12-02 수집 · fe3b143d · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p>
+<p class="read-guide"><b>핵심 읽기 약 10분 · 심화까지 약 25분.</b> 접힌 “심화 읽기” 상자는 건너뛰어도 복습 질문에 답할 수 있습니다.</p>
+<aside class="takeaways"><h2>이 장에서 기억할 판단</h2><ol>
+<li>에이전트가 버그 보고를 받으면 코드부터 읽고 원인을 짐작하기 때문에, Pocock은 “이 버그가 있으면 실패하는 명령이 없으면 2단계도 없다”고 적었고, 그래서 에이전트는 원인을 말하기 전에 이미 실행해 본 명령과 그 실패 출력부터 보여 줍니다.</li>
+<li>느리고 결과가 들쑥날쑥한 확인 방법으로는 가설을 가를 수 없어서, 원문은 사용자가 보고한 바로 그 증상을 검사하고 몇 초 안에 매번 같은 판정을 내는 명령을 요구하며, 에이전트는 그런 명령을 끝내 만들지 못하면 가설로 넘어가지 않고 멈춰서 사람에게 도움을 청합니다.</li>
+<li>얕은 테스트는 버그를 잡았다는 거짓 확신을 주기 때문에, 원문은 실제 버그 패턴을 시험할 자리가 있을 때만 회귀 테스트를 쓰라고 했고, 에이전트는 그런 자리가 없으면 억지 테스트로 덮지 않고 그 사실을 발견으로 기록합니다.</li>
+</ol></aside>
+<nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#why">왜 명령부터인가</a><a href="#loop">어떤 명령이어야 하나</a><a href="#ask">만들 수 없을 때</a><a href="#phases">재현한 뒤의 단계</a><a href="#background">배경지식</a><a href="#fix">고칠 때</a><a href="#tradeoff">비용과 한계</a><a href="#summary">정리</a></nav>
+</header>
+
+<section id="terms">
+<h2>먼저 알아 둘 말 <span class="level core">핵심</span></h2>
+<p>빨강·초록(red-green)은 <a href="0023-mattpocock-implement-with-feedback.html#terms">6장</a>에서 본 대로 실패하는 테스트를 먼저 보고 통과시키는 순환입니다. 이 장에서는 그냥 실패와 통과라고 씁니다. 테스트 경계(seam)도 6장의 뜻 그대로입니다. 다른 말은 <a href="../reference/mattpocock-glossary.html">용어집</a>에 있습니다.</p>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row" id="term-repro">재현(repro)</th><td>버그가 나는 상황을 다시 일으키는 일, 또는 그 절차와 명령입니다.</td></tr>
+<tr><th scope="row" id="term-red-capable">이 버그가 있으면 실패하는 명령</th><td>버그가 남아 있으면 실패하고 고치면 통과하는 명령입니다. 원문은 red-capable이라고 씁니다.</td></tr>
+<tr><th scope="row" id="term-flaky">간헐적 버그(flaky)</th><td>같은 조건에서도 날 때가 있고 안 날 때가 있는 버그입니다.</td></tr>
+<tr><th scope="row" id="term-instrument">계측 · 이분 탐색</th><td>계측은 실행 중 상태를 보려고 로그나 측정 코드를 넣는 일, 이분 탐색(bisection)은 잘 되던 상태와 고장 난 상태 사이를 반씩 나눠 고장 난 지점을 찾는 일입니다.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="why">
+<h2>왜 명령부터인가 <span class="level core">핵심</span></h2>
+<p>버그 보고를 받으면 코드부터 열어 수상한 곳을 찾고 싶어집니다. 그런데 짐작이 맞는지 확인할 방법이 없으면 고친 뒤에도 버그가 사라졌는지 알 수 없습니다.</p>
+<p>diagnosing-bugs는 모델 호출 스킬입니다. 사용자가 “diagnose”나 “debug this”라고 하거나 무언가 깨졌다, 예외가 난다, 실패한다, 느리다고 보고하면 에이전트가 스스로 꺼냅니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> <a href="0017-mattpocock-architecture.html#all-skills">구조 개관</a>에서는 “뭔가 고장 났다”는 일을 맡았습니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> 문서는 이 스킬이 막으려는 습관을 이렇게 적습니다.</p>
+<blockquote lang="en">Given a bug report, a coding agent by default reads code and guesses. This skill blocks that. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></blockquote>
+<p class="opening"><strong>버그 보고를 받은 코딩 에이전트는 기본적으로 코드를 읽고 짐작한다. 이 스킬은 그것을 막는다.</strong></p>
+<p>막는 수단은 1단계 “피드백 루프 만들기”입니다. SKILL.md는 이 단계를 스킬 그 자체라고 부르고 나머지는 기계적인 일이라고 합니다.</p>
+<blockquote lang="en">If you have a <b>tight</b> pass/fail signal for the bug (one that goes red on <i>this</i> bug), you will find the cause; bisection, hypothesis-testing, and instrumentation all just consume it. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></blockquote>
+<p class="opening"><strong>이 버그가 있을 때 실패하는, 빠르고 확실한 통과·실패 신호가 있으면 원인을 찾게 된다. 이분 탐색, 가설 검증, 계측은 모두 그 신호를 가져다 쓸 뿐이다.</strong></p>
+<p>뒤 단계의 도구는 모두 “이렇게 바꾸면 실패가 통과로 바뀌는가”를 묻습니다. 이 신호가 없으면 가설이 맞는지 판정할 수 없습니다. 그래서 원문은 명령이 생기기 전에 이론을 세우려고 코드를 읽고 있으면 멈추라고 합니다. 이 버그가 있으면 실패하는 명령이 없으면 2단계도 없습니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup> <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></p>
+</section>
+
+<section id="loop">
+<h2>어떤 명령이어야 하나 <span class="level core">핵심</span></h2>
+<p>1단계를 마치려면 이미 한 번 이상 실행했고 그 명령과 출력을 비밀은 가린 채 보여 준 명령 하나를 댈 수 있어야 합니다. 그 명령은 네 조건을 갖춰야 합니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></p>
+<ul>
+<li><b>이 버그를 잡는다.</b> 실제 버그가 나는 코드 경로를 지나며, 사용자가 보고한 바로 그 증상이 나타나는지 검사한다. “오류 없이 끝났다”로는 안 된다.</li>
+<li><b>결정적이다.</b> 실행할 때마다 같은 판정을 낸다. 간헐적 버그라면 높은 재현율을 고정해 둔다.</li>
+<li><b>빠르다.</b> 분이 아니라 초 단위로 끝난다.</li>
+<li><b>에이전트가 혼자 실행할 수 있다.</b> 사람이 끼어야 하면 딸린 스크립트를 통해서만 끼운다.</li>
+</ul>
+<blockquote lang="en">A 30-second flaky loop is barely better than no loop; a 2-second deterministic one is tight, a debugging superpower. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></blockquote>
+<p class="opening"><strong>30초 걸리고 결과가 들쑥날쑥한 루프는 없는 것보다 조금 나을 뿐이다. 2초 만에 매번 같은 판정을 내는 루프라야 디버깅의 초능력이 된다.</strong></p>
+<p>그래서 원문은 루프가 생기면 더 빠르고 정확하고 결정적으로 다듬게 합니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> 간헐적 버그는 깔끔한 재현 대신 재현율을 올리는 것이 목표입니다. 발생 조건을 100번 되풀이하고, 병렬로 실행하고, 부하를 더하고, sleep을 넣습니다. 50%로 나는 버그는 디버깅할 수 있지만 1%는 못 한다고 원문은 말합니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> 만드는 방법 열 가지는 심화 읽기에 있습니다.</p>
+<details class="deep">
+<summary>루프를 만드는 방법 열 가지 전체와 딸린 스크립트</summary>
+<table>
+<caption>SKILL.md의 순서(대략 선호하는 순)</caption>
+<thead><tr><th scope="col">순서</th><th scope="col">방법</th><th scope="col">무엇을 하나</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>실패하는 테스트</td><td>버그에 닿는 테스트 경계(단위, 통합, 종단 간 어디든)에 쓴다.</td></tr>
+<tr><td>2</td><td>curl·HTTP 스크립트</td><td>실행 중인 개발 서버에 요청을 보낸다.</td></tr>
+<tr><td>3</td><td>CLI 호출</td><td>고정 입력으로 실행하고 표준 출력을 잘 되던 때의 스냅숏과 비교한다.</td></tr>
+<tr><td>4</td><td>헤드리스 브라우저 스크립트</td><td>Playwright나 Puppeteer로 화면을 조작하고 DOM, 콘솔, 네트워크 상태를 검사한다.</td></tr>
+<tr><td>5</td><td>캡처한 기록 재생</td><td>실제 요청, 페이로드, 이벤트 로그를 저장해 두고 그 코드 경로만 따로 떼어 다시 흘려 보낸다.</td></tr>
+<tr><td>6</td><td>버리는 시험 장치</td><td>서비스 하나와 목으로 바꾼 의존성처럼 시스템의 최소 부분만 띄워 함수 호출 하나로 버그 경로를 지나게 한다.</td></tr>
+<tr><td>7</td><td>속성·퍼즈 루프</td><td>“가끔 출력이 틀린다”는 버그면 무작위 입력 1000개를 넣어 보며 실패 양상을 찾는다.</td></tr>
+<tr><td>8</td><td>이분 탐색 장치</td><td>두 알려진 상태(커밋, 데이터셋, 버전) 사이에 생긴 버그면 “X 상태로 띄우고 확인하고 반복”을 자동화해 <code>git bisect run</code>에 넘긴다.</td></tr>
+<tr><td>9</td><td>차이 비교 루프</td><td>같은 입력을 옛 버전과 새 버전(또는 두 설정)에 넣고 출력을 비교한다.</td></tr>
+<tr><td>10</td><td>사람이 끼는 bash 스크립트</td><td>마지막 수단. 사람이 눌러야 하면 <code>scripts/hitl-loop.template.sh</code>로 그 사람을 단계마다 안내해 루프의 모양을 유지한다. 받은 출력은 에이전트에게 돌아간다.</td></tr>
+</tbody>
+</table>
+<p>원문은 이 목록 뒤에 <q lang="en">Build the right feedback loop, and the bug is 90% fixed.</q>(맞는 루프를 만들면 버그는 90% 고친 것이다)라고 덧붙입니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 루프를 다듬는 질문은 셋입니다. 더 빠르게 할 수 있나(준비 단계를 캐시하고, 관계없는 초기화를 건너뛰고, 테스트 범위를 좁힌다), 신호를 더 정확하게 할 수 있나(“죽지 않았다” 대신 그 증상을 검사한다), 더 결정적으로 할 수 있나(시간과 난수 시드를 고정하고, 파일 시스템을 격리하고, 네트워크를 고정한다). 원문은 루프를 제품처럼 다루라고 합니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> 간헐적 버그에서는 실행 타이밍의 폭을 좁히는 방법도 듭니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></p>
+<p><b>hitl-loop.template.sh.</b> 사람이 끼는 루프(human-in-the-loop)용 틀입니다. 이 스킬 폴더에서 SKILL.md 말고 딸린 실행 파일은 이것 하나입니다(나머지는 Codex용 표시 정보 <code>agents/openai.yaml</code>). 도우미 함수는 둘입니다. <code>step "지시"</code>는 지시를 보여 주고 Enter를 기다립니다. <code>capture 변수 "질문"</code>은 질문을 보여 주고 답을 변수에 담습니다. 에이전트가 이 파일을 복사해 단계를 고치고 실행하면 사용자는 터미널에서 안내를 따릅니다. 끝에 담긴 값이 <code>KEY=VALUE</code> 줄로 출력되고 에이전트가 그것을 읽습니다. 예시는 “localhost:3000을 열고 로그인하라”(step), “Export 버튼을 눌렀을 때 오류가 났나(y/n)”, “오류 메시지를 붙여 넣어라”(capture)입니다. <code>capture</code>는 답을 터미널에 다시 찍으니 관찰한 것만 받고 로그인은 <code>step</code>으로 사용자에게 맡기라는 주석이 있습니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></p>
+</details>
+</section>
+
+<section id="ask">
+<h2>끝내 만들 수 없을 때 <span class="level core">핵심</span></h2>
+<p>명령이 이만큼 중요하다면, 끝내 만들 수 없을 때는 어떻게 해야 할까요? 원문의 답은 가설로 넘어가지 말고 멈추라는 것입니다.</p>
+<blockquote lang="en">Stop and say so explicitly. List what you tried. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></blockquote>
+<p class="opening"><strong>멈추고 그렇다고 분명히 말하라. 시도한 것을 나열하라.</strong></p>
+<p>그다음 사용자에게 셋 가운데 하나를 청합니다. 버그가 재현되는 환경에 접근할 권한, 비밀을 가린 캡처 자료(HAR 파일, 로그, 코어 덤프, 시각이 찍힌 화면 녹화), 운영 환경에 임시 계측을 넣어도 된다는 허락입니다. 그리고 루프 없이 가설을 세우며 나아가지 말라고 못 박습니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></p>
+<details class="deep">
+<summary>사람에게 넘기는 자리 전체, 비밀 가리기, 문서의 자주 묻는 질문</summary>
+<table>
+<caption>원문이 사람에게 넘기는 네 자리</caption>
+<thead><tr><th scope="col">언제</th><th scope="col">무엇을 하나</th><th scope="col">멈추나</th></tr></thead>
+<tbody>
+<tr><th scope="row">루프를 만들 수 없을 때</th><td>시도한 것을 나열하고 환경, 캡처 자료, 임시 계측 허락을 청한다.</td><td>멈춘다</td></tr>
+<tr><th scope="row">가린 출력으로는 진단이 안 될 때</th><td>그렇다고 말하고 묻는다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup></td><td>멈춘다</td></tr>
+<tr><th scope="row">사람이 눌러야만 재현될 때</th><td>스크립트로 단계마다 안내하고 관찰한 것을 받는다.</td><td>사람이 루프의 일부가 된다</td></tr>
+<tr><th scope="row">3단계 가설 목록이 나왔을 때</th><td>시험하기 전에 순위 매긴 목록을 보여 준다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></td><td>멈추지 않는다. 사용자가 자리에 없으면 자기 순위대로 간다.</td></tr>
+</tbody>
+</table>
+<p>마지막 자리의 이유를 원문은 이렇게 댑니다. 사용자는 “3번과 관련된 변경을 방금 배포했다”처럼 순위를 단번에 바꿀 도메인 지식이 있거나 이미 배제한 가설을 알고 있을 때가 많습니다. 그래서 싼 확인 한 번으로 시간을 크게 아낄 수 있습니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></p>
+<p><b>Redact 절.</b> SKILL.md는 1단계보다 앞에 이 절을 둡니다. 이 스킬은 명령, 출력, 캡처 자료를 보여 주게 하니 모든 비밀을 먼저 <code>&lt;REDACTED&gt;</code>로 바꾸라고 합니다. 루프는 환경 변수로 짜서 자격 증명이 보여 주는 출력이 아니라 환경에 머물게 합니다. 캡처 자료에는 인증 헤더가 실려 있으니 신호가 담긴 줄만 인용합니다. 가린 출력으로 부족하면 그렇다고 말하고 묻습니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> 이 절은 1.2.3판에 들어왔습니다. 같은 변경에서 1단계 완료 조건의 “붙여 넣어라”가 “가려서 보여 줘라”로 바뀌었고 스크립트에 <code>capture</code> 주석이 붙었습니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
+<p><b>문서가 뒤처진 곳.</b> 문서 페이지의 자주 묻는 질문은 아직 “비밀을 가리라는 지시가 없고 이슈 #674의 제안은 구현되지 않았으니 가리는 일은 당분간 당신 몫”이라고 답합니다. 1단계 기준을 설명하는 곳도 “출력과 함께 붙여 넣은” 명령이라고 씁니다. 보관본 안에서 스킬 본문이 문서보다 앞서 있는 셈입니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+<p><b>그 밖의 문답.</b> 보안 검사기 Snyk이 이 스킬을 고위험으로 표시한다는 보고가 있습니다. 딸린 셸 스크립트, 그것을 실행하라는 지시, 개발 서버에 보내는 HTTP 요청이 함께 있어서입니다. 문서는 스크립트가 사람 입력을 기다리는 30줄 남짓이라 오탐이라고 합니다. 옛 이름 <code>/diagnose</code>는 1.0.0판에서 바뀌어 더는 없습니다. 남이 올린 버그를 <a href="0022-mattpocock-intake-and-big-work.html#triage-steps">5장의 triage</a>가 먼저 재현했어도 이 스킬은 그 일을 처음부터 다시 하고, 두 스킬은 서로를 언급하지 않는다는 점도 문서가 인정합니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> <sup><a href="#ref-29" aria-label="참고문헌 29">29)</a></sup></p>
+</details>
+</section>
+
+<section id="phases">
+<h2>재현한 뒤: 줄이고, 가설을 세우고, 하나씩 확인한다 <span class="level core">핵심</span></h2>
+<p>명령이 생기면 나머지 단계는 그 명령을 되풀이해 실행하며 나아갑니다. 단계마다 넘어갈 조건이 있습니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup> 2단계에서는 루프가 낸 실패가 근처의 다른 실패가 아니라 사용자가 말한 그 실패인지 확인합니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> 그다음 입력, 호출자, 설정 등을 하나씩 잘라 내며 재현을 줄이고, 남은 요소를 하나라도 빼면 통과하게 될 때 멈춥니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> 3단계에서는 가설을 3~5개 세워 순위를 매기고, 가설마다 “X가 원인이라면 Y를 바꾸면 버그가 사라진다”는 식으로 예측을 붙입니다. 예측을 말할 수 없는 가설은 버리거나 다듬습니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> 4단계에서는 한 번에 변수 하나만 바꿔 가며 예측을 확인합니다. 성능 회귀라면 기준 시간을 먼저 잰 뒤 이분 탐색합니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
+<details class="deep">
+<summary>단계를 넘어가는 조건 표와 2~4단계의 세부 지시</summary>
+<table>
+<caption>다음 단계로 넘어가는 조건(문서 페이지)</caption>
+<thead><tr><th scope="col">넘어갈 곳</th><th scope="col">참이어야 하는 것</th></tr></thead>
+<tbody>
+<tr><th scope="row">2단계 재현·최소화</th><td>이미 실행해 출력을 보인, 이 버그가 있으면 실패할 수 있는 명령</td></tr>
+<tr><th scope="row">3단계 가설</th><td>재현했고 최소화했다. 남은 요소는 모두 재현에 필요하다.</td></tr>
+<tr><th scope="row">4단계 계측</th><td>순위를 매기고 예측을 적은 반증 가능한 가설 3~5개를 시험 전에 보였다.</td></tr>
+<tr><th scope="row">5단계 수정</th><td>확인 코드마다 예측 하나에 대응하고 한 번에 변수 하나만 바꿨으며 디버그 로그에 모두 태그가 있다.</td></tr>
+<tr><th scope="row">끝</th><td>처음 재현이 더는 나지 않고 계측이 사라졌으며 커밋 메시지에 맞았던 가설이 있다.</td></tr>
+</tbody>
+</table>
+<p><b>2단계 확인 셋.</b> 루프가 사용자가 말한 실패를 내는가(근처의 다른 실패가 아니라), 여러 번 실행해도 재현되는가(간헐적 버그는 디버깅할 만큼 높은 재현율로), 뒤 단계에서 수정이 정말 그것을 고쳤는지 확인할 수 있게 정확한 증상(오류 메시지, 틀린 출력, 느린 시간)을 적어 뒀는가. 최소화를 하는 이유는 의심할 부품이 줄고, 줄인 재현이 나중에 깔끔한 회귀 테스트가 되기 때문입니다. 재현과 최소화를 둘 다 마치기 전에는 넘어가지 않습니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup></p>
+<p><b>3단계 예측 형식.</b> 하나만 세우면 처음 떠오른 그럴듯한 생각에 묶이니 3~5개를 세웁니다. 원문의 형식은 이렇습니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></p>
+<blockquote lang="en">If &lt;X&gt; is the cause, then &lt;changing Y&gt; will make the bug disappear / &lt;changing Z&gt; will make it worse. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></blockquote>
+<p>X가 원인이라면 Y를 바꾸면 버그가 사라지고 Z를 바꾸면 더 심해진다. 예측을 말할 수 없는 가설은 그냥 느낌(vibe)이라고 원문은 부릅니다.</p>
+<p><b>4단계 도구 순서.</b> ① 환경이 받쳐 주면 디버거나 REPL로 들여다본다. 중단점 하나가 로그 열 줄보다 낫다(<q lang="en">One breakpoint beats ten logs.</q>). ② 가설을 가르는 경계에 겨냥한 로그. ③ “다 찍어 놓고 grep”은 절대 하지 않는다. 로그에는 <code>[DEBUG-a4f2]</code> 같은 고유 접두어를 달아 정리를 grep 한 번으로 끝냅니다. 원문은 이유를 한 줄로 댑니다. 태그 없는 로그는 끝까지 남고 태그 단 로그는 지워진다(<q lang="en">Untagged logs survive; tagged logs die.</q>). 성능 회귀의 기준 측정에는 타이밍 장치, <code>performance.now()</code>, 프로파일러, 쿼리 계획을 쓰고, 먼저 재고 그다음 고칩니다(<q lang="en">Measure first, fix second.</q>). <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
+<p><b>성능 갈래의 범위.</b> 문서는 이 갈래를 전후가 알려진 회귀에만 쓰고 “병목이 어디냐”는 점검에는 쓰지 않는다고 합니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup> <span class="claim reading">해석</span> 성능 회귀에서는 기준값보다 느린지를 재는 명령이 1단계의 루프가 되는 셈입니다.</p>
+</details>
+</section>
+
+<aside class="background" id="background">
+<h3>배경지식: Zeller가 정리한 과학적 디버깅과 입력 줄이기</h3>
+<p><b>과학적 방법.</b> Andreas Zeller의 『The Debugging Book』은 디버깅을 과학적 방법으로 설명합니다. 가설을 세우고, 가설을 지지하거나 반박할 예측을 끌어내고, 실험으로 시험하기를 되풀이합니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup> 3단계의 “예측을 말하지 못하면 가설이 아니다”와 방향이 같습니다.</p>
+<p><b>실패를 일으키는 입력 줄이기.</b> 같은 책의 델타 디버깅은 입력을 조각내 지워 보며 실패가 남는지 확인합니다. 결과는 남은 글자 하나하나가 모두 오류에 필요한 입력(1-minimal)입니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup> 2단계의 “남은 요소를 하나라도 빼면 통과한다”와 같은 기준입니다.</p>
+<p class="disclaimer">Pocock이 이 자료를 참고했다는 뜻이 아닙니다. 원문은 Zeller를 인용하지 않고, README는 “좋은 디버깅 관행”을 루프로 묶었다고만 합니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup> 원칙을 이해하는 데 도움이 되는 연관 개념입니다.</p>
+</aside>
+
+<section id="fix">
+<h2>고칠 때: 버그 패턴을 시험할 자리가 있을 때만 회귀 테스트 <span class="level core">핵심</span></h2>
+<p>5단계는 회귀 테스트를 수정보다 먼저 쓰라고 하면서 조건을 붙입니다. 맞는 테스트 경계가 있을 때만입니다. 맞는 경계란 호출 지점에서 일어나는 실제 버그 패턴을 그대로 시험하는 자리입니다. 버그가 호출자 여럿에서만 나는데 호출자 하나짜리 테스트밖에 못 쓰거나, 단위 테스트로는 버그를 일으킨 호출 사슬을 재현할 수 없다면 그 경계는 너무 얕습니다. 거기에 쓴 테스트는 거짓 확신만 줍니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></p>
+<blockquote lang="en">If no correct seam exists, that itself is the finding. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></blockquote>
+<p class="opening"><strong>맞는 테스트 경계가 없다면 그것 자체가 발견이다.</strong></p>
+<p>코드베이스 구조가 버그를 테스트로 붙잡아 두지 못하게 막고 있다는 뜻입니다. 그러니 얕은 테스트로 덮지 말고 그 사실을 기록합니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup> 마지막 6단계에서는 처음 재현이 사라졌는지 1단계 명령으로 다시 확인하고, 디버그 로그를 지우고, 맞았던 가설을 커밋이나 PR 메시지에 적어 다음에 디버깅할 사람이 배우게 합니다. <sup><a href="#ref-26" aria-label="참고문헌 26">26)</a></sup></p>
+<details class="deep">
+<summary>회귀 테스트의 다섯 단계, 일부러 만든 실패 확인하기, 정리 항목 전체, 끝난 뒤의 일</summary>
+<p><b>경계가 있을 때의 다섯 단계.</b> 최소화한 재현을 그 경계의 실패하는 테스트로 바꾸고, 실패를 지켜보고, 고치고, 통과를 지켜보고, 최소화하기 전의 원래 시나리오로 1단계 루프를 다시 실행합니다. 둘째 단계에는 1.3.2판에서 한 문장이 붙었습니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></p>
+<blockquote lang="en">If you forced the red by mutating code or a fixture, <code>diff</code> against a pristine copy to prove the mutation landed before you trust it. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></blockquote>
+<p>코드나 테스트 자료를 일부러 바꿔서 실패를 만들었다면, 그 실패를 믿기 전에 손대지 않은 사본과 diff해 바꾼 내용이 실제로 들어갔는지 증명하라는 뜻입니다. 테스트가 이 버그를 잡는지 보려고 버그 조건을 테스트 자료에 넣거나 코드를 잠시 바꿀 때가 있습니다. 그 편집이 엉뚱한 파일에 들어갔거나 아무것도 바꾸지 않았는데 테스트가 다른 이유로 실패했다면, 그 실패는 이 버그를 잡는다는 증거가 아닙니다. 변경 기록은 아무것도 바꾸지 않은 편집이 실패하는 테스트로 통하지 않게 하려는 문장이라고 적습니다(이슈 #955). <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup> <span class="claim reading">해석</span> 6장의 “실패를 먼저 본다”에서 한 걸음 더 나가, 실패가 왜 났는지까지 확인하게 한 것입니다.</p>
+<p><b>6단계 다섯 항목.</b> ① 처음 재현이 더는 나지 않는다(1단계 루프를 다시 실행한다). ② 회귀 테스트가 통과한다(또는 경계가 없음을 기록했다). ③ <code>[DEBUG-...]</code> 계측을 모두 지웠다(접두어로 grep). ④ 버리는 프로토타입을 지웠다(또는 디버그용이라고 분명히 표시한 곳으로 옮겼다). ⑤ 맞았던 가설을 커밋이나 PR 메시지에 적었다. <sup><a href="#ref-26" aria-label="참고문헌 26">26)</a></sup></p>
+<p><b>경계가 없을 때 넘기는 곳.</b> ask-matt는 맞는 경계가 없다는 발견이면 <a href="0026-mattpocock-design-daily.html">9장</a>의 improve-codebase-architecture로 가라고 합니다. 하지만 그 스킬은 사용자 호출 스킬이라 diagnosing-bugs가 부르지 않습니다. 사람 없이 진행되는 흐름에서는 그 호출이 실패해도 알아챌 사람이 없어서, 1.3.0판에서 넘겨주는 단계를 아예 지웠고 6단계에는 정리만 남았습니다. 사람이 직접 부릅니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> <sup><a href="#ref-27" aria-label="참고문헌 27">27)</a></sup></p>
+<p><b>끝난 뒤.</b> 문서는 고친 뒤 같은 세션에서 <a href="0027-mattpocock-environment-and-handoff.html">10장</a>의 retro를 실행해 무엇이 이 버그를 막았을지 물어보라고 권합니다. 세션이 처음보다 많은 정보를 갖고 있을 때라서입니다. retro도 사용자 호출 스킬이라 이 스킬이 부르지 않습니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></p>
+<p><span class="claim reading">해석</span> <a href="0011-pstack-build-and-clean.html#bug-fix">pstack 9장의 Bug fix</a>도 재현을 먼저 하고 같은 화면에서 실패하던 출력과 통과하는 출력을 보이게 합니다. Tan은 테스트를 값싼 경로가 있을 때만 씁니다. Pocock은 루프가 빠르고 결정적인지를 넘어가는 조건으로 삼고, 회귀 테스트는 비용이 아니라 경계가 버그 패턴을 담는지로 가릅니다.</p>
+</details>
+</section>
+
+<aside class="tradeoff" id="tradeoff">
+<h3>비용과 한계: 모든 버그가 어려운 버그는 아니다</h3>
+<p><span class="claim author">원문</span> SKILL.md 본문 첫 줄은 단계를 건너뛰려면 분명한 근거가 있어야 한다고 합니다. <sup><a href="#ref-28" aria-label="참고문헌 28">28)</a></sup> 문서는 이 스킬이 일부러 느리고 꼼꼼해서 한 번에 답을 듣고 싶은 질문에는 맞지 않는다고 밝힙니다. 문제를 설명만 했는데 스킬이 발동해 답이 늦어진다는 보고가 가장 많고(이슈 #578), 수정이 반영될 때까지는 “진단하지 말고 답만 해 줘”라고 말하거나 모델 호출을 끄라고 합니다. 사람이 확인하는 자리는 3단계 가설 목록뿐이라 수정 전에 원인에 동의를 구하지도 않습니다(이슈 #124). <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> <sup><a href="#ref-29" aria-label="참고문헌 29">29)</a></sup></p>
+<p><span class="claim reading">해석</span> 명령을 만드는 비용은 버그 크기와 상관없이 맨 앞에 놓입니다. 운영 환경에서만 나는 버그라면 사람 없이 진행하던 작업이 1단계에서 멈춥니다.</p>
+<p>판단 단계에서 다룰 질문은 둘입니다. 안정적인 재현 환경을 만들기 어려울 때 이 지시문의 한계는 무엇일까요? 수정 전에 사람의 확인을 넣을지는 누가 어떤 기준으로 정할까요?</p>
+</aside>
+
+<section id="summary">
+<h2>한 문단으로 정리</h2>
+<p>diagnosing-bugs는 이 버그가 있으면 실패하는 명령 하나를 만들기 전에는 가설을 세우지 못하게 합니다. 그 명령은 사용자가 보고한 증상을 검사하고, 매번 같은 판정을 내고, 몇 초 안에 끝나야 합니다. 만들 수 없으면 멈추고 사람에게 도움을 청합니다. 회귀 테스트는 실제 버그 패턴을 시험할 경계가 있을 때만 씁니다.</p>
+</section>
+
+<section class="recall" id="recall">
+<h2>내 말로 설명해 보기</h2>
+<p id="recall-question">“CSV 내보내기가 열 번에 한 번꼴로 빈 파일을 만든다”는 버그를 맡겼더니 에이전트가 첫 답으로 이렇게 말했습니다. “코드를 읽어 보니 비동기 쓰기 경합 같습니다. 이렇게 고치겠습니다.” (가) diagnosing-bugs 원문의 어느 구절에 비춰 보면 이 답은 무엇을 건너뛰었고, 그게 왜 문제인가요? (나) 그렇다면 에이전트에게 무엇을 먼저 보여 달라고 해야 하고, 열 번에 한 번이라는 점 때문에 그 명령에서 특히 무엇을 확인해야 하나요?</p>
+<details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
+<li><a href="#why">왜 명령부터인가</a><span class="review-excerpt">코드를 읽고 짐작하는 것을 막는다. 이 버그가 있으면 실패하는 명령이 없으면 2단계도 없다.</span></li>
+<li><a href="#loop">어떤 명령이어야 하나</a><span class="review-excerpt">네 조건. 간헐적 버그는 재현율을 올린다.</span></li>
+</ul></details>
+<label for="reader-answer">내 답</label>
+<textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
+<details><summary>쓴 뒤에 예시 답과 대조하기</summary>
+<p>(가) 이 답은 1단계를 건너뛰었어. 원문이 요구한 행동은 분명해. 명령이 생기기 전에 이론을 세우려고 코드를 읽고 있으면 멈추라고 했고, 이 버그가 있으면 실패하는 명령이 없으면 2단계도 없다고 했어. 문서도 에이전트가 기본적으로 코드를 읽고 짐작한다면서 이 스킬이 그걸 막는다고 했지. 문제는 경합이라는 짐작이 틀렸다는 게 아니야. 맞는지 판정할 신호가 없다는 거야. 실패하는 명령이 없으면 고친 뒤에도 빈 파일이 정말 사라졌는지 확인할 수 없어. 내가 추론한 대응은 이래. 경합 가설은 버리지 말고 3단계에서 다른 후보들과 함께 순위를 매겨 다시 보면 돼. 다만 원문은 단계를 건너뛸 분명한 근거가 있으면 허용하니까, 에이전트가 그런 근거를 댔는지는 확인해 봐야 해.</p>
+<p>(나) 이미 한 번 이상 실행해 본 명령 하나와 그 출력을 보여 달라고 할래. 원문 조건대로라면 그 명령은 “오류 없이 끝났다”가 아니라 “빈 파일이 나온다”는 내 증상을 검사해야 하고, 몇 초 안에 끝나야 하고, 에이전트 혼자 실행할 수 있어야 해. 열 번에 한 번이면 “매번 같은 판정”을 채우기가 어려워. 원문은 간헐적 버그라면 깔끔한 재현 대신 재현율을 올리라고 해. 100번 되풀이하거나 병렬로 실행하거나 부하나 sleep을 넣는 식이야. 50%면 디버깅할 수 있고 1%면 못 한다고만 했지 10%가 충분한지는 정하지 않았어. 그러니 재현율을 얼마까지 올렸고 그 비율이 여러 번 실행해도 유지되는지를 확인할 거야.</p>
+<p><small>이 답이 좋은 이유: (가)는 원문 구절 두 개(명령 전에 코드를 읽으면 멈춤, 명령이 없으면 2단계도 없음)를 짚었습니다. 그리고 원문이 요구한 행동과 내가 추론한 대응(경합 가설을 3단계로 미룸)을 나눠 말했습니다. 단계를 건너뛸 근거가 있으면 예외라는 원문의 조건도 빠뜨리지 않았습니다. (나)는 완료 조건 네 가지 가운데 이 버그에서 걸리는 “결정적이다”를 골랐습니다. 원문이 정하지 않은 기준(10%가 충분한가)은 단정하지 않고 확인할 일로 남겼습니다.</small></p>
+</details>
+<details><summary>선택 복습</summary>
+<p><b>1. 끝내 재현되지 않는다면?</b> 재현율을 올리는 방법을 다 써도 빈 파일이 나오지 않는다면 에이전트는 어떻게 해야 할까요? <a href="#ask">끝내 만들 수 없을 때</a>를 근거로 답해 보세요.</p>
+<p><small>예시 답: 원문은 가설로 넘어가지 말고 멈춘 뒤 그렇다고 분명히 말하고 시도한 것을 나열하라고 합니다. 그리고 재현되는 환경에 접근할 권한, 비밀을 가린 캡처 자료, 운영 환경 임시 계측 허락 가운데 하나를 사용자에게 청합니다. 셋 가운데 무엇을 청할지는 원문이 정하지 않았으니 버그가 어디서 났는지에 따라 고르게 됩니다.</small></p>
+<p><b>2. 단위 테스트밖에 쓸 수 없다면?</b> 원인을 찾고 보니 이 버그는 두 요청이 동시에 같은 파일을 쓸 때만 납니다. 그런데 지금 쓸 수 있는 테스트는 함수 하나를 한 번 부르는 단위 테스트뿐입니다. 회귀 테스트를 써야 할까요? <a href="#fix">고칠 때</a>를 근거로 답해 보세요.</p>
+<p><small>예시 답: 원문은 버그가 호출자 여럿에서만 나는데 호출자 하나짜리 테스트밖에 못 쓰는 경우를 너무 얕은 경계의 예로 들고, 거기에 쓴 회귀 테스트는 거짓 확신을 준다고 합니다. 그때는 맞는 경계가 없다는 사실 자체를 발견으로 기록하라는 것이 원문의 요구입니다. 다만 동시에 두 번 부르는 테스트를 쓸 수 있는 더 높은 경계가 정말 없는지는 먼저 확인해야 합니다. 있으면 거기에 쓰면 됩니다.</small></p>
+</details>
+</section>
+
+<section id="next">
+<h2>다음에 읽을 장 고르기</h2>
+<p>맞는 테스트 경계가 없을 때 찾아갈 improve-codebase-architecture는 9장에서, 고친 뒤 무엇이 버그를 막았을지 묻는 retro는 10장에서 읽습니다. 고친 코드를 검토하고 PR을 쓰는 일은 8장입니다.</p>
+<ul>
+<li><a href="0025-mattpocock-review-and-pr.html">8장 · 리뷰와 PR</a></li>
+<li><a href="0026-mattpocock-design-daily.html">9장 · 설계를 날마다 챙기기</a></li>
+<li><a href="0027-mattpocock-environment-and-handoff.html">10장 · 환경을 고치고 일을 넘기기</a></li>
+</ul>
+<p><b>더 읽을 1차 자료:</b> <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/diagnosing-bugs.md">diagnosing-bugs 문서 페이지</a>입니다. 단계마다 넘어가는 조건, 쓰지 말아야 할 때, 사용자 보고가 한 쪽에 있습니다. 배경지식으로는 Zeller의 <a href="https://www.debuggingbook.org/html/Intro_Debugging.html">Introduction to Debugging</a>이 짧습니다.</p>
+<p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
+</section>
+
+<nav aria-label="관련 자료"><a href="0023-mattpocock-implement-with-feedback.html">이전 · 6장 피드백 루프로 구현하기</a><a href="../reference/mattpocock-course.html">전체 목차</a><a href="../reference/0024-mattpocock-diagnosing-bugs.html">복습 노트</a><a href="../reference/mattpocock-glossary.html">용어집</a><a href="../02-analysis/0024-mattpocock-diagnosing-bugs.md">Obsidian 노트</a><a href="0025-mattpocock-review-and-pr.html">다음 · 8장 리뷰와 PR</a></nav>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 버전 미표기 · Matt Pocock Skills 플러그인 버전 1.3.2 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 fe3b143d</a>. 원본 링크는 보관본과 고정 커밋 fe3b143d813e0d9f0b22531e4e4c5f239745d643을 가리킵니다.</p>
+<p id="ref-1"><b>1) ask-matt의 진입로 “Something's broken”</b><br><q lang="en">It refuses to theorise until it has a <b>tight feedback loop</b> (one command that already goes red on <i>this</i> bug), then fixes with a regression test.</q> · 빠르고 확실한 피드백 루프(이 버그가 있으면 이미 실패하는 명령 하나)가 생길 때까지 이론을 세우지 않고, 그 뒤 회귀 테스트와 함께 고친다.<br>50번째 줄의 셋째 문장. 같은 줄 끝 문장이 고친 뒤 retro, 경계가 없다는 발견이면 improve-codebase-architecture를 권한다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/SKILL.md">skills/engineering/ask-matt/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/SKILL.md#L50">인용 위치 열기</a>
+<p id="ref-2"><b>2) 발동 조건과 자리</b><br><q lang="en">Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.</q> · 어려운 버그와 성능 회귀를 위한 진단 루프. 사용자가 “diagnose”나 “debug this”라고 하거나 무언가 깨졌다, 예외가 난다, 실패한다, 느리다고 보고할 때 쓴다.<br>SKILL.md 3번째 줄. 머리말에 <code>disable-model-invocation</code>이 없어 모델 호출 스킬입니다(1~4번째 줄). 문서 페이지 9번째 줄(모델 호출), 92~94번째 줄(어디에 놓이나: 상태를 두지 않음, retro를 같은 세션에서, retro는 사용자 호출이라 이 스킬이 부르지 않음, triage가 앞에 옴). <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/SKILL.md">skills/engineering/diagnosing-bugs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md#L1-L4">인용 위치 열기</a> · <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/diagnosing-bugs.md">docs/engineering/diagnosing-bugs.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/diagnosing-bugs.md#L92-L94">인용 위치 열기</a>
+<p id="ref-3"><b>3) 이 스킬이 막는 것</b><br><q lang="en">Given a bug report, a coding agent by default reads code and guesses. This skill blocks that.</q> · 버그 보고를 받은 코딩 에이전트는 기본적으로 코드를 읽고 짐작한다. 이 스킬은 그것을 막는다.<br>5번째 줄의 셋째·넷째 문장. 같은 줄 첫 문장이 루프를 “이미 한 번 돌린, 이름 붙은 명령 하나”로 정의한다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/diagnosing-bugs.md">docs/engineering/diagnosing-bugs.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/diagnosing-bugs.md#L5">인용 위치 열기</a>
+<p id="ref-4"><b>4) 1단계가 스킬 그 자체</b><br><q lang="en"><b>This is the skill.</b> Everything else is mechanical.</q> · 이것이 스킬이다. 나머지는 모두 기계적이다.<br>20번째 줄의 첫째·둘째 문장. 본문 인용은 같은 줄 셋째 문장, 신호가 없으면 코드를 아무리 봐도 소용없다는 넷째 문장, 노력을 몰아 쓰라는 22번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/SKILL.md">skills/engineering/diagnosing-bugs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md#L18-L22">인용 위치 열기</a>
+<p id="ref-5"><b>5) 명령보다 이론이 먼저면 멈춘다</b><br><q lang="en">If you catch yourself reading code to build a theory before this command exists, <b>stop: jumping straight to a hypothesis is the exact failure this skill prevents.</b> No red-capable command, no Phase 2.</q> · 이 명령이 생기기 전에 이론을 세우려고 코드를 읽고 있다면 멈춰라. 바로 가설로 뛰어드는 것이 이 스킬이 막는 바로 그 실패다. 이 버그가 있으면 실패하는 명령이 없으면 2단계도 없다.<br>66번째 줄 전체. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/SKILL.md">skills/engineering/diagnosing-bugs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md#L66">인용 위치 열기</a>
+<p id="ref-6"><b>6) 루프를 만드는 열 가지 방법</b><br><q lang="en"><b>HITL bash script.</b> Last resort.</q> · 사람이 끼는 bash 스크립트. 마지막 수단.<br>35번째 줄 앞부분. 목록 제목(“대략 이 순서로”) 24번째 줄, 열 항목 26번째 줄부터 35번째 줄까지, “90% fixed” 37번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/SKILL.md">skills/engineering/diagnosing-bugs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md#L24-L37">인용 위치 열기</a>
+<p id="ref-7"><b>7) 루프 다듬기</b><br><q lang="en">A 30-second flaky loop is barely better than no loop; a 2-second deterministic one is tight, a debugging superpower.</q> · 30초짜리 들쑥날쑥한 루프는 없는 것보다 조금 나을 뿐이다. 2초짜리 결정적 루프라야 빠르고 확실한 루프이며 디버깅의 초능력이다.<br>47번째 줄. 제품처럼 다루라 41번째 줄, 더 빠르게·더 날카롭게·더 결정적으로 43번째 줄부터 45번째 줄까지. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/SKILL.md">skills/engineering/diagnosing-bugs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md#L39-L47">인용 위치 열기</a>
+<p id="ref-8"><b>8) 간헐적 버그</b><br><q lang="en">The goal is not a clean repro but a <b>higher reproduction rate</b>.</q> · 목표는 깔끔한 재현이 아니라 더 높은 재현율이다.<br>51번째 줄의 첫 문장. 100번 반복·병렬·부하·sleep과 50%·1% 비교는 같은 줄 둘째·셋째 문장. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/SKILL.md">skills/engineering/diagnosing-bugs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md#L49-L51">인용 위치 열기</a>
+<p id="ref-9"><b>9) 1단계 완료 조건</b><br><q lang="en">Phase 1 is done when the loop is <b>tight</b> and <b>red-capable</b></q> · 1단계는 루프가 빠르고 확실하며 이 버그가 있을 때 실패할 수 있으면 끝난다.<br>59번째 줄 앞부분. 이미 한 번 이상 돌리고 가려서 보여 준 명령 하나 같은 줄, 네 조건(Red-capable, Deterministic, Fast, Agent-runnable) 61번째 줄부터 64번째 줄까지. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/SKILL.md">skills/engineering/diagnosing-bugs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md#L57-L64">인용 위치 열기</a>
+<p id="ref-10"><b>10) 2단계의 확인</b><br><q lang="en">The loop produces the failure mode the <b>user</b> described, not a different failure that happens to be nearby. Wrong bug = wrong fix.</q> · 루프가 내는 실패가 사용자가 말한 실패 양상이어야 하고 마침 근처에 있는 다른 실패가 아니어야 한다. 엉뚱한 버그면 엉뚱한 수정이다.<br>74번째 줄. 루프를 돌려 빨강을 본다 70번째 줄, 나머지 확인 둘 75번째 줄과 76번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/SKILL.md">skills/engineering/diagnosing-bugs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md#L68-L76">인용 위치 열기</a>
+<p id="ref-11"><b>11) hitl-loop.template.sh와 openai.yaml</b><br><q lang="en">The agent runs the script; the user follows prompts in their terminal.</q> · 에이전트가 스크립트를 돌리고 사용자는 터미널의 안내를 따른다.<br>4번째 줄. 두 도우미 9번째 줄부터 11번째 줄까지, <code>KEY=VALUE</code> 출력 13번째 줄, <code>capture</code> 주석 15번째 줄과 16번째 줄, 함수 정의 20번째 줄부터 30번째 줄까지, 예시 단계 34번째 줄부터 38번째 줄까지, 출력 42번째 줄부터 44번째 줄까지. <code>agents/openai.yaml</code>은 표시 이름과 짧은 설명(“Diagnose hard bugs and regressions”) 세 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh">skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh#L1-L44">인용 위치 열기</a> · <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/agents/openai.yaml">skills/engineering/diagnosing-bugs/agents/openai.yaml</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/agents/openai.yaml#L1-L3">인용 위치 열기</a>
+<p id="ref-12"><b>12) 루프를 만들 수 없을 때</b><br><q lang="en">Do <b>not</b> proceed to hypothesise without a loop.</q> · 루프 없이 가설로 나아가지 마라.<br>55번째 줄의 마지막 문장. 본문 인용은 같은 줄 첫째·둘째 문장, 세 가지 요청 (a)(b)(c)는 셋째 문장. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/SKILL.md">skills/engineering/diagnosing-bugs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md#L53-L55">인용 위치 열기</a>
+<p id="ref-13"><b>13) Redact 절</b><br><q lang="en">If the redacted output is not enough to diagnose the bug, say so and ask the user.</q> · 가린 출력으로 버그를 진단하기에 부족하면 그렇다고 말하고 사용자에게 물어라.<br>16번째 줄. <code>&lt;REDACTED&gt;</code>, 환경 변수, 신호가 담긴 줄만 인용은 14번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/SKILL.md">skills/engineering/diagnosing-bugs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md#L12-L16">인용 위치 열기</a>
+<p id="ref-14"><b>14) 3단계 가설</b><br><q lang="en"><b>Show the ranked list to the user before testing.</b></q> · 시험하기 전에 순위 매긴 목록을 사용자에게 보여 줘라.<br>98번째 줄의 첫 문장. 도메인 지식과 이미 배제한 가설은 둘째 문장, 막지 말고 자리에 없으면 자기 순위대로는 넷째 문장. 3~5개와 첫 생각에 묶임 90번째 줄, 반증 가능성 92번째 줄, 예측 형식 94번째 줄, “vibe” 96번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/SKILL.md">skills/engineering/diagnosing-bugs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md#L88-L98">인용 위치 열기</a>
+<p id="ref-15"><b>15) 문서 페이지의 자주 묻는 질문</b><br><q lang="en">Only Phase 3 has a human checkpoint</q> · 사람이 확인하는 자리는 3단계뿐이다.<br>66번째 줄의 둘째 문장. 이슈 #124는 같은 줄. 가장 많이 보고된 문제와 이슈 #578, 우회법 59번째 줄과 60번째 줄, triage와 겹침 68번째 줄과 69번째 줄, 비밀(이슈 #674) 71번째 줄과 72번째 줄, Snyk 74번째 줄과 75번째 줄, <code>/diagnose</code> 이름 변경 77번째 줄과 78번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/diagnosing-bugs.md">docs/engineering/diagnosing-bugs.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/diagnosing-bugs.md#L57-L78">인용 위치 열기</a>
+<p id="ref-16"><b>16) Redact 절이 들어온 판</b><br><q lang="en">Make `diagnosing-bugs` redact secrets.</q> · diagnosing-bugs가 비밀을 가리게 한다.<br>111번째 줄(1.2.3판). Redact 절 추가 113번째 줄, 완료 조건 문구 변경 114번째 줄, 스크립트 주석 115번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/CHANGELOG.md">CHANGELOG.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/CHANGELOG.md#L107-L115">인용 위치 열기</a>
+<p id="ref-17"><b>17) 단계를 넘어가는 조건</b><br><q lang="en">The phases are gates, not a checklist.</q> · 단계는 체크리스트가 아니라 넘어가려면 조건을 채워야 하는 검증 기준이다.<br>45번째 줄의 첫 문장. 조건 표 47번째 줄부터 53번째 줄까지(2단계로 가는 조건의 “pasted with its output” 49번째 줄). <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/diagnosing-bugs.md">docs/engineering/diagnosing-bugs.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/diagnosing-bugs.md#L43-L53">인용 위치 열기</a>
+<p id="ref-18"><b>18) 최소화</b><br><q lang="en">Done when <b>every remaining element is load-bearing</b>: removing any one of them makes the loop go green.</q> · 남은 요소가 모두 꼭 필요할 때 끝난다. 하나라도 빼면 루프가 통과한다.<br>84번째 줄. 하나씩 자르기 80번째 줄, 이유 82번째 줄, 재현과 최소화를 둘 다 86번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/SKILL.md">skills/engineering/diagnosing-bugs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md#L78-L86">인용 위치 열기</a>
+<p id="ref-19"><b>19) 4단계 계측과 성능 갈래</b><br><q lang="en"><b>Perf branch.</b> For performance regressions, logs are usually wrong.</q> · 성능 갈래. 성능 회귀에는 대개 로그가 맞지 않는다.<br>112번째 줄의 첫 문장. 기준 측정 뒤 이분 탐색과 “Measure first, fix second.”는 같은 줄. 예측 하나·변수 하나 102번째 줄, 도구 순서 106번째 줄부터 108번째 줄까지, 태그 110번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/SKILL.md">skills/engineering/diagnosing-bugs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md#L100-L112">인용 위치 열기</a>
+<p id="ref-20"><b>20) 성능에 쓰는 범위</b><br><q lang="en">It diagnoses one failure you can already name.</q> · 이미 이름을 댈 수 있는 실패 하나를 진단한다.<br>63번째 줄의 둘째 문장. 같은 줄에 선제 점검용 스킬이 제안됐다 닫힘(이슈 #431). 상황별 표 16번째 줄과 17번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/diagnosing-bugs.md">docs/engineering/diagnosing-bugs.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/diagnosing-bugs.md#L13-L22">인용 위치 열기</a> · <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/diagnosing-bugs.md">docs/engineering/diagnosing-bugs.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/diagnosing-bugs.md#L62-L63">인용 위치 열기</a>
+<p id="ref-21"><b>21) 배경지식: 과학적 방법</b><br><q lang="en">Determining the logical consequences of the hypothesis, formulate a prediction that can support or refute the hypothesis.</q> · 가설의 논리적 귀결을 따져 가설을 지지하거나 반박할 수 있는 예측을 세운다.<br><q lang="en">Debugging is a game of falsifying assumptions.</q> · 디버깅은 가정을 반증하는 게임이다.<br>Andreas Zeller, 『The Debugging Book』, “Introduction to Debugging” 장의 “The Scientific Method” 절(질문, 가설, 예측, 실험, 반복의 다섯 단계)과 “Refining a Hypothesis” 절. <a href="https://www.debuggingbook.org/html/Intro_Debugging.html">debuggingbook.org/html/Intro_Debugging.html</a> (2026-12-13 확인)
+<p id="ref-22"><b>22) 배경지식: 실패를 일으키는 입력 줄이기</b><br><q lang="en">Reducing the input to a failure-inducing minimum not only eases debugging – it also helps in understanding why and when the program fails.</q> · 입력을 실패를 일으키는 최소로 줄이면 디버깅이 쉬워질 뿐 아니라 프로그램이 왜, 언제 실패하는지 이해하는 데도 도움이 된다.<br><q lang="en">Its result is 1-minimal, meaning that every character contained is required to produce the error</q> · 결과는 1-최소다. 남은 글자 하나하나가 오류를 내는 데 필요하다는 뜻이다.<br>Andreas Zeller, 『The Debugging Book』, “Reducing Failure-Inducing Inputs” 장. <a href="https://www.debuggingbook.org/html/DeltaDebugger.html">debuggingbook.org/html/DeltaDebugger.html</a> (2026-12-13 확인)
+<p id="ref-23"><b>23) README의 소개</b><br><q lang="en">For debugging, I've also built a <b>/diagnosing-bugs</b> skill that wraps best debugging practices into a disciplined loop, gated phase by phase.</q> · 디버깅용으로 좋은 디버깅 관행을 단계마다 확인을 거치는 규율 있는 루프로 묶은 diagnosing-bugs 스킬도 만들었다.<br>183번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/README.md">README.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/README.md#L183">인용 위치 열기</a>
+<p id="ref-24"><b>24) 5단계 수정과 회귀 테스트</b><br><q lang="en">If you forced the red by mutating code or a fixture, `diff` against a pristine copy to prove the mutation landed before you trust it.</q> · 코드나 테스트 자료를 바꿔 실패를 일부러 만들었다면 그 실패를 믿기 전에 손대지 않은 사본과 diff해 변경이 들어갔는지 증명하라.<br>125번째 줄의 둘째 문장. 경계가 있을 때만 116번째 줄, 맞는 경계와 너무 얕은 경계 118번째 줄, “that itself is the finding” 120번째 줄, 다섯 단계 124번째 줄부터 128번째 줄까지. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/SKILL.md">skills/engineering/diagnosing-bugs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md#L114-L128">인용 위치 열기</a>
+<p id="ref-25"><b>25) diff 확인이 들어온 판</b><br><q lang="en">`diagnosing-bugs` Phase 5 now has the agent `diff` a forced mutation against a pristine copy before trusting the red, so an edit that silently changed nothing can't pass as a failing test</q> · 이제 5단계에서 에이전트는 실패 결과를 믿기 전에 억지로 넣은 변경을 손대지 않은 사본과 diff한다. 조용히 아무것도 바꾸지 않은 편집이 실패하는 테스트로 통과하지 못하게 하려는 것이다.<br>13번째 줄(1.3.2판, 이슈 #955). <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/CHANGELOG.md">CHANGELOG.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/CHANGELOG.md#L13">인용 위치 열기</a>
+<p id="ref-26"><b>26) 6단계 정리</b><br><q lang="en">The hypothesis that turned out correct is stated in the commit / PR message, so the next debugger learns</q> · 맞았던 가설을 커밋이나 PR 메시지에 적어 다음 디버깅하는 사람이 배우게 한다.<br>138번째 줄. 다섯 항목 134번째 줄부터 138번째 줄까지. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/SKILL.md">skills/engineering/diagnosing-bugs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md#L130-L138">인용 위치 열기</a>
+<p id="ref-27"><b>27) 넘겨주는 단계를 지운 판</b><br><q lang="en">Removed the hand-off outright rather than softening it, since it rarely fired in practice. Phase 6 is now "Cleanup" only</q> · 넘겨주기를 약하게 바꾸지 않고 아예 지웠다. 실제로 거의 발동하지 않았기 때문이다. 6단계는 이제 정리뿐이다.<br>100번째 줄(1.3.0판). <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/CHANGELOG.md">CHANGELOG.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/CHANGELOG.md#L97-L100">인용 위치 열기</a>
+<p id="ref-28"><b>28) 단계를 건너뛰는 조건</b><br><q lang="en">A discipline for hard bugs. Skip phases only when explicitly justified.</q> · 어려운 버그를 위한 규율. 단계는 분명한 근거가 있을 때만 건너뛰어라.<br>8번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/diagnosing-bugs/SKILL.md">skills/engineering/diagnosing-bugs/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs/SKILL.md#L8">인용 위치 열기</a>
+<p id="ref-29"><b>29) 느리고 꼼꼼하다, triage와 겹친다</b><br><q lang="en">It is slow and thorough on purpose, so it is the wrong tool for a question you want answered in one message.</q> · 일부러 느리고 꼼꼼하니 한 번에 답을 듣고 싶은 질문에는 맞지 않는 도구다.<br>문서 페이지 11번째 줄의 둘째 문장. triage의 재현 단계는 triage/SKILL.md 74번째 줄(“For a bug, reproduce it from the reporter's steps.”). <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/diagnosing-bugs.md">docs/engineering/diagnosing-bugs.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/diagnosing-bugs.md#L11">인용 위치 열기</a> · <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/triage/SKILL.md">skills/engineering/triage/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/triage/SKILL.md#L74">인용 위치 열기</a>
+</section>
+
+</main></body></html>

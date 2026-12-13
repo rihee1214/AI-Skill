@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "source_id": "mattpocock--grill-me",
+  "material_name": "Grill Me + Grilling (Matt Pocock)",
+  "checked_at": "2026-12-02T22:00:34+09:00",
+  "base_commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+  "observed_commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+  "tracking_scope": {
+    "exact_paths": [],
+    "directory_rules": [
+      {
+        "prefix": "",
+        "extensions": null
+      }
+    ]
+  },
+  "comparison_complete": true,
+  "result": "tracked_files_changed",
+  "evidence_urls": [
+    "https://github.com/mattpocock/skills/commit/fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+    "https://github.com/mattpocock/skills/compare/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d...fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+  ],
+  "changes": [
+    {
+      "path": ".changeset/adr-when-a-decision-changes.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "9f4c7c3960fbc3627969c86a88e5d3c039d19143",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".changeset/chief-of-staff-delegate-remember.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "60fd06ba12af87627f046dcd9b1f1fecb16e9da3",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".changeset/chief-of-staff-soften.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "b5326a9fbaf7b17d5975c8a79a6e17de27e0f44b",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".changeset/glossary-bold-terms.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "4e3a7cb902b5f5af6ef911ad3ffe6b740ef871a0",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".changeset/implement-commit-before-review.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "7ddfbaea33571af72a45b4a00ddd1f6eb5c8245e",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".changeset/perfect-docs-quick-start.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "c953b344f597399077f6144c6bb6c76c4270f05d",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".changeset/perfect-docs-skill.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "82f553c6fc75286615b9da4668c80fa7f1724105",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".changeset/software-factory-frontmatter.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "f291db8f4b3fbe8883921f20f4f3b2fa1b739e57",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".changeset/to-tickets-optional-parent.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "392b532b998069e45beab9dfa5274c08c3116db8",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".changeset/to-tickets-parent-title.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "44fadb1f4d8dfa96c284cc5517fd42fc19c067db",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".changeset/wayfinder-frontier-sub-issues.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "492f6afbacf3ff56e1dc4a319eb25aba78807ebb",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".github/workflows/check.yml",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "6c19e6b9ca1de1feb13b5115bfbae7c0d9087b6a",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "package-lock.json",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "db12f086c92da55b5d724f0dd3afecfebd2d793f",
+      "new_blob_sha1": "2787482775ab39d301710ce8b78ce1bb3730a98b",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "package.json",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "c5b98049235efc00945e91aea1f8a971a8dc9ae5",
+      "new_blob_sha1": "56dcdcd0923218e01a0331f3bc9b630b21683cb0",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "scripts/check-frontmatter.mjs",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "f06a876757031fd65c0aea4b200183171a09535b",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/engineering/domain-modeling/ADR-FORMAT.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "d7e61f30a9fd8ca70d9ee68f019c2a9ebf2d13f7",
+      "new_blob_sha1": "274ca5e7f62aea2d3f08be4b10f2e7ebbd2295d6",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "9c0b4c7a2e8507c23cbb5e0baa66d81699321cc6",
+      "new_blob_sha1": "09f5f79d9f625304e51ee93a1940167a582360c1",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/engineering/implement/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "bd49e472984c7b99aac40286fdae749bb955a842",
+      "new_blob_sha1": "0ec4ea9e7a39a91043659dc7b349948e291b472f",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "dc806f5655ae34c1701170f98208e5fb5dba7045",
+      "new_blob_sha1": "b23302054118ffad6000140da3980ad6c1e0c4d7",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/engineering/to-tickets/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "9b77a01db9460c99c22d03c910c349f890f12c0e",
+      "new_blob_sha1": "a31c1a46a74faf3c423578f8d5edd529f6be36d6",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/in-progress/README.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "a7352637389c97be31823c87186421385ff83466",
+      "new_blob_sha1": "58652a7267e425b4d0e780e7a8692762af75be91",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/in-progress/chief-of-staff/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "22f0b6626f07bfdfa78b70d006742dfa2260e9c4",
+      "new_blob_sha1": "d823bf86956c570f74545e93b77b25338b437671",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/in-progress/chief-of-staff/agents/openai.yaml",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "080598b44ad9c843dc3457b6e0e32368aaeec84d",
+      "new_blob_sha1": "d9358ad457d46f6ee33d9bbc6897216a24b25d25",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/in-progress/perfect-docs/SKILL.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "bc7f1c6302bd847b8a98a7e2dc9096e3c36c9379",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/in-progress/perfect-docs/agents/openai.yaml",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "a6d282c293a381c3bcc7d76153775e42c784e53d",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/in-progress/perfect-docs/examples.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "9fe6379de61d8e1a6cc2c1a53ba1939ecdb0fea6",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/in-progress/perfect-docs/guides.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "e1c56debd156dca309e2c34cef256fc4597c750b",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/in-progress/perfect-docs/learn.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "d3a38fafeb40986f3c98579b586db42d61f4676a",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/in-progress/perfect-docs/links.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "0d88c1cd246bf23f0fb8f5d919332dd783ee710e",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/in-progress/perfect-docs/reference.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "7a09f0f040e2aa67c85d0febe49dc56e32e37a7d",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/in-progress/perfect-docs/style.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "30e3a5d54e03495b5384987bc910a46af8af43bb",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/in-progress/software-factory/EXAMPLE-TASKS.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "fc0972bd5f1bce4a9bc8b918e6666757d6218835",
+      "new_blob_sha1": "acb0f2b72d7075be4910b27733b788229c756d55",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/in-progress/software-factory/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "c60583aa2030d3eea42a3bbb85126c79c8a6eaea",
+      "new_blob_sha1": "ba4adc45935e8c24d6bed9b869792e4436ad5979",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    }
+  ],
+  "reason_search_status": "not_found",
+  "upstream_reasons": [],
+  "inferences": [],
+  "impacts": [
+    {
+      "target_type": "analysis",
+      "path": "02-analysis/mattpocock--grill-me/2026-11-01--4ae2317ddb22/STUDY.md",
+      "decision_ids": [],
+      "explanation": "역사적 분석의 근거는 검토 당시 공식 커밋을 가리킨다. 최신 원본은 자료 목록에서 확인한다.",
+      "proposed_action": "기존 판단을 보존하고 삭제되는 로컬 원본 링크를 고정 GitHub 링크로 교체"
+    },
+    {
+      "target_type": "analysis",
+      "path": "02-analysis/mattpocock--grill-me/2026-11-01--4ae2317ddb22/DECISIONS.md",
+      "decision_ids": [],
+      "explanation": "역사적 분석의 근거는 검토 당시 공식 커밋을 가리킨다. 최신 원본은 자료 목록에서 확인한다.",
+      "proposed_action": "기존 판단을 보존하고 삭제되는 로컬 원본 링크를 고정 GitHub 링크로 교체"
+    },
+    {
+      "target_type": "analysis",
+      "path": "02-analysis/mattpocock--grill-me/2026-11-01--4ae2317ddb22/ECOSYSTEM.md",
+      "decision_ids": [],
+      "explanation": "역사적 분석의 근거는 검토 당시 공식 커밋을 가리킨다. 최신 원본은 자료 목록에서 확인한다.",
+      "proposed_action": "기존 판단을 보존하고 삭제되는 로컬 원본 링크를 고정 GitHub 링크로 교체"
+    },
+    {
+      "target_type": "analysis",
+      "path": "02-analysis/mattpocock--grill-me/2026-11-01--4ae2317ddb22/ECOSYSTEM.json",
+      "decision_ids": [],
+      "explanation": "역사적 분석의 근거는 검토 당시 공식 커밋을 가리킨다. 최신 원본은 자료 목록에서 확인한다.",
+      "proposed_action": "기존 판단을 보존하고 삭제되는 로컬 원본 링크를 고정 GitHub 링크로 교체"
+    }
+  ],
+  "disposition": {
+    "status": "applied",
+    "reason": "같은 저장소의 최신 전체 보관본 Matt Pocock Skills가 Grill Me와 Grilling을 포함한다. 중복된 이전 일부 원본을 제거하고 학습 기록을 전체 자료 항목에 연결했다.",
+    "applied_paths": [
+      "01-originals/mattpocock--skills/2026-12-02--fe3b143d813e"
+    ],
+    "verification": [
+      "이전 로컬 8개 파일의 Git blob SHA-1 및 SHA-256 확인",
+      "공식 최신 Git 트리 205개 파일과 대상 범위 대조"
+    ],
+    "remaining_actions": []
+  },
+  "new_snapshot_id": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+  "baseline_advanced": false,
+  "errors": []
+}

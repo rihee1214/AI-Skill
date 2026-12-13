@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개관 · 빨리 가려면 먼저 깊이 · 복습</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+<header><p class="byline">pstack · 개관 · 복습</p><h1>빨리 가려면 먼저 깊이</h1></header>
+
+<section>
+<h2>한 문단 요약</h2>
+<p>Tan은 AI가 코드를 많이, 빨리 쓰는 것을 목표로 삼지 않습니다. 에이전트 하나가 적지만 확인된 코드를 내게 만들면, 그 결과를 믿고 여러 에이전트에게 일을 나눠 맡길 수 있어서 결국 더 빨라진다고 봅니다. pstack은 이 생각을 원칙 24개로 나눠 에이전트가 작업마다 그 목록을 읽게 합니다. 사용자는 원칙 이름으로 에이전트의 방향을 바꾸고 에이전트는 어떤 원칙이 어떤 결정을 바꿨는지 답변에서 밝힙니다.</p>
+</section>
+
+<section>
+<h2>기억할 원문</h2>
+<table>
+<thead><tr><th scope="col">Tan의 말</th><th scope="col">뜻과 판단의 근거</th></tr></thead>
+<tbody>
+<tr><th scope="row"><q lang="en">if you want to go fast, go deep first.</q> <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></th><td>빨리 가고 싶다면 먼저 깊이 가라. 바로 앞 문장에서 품질 없는 처리량은 목표가 아니라고 밝힙니다. 과정 전체의 출발점입니다.</td></tr>
+<tr><th scope="row"><q lang="en">trust it to write good, verifiable code, you can truly parallelize with confidence.</q> <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></th><td>결과를 믿을 수 있어야 여러 에이전트에게 맡길 수 있고 그래서 전체가 빨라집니다. 깊이 가는 것이 빨리 가는 길이 되는 이유입니다.</td></tr>
+<tr><th scope="row"><q lang="en">name each principle that shaped a decision and the specific choice it changed.</q> <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></th><td>에이전트는 원칙 이름과 그 원칙이 바꾼 선택을 함께 밝혀야 합니다. 이번 작업에서 파일을 읽은 원칙만 인용할 수 있습니다.</td></tr>
+<tr><th scope="row"><q lang="en">A principle citation with no decision behind it means the agent named the rule without applying it.</q> <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></th><td>바뀐 결정 없이 원칙을 인용하면 적용하지 않은 것으로 봅니다. 이름만 늘어놓는 겉치레를 걸러 내는 기준입니다.</td></tr>
+<tr><th scope="row"><q lang="en">i don't believe in planning. the best spec is code.</q> <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></th><td>문서로 오래 계획하기보다 돌아가는 코드를 만들어 확인합니다. Tan은 이것을 ‘개인적으로’라고 밝혔습니다.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>철학을 전하는 장치 두 가지</h2>
+<p><b>1. 원칙의 이름으로 방향을 바꾼다.</b> 에이전트가 원칙의 전체 내용을 이미 읽었으므로, 사용자는 “apply prove it works”처럼 이름 하나로 방향을 바꿉니다.</p>
+<p><b>2. 원칙이 바꾼 결정을 말하게 한다.</b> 이름만 말하고 바뀐 결정이 없으면 적용하지 않은 것으로 봅니다. 사람은 답변만 읽고도 원칙이 쓰였는지 가려낼 수 있습니다(해석).</p>
+</section>
+
+<section>
+<h2>원칙 24개 지도</h2>
+<table class="inventory">
+<caption>원칙 24개와 이 과정의 장</caption>
+<thead><tr><th scope="col">묶음 · 장</th><th scope="col">이 묶음이 답하는 질문</th><th scope="col">원칙과 뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row">핵심 (1/2)<small>1장</small></th><td>얼마나 만들 것인가</td><td><ul>
+<li><code>laziness-protocol</code> · 지우는 쪽, 문제를 푸는 가장 작은 변경 쪽으로 기운다.</li>
+<li><code>subtract-before-you-add</code> · 새로 더하기 전에 필요 없는 것부터 덜어 낸다.</li>
+<li><code>minimize-reader-load</code> · 코드를 읽는 사람이 거쳐야 할 단계와 머릿속에 들고 있어야 할 상태를 줄인다.</li>
+<li><code>experience-first</code> · 구현하기 편한 쪽보다 사용자 경험을 먼저 고른다. 거친 기능 여러 개보다 다듬은 기능 몇 개를 낸다.</li>
+<li><code>build-the-lever</code> · 같은 일을 손으로 반복하지 말고 그 일을 해 주거나 결과를 증명하는 도구를 만든다.</li>
+</ul></td></tr>
+<tr><th scope="row">핵심 (2/2)<small>2장</small></th><td>언제 설계를 다시 볼 것인가</td><td><ul>
+<li><code>foundational-thinking</code> · 로직을 쓰기 전에 핵심 자료 구조부터 정한다.</li>
+<li><code>redesign-from-first-principles</code> · 새 요구 사항을 덧붙이지 말고 처음부터 있었던 것처럼 설계를 다시 짠다.</li>
+<li><code>attack-the-premise</code> · 같은 전제에 기댄 수정이 두 번 이상 실패하면, 다음 수정 전에 그 전제부터 시험한다.</li>
+<li><code>outcome-oriented-execution</code> · 큰 개편에서는 중간 단계를 매끄럽게 유지하는 임시 코드보다 최종 구조로 다가가는 쪽을 고른다.</li>
+<li><code>exhaust-the-design-space</code> · 앞선 사례가 없으면 시제품 두세 개를 만들어 나란히 비교한 뒤 정한다.</li>
+</ul></td></tr>
+<tr><th scope="row">구조<small>3장</small></th><td>상태와 검사, 호환성을 어디에 둘 것인가</td><td><ul>
+<li><code>model-the-domain</code> · 업무 규칙을 여기저기 흩어진 조건문이 아니라 하나의 구조에 담는다.</li>
+<li><code>boundary-discipline</code> · 입력 검사는 외부와 만나는 경계(명령줄, 설정, 네트워크, 외부 API)에 모으고 안쪽에서는 타입을 믿는다.</li>
+<li><code>type-system-discipline</code> · 허용되지 않는 상태는 아예 타입으로 표현할 수 없게 만든다.</li>
+<li><code>make-operations-idempotent</code> · 작업이 중간에 멈췄다가 다시 실행돼도 같은 최종 상태에 이르게 한다.</li>
+<li><code>migrate-callers-then-delete-legacy-apis</code> · 옛 API를 쓰는 곳을 모두 옮기고 같은 차례에 옛 API를 지운다.</li>
+<li><code>separate-before-serializing-shared-state</code> · 여러 작업이 같은 상태를 나눠 쓰면, 순서를 정하기 전에 나눠 쓰는 것 자체를 없앨 수 있는지 본다.</li>
+</ul></td></tr>
+<tr><th scope="row">검증<small>4장</small></th><td>무엇을 증거로 삼을 것인가</td><td><ul>
+<li><code>prove-it-works</code> · 완료를 말하기 전에 실제 결과물을 직접 확인한다.</li>
+<li><code>fix-root-causes</code> · 증상을 거슬러 올라가 처음 잘못된 곳에서 고친다.</li>
+<li><code>sequence-verifiable-units</code> · 일을 확인할 수 있는 작은 단위로 나누고 하나를 확인한 뒤 다음으로 간다.</li>
+<li><code>test-behavior-not-implementation</code> · 내부 구현이 아니라 코드를 쓰는 쪽이 볼 수 있는 동작을 테스트한다.</li>
+<li><code>explain-the-number</code> · 측정한 숫자를 믿거나 보고하기 전에, 무엇이 그 숫자를 좌우했는지부터 밝힌다.</li>
+</ul></td></tr>
+<tr><th scope="row">위임 · 메타<small>5장</small></th><td>일을 나눠 맡길 때 어떻게 질서를 지키고 같은 실수를 어떻게 막을 것인가</td><td><ul>
+<li><code>guard-the-context-window</code> · 자료를 많이 읽는 일은 보조 에이전트에게 맡기고 주 대화에는 요약만 남긴다.</li>
+<li><code>never-block-on-the-human</code> · 되돌릴 수 있는 일은 묻지 말고 진행한 뒤 결과를 보여 준다. 되돌릴 수 없는 일만 먼저 확인받는다.</li>
+<li><code>encode-lessons-in-structure</code> · 두 번 반복한 조언은 글로 더 쓰지 말고 린트, 검사, 스크립트로 만든다. (메타 원칙)</li>
+</ul></td></tr>
+</tbody>
+</table>
+</section>
+
+<nav><a href="../lessons/0001-pstack-philosophy.html#recall">수업 질문으로 돌아가기</a><a href="pstack-course.html">전체 목차</a><a href="pstack-glossary.html">용어집</a></nav>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 문서 버전 미표기 · pstack 플러그인 0.15.50 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 398a4386</a></p>
+<p id="ref-1"><b>1) 품질 없는 처리량은 목표가 아니다</b><br><q lang="en">throughput without quality is not a goal i aspire to. if you want to go fast, go deep first.</q> · 품질 없는 처리량은 내가 바라는 목표가 아니다. 빨리 가고 싶다면 먼저 깊이 가라.<br>5번째 줄의 넷째·다섯째 문장. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L5">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) 믿을 수 있어야 병렬로 맡길 수 있다</b><br><q lang="en">when you can go deep on one agent and trust it to write good, verifiable code, you can truly parallelize with confidence.</q> · 에이전트 하나에게 깊이 맡기고 그 에이전트가 좋고 확인할 수 있는 코드를 쓴다고 믿을 수 있을 때, 안심하고 병렬로 일할 수 있다.<br>9번째 줄의 둘째 문장. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L9">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) 원칙과 바뀐 선택을 함께 밝혀라</b><br><q lang="en">In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session.</q> · 답변에서 결정에 영향을 준 원칙마다 이름과 그 원칙이 바꾼 구체적인 선택을 밝혀라. 이번 세션에서 개별 SKILL.md를 읽은 원칙만 인용하라.<br>15번째 줄의 둘째·셋째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L15">인용 위치 열기</a></p>
+<p id="ref-4"><b>4) 결정 없는 인용은 적용이 아니다</b><br><q lang="en">A principle citation with no decision behind it means the agent named the rule without applying it.</q> · 바뀐 결정 없이 원칙을 인용했다면, 에이전트는 규칙의 이름을 말했을 뿐 적용하지 않은 것이다.<br>27번째 줄의 마지막(셋째) 문장. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/08-principles.md">docs/guide/08-principles.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/08-principles.md#L27">인용 위치 열기</a></p>
+<p id="ref-5"><b>5) 계획을 믿지 않는다</b><br><q lang="en">but personally, i don't believe in planning. the best spec is code.</q> · 하지만 개인적으로 나는 계획을 믿지 않는다. 가장 좋은 명세는 코드다.<br>271번째 줄의 둘째·셋째 문장. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L269-L271">인용 위치 열기</a></p>
+</section>
+</main></body></html>

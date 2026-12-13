@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9장 · 만들고 다듬기</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+
+<header>
+<p class="byline">pstack · 도구 편 · 9장</p>
+<h1>만들고 다듬기: 증거를 요구하는 플레이북과 걷어 내는 스킬</h1>
+<p><a href="0008-pstack-entry-and-playbooks.html#feature">6장</a>에서 poteto-mode가 플레이북을 고르는 과정을, <a href="0003-pstack-how-much-to-build.html">1장</a>에서 덜 만들게 하는 원칙을 읽었습니다. 이번 장은 코드를 만드는 플레이북과 다 만든 뒤 다듬는 스킬을 펼칩니다.</p>
+<p>이 장이 답할 질문은 이것입니다. 만들기 플레이북은 각각 어떤 증거를 요구할까요? 다듬는 스킬은 diff와 글에서 무엇을 걷어 낼까요? 이 장을 마치면 “고쳤습니다”라는 답에 무엇이 붙어 있어야 하는지, 커밋 전에 무엇으로 diff를 다듬을지 고를 수 있습니다.</p>
+<nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#evidence">공통 규율</a><a href="#bug-fix">Bug fix</a><a href="#tdd">tdd</a><a href="#feature">Feature</a><a href="#more-build">나머지 만들기 도구</a><a href="#clean">다듬기의 분업</a><a href="#no-comments">no-comments</a><a href="#prose">unslop과 technical-writing</a><a href="#summary">정리</a></nav>
+</header>
+
+<section id="terms">
+<h2>먼저 알아 둘 말</h2>
+<p>플레이북, 보조 에이전트, 컨텍스트 창, 린트, PR, CI는 <a href="../reference/pstack-glossary.html">용어집</a>에 있습니다. diff, 래퍼, 검증 코드, 불변식, codemod는 <a href="0003-pstack-how-much-to-build.html#terms">1장</a>에, 컨트롤 스킬과 리베이스와 스택은 <a href="0008-pstack-entry-and-playbooks.html#terms">6장</a>에 있습니다. 처음 나오는 말은 아래와 같습니다.</p>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row" id="term-repro">재현(repro)</th><td>버그가 일어나는 상황을 다시 만들어 내는 일입니다.</td></tr>
+<tr><th scope="row" id="term-surface">맞는 화면(matching surface)</th><td>사용자가 실제로 쓰는 자리입니다. 명령줄 도구라면 터미널, 웹 앱이라면 브라우저입니다.</td></tr>
+<tr><th scope="row" id="term-instrumentation">계측</th><td>실행 중인 프로그램의 상태를 보려고 로그나 측정 코드를 넣는 일입니다.</td></tr>
+<tr><th scope="row" id="term-regression">회귀 테스트</th><td>고친 버그가 다시 생기지 않는지 지키는 테스트입니다.</td></tr>
+<tr><th scope="row" id="term-mock">목(mock)</th><td>테스트에서 진짜 부품 대신 끼워 넣는 가짜 객체입니다.</td></tr>
+<tr><th scope="row" id="term-pin">동작 고정(pin)</th><td>구조를 바꾸기 전에 지금 동작을 테스트나 스냅숏으로 기록해 두는 일입니다.</td></tr>
+<tr><th scope="row" id="term-baseline">기준값(baseline)</th><td>고치기 전에 잰 수치로, 고친 뒤와 비교하는 출발점입니다.</td></tr>
+<tr><th scope="row" id="term-profile">프로파일, trace</th><td>실행 중에 시간과 메모리가 어디에 쓰였는지 기록한 파일입니다. cpuprofile, 힙 스냅숏, spindump가 있습니다.</td></tr>
+<tr><th scope="row" id="term-suppression">억제 주석</th><td><code>eslint-disable</code>나 <code>@ts-ignore</code>처럼 린트나 타입 검사를 그 자리에서만 끄는 주석입니다.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="evidence">
+<h2>만들기 플레이북의 공통 규율</h2>
+<p>요청에 무엇을 적어야 하는지부터 봅니다. 가이드 5장은 첫 문단에서 규율 하나를 내세웁니다.</p>
+<blockquote lang="en">The build playbooks share one discipline. Say what you observed, and let the playbook demand the evidence. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></blockquote>
+<p class="opening"><strong>만들기 플레이북들은 규율 하나를 함께 따른다. 네가 관찰한 것을 말하고 증거를 요구하는 일은 플레이북에 맡겨라.</strong></p>
+<p>재현이나 측정 단계는 적지 않아도 플레이북이 채웁니다. 가이드의 요청 예 넷은 아래와 같습니다.</p>
+<table class="inventory">
+<caption>가이드 5장의 요청 예와 플레이북이 채우는 단계</caption>
+<thead><tr><th scope="col">작업</th><th scope="col">요청 예</th><th scope="col">요청에 적는 것</th><th scope="col">플레이북이 채우는 단계</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#bug-fix">Bug fix</a></th><td><code>/poteto-mode this command emits two records after a retry. repro first, then fix and verify.</code></td><td>증상</td><td>고치기 전에 재현한다.</td></tr>
+<tr><th scope="row"><a href="#feature">Feature</a></th><td><code>/poteto-mode add a --json flag. text output stays byte-identical. verify both forms.</code></td><td>새 동작과 바뀌면 안 되는 것</td><td>구현 전에 데이터 모양에 이름을 붙인다.</td></tr>
+<tr><th scope="row">Refactoring</th><td><code>/poteto-mode move parsing into one module, zero behavior change. record the current output first and prove it's unchanged after.</code></td><td>동작은 그대로라는 것</td><td>구조를 옮기기 전에 동작을 고정한다.</td></tr>
+<tr><th scope="row">Perf issue</th><td><code>/poteto-mode startup takes 1.8s on this fixture. trace it, fix the measured cause, show me before and after.</code></td><td>느낌이 아닌 측정값</td><td>최적화 전에 프로파일을 뜬다.</td></tr>
+</tbody>
+</table>
+<p>첫 요청은 “재시도하면 기록이 두 번 남는다. 재현부터 하고 고친 뒤 확인하라”는 뜻입니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> 이제 학습자가 가장 자주 쓸 Bug fix부터 펼칩니다.</p>
+</section>
+
+<section id="bug-fix">
+<h2>Bug fix: 내보내는 줄마다 실행 증거</h2>
+<p>버그 수정은 에이전트에게 흔히 맡기는 일이고 “고쳤습니다”라는 답을 믿기 쉬운 일입니다. Bug fix 플레이북은 그 답에 붙어야 할 것을 정합니다. 이 플레이북은 원인을 실행 중의 증거로 좁히고 같은 자리에서 고쳐졌음을 보입니다.</p>
+<blockquote lang="en">Be scientific. Every shipped line traces to runtime evidence. Belt-and-suspenders that "might help" is a hypothesis, not a fix. It does not ship. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></blockquote>
+<p class="opening"><strong>과학적으로 하라. 내보내는 줄 하나하나가 실행 중에 얻은 증거로 이어져야 한다. “도움이 될지도 모르는” 이중 안전장치는 수정이 아니라 가설이다. 그것은 내보내지 않는다.</strong></p>
+<p>이중 안전장치(belt-and-suspenders)는 허리띠와 멜빵을 함께 차듯 혹시 몰라 덧대는 방어 코드입니다. 같은 문단은 증거가 가설을 반박하면 그 가설로 넣은 것을 되돌리고 증거가 정당화하는 가장 작은 변경만 내보내라고 합니다. <small>아래는 해석입니다. <a href="0003-pstack-how-much-to-build.html#laziness">laziness-protocol</a>의 “가장 작은 변경”에 여기서는 증거라는 잣대가 붙습니다.</small> 단계는 여섯입니다.</p>
+<table>
+<thead><tr><th scope="col">단계</th><th scope="col">하는 일</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>컨트롤 스킬로 맞는 화면에서 직접 재현합니다. 사용자에게는 컨트롤 스킬이 닿지 못하는 구체적인 이유가 있을 때만 묻습니다. 재현되지 않으면 조건을 만들거나 좁히거나 계측을 넣습니다.</td></tr>
+<tr><td>2</td><td>원인을 이분 탐색으로 좁힙니다. 하위 시스템의 trace와 why 스킬의 회귀 이력으로 후보 가설을 세우고 실행 증거로 하나만 남을 때까지 지웁니다. 상태가 불분명하면 계측을 넣고 짐작하지 않습니다.</td></tr>
+<tr><td>3</td><td>수정을 계획합니다. 함수 경계를 넘으면 architect부터 거치고 구현은 보조 에이전트에게 맡깁니다.</td></tr>
+<tr><td>4</td><td>같은 화면에서 확인합니다. 처음 재현이 이제 통과해야 합니다.</td></tr>
+<tr><td>5</td><td>실패하는 재현이 수정보다 먼저 git 기록에 들어가게 커밋을 나눕니다. 값싼 테스트 경로가 있으면 <a href="#tdd">tdd</a>를 따릅니다.</td></tr>
+<tr><td>6</td><td>Opening a PR 플레이북을 실행합니다.</td></tr>
+</tbody>
+</table>
+<p>4단계가 “확인”의 뜻을 좁힙니다.</p>
+<blockquote lang="en">Verify on the same surface. The original repro now passes. "Inconclusive" or wrong-surface is not a pass. Flag it. Unit tests show branch behavior, not bug absence.</blockquote>
+<p class="opening"><strong>같은 화면에서 확인하라. 처음 재현이 이제 통과해야 한다. “판단 불가”나 다른 화면에서 한 확인은 통과가 아니다. 그렇다고 표시하라. 단위 테스트는 분기의 동작을 보여 줄 뿐 버그가 없다는 것을 보여 주지 않는다.</strong></p>
+<p>단위 테스트 통과는 사용자가 본 증상이 사라졌다는 뜻이 아닙니다. 5단계의 커밋 순서는 <a href="0006-pstack-what-counts-as-proof.html">4장</a>의 sequence-verifiable-units 원칙을 그대로 옮긴 것이라고 원문이 밝힙니다.</p>
+<p>답변 형식은 무엇이 고장 났는지, 근본 원인, 수정, 확인 방법입니다. 마지막에 이런 문장이 붙습니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></p>
+<blockquote lang="en">Paste failing-then-passing repro output verbatim.</blockquote>
+<p class="opening"><strong>실패하던 재현 출력과 이제 통과하는 출력을 글자 그대로 붙여 넣어라.</strong></p>
+<p>답을 받으면 요약이 아닌 이 두 출력이 있는지부터 봅니다.</p>
+</section>
+
+<section id="tdd">
+<h2>tdd: 실패하는 테스트를 먼저</h2>
+<p>Bug fix 5단계가 부른 tdd는 “실패 먼저” 순서를 테스트 하나로 만드는 스킬입니다. 테스트를 쓰지 말아야 할 때도 정해서 의미 없는 테스트가 붙는 일을 막습니다.</p>
+<blockquote lang="en">When fixing a bug with a clear, cheap test path, make the broken behavior executable before changing production code. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></blockquote>
+<p class="opening"><strong>테스트 경로가 분명하고 값싼 버그를 고칠 때는 제품 코드를 바꾸기 전에 고장 난 동작을 실행할 수 있는 형태로 만들어라.</strong></p>
+<p>목표는 수정 전에 실패하고 뒤에 통과하는 회귀 테스트 하나입니다. 사용자가 TDD나 회귀 테스트를 직접 요청했거나 값싼 테스트 대상이 뻔할 때만 씁니다. 저절로 불리지 않으니 <code>/tdd</code>로 부릅니다.</p>
+<ol>
+<li><b>버그를 이해한다.</b> 의도한 동작, 지금 동작, 경로, 가장 작은 재현을 밝힌다.</li>
+<li><b>가장 좁은 실행 검사를 고른다.</b> 그 경로에 이미 쓰는 테스트를 고르고 없으면 억지로 만들지 않는다.</li>
+<li><b>실패하는 테스트를 먼저 쓴다.</b> 지금 구현이 아니라 의도한 동작을 담는다.</li>
+<li><b>고치기 전에 돌린다.</b> 의도한 이유로 실패하는지 확인한다.</li>
+<li><b>버그를 고친다.</b> 가장 작은 변경으로 고친다.</li>
+<li><b>회귀 테스트를 다시 돌린다.</b> 통과하는지 확인한다.</li>
+</ol>
+<p>4단계에서는 버그 때문에 실패했는지까지 봅니다. 테스트가 현실적이지 않을 때의 규칙도 있습니다.</p>
+<blockquote lang="en">Prefer no new test over a bad test.</blockquote>
+<p class="opening"><strong>나쁜 테스트보다는 새 테스트가 없는 편을 골라라.</strong></p>
+<p>나쁜 테스트란 주로 목을 시험하는 테스트, 구현 세부를 담은 테스트, 타이밍이나 전역 상태에 기대는 테스트, 작은 수정에 비싼 설비가 드는 테스트, 증명 직후 지워질 테스트입니다. 그때는 겨냥한 스크립트, 재현 명령, 브라우저 자동화, 스냅숏 비교, 로그 단언, 좁힌 통합 검사 가운데 가까운 것으로 대신합니다.</p>
+<p>지킬 선도 다섯입니다. 틀린 구현에 맞춰 테스트를 고치지 않습니다. 기대 동작이 바뀐 게 아니면 단언을 약하게 하지 않습니다. 테스트는 이 버그에 집중합니다. 들쑥날쑥한 버그는 결정적으로 만듭니다. 비슷한 실패는 이 버그를 먼저 넣은 뒤에 봅니다.</p>
+<p>마지막 답은 결과가 아니라 증거를 보고합니다. 수정 전의 실패와 수정 뒤의 통과를 적습니다. 실패를 보여 주지 못했다면 이유와 대신 쓴 검사를 적습니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
+<p><b>어떻게 쓰나.</b> 가이드는 맥락이 있으면 <code>/tdd implement</code> 두 단어로 충분하다고 합니다. 실제 명령이 더 강한 증거인 자리에는 테스트를 억지로 넣지 말라고 덧붙입니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
+</section>
+
+<section id="feature">
+<h2>Feature: 새 동작과 바뀌면 안 되는 것</h2>
+<p>기능 추가는 없던 동작을 만드니 “맞게 됐다”의 기준을 먼저 정해야 합니다. 단계 전체와 위임 규칙은 <a href="0008-pstack-entry-and-playbooks.html#feature">6장</a>에서 읽었으니 여기서는 증거와 맞닿은 곳만 봅니다. 여덟 단계는 추적, architect, 처리량 점검, 위임, 맞는 화면에서 확인, 리베이스, 이견이 있으면 interrogate, Opening a PR입니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></p>
+<p>4단계에서 보조 에이전트에게 넘기는 범위에는 성공 기준이 들어갑니다. 무엇이 되면 끝인지를 코드 전에 정합니다. 5단계는 Bug fix 4단계와 같은 문장입니다.</p>
+<blockquote lang="en">Verify on the matching surface. "Inconclusive" or wrong-surface is not a pass. Flag it.</blockquote>
+<p class="opening"><strong>맞는 화면에서 확인하라. “판단 불가”나 다른 화면에서 한 확인은 통과가 아니다. 그렇다고 표시하라.</strong></p>
+<p>6단계는 4장의 sequence-verifiable-units대로 작은 단위마다 짓고 확인하고 커밋하라고 합니다. 가이드의 요청 예에서 “--json 추가”는 새 동작, “텍스트 출력은 그대로”는 바뀌면 안 되는 것, “두 형식 다 확인”은 증거의 대상입니다. 답변 형식은 아래 네 가지이고 설계 대안은 표로 보여 주라고 합니다.</p>
+<blockquote lang="en">what you built, what you chose and why, the throughput checkpoint, open decisions.</blockquote>
+<p class="opening"><strong>무엇을 만들었는지, 무엇을 왜 골랐는지, 처리량 점검, 남은 결정.</strong></p>
+</section>
+
+<section id="more-build">
+<h2>나머지 만들기 도구 한눈에</h2>
+<p>나머지 다섯 플레이북은 구조만 바꾸거나 느림을 잡거나 원인만 찾을 때 씁니다. 표는 원문의 단계를 빠짐없이 줄였습니다.</p>
+<table class="inventory">
+<caption>만들기 플레이북 다섯</caption>
+<thead><tr><th scope="col">이름</th><th scope="col">발동 조건</th><th scope="col">단계 요지</th><th scope="col">돌려주는 것</th></tr></thead>
+<tbody>
+<tr><th scope="row">Refactoring <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></th><td>동작은 그대로 두고 구조만 바꿀 때. 크거나 여러 곳에 걸치면 figure-it-out으로 간다.</td><td>① 동작을 고정한다. 타입 검사와 린트는 고정이 아니다. ② 빠진 구조에 이름을 붙인다. ③ 목표 모양을 정한다. ④ <a href="0003-pstack-how-much-to-build.html#subtract">빼기 먼저</a>. 목표에 이르는 가장 작은 변경만 낸다. ⑤ 고정을 지키며 작게 옮기고 옛 API는 같은 차례에 지운다. ⑥ 실제 결과물로 동작이 같음을 증명한다. ⑦ <a href="0003-pstack-how-much-to-build.html#reader-load">읽는 부담</a>이 줄지 않았으면 되돌린다. ⑧ 빼기, 모양 바꾸기, 정리 순으로 커밋하고 PR을 연다.</td><td>바뀐 구조, 지킨 고정, 동등성 증명, 읽는 부담의 변화, 낸 것과 되돌린 것</td></tr>
+<tr><th scope="row">Perf issue <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></th><td>측정된 느림을 한 번 고칠 때</td><td>① 기준값 trace를 뜨고 benchmark-checklist로 수치를 검사한다. ② 가설을 세우고 성능 주문을 싼 것부터 시도한다. ③ 수정을 보조 에이전트에게 맡기고 수정 뒤 trace를 뜬다. ④ 결과물을 비교한다. ⑤ PR에 측정값을 적는다. ⑥ PR을 연다.</td><td>기준값, 수정 뒤 수치, 차이, 결과물 경로</td></tr>
+<tr><th scope="row">Hillclimb <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></th><td>지표 하나를 목표치까지 여러 번 끌어올릴 때</td><td>① 지표, 방향, 목표와 시도 횟수 하한을 묶은 종료 조건을 정한다. ② 측정 도구를 만들어 민감도를 증명하고 고정한다(<a href="0003-pstack-how-much-to-build.html#lever">build-the-lever</a>). ③ 결정 기록 <code>decision.tsv</code>를 연다. ④ 가설마다 작동 방식을 댄다. ⑤ 가설 하나씩 맡겨 전후를 잰다. 잡음을 넘고 회귀 테스트가 통과할 때만 커밋하고 나머지는 되돌린다. ⑥ 첫 정체에서 멈추지 않는다. ⑦ 종료 조건을 채우면 멈춘다. ⑧ 받아들인 커밋을 쌓아 PR을 연다.</td><td>지표와 목표, 변화율, 유지·되돌린 횟수, 받아들인 수정, 기록 경로, 다음 아이디어</td></tr>
+<tr><th scope="row">Runtime forensics <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></th><td>누수, CPU 점유, 화면 깨짐 같은 실시간 증상의 원인만 알고 싶을 때</td><td>① 맞는 화면에서 프로파일을 뜬다. ② 결정적 단서로 줄인다. 큰 파일은 보조 에이전트가 읽는다. ③ 실행 중인 프로세스에 계측을 넣어 작동 방식을 증명한다. ④ 소스 위치로 옮긴다. ⑤ 처리량 점검은 “읽기 전용” 한 줄.</td><td>뜬 신호, 줄인 결과, 증명 방법, 코드 위치, 경로</td></tr>
+<tr><th scope="row">Trace forensics <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></th><td>이미 떠 둔 프로파일을 받아 원인만 알고 싶을 때</td><td>① 맞는 도구로 연다. ② 질의할 수 있는 표로 바꾼다. ③ 시간을 가장 많이 쓴 곳이나 누수를 붙잡은 참조를 찾는다. ④ 소스 위치로 옮긴다. ⑤ 전후 프로파일이 없으면 “가장 강한 가설”로 적는다. ⑥ 진단만 돌려준다.</td><td>형식, 줄인 결과, 코드 위치, 경로, 전후 비교 여부</td></tr>
+</tbody>
+</table>
+<details><summary>Perf issue의 성능 주문 일곱 가지</summary>
+<ol>
+<li><q lang="en">Don't do it.</q> 하지 마라. 결과를 아무도 쓰지 않는 일은 싸게 만들지 말고 멈춘다.</li>
+<li><q lang="en">Do it, but don't do it again.</q> 하되 두 번 하지 마라.</li>
+<li><q lang="en">Do it less.</q> 덜 하라.</li>
+<li><q lang="en">Do it later.</q> 나중에 하라.</li>
+<li><q lang="en">Do it when they're not looking.</q> 사용자가 보지 않을 때 하라.</li>
+<li><q lang="en">Do it concurrently.</q> 동시에 하라.</li>
+<li><q lang="en">Do it cheaper.</q> 더 싸게 하라.</li>
+</ol>
+<p>앞쪽 주문으로 목표에 닿으면 거기서 멈춥니다. Hillclimb은 이 순서만 빌리고 멈추는 규칙은 빌리지 않습니다.</p>
+</details>
+<p>두 forensics 플레이북은 고치지 않는다는 점이 같습니다. 원인을 찾으면 Bug fix나 Perf issue로 넘깁니다. 가이드의 요청 예는 끝에 <code>no fix yet</code>(아직 고치지 마)을 붙입니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></p>
+<p>만드는 동안 곁에 두는 규칙 스킬도 하나 있습니다. typescript-best-practices입니다.</p>
+<blockquote lang="en">TypeScript best practices. Use when reading or editing any .ts or .tsx file. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></blockquote>
+<p class="opening"><strong>TypeScript 모범 사례. .ts나 .tsx 파일을 읽거나 고칠 때 써라.</strong></p>
+<p>3장의 type-system-discipline 원칙을 먼저 적용하라고 한 뒤 규칙 표를 줍니다. 저절로 불리지 않으니 <code>/typescript-best-practices</code>를 입력합니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> 예시 코드는 <code>references/patterns.md</code>에 있습니다.</p>
+<details><summary>typescript-best-practices 규칙 16개</summary>
+<table>
+<thead><tr><th scope="col">규칙</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><td>Discriminated unions</td><td><code>kind</code> 필드로 변형을 나눠 불가능한 상태를 없앤다.</td></tr>
+<tr><td>Branded types</td><td>원시 타입에 표식을 붙여 섞이지 않게 하고 경계에서 한 번 검증한다.</td></tr>
+<tr><td>Constructive modeling</td><td>틀린 값을 만들 수 없는 모양으로 짓는다.</td></tr>
+<tr><td>Simplest total type</td><td>느슨한 타입이 <code>!</code>나 형 변환을 강요할 때만 강하게 한다.</td></tr>
+<tr><td>unknown over any</td><td>바깥에서 온 데이터는 <code>unknown</code>이다.</td></tr>
+<tr><td>Schemas before guards</td><td>가드를 손으로 쓰기 전에 스키마에서 타입을 끌어낸다.</td></tr>
+<tr><td>No as casts</td><td><code>as</code>는 검증한 뒤에만 쓴다.</td></tr>
+<tr><td>Narrowing hierarchy</td><td>판별 필드 switch, <code>in</code>, <code>typeof</code>, 직접 만든 가드, <code>as</code> 순으로 고른다.</td></tr>
+<tr><td>Type guards</td><td>가드는 주장을 실제로 검사한다. 거짓 가드는 <code>as</code>보다 나쁘다.</td></tr>
+<tr><td>Exhaustiveness</td><td>default에 <code>never</code> 검사를 넣어 새 변형을 놓치지 않는다.</td></tr>
+<tr><td>satisfies over as</td><td>타입을 넓히지 않고 값을 검사한다.</td></tr>
+<tr><td>Boundary validation</td><td>들어오는 경계에서 도메인 타입으로 파싱하고 안에서는 믿는다.</td></tr>
+<tr><td>Schema-derived types</td><td>새 인터페이스 대신 <code>Pick</code>, <code>Omit</code> 등으로 끌어낸다.</td></tr>
+<tr><td>Object args</td><td>인자는 객체로 넘긴다. 뜨거운 경로는 예외.</td></tr>
+<tr><td>Real tests</td><td>돌릴 수 있는 것은 목으로 바꾸지 않는다.</td></tr>
+<tr><td>Structured telemetry</td><td>구조화된 로그를 쓰고 <code>console.log</code>는 남기지 않는다.</td></tr>
+</tbody>
+</table>
+</details>
+</section>
+
+<section id="clean">
+<h2>다듬기의 분업: 코드, 글, 주석</h2>
+<p>다 만든 diff에는 혹시 몰라 넣은 방어 코드, 코드를 말로 풀어 놓은 주석, AI 티 나는 PR 설명이 남기 쉽습니다. poteto-mode의 고정 규칙은 다듬는 시점을 이렇게 정합니다. 답변을 포함한 글은 unslop, 문서·PR 설명·커밋 메시지는 technical-writing, 커밋 전에는 <code>/deslop</code>, 검토 전에는 no-comments입니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> Opening a PR 플레이북도 커밋 전에 <code>/deslop</code>을 돌리게 합니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup></p>
+<p>그런데 <code>/deslop</code>은 pstack에 들어 있지 않습니다. README의 “여기 들어 있지 않은 것” 절은 이 스킬이 cursor-team-kit 플러그인에 있다고 적습니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> 가이드는 그 플러그인이 없을 때 대신하는 방법을 줍니다.</p>
+<blockquote lang="en">If you don't have it, ask for the same outcome in plain words: remove narrating comments, unsupported guards, dead compatibility paths, and unrelated edits. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></blockquote>
+<p class="opening"><strong>그 스킬이 없으면 같은 결과를 평범한 말로 요청하라. 코드를 말로 풀어 놓은 주석, 근거 없는 방어 코드, 죽은 호환 경로, 상관없는 수정을 빼라고.</strong></p>
+<p>가이드는 세 도구의 몫도 나눕니다. <code>/deslop</code>은 코드에서 슬롭을 걷어 내고(<q lang="en">cleans slop out of the code</q>) <code>/unslop</code>은 글에서 걷어 냅니다. <code>/no-comments</code>는 주석을 쓰지 않은 검토자에게 넘깁니다. 주의 문단은 군살 붙은 diff가 덜 끝난 것으로 읽히고 덧붙은 코드에 다음 버그가 숨는다고 합니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+</section>
+
+<section id="no-comments">
+<h2>no-comments와 Comment Sicko: 쓴 쪽이 아닌 눈</h2>
+<p>주석만 따로 넘기는 까닭이 있습니다. 에이전트의 주석은 대개 코드를 되풀이하거나 이상한 동작을 변명합니다. 가이드는 이렇게 적습니다.</p>
+<blockquote lang="en">Comments need their own pass, and not from the agent that wrote them. An author defends its comments the way you'd defend yours. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup></blockquote>
+<p class="opening"><strong>주석은 따로 한 번 걸러야 하고 그 일은 주석을 쓴 에이전트가 하면 안 된다. 쓴 쪽은 네가 네 주석을 감싸듯 자기 주석을 감싼다.</strong></p>
+<p>no-comments는 주석 판정을 새 눈에게 맡기고 받아들인 지적을 코드에서 고칩니다. 판정은 주석을 병적으로 미워하는 보조 에이전트 Comment Sicko가 합니다. 이 에이전트는 보고만 하고 애플리케이션 코드는 쓰지 않습니다. 살려 두는 예외는 다섯 가지뿐입니다.</p>
+<ul>
+<li>법률이나 라이선스 머리글</li>
+<li>바꿀 수 없는 외부 의존성, 플랫폼, 업체, 프로토콜 때문에 생긴 뜻밖의 동작</li>
+<li><code>// prettier-ignore</code>, 그리고 규칙이 잘못됐거나 지나치게 까다롭거나 모양만 따지는 경우의 린트 억제</li>
+<li>공개 API의 약속을 정의하는 문서 주석</li>
+<li>코드로 표현할 수 없는 제약을 설명하는 이슈나 RFC 링크</li>
+</ul>
+<blockquote lang="en">That list is my only leash. When I am not sure a keep clause applies, the comment dies. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></blockquote>
+<p class="opening"><strong>그 목록이 나를 묶는 유일한 끈이다. 예외 조항이 들어맞는지 확신이 없으면 그 주석은 죽는다.</strong></p>
+<p>의심스러우면 지웁니다. 우리 코드 안의 뜻밖의 동작은 예외가 아닙니다. 주석을 지우고 해당 이름에 <code>MUST KILL</code>을 붙여 이름, 타입, 구조로 동작이 드러나게 고치라고 표시합니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> 억제 주석도 끈 규칙이 정확성이나 안전을 지킨다면 같은 대접을 받습니다. <code>IMPORTANT</code>나 <code>do not remove</code>는 증거가 아니라 냄새로 보고 이름을 추적하거나 why로 확인합니다.</p>
+<blockquote lang="en">A long justification without a proven keep-list exception is a confession. Kill it. Never polish meat into a shorter alibi.</blockquote>
+<p class="opening"><strong>증명된 예외 없이 긴 변명이 달려 있다면 그건 자백이다. 지워라. 지울 주석을 더 짧은 알리바이로 다듬지 마라.</strong></p>
+<p>보고에는 손댄 파일, 지운 개수, <code>MUST KILL</code> 표시, 건너뛴 항목이 들어갑니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
+<p>no-comments는 이 보고를 받아 처리합니다. 범위는 받은 파일이나 diff이고 없으면 <code>main</code>과의 diff입니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></p>
+<table>
+<thead><tr><th scope="col">단계</th><th scope="col">하는 일</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>범위를 넘겨 Comment Sicko를 띄운다. 그 규칙을 다시 적지 않는다.</td></tr>
+<tr><td>2</td><td>보고를 검사한다. 코드 수정, 범위 이탈, 예외 주석의 삭제, 이유가 틀린 <code>MUST KILL</code>은 거부하고 빠뜨린 억제 주석을 찾는다. 거부한 보고는 한 번 다시 돌리고 또 거부하면 실패로 끝낸다.</td></tr>
+<tr><td>3</td><td>사소한 지적은 바로 고친다. 모양이 필요하면 architect로 스케치만 한다.</td></tr>
+<tr><td>4</td><td>범위 안에서 가장 작은 근본 원인 수정을 하고 우회 코드는 모두 지운다. 범위 밖은 남은 일로 보고한다.</td></tr>
+<tr><td>5</td><td>“지우지 마” 같은 제약 주석은 타입, 실행 중 검사, 테스트, CI 린트 가운데 가장 싼 것으로 옮기자고 제안하고 승인을 기다린다.</td></tr>
+<tr><td>6</td><td>지운 개수, 되살린 주석, 수정, 제안, 강제되지 않은 제약, 남은 일 등을 보고한다.</td></tr>
+</tbody>
+</table>
+<p>4단계는 <a href="0006-pstack-what-counts-as-proof.html">4장</a>의 fix-root-causes와 2장의 redesign-from-first-principles를 의도로만 따르라고 합니다. 범위를 넓혀도 된다는 허락은 아닙니다. 증상만 막는 방어 코드도 금지입니다(<q lang="en">Never bolt on symptom guards.</q>). 5단계의 끝이 이 스킬의 태도를 보여 줍니다.</p>
+<blockquote lang="en">If approved, encode then delete. Otherwise delete, report the constraint open, and sketch out-of-scope work.</blockquote>
+<p class="opening"><strong>승인되면 제약을 코드로 옮기고 나서 지워라. 아니면 그냥 지우고 그 제약을 남은 일로 보고하고 범위 밖의 일은 스케치하라.</strong></p>
+<p>어느 쪽이든 주석은 사라집니다. <small>아래는 해석입니다. 진짜 제약은 사람이 지켜 주길 바라는 글로 두지 말고 어기면 실패하는 검사로 남기라는 말로 읽힙니다. 5장의 encode-lessons-in-structure 원칙과 같은 생각입니다.</small> 원문의 예시 요청은 <code>/no-comments the diff</code>입니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup></p>
+</section>
+
+<section id="prose">
+<h2>unslop과 technical-writing: 글에서 걷어 내기</h2>
+<p>남은 것은 글입니다. 에이전트의 답변, PR 설명, 커밋 메시지, README가 여기에 듭니다. unslop은 AI 티를 빼는 규칙 목록입니다.</p>
+<blockquote lang="en">Rule numbers are stable ids that other skills cite. A removed rule leaves a gap. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></blockquote>
+<p class="opening"><strong>규칙 번호는 다른 스킬이 인용하는 고정 식별자다. 지운 규칙은 빈 번호로 남는다.</strong></p>
+<p>번호가 3번부터 시작하고 중간에 비는 까닭입니다. technical-writing은 지친 엔지니어가 한 번에 이해하는 글이 목표입니다(<q lang="en">Write so a tired engineer understands on the first read.</q>). 그리고 슬롭 목록은 unslop에 맡깁니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></p>
+<table class="inventory">
+<caption>글을 다듬는 두 스킬</caption>
+<thead><tr><th scope="col">이름</th><th scope="col">발동 조건</th><th scope="col">하는 일</th><th scope="col">어떻게 쓰나</th></tr></thead>
+<tbody>
+<tr><th scope="row">unslop <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></th><td>어떤 글에서든 AI 티를 뺄 때. poteto-mode는 답변을 포함한 모든 글에 적용한다.</td><td>아래 패턴을 훑고 다시 쓴다. 뜻을 지키고 의도한 어조에 맞춘다.</td><td><code>/unslop the readme changes, no emdashes</code></td></tr>
+<tr><th scope="row">technical-writing <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></th><td>문서, RFC, README, PR 설명, 커밋 메시지를 쓰거나 검토할 때</td><td>기본 규칙과 리듬, Diátaxis 갈래, Google 개발자 문체, STE 지시문 규칙, Global English, 저장소 규칙 층을 적용한다.</td><td>PR 설명과 커밋 메시지엔 Diátaxis를 뺀 층을 적용한다. PR 본문은 1분 안에 읽는 브리핑이다.</td></tr>
+</tbody>
+</table>
+<p>technical-writing의 첫 결정은 갈래 고르기입니다. Diátaxis는 문서를 읽는 목적에 따라 네 갈래로 나누는 틀이고 문서 하나에 갈래 하나만 둡니다.</p>
+<ul>
+<li><b>튜토리얼.</b> 해 보며 배우는 글. 단계마다 보일 결과를 말하고 설명은 링크로 넘긴다.</li>
+<li><b>방법 안내(how-to).</b> 목표까지의 단계. 독자가 할 줄 안다고 보고 행동만 적는다.</li>
+<li><b>레퍼런스.</b> 찾아보는 사실. 대상의 구조를 따라 건조하고 빠짐없이 쓴다.</li>
+<li><b>설명.</b> 이해와 이유. 설계 결정, 역사, 제약, 대안을 주고 의견은 여기서만 허용한다.</li>
+</ul>
+<p>technical-writing은 층 이름과 네 갈래까지만 옮겼습니다.</p>
+<details><summary>unslop 규칙 28개(번호는 원문 그대로)</summary>
+<table>
+<thead><tr><th scope="col">번호</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>사실 없는 꼬리 “-ing” 구절 금지.</td></tr>
+<tr><td>5</td><td>막연한 출처 금지. 밝히거나 지운다.</td></tr>
+<tr><td>7</td><td>AI 어휘 금지. additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant.</td></tr>
+<tr><td>8</td><td>“serves as” 대신 “is”, “has”.</td></tr>
+<tr><td>9</td><td>“X일 뿐 아니라 Y” 금지.</td></tr>
+<tr><td>10</td><td>억지로 셋씩 묶지 않는다.</td></tr>
+<tr><td>11</td><td>한 대상에 한 이름.</td></tr>
+<tr><td>12</td><td>실제 척도가 아니면 “X부터 Y까지” 금지.</td></tr>
+<tr><td>13</td><td>줄표와 그 대용 괄호 금지. 마침표나 쉼표.</td></tr>
+<tr><td>14</td><td>쌍점은 목록이나 예시 앞에만.</td></tr>
+<tr><td>15</td><td>고유명사마다 굵게 쓰지 않는다.</td></tr>
+<tr><td>16</td><td>줄을 되풀이하는 굵은 이름표와 쌍점 금지.</td></tr>
+<tr><td>17</td><td>제목은 첫 글자만 대문자.</td></tr>
+<tr><td>18</td><td>장식용 이모지 금지.</td></tr>
+<tr><td>19</td><td>곧은 따옴표.</td></tr>
+<tr><td>20</td><td>챗봇 문구 금지.</td></tr>
+<tr><td>22</td><td>칭찬이나 동의로 시작하지 않는다.</td></tr>
+<tr><td>23</td><td>군말을 뺀다.</td></tr>
+<tr><td>24</td><td>얼버무림은 “may” 하나까지.</td></tr>
+<tr><td>25</td><td>뻔한 결론 대신 구체적인 사실.</td></tr>
+<tr><td>26</td><td>추상 은유 명사 대신 구체적인 말.</td></tr>
+<tr><td>27</td><td>느낌 대신 하는 일과 수치. 어느 문서에나 들어갈 문장은 지운다.</td></tr>
+<tr><td>28</td><td>한 문장에 한 생각.</td></tr>
+<tr><td>29</td><td>능동태.</td></tr>
+<tr><td>30</td><td>부사 대신 강한 동사나 수치.</td></tr>
+<tr><td>31</td><td>평범한 말. “leverage” 대신 “use”.</td></tr>
+<tr><td>32</td><td>글자 그대로의 표현이 있으면 비유 금지.</td></tr>
+<tr><td>33</td><td>온전한 문장. 화살표와 약어는 풀어 쓴다.</td></tr>
+</tbody>
+</table>
+</details>
+</section>
+
+<section id="summary">
+<h2>한 문단으로 정리</h2>
+<p>만들기 플레이북에서 사용자는 본 것을 적고 증거 요구는 플레이북이 맡습니다. Bug fix는 내보내는 줄마다 실행 증거를 요구하고 “도움이 될지도 모르는” 방어 코드는 가설로 보아 내보내지 않습니다. 확인은 같은 화면에서 하고 답에는 실패하던 출력과 통과하는 출력을 그대로 붙입니다. tdd는 값싼 경로가 있을 때만 의도한 이유로 실패하는 테스트를 먼저 씁니다. 나머지 플레이북은 성공 기준, 동작 고정, 측정값, 소스 위치를 짚은 진단을 증거로 삼습니다. 다 만든 뒤에는 코드는 <code>/deslop</code>, 글은 unslop과 technical-writing, 주석은 no-comments가 다듬습니다. <code>/deslop</code>이 없으면 말로 요청합니다. no-comments는 주석을 쓰지 않은 Comment Sicko에게 판정을 맡겨 예외 다섯 가지 말고는 지웁니다.</p>
+</section>
+
+<section class="recall" id="recall">
+<h2>내 말로 설명해 보기</h2>
+<p id="recall-question">“재시도하면 기록이 두 번 남는다”는 버그를 맡겼더니 에이전트가 이렇게 답했습니다. (가) 고쳤고 단위 테스트가 통과합니다. (나) 혹시 몰라 null 검사도 두 군데 넣었습니다. (다) 재시도 코드 위에 <code>// IMPORTANT: 이 sleep 지우지 마</code> 주석을 달았습니다. Bug fix 플레이북, tdd, no-comments의 어느 구절에 비춰 각각 무엇이 부족하거나 걷어 내야 하는지, 에이전트에게 무엇을 더 요구할지 설명해 보세요.</p>
+<details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
+<li><a href="#bug-fix">Bug fix</a><span class="review-excerpt">같은 화면에서 확인. 단위 테스트는 분기의 동작만. 실패·통과 출력을 그대로. 이중 안전장치는 가설.</span></li>
+<li><a href="#tdd">tdd</a><span class="review-excerpt">의도한 이유로 실패하는지 확인. 답은 증거를 보고.</span></li>
+<li><a href="#no-comments">no-comments와 Comment Sicko</a><span class="review-excerpt">IMPORTANT는 냄새. 우리 코드의 놀라움은 MUST KILL. 제약 주석은 검사로.</span></li>
+</ul></details>
+<label for="reader-answer">내 답</label>
+<textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
+<details><summary>쓴 뒤에 예시 답과 대조하기</summary>
+<p>(가)는 증거가 모자라. Bug fix는 같은 화면에서 처음 재현이 통과해야 한다고 하고 단위 테스트는 버그가 없다는 증거가 아니래. 그 명령을 다시 돌려 고치기 전 출력과 고친 뒤 출력을 그대로 붙여 달라고 해야 돼. 테스트를 썼다면 tdd대로 버그 때문에 실패했다는 것도 보여 줘야 하고.</p>
+<p>(나)는 빼야 돼. “도움이 될지도 모르는” 이중 안전장치는 수정이 아니라 가설이라 내보내지 않는대. 지우거나 증거를 대라고 하면 돼. (다)는 no-comments에 걸려. IMPORTANT는 냄새고 우리 코드의 이상한 동작이라 예외 다섯 가지에도 안 들어가. Comment Sicko는 주석을 지우고 MUST KILL을 붙일 거야. sleep이 정말 필요하면 테스트나 린트로 옮기자는 제안이 오고 어느 쪽이든 주석은 지워. 나라면 sleep에 기대는 게 근본 원인인지도 다시 보라고 하겠어.</p>
+<p><small>이 답이 좋은 이유: 세 부분을 각각 원문 구절(“단위 테스트는 분기의 동작만”, “이중 안전장치는 가설”, “IMPORTANT는 냄새”)에 짝지었고 요구할 것도 원문이 정한 증거 형태로 적었습니다. 마지막 문장은 답하는 사람의 판단이라고 밝혔습니다.</small></p>
+</details>
+</section>
+
+<section id="next">
+<h2>다음에 읽을 장 고르기</h2>
+<p>forensics를 뺀 만들기 플레이북은 Opening a PR로 끝납니다. 그 뒤의 확인과 내보내기는 10장에서 이어집니다. 증거를 요구하는 원칙 자체가 궁금하면 4장으로 가면 됩니다.</p>
+<ul>
+<li><a href="0006-pstack-what-counts-as-proof.html">4장 · 무엇을 증거로 삼을 것인가</a></li>
+<li><a href="0008-pstack-entry-and-playbooks.html">6장 · 입구와 플레이북</a></li>
+<li><a href="0010-pstack-design-before-code.html">8장 · 코드보다 먼저 설계하기</a></li>
+<li><a href="0012-pstack-prove-and-ship.html">10장 · 증명하고 내보내기</a></li>
+</ul>
+<p><b>더 읽을 1차 자료:</b> <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/05-build-and-clean.md">가이드 5장 Build the change and clean the diff</a>입니다. 요청 예와 다듬기의 분업이 한 쪽에 있습니다.</p>
+<p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
+</section>
+
+<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0011-pstack-build-and-clean.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../reference/pstack-glossary.html">용어집</a><a href="../02-analysis/0011-pstack-build-and-clean.md">Obsidian 노트</a></nav>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 문서 버전 미표기 · pstack 플러그인 0.15.50 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 398a4386</a></p>
+<p id="ref-1"><b>1) 공통 규율과 요청 예</b><br><q lang="en">Say what you observed, and let the playbook demand the evidence.</q> · 관찰한 것을 말하고 증거 요구는 플레이북에 맡겨라.<br>3번째 줄의 첫째·둘째 문장. 요청 예 10번째 줄부터 28번째 줄까지. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/05-build-and-clean.md">docs/guide/05-build-and-clean.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/05-build-and-clean.md#L3-L31">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) Bug fix 플레이북</b><br><q lang="en">The smallest change the evidence justifies ships, nothing more.</q> · 증거가 정당화하는 가장 작은 변경만 내보낸다.<br>5번째 줄의 마지막 문장. 단계 7번째 줄부터 13번째 줄까지, 답변 형식 15번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/bug-fix.md">skills/poteto-mode/playbooks/bug-fix.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/bug-fix.md#L3-L15">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) tdd</b><br><q lang="en">Confirm it fails for the intended reason.</q> · 의도한 이유로 실패하는지 확인하라.<br>18번째 줄의 둘째 문장. 순서 15번째 줄부터 20번째 줄까지, 나쁜 테스트 26번째 줄, 지킬 선 30번째 줄부터 34번째 줄까지. <a href="../01-originals/cursor--pstack/files/pstack/skills/tdd/SKILL.md">skills/tdd/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/tdd/SKILL.md#L1-L42">인용 위치 열기</a></p>
+<p id="ref-4"><b>4) 가이드의 /tdd 사용법</b><br><q lang="en">Don't force a test where a real command is stronger evidence.</q> · 실제 명령이 더 강한 증거인 자리에 테스트를 억지로 넣지 마라.<br>51번째 줄의 마지막 문장. 두 단어 요청은 48번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/05-build-and-clean.md">docs/guide/05-build-and-clean.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/05-build-and-clean.md#L43-L51">인용 위치 열기</a></p>
+<p id="ref-5"><b>5) Feature 플레이북</b><br><q lang="en">and success criteria</q> · 그리고 성공 기준.<br>12번째 줄 첫 문장의 끝. 단계는 5번째 줄부터 17번째 줄까지, 5단계 인용 13번째 줄, 답변 형식 21번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/feature.md">skills/poteto-mode/playbooks/feature.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/feature.md#L5-L21">인용 위치 열기</a></p>
+<p id="ref-6"><b>6) Refactoring 플레이북</b><br><q lang="en">Type check and lint are not a pin.</q> · 타입 검사와 린트는 동작 고정이 아니다.<br>7번째 줄의 마지막 문장. 발동 조건 3번째·5번째 줄, 단계 7번째 줄부터 14번째 줄까지, 답변 형식 16번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/refactoring.md">skills/poteto-mode/playbooks/refactoring.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/refactoring.md#L1-L16">인용 위치 열기</a></p>
+<p id="ref-7"><b>7) Perf issue 플레이북</b><br><q lang="en">Tie every fix to a measurement, don't read source instead of measuring.</q> · 모든 수정을 측정값에 묶고 측정 대신 소스를 읽지 마라.<br>3번째 줄의 셋째 문장. 단계 5번째 줄부터 21번째 줄까지, 답변 형식 25번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/perf-issue.md">skills/poteto-mode/playbooks/perf-issue.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/perf-issue.md#L3-L25">인용 위치 열기</a></p>
+<p id="ref-8"><b>8) Hillclimb 플레이북</b><br><q lang="en">one change, one measurement, keep or revert.</q> · 변경 하나, 측정 하나, 유지 아니면 되돌리기.<br>5번째 줄 첫 문장의 쌍점 뒤. 단계 7번째 줄부터 19번째 줄까지, 답변 형식 21번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/hillclimb.md">skills/poteto-mode/playbooks/hillclimb.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/hillclimb.md#L3-L21">인용 위치 열기</a></p>
+<p id="ref-9"><b>9) Runtime forensics 플레이북</b><br><q lang="en">The deliverable is a cited diagnosis, not a fix.</q> · 결과물은 수정이 아니라 근거를 댄 진단이다.<br>3번째 줄의 셋째 문장. 단계 5번째 줄부터 9번째 줄까지, 답변 형식 11번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/runtime-forensics.md">skills/poteto-mode/playbooks/runtime-forensics.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/runtime-forensics.md#L3-L11">인용 위치 열기</a></p>
+<p id="ref-10"><b>10) Trace forensics 플레이북</b><br><q lang="en">A frame with no source mapping is not yet a diagnosis.</q> · 소스 위치가 없는 프레임은 아직 진단이 아니다.<br>10번째 줄의 셋째 문장. 조건 5번째 줄, 단계 7번째 줄부터 12번째 줄까지, 답변 형식 14번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/trace-forensics.md">skills/poteto-mode/playbooks/trace-forensics.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/trace-forensics.md#L3-L14">인용 위치 열기</a></p>
+<p id="ref-11"><b>11) 가이드의 forensics 안내</b><br><q lang="en">Both return a diagnosis, not a fix</q> · 둘 다 수정이 아니라 진단을 돌려준다.<br>37번째 줄의 마지막 문장. 요청 예 40번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/05-build-and-clean.md">docs/guide/05-build-and-clean.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/05-build-and-clean.md#L33-L41">인용 위치 열기</a></p>
+<p id="ref-12"><b>12) typescript-best-practices</b><br><q lang="en">Use when reading or editing any .ts or .tsx file.</q> · .ts나 .tsx 파일을 읽거나 고칠 때 써라.<br>3번째 줄. 규칙 14번째 줄부터 29번째 줄까지. <a href="../01-originals/cursor--pstack/files/pstack/skills/typescript-best-practices/SKILL.md">skills/typescript-best-practices/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/typescript-best-practices/SKILL.md#L1-L31">인용 위치 열기</a></p>
+<p id="ref-13"><b>13) TypeScript 규칙은 이름으로 부른다</b><br><q lang="en">It doesn't load on its own</q> · 저절로 불리지 않는다.<br>55번째 줄 둘째 문장의 앞부분. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/05-build-and-clean.md">docs/guide/05-build-and-clean.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/05-build-and-clean.md#L55">인용 위치 열기</a></p>
+<p id="ref-14"><b>14) poteto-mode의 다듬기 규칙</b><br><q lang="en">Prose, your reply included</q> · 답변을 포함한 글.<br>23번째 줄의 앞부분. 커밋 전과 검토 전 규칙은 24번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L23-L24">인용 위치 열기</a></p>
+<p id="ref-15"><b>15) Opening a PR의 커밋 전 정리</b><br><q lang="en">Rebase into small, landable commits.</q> · 작고 합칠 수 있는 커밋으로 리베이스하라.<br>5번째 줄의 둘째 문장. <code>/deslop</code> 지시는 같은 줄 셋째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/opening-a-pr.md">skills/poteto-mode/playbooks/opening-a-pr.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/opening-a-pr.md#L5">인용 위치 열기</a></p>
+<p id="ref-16"><b>16) /deslop은 pstack에 없다</b><br><q lang="en">not shipped here</q> · 여기 들어 있지 않은 것.<br>259번째 줄의 절 제목. cursor-team-kit에 있다는 문장은 263번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L259-L263">인용 위치 열기</a></p>
+<p id="ref-17"><b>17) /deslop 대신하기와 분업</b><br><q lang="en">cleanup is not optional polish.</q> · 정리는 선택 사항인 마무리가 아니다.<br>81번째 줄 첫 문장의 쌍점 뒤. 대신하는 요청은 59번째 줄 넷째 문장, 분업은 79번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/05-build-and-clean.md">docs/guide/05-build-and-clean.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/05-build-and-clean.md#L59-L81">인용 위치 열기</a></p>
+<p id="ref-18"><b>18) 가이드의 /no-comments 안내</b><br><q lang="en">A surprise in your own code gets no such pass.</q> · 네 코드 안의 놀라움은 그런 통과를 얻지 못한다.<br>77번째 줄의 셋째 문장. 첫 인용 71번째 줄 첫째·둘째 문장, 요청 예 74번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/05-build-and-clean.md">docs/guide/05-build-and-clean.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/05-build-and-clean.md#L71-L77">인용 위치 열기</a></p>
+<p id="ref-19"><b>19) Comment Sicko 정의</b><br><q lang="en">I never write application code.</q> · 애플리케이션 코드는 절대 쓰지 않는다.<br>30번째 줄의 마지막 문장. 예외 16번째 줄부터 20번째 줄까지, 끈 22번째 줄, 자백 28번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/agents/comment-sicko.md">agents/comment-sicko.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/agents/comment-sicko.md#L12-L32">인용 위치 열기</a></p>
+<p id="ref-20"><b>20) no-comments</b><br><q lang="en">Defer to Comment Sicko's fresh perspective.</q> · Comment Sicko의 새 시각에 따르라.<br>11번째 줄. 단계 19번째 줄부터 24번째 줄까지. <a href="../01-originals/cursor--pstack/files/pstack/skills/no-comments/SKILL.md">skills/no-comments/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/no-comments/SKILL.md#L9-L24">인용 위치 열기</a></p>
+<p id="ref-21"><b>21) unslop</b><br><q lang="en">Preserve meaning and match the intended tone.</q> · 뜻을 지키고 의도한 어조에 맞춰라.<br>9번째 줄의 셋째 문장. 규칙 13번째 줄부터 40번째 줄까지. <a href="../01-originals/cursor--pstack/files/pstack/skills/unslop/SKILL.md">skills/unslop/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/unslop/SKILL.md#L9-L40">인용 위치 열기</a></p>
+<p id="ref-22"><b>22) technical-writing</b><br><q lang="en">One document, one mode. Don't mix modes. Split and link instead.</q> · 문서 하나에 갈래 하나. 섞지 말고 나눠 링크하라.<br>25번째 줄. 목표 9번째 줄, 네 갈래 27번째 줄부터 30번째 줄까지. <a href="../01-originals/cursor--pstack/files/pstack/skills/technical-writing/SKILL.md">skills/technical-writing/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/technical-writing/SKILL.md#L1-L70">인용 위치 열기</a></p>
+</section>
+
+</main></body></html>

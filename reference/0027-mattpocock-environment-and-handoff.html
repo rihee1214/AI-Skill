@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10장 · 환경을 고치고 일을 넘기기 · 복습</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+<header><p class="byline">Matt Pocock Skills · 이해 단계 · 10장 · 복습</p><h1>환경을 고치고 일을 넘기기: retro, handoff, wizard</h1><p><small>학습 기준 원본: Matt Pocock Skills · 플러그인 버전 1.3.2 · 개별 버전 미표기 · 2026-12-02 수집 · fe3b143d · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p></header>
+
+<section>
+<h2>한 문단 요약</h2>
+<p>retro는 끝난 세션의 기록을 읽고 코드가 아니라 에이전트의 환경을 고칠 후보를 제안합니다. 기계적으로 판정할 수 있는 실수는 실패하는 검사로, 판단이 필요한 실수는 리뷰 에이전트가 읽는 CODING_STANDARDS.md로 보냅니다. “CLAUDE.md에 한 줄 넣자”는 제안에는 대개 반대하고, CLAUDE.md에는 위치 안내 정도만 둡니다. handoff는 일이 다른 하네스, 폴더, 동료, 떼어 낸 곁가지로 옮겨 갈 때만 쓰는 인계 문서이고, 넘기기 전에 확인하지 않은 단정을 추정으로 낮춥니다. 같은 자리에서 이어 가면 /compact를 씁니다. wizard는 에이전트가 할 수 없는 손작업만 bash 스크립트로 사람에게 넘기고, 에이전트는 스크립트를 쓰고 검사할 뿐 실행하지 않습니다.</p>
+</section>
+
+<section>
+<h2>이 장에서 기억할 판단</h2>
+<ol>
+<li>지시 파일의 문장은 어겨도 아무것도 실패하지 않으므로, Pocock은 retro에 “규칙을 글로 쓰기보다 검사를 만들라”고 적었고, 그래서 retro는 기계적으로 가릴 수 있는 실수에 CLAUDE.md 한 줄 대신 린터 규칙·훅·CI 검사를 제안합니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></li>
+<li>다음 에이전트는 인계 문서를 다시 확인하지 않으므로, Pocock은 handoff를 일이 다른 곳으로 옮겨 갈 때만 쓰고 확인하지 않은 단정은 추정으로 낮추라고 적었고, 그래서 같은 자리에서 이어 갈 때는 /compact를 쓰고 인계 문서에는 이미 적힌 내용 대신 경로를 남깁니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></li>
+<li>사람만 할 수 있는 단계에서 에이전트가 번호 매긴 지시를 채팅에 늘어놓곤 했으므로, Pocock은 wizard를 모델 호출 스킬로 바꾸되 에이전트가 할 수 있는 단계에는 부르지 말라고 적었고, 그래서 에이전트는 사람 몫의 단계만 스크립트로 써 주고 실행은 사람에게 맡깁니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></li>
+</ol>
+<p><a href="../lessons/0027-mattpocock-environment-and-handoff.html#recall">수업의 복습 질문</a>: 에이전트가 금지한 라이브러리를 두 번 import했고 동료가 CLAUDE.md에 한 줄을 넣자고 할 때, Pocock이라면 어디에서 해결하려 할까요? 근거가 된 원문 구절과 이유를 설명해 보세요.</p>
+</section>
+
+<section>
+<h2>기억할 원문</h2>
+<table>
+<thead><tr><th scope="col">원문</th><th scope="col">뜻과 판단의 근거</th></tr></thead>
+<tbody>
+<tr><th scope="row"><q lang="en">Default to building the check over writing the rule.</q> <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></th><td>금지된 API, import 모양, 파일 위치 규칙 같은 기계적 위반은 린터 규칙, pre-commit 훅, CI 작업으로 막습니다. 검사는 실패할 수 있지만 표준 파일의 문장은 실패할 수 없기 때문입니다. 판단이 필요한 위반만 CODING_STANDARDS.md에 적고, 그 파일은 컨텍스트 창에 여유가 있는 리뷰 에이전트가 읽습니다.</td></tr>
+<tr><th scope="row"><q lang="en">Usually not, and `retro` pushes back on this more than anything else.</q> <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></th><td>“CLAUDE.md에 한 줄 넣을까?”에 대한 답입니다. 그 한 줄은 모든 세션에 실리고, 다른 지시의 무게를 줄이고, 코드가 바뀌면 낡습니다. “절대”가 아니라 “대개는”이라는 점도 함께 기억합니다. CLAUDE.md는 위치 안내에 아껴 씁니다.</td></tr>
+<tr><th scope="row"><q lang="en">Every move except <b>Continue</b> turns a <b>primary source</b> into a <b>secondary source</b></q> <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></th><td>단계 경계의 다섯 선택지 가운데 계속하기를 맨 먼저 따지는 이유입니다. 요약은 잡음이 적지만 정보를 잃으니, 머무는 비용이 더 클 때만 그 손실을 받아들입니다.</td></tr>
+<tr><th scope="row"><q lang="en">What it gives you is portability, not compression</q> <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></th><td>handoff는 일이 다른 곳으로 옮겨 갈 때만 씁니다. 이미 적힌 명세·이슈·diff는 경로로 가리키고, 다음 에이전트가 문서를 다시 확인하지 않으니 세션이 확인하지 않은 단정은 추정으로 낮춘 뒤 넘깁니다.</td></tr>
+<tr><th scope="row"><q lang="en">Don't invoke this for steps the agent can perform itself.</q> <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></th><td>wizard는 모델 호출 스킬이라 에이전트가 스스로 꺼냅니다. 그래서 description에 쓰지 않을 때를 함께 적었습니다. 채팅에 지시를 늘어놓는 대신 사람이 실행할 스크립트를 남깁니다.</td></tr>
+<tr><th scope="row"><q lang="en">Run `/retro` in the session it's looking back on, before you clear</q> <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></th><td>어려움을 겪은 순간이 아직 컨텍스트 창에 있어야 후보가 세션의 실제 순간을 가리킵니다. 이미 비웠거나 스마트 존을 넘었다면 새 세션에서 이전 세션의 기록을 가리킵니다(수업의 심화 읽기).</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>세 스킬 한눈에</h2>
+<table class="inventory">
+<thead><tr><th scope="col"></th><th scope="col">retro</th><th scope="col">handoff</th><th scope="col">wizard</th></tr></thead>
+<tbody>
+<tr><th scope="row">부르는 쪽</th><td>사용자만</td><td>사용자만</td><td>사용자나 모델</td></tr>
+<tr><th scope="row">쓰는 때</th><td>어려웠던 빌드나 버그 수정 직후, 같은 세션에서</td><td>새 하네스, 새 폴더, 동료, 중간에 떼어 낸 곁가지</td><td>인프라 준비, 자격 증명·CI 시크릿, 낯선 대시보드, 한 번뿐인 전환</td></tr>
+<tr><th scope="row">남기는 것</th><td>심각한 순서의 개선 후보(고치는 건 사용자가 고른 뒤)</td><td>OS 임시 폴더의 인계 문서와 추천 스킬 절</td><td>대화형 bash 스크립트(기본은 일회용)</td></tr>
+<tr><th scope="row">제동 장치</th><td>후보마다 세션의 순간을 가리켜야 함. 순조로운 세션에는 실행하지 않아도 됨</td><td>확인 안 된 단정을 낮춤. 임시 폴더는 비워질 수 있음</td><td>에이전트가 할 수 있으면 쓰지 않음. 에이전트는 실행하지 않음</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>판단의 근거</h2>
+<ul>
+<li><span class="claim author">원문</span> 표준을 리뷰 에이전트에게 두는 이유는 컨텍스트 부담입니다. 구현 에이전트는 탐색, 작성, 디버깅으로 창이 붐비고 리뷰 에이전트는 diff만 받습니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></li>
+<li><span class="claim author">원문</span> retro 문서는 일반론을 지어낸다는 비판을 가장 강한 비판으로, 지난 검사를 정리하지 못하는 점을 가장 약한 곳으로 스스로 적습니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></li>
+<li><span class="claim author">원문</span> wizard를 모델 호출로 바꾼 이유는 자격 증명 화면에 막힌 에이전트가 번호 매긴 지시를 채팅에 늘어놓던 일입니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></li>
+<li><span class="claim reading">해석</span> pstack의 correct도 문서를 맨 아래 수준에 두지만, 두 번 일어난 실수를 직접 고치고 검사를 증명합니다. retro는 세션 하나에서 출발해 제안만 합니다.</li>
+<li>판단 단계에서 다룰 질문: 반복되는 실수마다 새로운 자동 검사를 추가하면 어떤 문제가 생길까? 쌓인 검사는 누가, 어떤 신호를 보고 지워야 할까?</li>
+</ul>
+</section>
+
+<nav aria-label="관련 자료"><a href="../lessons/0027-mattpocock-environment-and-handoff.html">수업으로 돌아가기</a><a href="../lessons/0027-mattpocock-environment-and-handoff.html#recall">복습 질문</a><a href="mattpocock-course.html">전체 목차</a><a href="mattpocock-glossary.html">용어집</a><a href="../02-analysis/0027-mattpocock-environment-and-handoff.md">Obsidian 노트</a></nav>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 버전 미표기 · Matt Pocock Skills 플러그인 버전 1.3.2 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 fe3b143d</a></p>
+<p id="ref-1"><b>1) 검사를 먼저, 표준은 리뷰 쪽에</b><br><q lang="en">Default to building the check over writing the rule.</q> · 규칙을 글로 쓰기보다 검사를 만드는 쪽을 기본으로 하라.<br>19번째 줄의 넷째 문장. 리뷰 에이전트가 표준을 맡는 이유는 29번째 줄부터 35번째 줄까지, CLAUDE.md는 위치 안내만이라는 말은 41번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/retro/SKILL.md">skills/engineering/retro/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/retro/SKILL.md#L17-L44">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) retro는 /clear 전에</b><br><q lang="en">Run `/retro` in the session it's looking back on, before you clear; after clearing, point it at that session's log instead.</q> · /retro는 돌아볼 그 세션 안에서, /clear하기 전에 실행하라. 이미 비웠다면 그 세션의 기록을 가리켜라.<br>38번째 줄의 마지막 문장. 스마트 존을 넘었을 때는 retro 문서 47번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/SKILL.md">skills/engineering/ask-matt/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/SKILL.md#L36-L40">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) 단계 경계</b><br><q lang="en">Every move except <b>Continue</b> turns a <b>primary source</b> into a <b>secondary source</b>: the session as it happened, replaced by a summary of it.</q> · 계속하기를 뺀 모든 선택은 1차 자료를 2차 자료로 바꾼다. 있는 그대로의 세션이 그 요약으로 대체된다.<br>44번째 줄. 다섯 질문은 19번째 줄부터 40번째 줄까지. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/PHASE-BOUNDARIES.md">skills/engineering/ask-matt/PHASE-BOUNDARIES.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/PHASE-BOUNDARIES.md#L1-L55">인용 위치 열기</a></p>
+<p id="ref-4"><b>4) handoff의 폭과 약점</b><br><q lang="en">What it gives you is <b>portability</b>, not compression</q> · 이 스킬이 주는 것은 압축이 아니라, 일을 다른 곳으로 들고 갈 수 있다는 점이다<br><q lang="en">The next agent trusts the document and does not re-check it, so a belief written as a fact becomes a false premise for everything that follows.</q> · 다음 에이전트는 문서를 믿고 다시 확인하지 않는다. 그래서 사실처럼 적힌 믿음은 뒤따르는 모든 일의 잘못된 전제가 된다.<br>5번째 줄의 첫 문장 앞부분(굵은 표기 일부는 줄임), 11번째 줄부터 18번째 줄까지 네 경우, 20번째 줄(그 밖에는 /compact), 60번째 줄의 다섯째 문장(같은 줄이 인자를 주고 넘기기 전에 추정을 낮추라고 한다). 다섯 문단의 형식은 handoff/SKILL.md 8번째 줄부터 16번째 줄까지. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/productivity/handoff.md">docs/productivity/handoff.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/productivity/handoff.md#L5-L60">인용 위치 열기</a></p>
+<p id="ref-5"><b>5) wizard의 쓰지 않을 때와 모델 호출</b><br><q lang="en">Don't invoke this for steps the agent can perform itself.</q> · 에이전트가 스스로 할 수 있는 단계에는 이 스킬을 부르지 마라.<br>wizard/SKILL.md 3번째 줄의 마지막 문장. 모델 호출로 바꾼 이유는 CHANGELOG.md 154번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/wizard/SKILL.md">skills/engineering/wizard/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/wizard/SKILL.md#L1-L12">인용 위치 열기</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/CHANGELOG.md#L154">CHANGELOG 열기</a></p>
+<p id="ref-6"><b>6) retro 문서가 인정한 약점</b><br><q lang="en">This is the strongest criticism of it.</q> · 이것이 이 스킬에 대한 가장 강한 비판이다.<br><q lang="en">Partly, and this is its weakest spot.</q> · 일부만 그렇고, 여기가 가장 약한 곳이다.<br>43번째 줄의 첫 문장, 39번째 줄의 첫 문장. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/retro.md">docs/engineering/retro.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/retro.md#L37-L43">인용 위치 열기</a></p>
+<p id="ref-7"><b>7) CLAUDE.md에 한 줄 넣을까</b><br><q lang="en">Usually not, and `retro` pushes back on this more than anything else.</q> · 대개는 아니다. retro가 다른 무엇보다 많이 반대하는 제안이 이것이다.<br><q lang="en">A line in `CLAUDE.md` loads into every session, gives less weight to everything else in the file, and goes out of date as the code changes.</q> · CLAUDE.md의 한 줄은 모든 세션에 실리고, 파일의 다른 모든 내용의 무게를 줄이며, 코드가 바뀌면 낡는다.<br>49번째 줄의 질문(에이전트가 같은 실수를 계속한다. CLAUDE.md에 한 줄 넣을까?)에 대한 답인 51번째 줄의 첫 문장과 둘째 문장. 같은 줄이 기계적 실수는 실패하는 검사로, 판단이 필요한 실수는 리뷰 에이전트가 읽는 코딩 표준으로 보낸다고 적는다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/retro.md">docs/engineering/retro.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/retro.md#L49-L51">인용 위치 열기</a></p>
+</section>
+</main></body></html>

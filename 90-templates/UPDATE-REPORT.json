@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "source_id": null,
+  "material_name": null,
+  "checked_at": null,
+  "base_commit": null,
+  "observed_commit": null,
+  "tracking_scope": null,
+  "comparison_complete": false,
+  "result": null,
+  "evidence_urls": [],
+  "changes": [],
+  "reason_search_status": "not_checked",
+  "upstream_reasons": [],
+  "inferences": [],
+  "impacts": [],
+  "disposition": {
+    "status": "pending",
+    "reason": null,
+    "applied_paths": [],
+    "verification": [],
+    "remaining_actions": []
+  },
+  "new_snapshot_id": null,
+  "baseline_advanced": false,
+  "errors": []
+}

@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구조 개관 · pstack은 어떻게 움직이나</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<link rel="stylesheet" href="../assets/diagram.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+
+<header>
+<p class="byline">pstack · 구조 개관</p>
+<h1>pstack은 어떻게 움직이나: 구조와 사용 흐름</h1>
+<p><a href="0001-pstack-philosophy.html">개관</a>에서는 Tan이 pstack에 담은 생각을 읽었습니다. 에이전트 하나가 믿을 만한 결과를 내도록 하고 작업마다 24개 원칙 중 어떤 원칙을 적용할지 살피게 한다는 생각이었습니다. 이번 장에서는 그 생각이 실제 파일과 도구로 어떻게 짜여 있는지 봅니다.</p>
+<p><b>요청 하나를 보내면 pstack은 어떤 순서로 일을 처리하며 그 순서를 고려하면 요청에 무엇을 써야 하나?</b> 스킬 35개와 플레이북 22개를 하나씩 정리한 자료는 <a href="../reference/pstack-catalog.html">스킬 카탈로그</a>에 따로 모았습니다.</p>
+<p><small>학습 기준 원본: pstack 플러그인 0.15.50 · 개별 문서 버전 미표기 · 2026-12-02 수집 · Git 398a4386 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p>
+<p class="read-guide"><b>핵심 읽기 약 15분 · 심화까지 약 30분.</b> 접힌 “심화 읽기” 상자는 처음에 건너뛰고 복습 질문까지 읽어 보세요.</p>
+<nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#two-steps">두 단계면 된다는 말</a><a href="#layers">여섯 층</a><a href="#routes">스킬을 실행하는 두 가지 방법</a><a href="#flow">요청을 처리하는 순서</a><a href="#prompt">요청 쓰는 법</a><a href="#tradeoff">비용과 한계</a><a href="#models">모델 역할(심화)</a><a href="#claude-code">Claude Code(심화)</a><a href="#summary">정리</a></nav>
+</header>
+
+<section id="terms">
+<h2>먼저 알아 둘 말 <span class="level core">핵심</span></h2>
+<p>개관에서 본 말(poteto-mode, 원칙 스킬, 보조 에이전트, 컨텍스트 창 등)은 <a href="../reference/pstack-glossary.html">용어집</a>에 있습니다. 이 장에서 새로 나오는 말 가운데 꼭 필요한 것만 먼저 봅니다.</p>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row">플러그인</th><td>스킬, 보조 에이전트 정의, 설명서 등을 한꺼번에 설치하도록 묶은 꾸러미입니다.</td></tr>
+<tr><th scope="row">슬래시 명령</th><td>대화창에 <code>/</code>와 이름을 입력해 스킬을 직접 부르는 방법입니다.</td></tr>
+<tr><th scope="row">플레이북</th><td>작업 종류별로 해야 할 단계를 순서대로 적어 둔 문서입니다. 버그 수정, 기능 추가, 조사 등 22가지가 있습니다. 스킬이 아니라 poteto-mode 폴더 안의 문서여서 슬래시 명령으로 부를 수 없습니다.</td></tr>
+<tr><th scope="row">라우팅</th><td>들어온 요청을 보고 어느 처리 절차로 보낼지 고르는 일입니다. pstack에서는 poteto-mode가 요청에 맞는 플레이북을 고르는 일을 가리킵니다.</td></tr>
+<tr><th scope="row">할 일 목록</th><td>에이전트가 작업 단계를 적어 두고 하나씩 지워 가는 목록입니다. 사용자도 화면에서 볼 수 있습니다.</td></tr>
+<tr><th scope="row">PR</th><td>Pull Request. 바꾼 코드를 본래 코드에 합쳐 달라고 올리는 요청입니다.</td></tr>
+</tbody>
+</table>
+<details class="deep" id="terms-more"><summary>심화에서 쓰는 말 여섯 개</summary>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row">모델 역할</th><td>pstack이 일의 종류마다 어떤 AI 모델을 쓸지 정해 둔 자리입니다. 버그 수정, 판단과 글쓰기, 검토단 등이 있습니다.</td></tr>
+<tr><th scope="row">워크트리</th><td>저장소 하나를 여러 폴더에 동시에 꺼내 놓는 git 기능입니다. 에이전트마다 자기 폴더에서 일하면 서로의 파일을 덮어쓰지 않습니다.</td></tr>
+<tr><th scope="row">CI</th><td>코드를 올릴 때마다 빌드와 테스트를 자동으로 돌려 주는 시스템입니다.</td></tr>
+<tr><th scope="row">추론 수준</th><td>모델이 답하기 전에 얼마나 오래 생각하게 할지 정하는 값입니다. pstack에서는 낮은 쪽부터 <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>를 씁니다. 높을수록 꼼꼼하지만 비용과 시간이 더 듭니다.</td></tr>
+<tr><th scope="row">검토단(패널)</th><td>같은 일을 서로 다른 모델 여러 개에게 맡겨 결과를 비교하는 묶음입니다.</td></tr>
+<tr><th scope="row">커스텀 모드</th><td>Cursor에서 스킬을 대화 내내 켜 두는 방법입니다. 그냥 Enter로 보내면 스킬이 그 메시지 하나에만 붙습니다.</td></tr>
+</tbody>
+</table>
+</details>
+</section>
+
+<section id="two-steps">
+<h2>스킬이 59개인데 “두 단계면 된다”는 말 <span class="level core">핵심</span></h2>
+<p>구조를 알아야 요청을 제대로 쓰고 일이 틀어졌을 때 어디를 고칠지도 압니다.</p>
+<p>pstack에는 스킬이 59개 있습니다. 원칙 스킬 24개와 나머지 35개입니다. 그런데 Tan은 README에서 시작은 두 단계면 된다고 말합니다. <code>/setup-pstack</code>으로 모델을 고르고, 꼼꼼함이 필요한 일을 할 때마다 <code>/poteto-mode</code>를 쓰면 된다는 것입니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> 바로 이어서 이렇게 씁니다.</p>
+<blockquote lang="en">that's it. the other skills are situational, and the mode skill uses them for you as needed. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></blockquote>
+<p class="opening"><strong>그게 전부다. 다른 스킬은 상황에 따라 쓰는 것이며 필요할 때 poteto-mode가 대신 써 준다.</strong></p>
+<p>pstack은 사용자가 스킬 59개의 쓰임새를 외워 골라 쓰는 구조가 아닙니다. 사용자는 입구 하나에 목표를 말하고 입구가 알맞은 절차를 골라 필요한 스킬을 부릅니다. 다음 절에서는 입구와 절차와 스킬이 각각 어디에 있는지 봅니다.</p>
+</section>
+
+<section id="layers">
+<h2>pstack을 이루는 여섯 층 <span class="level core">핵심</span></h2>
+<p>수집본의 파일을 하는 일에 따라 나누면 여섯 층이 됩니다. 사용자가 주로 만나는 곳은 1층이고 나머지는 대개 1층이 필요할 때 꺼내 쓰는 재료입니다.</p>
+<table class="inventory">
+<caption>pstack의 여섯 층 (플러그인 0.15.50 기준)</caption>
+<thead><tr><th scope="col">층</th><th scope="col">들어 있는 것</th><th scope="col">하는 일</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. 입구<small>3개</small></th><td><code>poteto-mode</code>, <code>poteto-help</code>, <code>setup-pstack</code></td><td>poteto-mode가 요청을 받아 플레이북을 고릅니다. poteto-help는 어떤 스킬을 쓸지 안내만 하고 일은 시작하지 않습니다. setup-pstack은 역할별 모델을 정합니다.</td></tr>
+<tr><th scope="row">2. 플레이북<small>22개</small></th><td><code>skills/poteto-mode/playbooks/*.md</code></td><td>작업 종류별 단계 목록입니다. 버그 수정 플레이북을 예로 들면 재현, 원인 좁히기, 수정 계획, 같은 환경에서 확인, 커밋 정리, PR 열기의 여섯 단계입니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></td></tr>
+<tr><th scope="row">3. 작업 스킬<small>32개</small></th><td><code>how</code>, <code>why</code>, <code>architect</code>, <code>arena</code>, <code>tdd</code>, <code>unslop</code> 등</td><td>플레이북 단계나 poteto-mode의 규칙이 필요로 할 때 불려 나오는 도구입니다. 코드 이해, 설계, 만들기, 검증, 기록을 맡습니다. 전체 목록은 <a href="../reference/pstack-catalog.html">카탈로그</a>에 있습니다.</td></tr>
+<tr><th scope="row">4. 원칙 스킬<small>24개</small></th><td><code>skills/principle-*</code></td><td>판단 기준입니다. poteto-mode 안에 원칙 목록이 있고, 적용할 원칙은 해당 파일을 끝까지 읽습니다. (<a href="0001-pstack-philosophy.html#map">개관의 원칙 지도</a>)</td></tr>
+<tr><th scope="row">5. 위임 규칙<small>3개 파일</small></th><td><code>agents/poteto-agent.md</code>, <code>agents/comment-sicko.md</code>, <code>skills/poteto-mode/worker.md</code></td><td>일을 넘겨받은 보조 에이전트가 따르는 규칙입니다. poteto-agent는 일반 작업을, Comment Sicko는 주석 검토만 맡습니다. poteto-mode는 에이전트를 띄울 때마다 지시문 첫 줄에 worker.md를 먼저 읽으라고 적습니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></td></tr>
+<tr><th scope="row">6. 설정과 연결</th><td>모델 규칙 파일, <code>docs/harness/claude-code.md</code>, <code>automations/benny/</code>, <code>skills/*/scripts/</code></td><td>역할별 모델을 적은 규칙 파일, Cursor 이름을 Claude Code 이름으로 바꿔 읽는 대응표, 꺼진 상태로 들어 있는 자동화 꾸러미, 반복 작업을 맡는 스크립트(PR 감시, 워크트리 점검, 결정 기록)입니다.</td></tr>
+</tbody>
+</table>
+<p>입구 3개와 작업 스킬 32개를 더하면 원칙이 아닌 스킬 35개가 되고, 원칙 24개를 더하면 59개입니다.</p>
+<p>아래 그림은 이 파일들 가운데 어느 파일이 어느 파일을 읽거나 부르는지 보여 줍니다.</p>
+<figure class="diagram-figure" id="fig-structure-figure">
+<div class="diagram-scroll" tabindex="0" role="region" aria-label="그림 1 구성 관계도, 좁은 화면에서는 좌우로 밀어 볼 수 있음">
+<svg class="diagram" viewBox="0 0 880 600" width="880" height="600" style="min-width:640px" role="img" aria-labelledby="fig-structure-title fig-structure-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="fig-structure-title">그림 1. pstack 구성 관계도: 어떤 파일이 어떤 파일을 읽거나 부르나</title>
+<desc id="fig-structure-desc">사용자는 /setup-pstack, /poteto-mode, /poteto-help를 입력한다(README 38·39, 가이드 README 26). setup-pstack은 모델 규칙 파일 pstack-models.mdc를 쓰고(setup-pstack 8), poteto-mode는 그 파일의 역할별 줄을 읽는다(SKILL 88). poteto-mode를 받은 대화는 적용할 원칙의 principle-*/SKILL.md를 끝까지 읽고(SKILL 33), playbooks/*.md 가운데 하나를 골라 단계를 할 일 목록에 옮긴다(SKILL 108). 맞는 플레이북이 없거나 큰 일은 figure-it-out 스킬로 보낸다(SKILL 108). 플레이북 단계와 poteto-mode의 규칙이 why, architect, tdd 같은 작업 스킬을 부른다(bug-fix 8·9·11, SKILL 22–29). 플레이북 단계 안에서 띄우는 보조 에이전트는 poteto-agent이고(SKILL 86), poteto-agent는 poteto-mode SKILL.md를 끝까지 읽은 뒤(poteto-agent.md 10) 지시문 첫 줄에 따라 worker.md를 먼저 읽는다(SKILL 20). no-comments 스킬은 comment-sicko 에이전트를 띄운다(no-comments 9). Babysit과 Worktree cleanup 플레이북은 watch-pr와 worktree-audit.sh를, show-me-your-work는 log.sh를 실행한다(babysit 6, worktree-cleanup 3, show-me-your-work 38). 사용자는 다른 스킬도 슬래시 명령으로 직접 부를 수 있지만(poteto-help 145) 그림에서는 뺐다. 점선 하나는 분석으로 이은 관계로, Claude Code에서는 세션마다 docs/harness/claude-code.md를 한 번 읽으라는 원문(claude-code.md 3)을 poteto-mode를 받은 대화에 이었다.</desc>
+<defs><marker id="fig-structure-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d50"/></marker><marker id="fig-structure-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9a5b26"/></marker></defs>
+<rect x="0" y="0" width="880" height="600" fill="#fbfaf4"/>
+<rect x="370" y="16" width="130" height="40" rx="6" fill="#244f43" stroke="#244f43" stroke-width="1.4"/>
+<text x="435.0" y="40.3" font-size="13" text-anchor="middle" font-weight="700" fill="#ffffff" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>사용자</text>
+<rect x="20" y="14" width="215" height="46" rx="6" fill="#dfeadb" stroke="#215649" stroke-width="1.4"/>
+<text x="127.5" y="34.4" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>/setup-pstack</text>
+<text x="127.5" y="48.5" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>1층 입구 · 모델 고르기</text>
+<rect x="650" y="14" width="200" height="46" rx="6" fill="#dfeadb" stroke="#215649" stroke-width="1.4"/>
+<text x="750.0" y="34.4" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>/poteto-help</text>
+<text x="750.0" y="48.5" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>1층 입구 · 안내만</text>
+<rect x="300" y="110" width="270" height="56" rx="6" fill="#dfeadb" stroke="#215649" stroke-width="1.4"/>
+<text x="435.0" y="135.6" font-size="13" text-anchor="middle" font-weight="700" fill="#252b27" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>poteto-mode/SKILL.md</text>
+<text x="435.0" y="149.8" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>1층 입구 · 원칙 목록이 이 안에 있음</text>
+<rect x="20" y="110" width="215" height="56" rx="6" fill="#f3efe4" stroke="#8b7d5c" stroke-width="1.4"/>
+<text x="127.5" y="135.4" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>모델 규칙 파일</text>
+<text x="127.5" y="149.5" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>6층 · pstack-models.mdc</text>
+<rect x="20" y="236" width="215" height="52" rx="6" fill="#f3efe4" stroke="#8b7d5c" stroke-width="1.4"/>
+<text x="127.5" y="258.9" font-size="11" text-anchor="middle" font-weight="700" fill="#252b27" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>docs/harness/claude-code.md</text>
+<text x="127.5" y="272.5" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>6층 · Claude Code 이름 대응표</text>
+<rect x="300" y="236" width="210" height="52" rx="6" fill="#e9efe5" stroke="#3f6b5b" stroke-width="1.4"/>
+<text x="405.0" y="259.4" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>playbooks/*.md · 22개</text>
+<text x="405.0" y="273.5" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>2층 · opening-a-pr.md 포함</text>
+<rect x="650" y="236" width="200" height="52" rx="6" fill="#fffef9" stroke="#517562" stroke-width="1.4"/>
+<text x="750.0" y="259.4" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>figure-it-out</text>
+<text x="750.0" y="273.5" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>3층 · 맞는 플레이북이 없을 때</text>
+<rect x="20" y="356" width="215" height="52" rx="6" fill="#ece6d6" stroke="#8a6a33" stroke-width="1.4"/>
+<text x="127.5" y="379.3" font-size="12" text-anchor="middle" font-weight="700" fill="#252b27" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>principle-*/SKILL.md</text>
+<text x="127.5" y="393.2" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>4층 · 원칙 스킬 24개</text>
+<rect x="300" y="356" width="270" height="52" rx="6" fill="#fffef9" stroke="#517562" stroke-width="1.4"/>
+<text x="435.0" y="379.4" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>작업 스킬 · why, architect, tdd …</text>
+<text x="435.0" y="393.5" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>3층 · no-comments, show-me-your-work 등</text>
+<rect x="650" y="356" width="200" height="52" rx="6" fill="#eef3f6" stroke="#5f7f93" stroke-width="1.4"/>
+<text x="750.0" y="379.1" font-size="11.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>agents/poteto-agent.md</text>
+<text x="750.0" y="392.9" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>5층 · 보조 에이전트</text>
+<rect x="20" y="476" width="215" height="52" rx="6" fill="#f3efe4" stroke="#8b7d5c" stroke-width="1.4"/>
+<text x="127.5" y="499.6" font-size="12" text-anchor="middle" font-weight="700" fill="#252b27" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>skills/*/scripts/</text>
+<text x="127.5" y="513.0" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>6층 · watch-pr, worktree-audit, log.sh</text>
+<rect x="300" y="476" width="270" height="52" rx="6" fill="#eef3f6" stroke="#5f7f93" stroke-width="1.4"/>
+<text x="435.0" y="499.1" font-size="11.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>agents/comment-sicko.md</text>
+<text x="435.0" y="512.9" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>5층 · 주석만 검토</text>
+<rect x="650" y="476" width="200" height="52" rx="6" fill="#eef3f6" stroke="#5f7f93" stroke-width="1.4"/>
+<text x="750.0" y="499.1" font-size="11.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>poteto-mode/worker.md</text>
+<text x="750.0" y="512.9" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>5층 · 넘겨받은 쪽의 규칙</text>
+<path d="M 370 36 L 237 37" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="303" y="29" font-size="11" text-anchor="middle" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">입력</text>
+<text x="303" y="52" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">README 38</text>
+<path d="M 435 56 L 435 108" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="442" y="80" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">입력</text>
+<text x="442" y="93" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">README 39</text>
+<path d="M 500 36 L 648 37" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="575" y="29" font-size="11" text-anchor="middle" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">묻고 보낼 요청을 받음</text>
+<text x="575" y="53" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">가이드 README 26</text>
+<path d="M 127 60 L 127 108" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="134" y="82" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">씀</text>
+<text x="134" y="95" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">setup-pstack 8</text>
+<path d="M 300 138 L 237 138" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="268" y="131" font-size="11" text-anchor="middle" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">읽음</text>
+<text x="268" y="165" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">SKILL 88</text>
+<path d="M 300 160 L 237 246" fill="none" stroke="#9a5b26" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#fig-structure-d)"/>
+<text x="226" y="196" font-size="11" text-anchor="end" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">Claude Code에서 세션마다 읽음</text>
+<text x="226" y="209" font-size="9.5" text-anchor="end" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">claude-code.md 3</text>
+<path d="M 312 166 L 228 354" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="226" y="316" font-size="11" text-anchor="end" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">적용할 원칙은 끝까지 읽음</text>
+<text x="226" y="329" font-size="9.5" text-anchor="end" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">SKILL 33</text>
+<path d="M 405 166 L 405 234" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="412" y="194" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">골라 단계를 옮김</text>
+<text x="412" y="207" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">SKILL 108</text>
+<path d="M 570 150 L 648 250" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="642" y="186" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">맞는 것이 없거나 큰 일</text>
+<text x="642" y="199" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">SKILL 108</text>
+<path d="M 570 164 L 660 354" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="652" y="304" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">단계 안에서 띄움</text>
+<text x="652" y="317" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">SKILL 86</text>
+<path d="M 850 382 L 866 382 L 866 138 L 572 138" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="860" y="332" font-size="11" text-anchor="end" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">SKILL.md를 끝까지 읽음</text>
+<text x="860" y="345" font-size="9.5" text-anchor="end" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">poteto-agent.md 10</text>
+<path d="M 405 288 L 405 354" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="398" y="316" font-size="11" text-anchor="end" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">단계가 부름</text>
+<text x="398" y="329" font-size="9.5" text-anchor="end" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">bug-fix 8·9·11</text>
+<path d="M 545 166 L 545 354" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="533" y="222" font-size="11" text-anchor="end" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">규칙이 부름</text>
+<text x="533" y="235" font-size="9.5" text-anchor="end" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">SKILL 22–29</text>
+<path d="M 435 408 L 435 474" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="442" y="438" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">no-comments가 띄움</text>
+<text x="442" y="451" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">no-comments 9</text>
+<path d="M 750 408 L 750 474" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="757" y="438" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">먼저 읽음</text>
+<text x="757" y="451" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">SKILL 20</text>
+<path d="M 300 280 L 226 482" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="232" y="436" font-size="11" text-anchor="end" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">두 플레이북이 실행</text>
+<text x="232" y="449" font-size="9.5" text-anchor="end" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">babysit 6 · worktree-cleanup 3</text>
+<path d="M 300 404 L 237 508" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="282" y="440" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">show-me-your-work가 실행</text>
+<text x="282" y="453" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">show-me-your-work 38</text>
+<path d="M 20 556 L 64 556" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-structure-s)"/>
+<text x="72" y="560" font-size="11" text-anchor="start" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>원문이 정한 관계(실선)</text>
+<path d="M 250 556 L 294 556" fill="none" stroke="#9a5b26" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#fig-structure-d)"/>
+<text x="302" y="560" font-size="11" text-anchor="start" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>우리가 분석으로 이은 관계(점선)</text>
+<text x="20" y="580" font-size="10" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>층 번호는 이 장의 여섯 층 분류입니다. 회색 글씨는 원문 파일과 줄 번호입니다(SKILL = poteto-mode/SKILL.md).</text>
+</svg>
+</div>
+<figcaption><b>그림 1. 구성 관계도.</b> 근거: <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup> <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup> <sup><a href="#ref-26" aria-label="참고문헌 26">26)</a></sup></figcaption>
+</figure>
+<p>화살표 대부분이 poteto-mode에서 나가므로 요청은 이 파일 하나를 거쳐 원칙과 플레이북, 보조 에이전트로 퍼집니다.</p>
+
+<aside class="background">
+<h3>배경지식: 관심사 분리와 단일 입구</h3>
+<p><b>관심사 분리.</b> Dijkstra는 1974년 글에서 한 주제의 한 측면만 따로 떼어 깊이 다루는 태도를 “관심사 분리”라고 불렀습니다. 완벽하게 할 수는 없어도 생각을 정리하는 유일한 방법이라고 했습니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup> 여섯 층 표도 같은 눈으로 읽을 수 있습니다. 순서는 플레이북이, 판단 기준은 원칙 스킬이, 넘겨받은 쪽의 규칙은 worker.md가 따로 맡습니다.</p>
+<p><b>단일 입구(Front Controller).</b> Fowler는 웹 애플리케이션에서 모든 요청을 처리기 하나로 받은 뒤, 요청마다 다른 일은 개별 명령 객체로 넘기는 구조를 Front Controller라고 부릅니다. 입력 처리가 여러 곳에 흩어지면 같은 일이 중복되기 쉽다는 것이 이유입니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup> poteto-mode가 요청을 모두 받아 플레이북으로 넘기는 모양이 이와 닮았습니다.</p>
+<p class="disclaimer">Tan이 이 개념을 참고했다는 뜻이 아닙니다. 원칙을 이해하는 데 도움이 되는 연관 개념입니다. pstack 원문은 두 개념의 이름을 직접 쓰지 않습니다.</p>
+</aside>
+</section>
+
+<section id="routes">
+<h2>스킬을 실행하는 두 가지 방법 <span class="level core">핵심</span></h2>
+<p>여섯 층에서 2층부터 6층까지는 대개 1층이 꺼내 쓰는 재료라고 했습니다. 그렇다면 에이전트가 대화 중에 “이 스킬이 필요하겠다”고 스스로 판단해 3층 스킬을 꺼내 쓸 수도 있을까요? pstack은 이 길을 막아 두었습니다.</p>
+<p>스킬 파일 맨 위 머리말에 <code>disable-model-invocation: true</code>라고 적으면 모델이 그 스킬을 스스로 불러 쓰지 못합니다. pstack 스킬 59개 가운데 58개에 이 설정이 있고, 빠진 것은 <code>setup-pstack</code> 하나뿐입니다. poteto-help는 이렇게 설명합니다.</p>
+<blockquote lang="en">Only `/setup-pstack` loads from the user's words. The others load when the user types them or when `/poteto-mode` runs them, and it doesn't run every skill. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></blockquote>
+<p>스킬이 불리는 길은 두 가지입니다. 사용자가 슬래시 명령으로 직접 부르거나 poteto-mode가 실행 중에 부릅니다. 끝 구절대로 poteto-mode가 모든 스킬을 돌리지는 않고 플레이북 단계나 자기 규칙이 필요로 할 때만 부릅니다.</p>
+<p>왜 이렇게 했는지는 가이드 2장의 주의 사항에서 실마리를 찾을 수 있습니다. 요청에 스킬 순서를 늘어놓지 말라고 합니다. 플레이북에 이미 순서가 정해져 있습니다. 순서를 직접 적다 보면 플레이북에 있는 단계의 순서를 바꾸거나 일부 단계를 빠뜨리기 쉽다고 합니다. 다만 특정 선택을 바꾸고 싶을 때는 스킬 이름을 대도 된다고 덧붙입니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> <span class="claim reading">해석</span> 어떤 스킬을 언제 쓸지 매번 짐작으로 정하는 대신 플레이북에 정해 둔 순서를 따르도록 한 설계로 보입니다. 원문에 이 이유가 직접 적혀 있지는 않습니다.</p>
+</section>
+
+<section id="flow">
+<h2>요청을 처리하는 순서 <span class="level core">핵심</span></h2>
+<p>이제 여섯 층과 두 길을 알았으니 실제 요청 하나를 따라가 봅니다. 가이드 첫 쪽이 “하나만 기억한다면”이라며 드는 예입니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></p>
+<blockquote lang="en">/poteto-mode the export writes duplicate rows when a retry lands mid-run. repro first, then fix and verify.</blockquote>
+<p>“실행 도중에 재시도가 끼어들면 내보내기가 같은 행을 두 번 쓴다. 먼저 재현한 다음 고치고 확인해.”라는 뜻입니다. 스킬 이름도 플레이북 이름도 없습니다. 아래 그림은 이 요청이 들어간 뒤 무엇이 어떤 순서로 처리되는지 보여 줍니다.</p>
+<figure class="diagram-figure" id="fig-flow-figure">
+<div class="diagram-scroll" tabindex="0" role="region" aria-label="그림 2 실행 순서도, 좁은 화면에서는 좌우로 밀어 볼 수 있음">
+<svg class="diagram" viewBox="0 0 720 900" width="720" height="900" style="min-width:600px" role="img" aria-labelledby="fig-flow-title fig-flow-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="fig-flow-title">그림 2. 실행 순서도: 버그 수정 요청 하나가 처리되는 순서</title>
+<desc id="fig-flow-desc">요청 “/poteto-mode the export writes duplicate rows when a retry lands mid-run. repro first, then fix and verify.”가 들어오면 ① 첫 답에서 목표와 가장 작은 변경을 다시 말하고(SKILL 19), ② 원칙 목록을 읽어 적용할 원칙은 파일을 끝까지 읽고(SKILL 33, 가이드 2장 12), ③ Bug fix 플레이북을 골라 단계를 할 일 목록에 옮긴다(SKILL 108, 가이드 README 36). ①과 ②의 순서는 우리가 배치한 것이라 점선이다. ③에서 맞는 플레이북이 없거나 큰 일이면 figure-it-out으로, “don't change any code yet”이 붙으면 Investigation으로 가서 PR 없이 답으로 끝난다(가이드 2장 111, investigation 5·12). 버그 수정 플레이북은 1 직접 재현, 2 원인 좁히기와 why로 변경 기록 찾기, 3 수정 계획과 보조 에이전트에게 구현 맡기기(수정이 함수 경계를 넘을 때만 architect 먼저), 4 같은 환경에서 확인, 5 실패하는 재현을 수정보다 먼저 커밋(값싼 로컬 테스트가 있을 때만 tdd 순서, 비싸거나 통합이 무겁거나 불분명하면 건너뜀), 6 Opening a PR 실행 순서로 간다(bug-fix 3·7–13). 마지막 답에는 원인, 수정, 확인 방법과 실패하던 출력과 통과한 출력을 그대로 붙인다(bug-fix 15, SKILL 15·104).</desc>
+<defs><marker id="fig-flow-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d50"/></marker><marker id="fig-flow-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9a5b26"/></marker></defs>
+<rect x="0" y="0" width="720" height="900" fill="#fbfaf4"/>
+<rect x="40" y="10" width="400" height="58" rx="6" fill="#244f43" stroke="#244f43" stroke-width="1.4"/>
+<text x="240.0" y="30.8" font-size="12" text-anchor="middle" font-weight="700" fill="#ffffff" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>요청</text>
+<text x="240.0" y="43.8" font-size="9.5" text-anchor="middle" font-weight="400" fill="#ffffff" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>/poteto-mode the export writes duplicate rows when a</text>
+<text x="240.0" y="55.9" font-size="9.5" text-anchor="middle" font-weight="400" fill="#ffffff" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>retry lands mid-run. repro first, then fix and verify.</text>
+<rect x="40" y="92" width="400" height="44" rx="6" fill="#dfeadb" stroke="#215649" stroke-width="1.4"/>
+<text x="240.0" y="112.1" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>① 목표와 가장 작은 변경을 다시 말한다</text>
+<text x="240.0" y="125.2" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>SKILL 19</text>
+<rect x="40" y="164" width="400" height="44" rx="6" fill="#ece6d6" stroke="#8a6a33" stroke-width="1.4"/>
+<text x="240.0" y="184.1" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>② 원칙 목록을 읽고, 적용할 원칙은 끝까지 읽는다</text>
+<text x="240.0" y="197.2" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>SKILL 33 · 가이드 2장 12</text>
+<rect x="40" y="236" width="400" height="44" rx="6" fill="#e9efe5" stroke="#3f6b5b" stroke-width="1.4"/>
+<text x="240.0" y="255.9" font-size="12" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>③ Bug fix 플레이북을 고르고 단계를 할 일 목록에 옮긴다</text>
+<text x="240.0" y="268.8" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>SKILL 108 · 가이드 README 36</text>
+<rect x="40" y="316" width="400" height="44" rx="6" fill="#fffef9" stroke="#7d9187" stroke-width="1.4"/>
+<text x="240.0" y="336.1" font-size="12.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>버그 1 · 문제를 직접 재현한다</text>
+<text x="240.0" y="349.2" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>bug-fix 7</text>
+<rect x="40" y="388" width="400" height="44" rx="6" fill="#fffef9" stroke="#7d9187" stroke-width="1.4"/>
+<text x="240.0" y="407.9" font-size="12" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>버그 2 · 원인을 좁힌다. why로 과거 변경 기록을 찾는다</text>
+<text x="240.0" y="420.8" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>bug-fix 8</text>
+<rect x="40" y="484" width="400" height="44" rx="6" fill="#fffef9" stroke="#7d9187" stroke-width="1.4"/>
+<text x="240.0" y="503.9" font-size="12" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>버그 3 · 수정 계획. 구현은 보조 에이전트가 맡는다</text>
+<text x="240.0" y="516.8" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>bug-fix 3·9 · 넘겨받은 쪽은 worker.md부터(SKILL 20)</text>
+<rect x="40" y="556" width="400" height="44" rx="6" fill="#fffef9" stroke="#7d9187" stroke-width="1.4"/>
+<text x="240.0" y="575.9" font-size="12" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>버그 4 · 같은 환경에서 처음 재현이 통과하는지 확인한다</text>
+<text x="240.0" y="588.8" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>bug-fix 10</text>
+<rect x="40" y="652" width="400" height="44" rx="6" fill="#fffef9" stroke="#7d9187" stroke-width="1.4"/>
+<text x="240.0" y="671.9" font-size="12" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>버그 5 · 실패하는 재현을 수정보다 먼저 커밋한다</text>
+<text x="240.0" y="684.8" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>bug-fix 11</text>
+<rect x="40" y="724" width="400" height="44" rx="6" fill="#fffef9" stroke="#7d9187" stroke-width="1.4"/>
+<text x="240.0" y="743.9" font-size="12" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>버그 6 · Opening a PR 플레이북을 실행한다</text>
+<text x="240.0" y="756.8" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>bug-fix 13</text>
+<rect x="40" y="796" width="400" height="50" rx="6" fill="#f7efe9" stroke="#b0704a" stroke-width="1.4"/>
+<text x="240.0" y="818.9" font-size="12" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>답 · 원인, 수정, 확인 방법. 실패→통과 출력을 그대로</text>
+<text x="240.0" y="831.8" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>bug-fix 15 · 바꾼 결정과 원칙, 증거 표시는 SKILL 15·104</text>
+<path d="M 240.0 68 L 240.0 90" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<text x="248.0" y="82" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">첫 답</text>
+<path d="M 240.0 136 L 240.0 162" fill="none" stroke="#9a5b26" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#fig-flow-d)"/>
+<text x="248.0" y="154" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">순서는 우리가 배치</text>
+<path d="M 240.0 208 L 240.0 234" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<path d="M 240.0 280 L 240.0 314" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<path d="M 240.0 360 L 240.0 386" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<path d="M 240.0 432 L 240.0 482" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<text x="232.0" y="462" font-size="11" text-anchor="end" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">넘지 않으면 바로</text>
+<path d="M 240.0 528 L 240.0 554" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<path d="M 240.0 600 L 240.0 650" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<text x="232.0" y="630" font-size="11" text-anchor="end" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">없으면 그대로</text>
+<path d="M 240.0 696 L 240.0 722" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<path d="M 240.0 768 L 240.0 794" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<path d="M 30 318 L 24 318 L 24 766 L 30 766" fill="none" stroke="#3f6b5b" stroke-width="1.4"/>
+<text x="16" y="542" font-size="10.5" text-anchor="middle" fill="#3f6b5b" font-weight="700" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' transform="rotate(-90 16 542)">버그 수정 플레이북 6단계</text>
+<rect x="476" y="196" width="230" height="46" rx="6" fill="#fffef9" stroke="#517562" stroke-width="1.4"/>
+<text x="591.0" y="216.4" font-size="11.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>맞는 플레이북이 없거나 큰 일</text>
+<text x="591.0" y="229.7" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>→ figure-it-out 스킬 · SKILL 108</text>
+<rect x="476" y="254" width="230" height="58" rx="6" fill="#f7efe9" stroke="#b0704a" stroke-width="1.4"/>
+<text x="591.0" y="273.4" font-size="10.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='Consolas,"Cascadia Mono",Menlo,monospace'>“don't change any code yet”</text>
+<text x="591.0" y="287.3" font-size="11" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>→ Investigation · PR 없이 답으로 끝</text>
+<text x="591.0" y="299.9" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>가이드 2장 111 · investigation 5·12</text>
+<path d="M 440 250 L 474 222" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<path d="M 440 266 L 474 282" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<rect x="476" y="438" width="230" height="46" rx="6" fill="#fbf8ef" stroke="#a98c4f" stroke-width="1.4"/>
+<text x="591.0" y="458.1" font-size="11.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>[조건] 함수 경계를 넘을 때만</text>
+<text x="591.0" y="471.9" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>architect를 먼저 · bug-fix 9</text>
+<path d="M 440 418 L 474 452" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<text x="452" y="410" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">넘으면</text>
+<path d="M 476 470 L 442 500" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<rect x="476" y="600" width="230" height="60" rx="6" fill="#fbf8ef" stroke="#a98c4f" stroke-width="1.4"/>
+<text x="591.0" y="620.5" font-size="11" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>[조건] 값싼 로컬 테스트가 있을 때만</text>
+<text x="591.0" y="634.1" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>tdd 순서를 따른다 · bug-fix 11</text>
+<text x="591.0" y="647.1" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>비싸거나 무겁거나 불분명하면 건너뜀</text>
+<path d="M 440 590 L 474 616" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<text x="452" y="582" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">있으면</text>
+<path d="M 476 646 L 442 668" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<path d="M 20 870 L 64 870" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-flow-s)"/>
+<text x="72" y="874" font-size="11" text-anchor="start" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>원문이 정한 관계(실선)</text>
+<path d="M 250 870 L 294 870" fill="none" stroke="#9a5b26" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#fig-flow-d)"/>
+<text x="302" y="874" font-size="11" text-anchor="start" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>우리가 분석으로 이은 관계(점선)</text>
+</svg>
+</div>
+<figcaption><b>그림 2. 실행 순서도.</b> 노란 상자는 조건부 단계, 붉은 상자는 끝나는 곳입니다. 근거: <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup> <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup></figcaption>
+</figure>
+<p>그림에서 보듯 스킬은 단계가 부르고 요청이 어느 플레이북으로 갔는지에 따라 끝이 달라집니다.</p>
+<ul>
+<li><b>첫 답과 할 일 목록.</b> 에이전트는 첫 답에서 목표와 그 목표를 이루는 가장 작은 변경을 다시 말하고 고른 플레이북의 단계를 할 일 목록에 먼저 옮깁니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> 요청을 잘못 이해했거나 다른 플레이북을 골랐다면 여기서 드러납니다.</li>
+<li><b>조건이 붙은 스킬.</b> 버그 수정 플레이북은 원인을 좁힐 때 why로 과거 변경 기록을 찾게 합니다. architect는 수정이 함수 경계를 넘을 때만 거칩니다. tdd는 로컬에서 값싸게 테스트할 길이 있을 때만 따르고 테스트가 비싸거나 통합이 무겁거나 불분명하면 건너뜁니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></li>
+<li><b>넘긴 일.</b> 조사와 수정은 보조 에이전트가 맡고 넘겨받은 에이전트는 worker.md부터 읽습니다. 사람에게 묻지 말 것, 되돌릴 수 있는 선택은 직접 내리고 이유를 말할 것 같은 규칙이 여기 있습니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></li>
+<li><b>끝.</b> 버그 수정은 Opening a PR로 끝납니다. 이 문서는 자기를 “다른 모든 플레이북의 끝에서 불린다”고 소개하지만 조사(Investigation) 플레이북은 PR을 만들지 않고 코드를 바꿔야 하면 사용자에게 돌려주고 Bug fix나 Feature로 다시 보내라고 적습니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> 마지막 단계에서 PR 열기를 부르는 플레이북은 22개 가운데 7개입니다(아래 심화 표, <a href="0008-pstack-entry-and-playbooks.html#opening-pr">6장의 Opening a PR 절</a>).</li>
+</ul>
+<p>답에는 어떤 원칙이 어떤 결정을 바꿨는지 밝히고 주장마다 증거를 붙이거나 측정·추론·짐작 가운데 무엇인지 표시합니다. 직접 돌려 볼 수 있는 확인은 사람에게 넘기지 않습니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></p>
+
+<details class="deep" id="playbook-endings"><summary>22개 플레이북은 각각 어떻게 끝나나</summary>
+<p>NOTES의 기준대로 원문 목록 전체를 보입니다. poteto-mode의 플레이북 목록 순서를 따랐고, 각 파일을 직접 열어 마지막 단계와 Reply 줄을 확인했습니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
+<table>
+<caption>플레이북 22개와 PR의 관계</caption>
+<thead><tr><th scope="col">플레이북</th><th scope="col">끝나는 방식</th></tr></thead>
+<tbody>
+<tr><th scope="row">Investigation(조사)</th><td>PR을 만들지 않습니다. 근거를 단 설명이나 추천을 답합니다. 코드 변경이 이어져야 하면 사용자에게 돌려주고 Bug fix나 Feature로 다시 보냅니다.</td></tr>
+<tr><th scope="row">Bug fix(버그 수정)</th><td>마지막 단계에서 Opening a PR을 실행합니다.</td></tr>
+<tr><th scope="row">Perf issue(성능 문제)</th><td>측정값을 PR에 적은 뒤 Opening a PR을 실행합니다.</td></tr>
+<tr><th scope="row">Hillclimb(지표 끌어올리기)</th><td>받아들인 커밋을 들어온 순서대로 쌓아 Opening a PR을 실행합니다.</td></tr>
+<tr><th scope="row">Runtime forensics(실행 중 진단)</th><td>진단을 답하고, 요청이 없으면 고치지 않습니다. 원인이 나오면 Bug fix나 Perf로 넘깁니다.</td></tr>
+<tr><th scope="row">Trace forensics(기록 파일 진단)</th><td>같은 방식으로 진단만 답하고 Bug fix나 Perf issue로 넘깁니다.</td></tr>
+<tr><th scope="row">Feature(기능 추가)</th><td>마지막 단계에서 Opening a PR을 실행합니다.</td></tr>
+<tr><th scope="row">Refactoring(구조 정리)</th><td>작은 커밋으로 정리한 뒤 Opening a PR을 실행합니다.</td></tr>
+<tr><th scope="row">Prototype(시제품)</th><td>결정과 버릴 시제품을 내놓습니다. 내보낼 코드가 아니며, 실제 구현은 Feature로 넘깁니다.</td></tr>
+<tr><th scope="row">Visual parity(화면 맞추기)</th><td>구성요소마다, 또는 안전한 묶음마다 Opening a PR을 실행합니다.</td></tr>
+<tr><th scope="row">Authoring a skill(스킬 쓰기)</th><td>마지막 단계에서 Opening a PR을 실행합니다.</td></tr>
+<tr><th scope="row">Eval(평가)</th><td>판정과 종합, 변형을 채택할지에 대한 추천을 답합니다. PR 단계가 없습니다.</td></tr>
+<tr><th scope="row">Babysit(PR 돌보기)</th><td>이미 열린 PR을 병합 직전까지 돌봅니다. 새 PR을 열지 않고 병합 권한도 없습니다.</td></tr>
+<tr><th scope="row">Shipping(내보내기)</th><td>이미 검증된 PR 묶음을 아래부터 하나씩 병합합니다.</td></tr>
+<tr><th scope="row">Autonomous run(자율 실행)</th><td>종료 조건을 채우면 멈춥니다. 따로 PR 열기 단계는 없고, 곁가지 수정만 별도 PR로 내라고 합니다.</td></tr>
+<tr><th scope="row">Autopilot-full</th><td>PR마다 담당 에이전트를 두고, 담당이 Opening a PR 문서대로 PR을 열어 병합까지 끌고 갑니다. PR 열기는 마지막이 아니라 두 번째 단계 안에 있습니다.</td></tr>
+<tr><th scope="row">Autopilot-stack</th><td>Autopilot-full과 같되 병합하지 않고 검증된 PR을 운영자에게 넘깁니다.</td></tr>
+<tr><th scope="row">Session pickup(이어받기)</th><td>남은 일을 맞는 플레이북으로 보내고 여기서 끝납니다. 그다음은 넘겨받은 플레이북이 맡습니다.</td></tr>
+<tr><th scope="row">Pause safely(안전하게 멈추기)</th><td>이미 열어 둔 것이 없으면 PR도 push도 하지 않습니다. <code>wip:</code> 커밋과 재개 메모를 남깁니다.</td></tr>
+<tr><th scope="row">Multi-phase plan(여러 단계 계획)</th><td>계획 파일이 결과물입니다. 구현하지 않고 운영자의 지시를 기다립니다.</td></tr>
+<tr><th scope="row">Worktree cleanup(워크트리 정리)</th><td>쓰지 않는 워크트리를 지우고 확보한 공간을 보고합니다. PR과 무관합니다.</td></tr>
+<tr><th scope="row">Opening a PR(PR 열기)</th><td>PR 자체를 여는 플레이북입니다. 열어도 돌보기(babysit)는 시작하지 않습니다.</td></tr>
+</tbody>
+</table>
+<p>정리하면 마지막 단계에서 Opening a PR을 부르는 것은 Bug fix, Perf issue, Hillclimb, Feature, Refactoring, Visual parity, Authoring a skill의 7개입니다. 두 Autopilot은 중간 단계에서 이 문서를 따릅니다. 나머지는 진단, 계획, 결정, 정리처럼 PR이 결과물이 아닌 일이거나, 이미 있는 PR을 다룹니다. 그래서 “요청을 보내면 결국 PR이 나온다”는 말은 코드를 바꾸는 플레이북에만 맞습니다.</p>
+</details>
+
+<details class="deep" id="poteto-agent"><summary>보조 에이전트를 따로 정의한 이유</summary>
+<p>이 흐름에서는 보조 에이전트도 아무 일반 에이전트로 띄우지 않습니다. README는 pstack이 보조 에이전트 정의 <code>poteto-agent</code>를 따로 둔 이유를 이렇게 설명합니다. poteto-agent는 일을 시작하기 전에 poteto-mode를 원칙 목록까지 끝까지 읽고, 일반 에이전트로 바꿔 띄우면 이 읽기를 건너뛰어 방향이 흐트러진다는 것입니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> 주 대화뿐 아니라 일을 넘겨받은 에이전트도 같은 기준을 읽고 시작하게 만든 장치입니다. 개관에서 본 “에이전트 하나를 믿을 수 있어야 여러 에이전트에게 맡길 수 있다”는 생각이 여기서 실제 장치가 됩니다. worker.md를 첫 줄에 두는 이유도 원문에 있습니다. 운영자의 규칙은 슬래시 명령으로만 불리는 스킬 안에 있어서 다른 에이전트에게는 이 방법 말고는 전해지지 않는다는 것입니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
+</details>
+</section>
+
+<section id="prompt">
+<h2>pstack에 맡길 요청 쓰는 법 <span class="level core">핵심</span></h2>
+<p>poteto-mode가 플레이북을 고르고 스킬을 부르니, 사용자에게 남는 일은 요청을 잘 쓰는 것입니다. 가이드 2장은 좋은 요청에 들어갈 다섯 가지를 듭니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
+<table>
+<thead><tr><th scope="col">요소</th><th scope="col">뜻</th><th scope="col">예</th></tr></thead>
+<tbody>
+<tr><th scope="row">목표</th><td>무엇이 잘못됐는지, 무엇을 원하는지</td><td>CSV 내보내기에서 마지막 행이 빠진다</td></tr>
+<tr><th scope="row">완료 확인</th><td>통과와 실패가 갈리는 기준. “더 좋게”나 “한 시간 동안 해 봐”는 기준이 아닙니다.</td><td>6만 행짜리 예제 파일이 모든 행을 내보내면 끝</td></tr>
+<tr><th scope="row">보고 싶은 증거</th><td>실제 명령 출력, 화면 녹화, 저장된 값, 전후 수치</td><td>고치기 전과 후의 행 수를 보여 줘</td></tr>
+<tr><th scope="row">이미 아는 것</th><td>증상, 재현 방법, 로그 한 줄, 링크</td><td>실패한 작업 번호는 4812</td></tr>
+<tr><th scope="row">진짜 제약</th><td>에이전트의 행동을 실제로 바꾸는 조건</td><td>먼저 재현해 줘, 아직 코드는 고치지 마, 동작은 하나도 바꾸지 마</td></tr>
+</tbody>
+</table>
+<p>빼는 것이 나은 것도 두 가지 듭니다. 하나는 방법입니다. 무엇을 이룰지만 말하고 길은 에이전트가 찾게 두라고 하며, 앞 절에서 본 스킬 순서 나열도 여기에 들어갑니다. 다른 하나는 처음부터 말하는 원인 추측입니다. 추측을 말하면 에이전트가 그곳만 찾게 되니, 에이전트가 문제를 다시 말한 뒤에 짐작을 보태라고 합니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+<p>제약 한마디가 플레이북 선택을 바꾸기도 합니다. 가이드에 따르면 요청에 “don't change any code yet”이라고 쓰면 에이전트는 조사 플레이북만 따릅니다. 주제를 바꿀 때는 “new task”라고 말해야 이전 플레이북을 이어 가지 않고 새로 고릅니다. 이 말이 없으면 기능을 만들던 중에 던진 질문을 그 기능의 다음 단계로 처리하기 쉽습니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup></p>
+<p>어떤 말과 조건이 어느 플레이북으로 이어지는지는 아래 그림에 모았습니다.</p>
+<figure class="diagram-figure" id="fig-route-figure">
+<div class="diagram-scroll" tabindex="0" role="region" aria-label="그림 3 의사결정 흐름도, 좁은 화면에서는 좌우로 밀어 볼 수 있음">
+<svg class="diagram" viewBox="0 0 860 720" width="860" height="720" style="min-width:640px" role="img" aria-labelledby="fig-route-title fig-route-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="fig-route-title">그림 3. 의사결정 흐름도: 어떤 조건에서 어느 플레이북·스킬로 가나</title>
+<desc id="fig-route-desc">요청이 들어오면 먼저 앞선 작업을 이어 가던 대화인지 본다. 그렇고 “new task”라는 말이 없으면 이전 플레이북을 이어 가며, 기능 작업 중이면 질문을 기능의 다음 단계로 다루기 쉽다(가이드 2장 111). 아니거나 “new task”라고 했으면 플레이북을 새로 고른다(SKILL 108, 가이드 2장 13). 읽기만 하는 질문이나 “don't change any code yet”은 Investigation으로 가서 근거 단 설명이나 추천으로 끝나고 PR이 없다. 코드를 바꿔야 하면 사용자에게 돌려주고 Bug fix나 Feature로 다시 보낸다(가이드 2장 14·111, investigation 5·12). 결함은 Bug fix, 새 동작은 Feature, 구조만 바꾸는 일은 Refactoring, 측정된 느림은 Perf issue로 가고(가이드 2장 15–18, 가이드 README 36), 네 플레이북은 같은 환경에서 확인한 뒤 마지막 단계에서 Opening a PR을 실행한다(bug-fix 13, feature 17, refactoring 14, perf-issue 21). PR 상태 확인은 Babysit, 검증된 PR 묶음 내보내기는 Shipping으로 가며 새 PR을 열지 않는다(SKILL 27, babysit 3·10, shipping 3). 크거나 여러 영역에 걸친 일, 지켜보지 않는 일, 맞는 플레이북이 없는 일은 figure-it-out 스킬로 가서 단계를 새로 설계하고 결정 기록을 남긴다(SKILL 108, 가이드 2장 19·141, figure-it-out 9). 이 밖의 플레이북 15개는 그림에서 뺐다(가이드 2장 28).</desc>
+<defs><marker id="fig-route-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d50"/></marker><marker id="fig-route-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9a5b26"/></marker></defs>
+<rect x="0" y="0" width="860" height="720" fill="#fbfaf4"/>
+<rect x="20" y="14" width="170" height="40" rx="6" fill="#244f43" stroke="#244f43" stroke-width="1.4"/>
+<text x="105.0" y="38.2" font-size="12.5" text-anchor="middle" font-weight="700" fill="#ffffff" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>요청이 들어온다</text>
+<rect x="240" y="14" width="270" height="40" rx="6" fill="#fbf8ef" stroke="#a98c4f" stroke-width="1.4"/>
+<text x="375.0" y="38.2" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>앞선 작업을 이어 가던 대화인가?</text>
+<rect x="580" y="8" width="265" height="56" rx="6" fill="#fffef9" stroke="#7d9187" stroke-width="1.4"/>
+<text x="712.5" y="33.6" font-size="12" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>이전 플레이북을 이어 간다</text>
+<text x="712.5" y="47.0" font-size="10" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>기능 작업 중이면 질문을 다음 단계로 다루기 쉽다</text>
+<path d="M 190 34 L 238 34" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<path d="M 510 34 L 578 34" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<text x="545" y="80" font-size="11" text-anchor="middle" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">예, “new task”가 없으면</text>
+<text x="545" y="93" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">가이드 2장 111</text>
+<rect x="20" y="110" width="280" height="48" rx="6" fill="#dfeadb" stroke="#215649" stroke-width="1.4"/>
+<text x="160.0" y="132.1" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>플레이북을 고른다</text>
+<text x="160.0" y="145.2" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>SKILL 108 · 가이드 2장 13</text>
+<path d="M 375 54 L 375 134 L 302 134" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<text x="384" y="104" font-size="11" text-anchor="start" font-weight="600" fill="#193e34" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">아니오, 또는 “new task”</text>
+<text x="384" y="117" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' paint-order="stroke" stroke="#faf8f2" stroke-width="3" stroke-linejoin="round">가이드 2장 111</text>
+<path d="M 34 158 L 34 592" fill="none" stroke="#2f5d50" stroke-width="1.6"/>
+<path d="M 34 196 L 46 196" fill="none" stroke="#2f5d50" stroke-width="1.6"/>
+<text x="54" y="187.0" font-size="11.5" text-anchor="start" font-weight="600" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>읽기만 하는 질문이거나</text>
+<text x="54" y="201.0" font-size="11.5" text-anchor="start" font-weight="600" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>“don't change any code yet”</text>
+<text x="54" y="215.0" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>가이드 2장 14·111</text>
+<path d="M 320 196 L 356 196" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<rect x="358" y="176" width="168" height="40" rx="6" fill="#e9efe5" stroke="#3f6b5b" stroke-width="1.4"/>
+<text x="442.0" y="200.2" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>Investigation</text>
+<path d="M 34 262 L 46 262" fill="none" stroke="#2f5d50" stroke-width="1.6"/>
+<text x="54" y="253.0" font-size="11.5" text-anchor="start" font-weight="600" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>결함 (“repro first”와</text>
+<text x="54" y="267.0" font-size="11.5" text-anchor="start" font-weight="600" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>확인할 수 있는 결과)</text>
+<text x="54" y="281.0" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>가이드 2장 15 · 가이드 README 36</text>
+<path d="M 320 262 L 356 262" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<rect x="358" y="242" width="168" height="40" rx="6" fill="#e9efe5" stroke="#3f6b5b" stroke-width="1.4"/>
+<text x="442.0" y="266.2" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>Bug fix</text>
+<path d="M 34 328 L 46 328" fill="none" stroke="#2f5d50" stroke-width="1.6"/>
+<text x="54" y="326.0" font-size="11.5" text-anchor="start" font-weight="600" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>새 동작</text>
+<text x="54" y="340.0" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>가이드 2장 16</text>
+<path d="M 320 328 L 356 328" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<rect x="358" y="308" width="168" height="40" rx="6" fill="#e9efe5" stroke="#3f6b5b" stroke-width="1.4"/>
+<text x="442.0" y="332.2" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>Feature</text>
+<path d="M 34 394 L 46 394" fill="none" stroke="#2f5d50" stroke-width="1.6"/>
+<text x="54" y="392.0" font-size="11.5" text-anchor="start" font-weight="600" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>구조만 바꾸는 일</text>
+<text x="54" y="406.0" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>가이드 2장 17</text>
+<path d="M 320 394 L 356 394" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<rect x="358" y="374" width="168" height="40" rx="6" fill="#e9efe5" stroke="#3f6b5b" stroke-width="1.4"/>
+<text x="442.0" y="398.2" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>Refactoring</text>
+<path d="M 34 460 L 46 460" fill="none" stroke="#2f5d50" stroke-width="1.6"/>
+<text x="54" y="458.0" font-size="11.5" text-anchor="start" font-weight="600" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>측정된 느림</text>
+<text x="54" y="472.0" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>가이드 2장 18</text>
+<path d="M 320 460 L 356 460" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<rect x="358" y="440" width="168" height="40" rx="6" fill="#e9efe5" stroke="#3f6b5b" stroke-width="1.4"/>
+<text x="442.0" y="464.2" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>Perf issue</text>
+<path d="M 34 526 L 46 526" fill="none" stroke="#2f5d50" stroke-width="1.6"/>
+<text x="54" y="517.0" font-size="11.5" text-anchor="start" font-weight="600" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>PR 상태 확인 · 검증된</text>
+<text x="54" y="531.0" font-size="11.5" text-anchor="start" font-weight="600" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>PR 묶음 내보내기</text>
+<text x="54" y="545.0" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>SKILL 27</text>
+<path d="M 320 526 L 356 526" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<rect x="358" y="506" width="168" height="40" rx="6" fill="#e9efe5" stroke="#3f6b5b" stroke-width="1.4"/>
+<text x="442.0" y="530.2" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>Babysit · Shipping</text>
+<path d="M 34 592 L 46 592" fill="none" stroke="#2f5d50" stroke-width="1.6"/>
+<text x="54" y="583.0" font-size="11.5" text-anchor="start" font-weight="600" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>크거나 여러 영역에 걸친 일,</text>
+<text x="54" y="597.0" font-size="11.5" text-anchor="start" font-weight="600" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>지켜보지 않는 일, 맞는 것이 없는 일</text>
+<text x="54" y="611.0" font-size="9.5" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>SKILL 108 · 가이드 2장 19·141</text>
+<path d="M 320 592 L 356 592" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<rect x="358" y="572" width="168" height="40" rx="6" fill="#fffef9" stroke="#517562" stroke-width="1.4"/>
+<text x="442.0" y="596.2" font-size="12.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>figure-it-out</text>
+<rect x="578" y="162" width="266" height="66" rx="6" fill="#f7efe9" stroke="#b0704a" stroke-width="1.4"/>
+<text x="711.0" y="179.3" font-size="11.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>근거 단 설명이나 추천으로 끝 · PR 없음</text>
+<text x="711.0" y="193.1" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>코드를 바꿔야 하면 사용자에게 돌려주고</text>
+<text x="711.0" y="206.5" font-size="10.5" text-anchor="middle" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>Bug fix나 Feature로 다시 보낸다</text>
+<text x="711.0" y="219.0" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>investigation 5·12</text>
+<rect x="578" y="234" width="266" height="254" rx="6" fill="#e9efe5" stroke="#3f6b5b" stroke-width="1.4"/>
+<text x="711.0" y="345.2" font-size="12" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>같은 환경에서 확인한 뒤</text>
+<text x="711.0" y="360.5" font-size="12" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>마지막 단계에서 Opening a PR 실행</text>
+<text x="711.0" y="373.4" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>bug-fix 13 · feature 17</text>
+<text x="711.0" y="385.6" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>refactoring 14 · perf-issue 21</text>
+<rect x="578" y="498" width="266" height="56" rx="6" fill="#fffef9" stroke="#7d9187" stroke-width="1.4"/>
+<text x="711.0" y="516.7" font-size="10.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>이미 열린 PR을 병합 직전까지 돌보거나</text>
+<text x="711.0" y="530.1" font-size="10.5" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>검증된 PR을 아래부터 병합 · 새 PR 없음</text>
+<text x="711.0" y="542.6" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>babysit 3·10 · shipping 3</text>
+<rect x="578" y="564" width="266" height="56" rx="6" fill="#fffef9" stroke="#517562" stroke-width="1.4"/>
+<text x="711.0" y="589.6" font-size="11" text-anchor="middle" font-weight="700" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>단계를 새로 설계하고 결정 기록을 남긴다</text>
+<text x="711.0" y="602.2" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>figure-it-out 9 · 가이드 2장 141</text>
+<path d="M 526 196 L 576 196" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<path d="M 526 262 L 576 262" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<path d="M 526 328 L 576 328" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<path d="M 526 394 L 576 394" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<path d="M 526 460 L 576 460" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<path d="M 526 526 L 576 526" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<path d="M 526 592 L 576 592" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<text x="20" y="640" font-size="10" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>이 밖의 플레이북 15개(Hillclimb, Prototype, Eval 등)는 그림에서 뺐습니다 · 가이드 2장 28</text>
+<path d="M 20 670 L 64 670" fill="none" stroke="#2f5d50" stroke-width="1.6" marker-end="url(#fig-route-s)"/>
+<text x="72" y="674" font-size="11" text-anchor="start" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>원문이 정한 관계(실선)</text>
+<path d="M 250 670 L 294 670" fill="none" stroke="#9a5b26" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#fig-route-d)"/>
+<text x="302" y="674" font-size="11" text-anchor="start" font-weight="400" fill="#252b27" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>우리가 분석으로 이은 관계(점선)</text>
+<text x="20" y="694" font-size="10" text-anchor="start" font-weight="400" fill="#5b6b62" font-family='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif'>이 그림의 화살표는 모두 원문이 정한 관계라 실선입니다. 회색 글씨는 원문 파일과 줄 번호입니다.</text>
+</svg>
+</div>
+<figcaption><b>그림 3. 의사결정 흐름도.</b> 가이드 2장 흐름도에 Babysit·Shipping 규칙과 “new task” 갈림길을 더했습니다. 근거: <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup> <sup><a href="#ref-27" aria-label="참고문헌 27">27)</a></sup></figcaption>
+</figure>
+<p>어느 길로 갈지는 요청에 쓴 목표와 제약이 정하므로 가이드 말대로 플레이북 이름은 대지 않아도 됩니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></p>
+</section>
+
+<aside class="tradeoff" id="tradeoff">
+<h3>비용과 한계: 입구 하나, 층 여섯</h3>
+<p><span class="claim author">원문</span> 라우팅에도 빈틈이 있다는 것을 원문이 인정합니다. 맞는 플레이북이 없는 일은 figure-it-out으로 보내고 <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup>, 주제를 바꿀 때 “new task”를 말하지 않으면 이전 플레이북으로 잘못 이어 간다고 경고합니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> 스킬 이름을 대지 말라는 규칙에도 특정 선택을 바꿀 때는 예외를 둡니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></p>
+<p><span class="claim reading">해석</span> 모든 요청이 poteto-mode 한 곳을 지나므로 여기서 플레이북을 잘못 고르면 뒤의 단계가 통째로 어긋납니다. 58개 스킬이 스스로 불리지 않으니 <code>/poteto-mode</code>를 잊고 보내면 poteto-mode의 원칙과 플레이북이 적용되지 않습니다. 층이 여섯이라 처음 익히는 데 시간이 들고, 결과가 이상할 때 요청, 라우팅, 플레이북, 모델 설정 가운데 어느 층의 문제인지 가려내기도 어렵습니다. 문서끼리 어긋나는 곳(Opening a PR의 “다른 모든 플레이북”)도 층이 많은 구조에서 생기기 쉬운 비용으로 보입니다.</p>
+<p>판단 단계에서 다룰 질문: 내 작업이 대부분 플레이북 22개 가운데 하나에 들어맞는가? 들어맞지 않는 일이 잦다면 입구 하나에 라우팅을 몰아준 구조가 여전히 이득인가?</p>
+</aside>
+
+<section id="models">
+<h2>모델을 역할별로 나누기 <span class="level deep">심화</span></h2>
+<p>보조 에이전트가 어떤 모델로 도는지는 시작 두 단계 가운데 첫 번째인 <code>/setup-pstack</code>이 정합니다. 처음 읽을 때는 건너뛰어도 됩니다.</p>
+<details class="deep"><summary>역할 9개와 기본 모델, 다른 회사 모델로 검토하기</summary>
+<p>setup-pstack은 쓸 수 있는 모델을 확인하고 추론 예산(<code>large</code>, <code>medium</code>, <code>small</code>)을 물은 뒤, 역할마다 모델을 한 줄씩 적은 규칙 파일을 씁니다. Cursor에서는 <code>~/.cursor/rules/pstack-models.mdc</code>입니다. 가이드는 모든 pstack 스킬이 이 파일을 읽는다고 적고, 파일에 줄이 없는 역할은 스킬의 기본값을 씁니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></p>
+<table>
+<caption>규칙 파일의 역할 9개와 기본 모델</caption>
+<thead><tr><th scope="col">역할</th><th scope="col">맡는 일</th><th scope="col">기본 모델</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>feature, refactoring</code></th><td>기능 추가와 리팩터링 코드 작업</td><td>Opus 5.5 · xhigh</td></tr>
+<tr><th scope="row"><code>bug-fix</code></th><td>버그 수정 코드 작업</td><td>Opus 5.5 · xhigh</td></tr>
+<tr><th scope="row"><code>perf-issue</code></th><td>성능 문제 코드 작업</td><td>Opus 5.5 · xhigh</td></tr>
+<tr><th scope="row"><code>hillclimb</code></th><td>지표 하나를 목표치까지 꾸준히 끌어올리는 작업</td><td>Opus 5.5 · xhigh</td></tr>
+<tr><th scope="row"><code>judgment and prose</code></th><td>판단과 글쓰기</td><td>Opus 5.5 · xhigh</td></tr>
+<tr><th scope="row"><code>arena runners</code></th><td>arena에서 같은 과제에 후보를 하나씩 만드는 모델들</td><td>Fable 5.2 · high, Opus 5.5 · high, Gemini 4 Neon · xhigh</td></tr>
+<tr><th scope="row"><code>arena cross-judge pool</code></th><td>arena 후보를 채점할 모델 후보. 앞에서부터 차례로 시도합니다.</td><td>Opus 5.5 · high, Gemini 4 Neon · xhigh</td></tr>
+<tr><th scope="row"><code>swarm workers</code></th><td>swarm의 작업자. poteto-mode는 검증 작업도 늘 이 모델로 돌립니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></td><td>Opus 5.5 · high</td></tr>
+<tr><th scope="row"><code>interrogate reviewers</code></th><td>interrogate에서 변경을 깨뜨려 보는 검토자들</td><td>Fable 5.2 · high, Opus 5.5 · high, Gemini 4 Neon · xhigh</td></tr>
+</tbody>
+</table>
+<p>검토단에는 일부러 서로 다른 회사의 모델을 섞습니다. arena의 채점자는 주 대화 모델과 같은 회사 모델이어서는 안 되고, 결정 기록을 검토할 때도 일을 한 모델과 다른 회사의 모델에게 맡깁니다. 원문은 자기 검토로는 이를 대신할 수 없다고 적습니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup> 같은 모델은 같은 곳을 놓치기 쉽다는 판단입니다.</p>
+<p>가장 비싼 모델을 기본으로 쓰지도 않습니다. Fable 5.2는 검토단 밖에서는 사용자가 이름을 댔을 때나, Opus 5.5로 같은 과제를 두 번 돌려 모두 확인을 통과하지 못했을 때만 씁니다. 원문은 어렵다는 이유만으로는 안 된다고 못 박습니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></p>
+<p>setup-pstack은 마지막에 프로젝트용 검증 스킬을 만들어 줄지 한 번 묻습니다. 앱을 사용자처럼 실행해 보고 바뀐 동작을 증명하게 하는 스킬입니다. 가이드는 처음이라면 받아들이라고 권합니다. 자기 일을 확인할 수 있는 에이전트는 확인이 통과할 때까지 계속 일하지만, 그렇지 못한 에이전트는 결과를 모두 사람에게 넘겨 손으로 확인하게 만든다는 이유입니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup></p>
+</details>
+</section>
+
+<section id="claude-code">
+<h2>Claude Code에서 쓸 때 <span class="level deep">심화</span></h2>
+<p>pstack은 Cursor용이지만 Claude Code에도 설치할 수 있습니다. 이 작업공간은 Claude Code를 쓰므로 차이를 정리해 둡니다.</p>
+<details class="deep"><summary>설치 명령과 이름 대응표</summary>
+<p>설치는 <code>/plugin marketplace add cursor/plugins</code>와 <code>/plugin install pstack@cursor-plugins</code> 두 줄입니다. Claude Code는 플러그인 명령 앞에 플러그인 이름을 붙이므로 <code>/poteto-mode</code>는 <code>/pstack:poteto-mode</code>가 됩니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></p>
+<p>스킬 본문은 Cursor의 이름으로 쓰여 있어서, pstack은 <code>docs/harness/claude-code.md</code>에 이름 대응표를 두고 Claude Code에서는 세션마다 한 번 이 파일을 읽게 합니다. 자주 만나는 대응은 아래와 같습니다. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup></p>
+<table>
+<thead><tr><th scope="col">Cursor에서</th><th scope="col">Claude Code에서</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>Task</code>(보조 에이전트 띄우기)</th><td><code>Agent</code></td></tr>
+<tr><th scope="row">다른 pstack 스킬 실행</th><td>해당 <code>SKILL.md</code>를 <code>Read</code>로 읽고 따릅니다. <code>Skill</code> 도구는 대부분의 pstack 스킬을 거부합니다.</td></tr>
+<tr><th scope="row"><code>readonly: true</code>(읽기만 하는 보조 에이전트)</th><td><code>Explore</code> 에이전트. 이 에이전트도 셸을 쓸 수 있으므로 지시문에 파일을 고치지 말라고 쓰고 끝난 뒤 <code>git status</code>로 확인합니다.</td></tr>
+<tr><th scope="row"><code>environment: "cloud"</code></th><td><code>isolation: "worktree"</code>. 클라우드 대신 워크트리로 격리합니다.</td></tr>
+<tr><th scope="row">모델 규칙 <code>pstack-models.mdc</code></th><td><code>~/.claude/rules/pstack-models.md</code>. Gemini 자리는 세션 모델로 대신합니다.</td></tr>
+</tbody>
+</table>
+<p>Cursor에만 있는 기능(자동화, Bugbot, 클라우드 에이전트, 내장 PR 도구)이 필요한 단계는 건너뜁니다. 이때 멈추거나 묻지 않고 <code>Skipped in Claude Code: &lt;step&gt;. &lt;reason&gt;.</code> 한 줄만 남긴 뒤 다음 단계로 갑니다. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup> Claude Code에서는 클라우드 작업과 자동화 쪽 기능이 줄어든다는 점을 알고 써야 합니다.</p>
+</details>
+</section>
+
+<section id="summary">
+<h2>한 문단으로 정리 <span class="level core">핵심</span></h2>
+<p>사용자는 poteto-mode에 목표와 함께 작업을 마쳤는지 어떻게 확인할지도 알려 줍니다. poteto-mode는 목표를 다시 말하고 원칙을 읽은 뒤 플레이북을 골라 단계를 할 일 목록에 옮깁니다. 맞는 플레이북이 없으면 figure-it-out으로 보냅니다. 해당 단계나 규칙에서 요구할 때만 작업 스킬을 부릅니다. 일을 넘겨받은 보조 에이전트는 worker.md부터 읽습니다. 코드를 바꾸는 플레이북은 대부분 PR 열기로 끝나지만 조사·진단·계획 플레이북은 PR을 만들지 않습니다. 스킬 59개 가운데 58개는 모델이 스스로 부를 수 없으니 요청에는 스킬 순서 대신 목표, 완료 확인, 증거, 이미 아는 것, 진짜 제약을 씁니다.</p>
+</section>
+
+<section class="recall" id="recall">
+<h2>내 말로 설명해 보기</h2>
+<p id="recall-question">동료가 pstack에 이런 요청을 보내려 합니다. “/poteto-mode 알림이 두 번 가는 버그 있어. /why 먼저 하고 /architect 하고 /tdd로 고쳐 줘.” (1) 이 장의 내용을 근거로 요청을 어떻게 고치면 좋을지 말해 보세요. (2) 고친 요청을 보내면 why, architect, tdd가 반드시 셋 다 불리고 끝에는 반드시 PR이 열릴까요? 본문에 나온 조건을 근거로 답하고, 판단하려면 무엇을 더 알아야 하는지도 말해 보세요.</p>
+<details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
+<li><a href="#routes">스킬을 실행하는 두 가지 방법</a><span class="review-excerpt">스킬 순서를 늘어놓지 말라. 특정 선택을 바꿀 때만 스킬 이름을 적는다.</span></li>
+<li><a href="#prompt">요청 쓰는 법</a><span class="review-excerpt">목표, 완료 확인, 증거, 이미 아는 것, 진짜 제약. 제약 한마디가 플레이북을 바꾼다.</span></li>
+<li><a href="#flow">요청을 처리하는 순서</a><span class="review-excerpt">architect는 함수 경계를 넘을 때, tdd는 값싼 로컬 테스트가 있을 때만. PR 열기는 버그 수정 플레이북의 마지막 단계이고, 조사 플레이북은 PR을 만들지 않고 코드 변경이 필요하면 사용자에게 돌려준다.</span></li>
+</ul></details>
+<label for="reader-answer">내 답</label>
+<textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
+<details><summary>쓴 뒤에 예시 답과 대조하기</summary>
+<p>(1) 스킬 순서는 빼는 게 좋아. 가이드 2장이 “The playbook already sequences them”이라고 했으니 버그 수정 플레이북이 why, architect, tdd를 알맞은 단계에서 부를 거야. 손으로 쓴 순서는 단계를 바꾸거나 빠뜨리기 쉽고. 대신 이렇게 써 봐. “/poteto-mode 재시도 뒤에 알림이 두 번 간다. 먼저 재현하고 고친 뒤 확인해 줘. 재시도를 일으켜도 알림이 한 번만 가면 끝. 고치기 전과 후의 알림 횟수를 보여 줘.” 동료가 꼭 특정 선택을 바꾸고 싶은 게 있다면 그때만 스킬 이름을 적으면 돼.</p>
+<p>(2) 셋 다 반드시 불리지는 않아. 버그 수정 플레이북에서 why는 원인을 좁힐 때 쓰지만 architect는 수정이 함수 경계를 넘을 때만 거치고 tdd는 값싼 로컬 테스트가 있을 때만 따르고 테스트가 비싸거나 통합이 무겁거나 불분명하면 건너뛰어. 그러니 수정 범위가 어디까지인지, 알림 중복을 싸게 재현하는 테스트를 만들 수 있는지 알아야 판단할 수 있어. PR은 이 요청이 버그 수정 플레이북으로 가면 마지막 단계에서 열려. 그런데 “아직 코드는 고치지 마”처럼 조사로 묶는 제약이 붙으면 조사 플레이북으로 가고 거기는 “No PR”이라고 적혀 있어. 조사하다 코드를 바꿔야 하면 사용자에게 돌려주고 Bug fix나 Feature로 다시 보내게 되어 있어. 어느 플레이북으로 갔는지는 에이전트가 첫 답에서 다시 말한 목표와 할 일 목록을 보면 확인할 수 있어.</p>
+<p><small>이 답이 좋은 이유: 스킬 순서를 빼는 근거(플레이북이 순서를 정해 둔다)와 그 예외(특정 선택을 바꿀 때)를 함께 들었습니다. architect와 tdd에 걸린 조건을 하나씩 확인하고 각 조건이 맞는지 판단하려면 무엇을 더 알아야 하는지 말했습니다. 조사 플레이북을 예외로 들어 어떤 플레이북을 고르느냐에 따라 PR을 열 수도 있고 열지 않을 수도 있다고 설명했습니다.</small></p>
+</details>
+</section>
+
+<section id="next">
+<h2>다음에 읽을 장 고르기</h2>
+<p>이 장은 전체 구조를 봤습니다. 이어지는 도구 편에서는 층마다 실제 스킬 파일을 펼쳐 읽습니다. 어느 장부터 읽어도 됩니다. 각 장에서 다룰 스킬은 <a href="../reference/pstack-catalog.html">카탈로그</a>에서 미리 볼 수 있습니다.</p>
+<ul>
+<li><a href="0008-pstack-entry-and-playbooks.html">6장 · 입구와 플레이북</a>: poteto-mode는 무엇을 읽고 어떻게 고르나</li>
+<li><a href="0009-pstack-understand-first.html">7장 · 고치기 전에 이해하기</a>: how, why, teach, recall</li>
+<li><a href="0010-pstack-design-before-code.html">8장 · 코드보다 먼저 설계하기</a>: architect, arena, swarm, interrogate</li>
+<li><a href="0011-pstack-build-and-clean.html">9장 · 만들고 다듬기</a>: 만들기 플레이북, tdd, unslop, no-comments</li>
+<li><a href="0012-pstack-prove-and-ship.html">10장 · 증명하고 내보내기</a>: 검증 스킬, benchmark-checklist, PR 플레이북</li>
+<li><a href="0013-pstack-run-unattended.html">11장 · 맡겨 두고 자리 비우기</a>: figure-it-out, show-me-your-work, 자동 실행</li>
+<li><a href="0014-pstack-make-it-yours.html">12장 · 내 것으로 만들기</a>: setup-pstack, automate-me, reflect, correct</li>
+</ul>
+<p><b>더 읽을 1차 자료:</b> <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/02-poteto-mode.md">가이드 2장 “Route work through /poteto-mode”</a>입니다. 이 장의 흐름과 요청 쓰는 법이 이 쪽에 있고, 예시 요청이 많아서 나란히 읽기 좋습니다.</p>
+<p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
+</section>
+
+<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0002-pstack-architecture.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../reference/pstack-glossary.html">용어집</a><a href="../02-analysis/0002-pstack-architecture.md">Obsidian 노트</a></nav>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 문서 버전 미표기 · pstack 플러그인 0.15.50 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 398a4386</a></p>
+<p id="ref-1"><b>1) 시작은 두 단계</b><br><q lang="en">run `/setup-pstack`, pick a reasoning budget, and choose which models you want.</q> · <q lang="en">use `/poteto-mode` whenever you're doing anything that requires rigor.</q> · /setup-pstack을 실행해 추론 예산과 쓸 모델을 고른다. 꼼꼼함이 필요한 일을 할 때마다 /poteto-mode를 쓴다.<br>38번째 줄부터 39번째 줄까지 두 줄(링크 표기는 줄임). <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L36-L39">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) 나머지는 poteto-mode가 대신 쓴다</b><br><q lang="en">that's it. the other skills are situational, and the mode skill uses them for you as needed.</q> · 그게 전부다. 다른 스킬은 상황에 따라 쓰는 것이며 필요할 때 모드 스킬이 대신 써 준다.<br>43번째 줄의 첫째·둘째 문장. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L43">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) 에이전트를 띄울 때 첫 줄은 worker.md</b><br><q lang="en">Starting any agent, whether a Task subagent or a Project worker → the first line of its kickoff is `Read &lt;path&gt;/worker.md before anything else.`</q> · <q lang="en">The operator's rules live in skills that only load from a slash command, so they reach another agent no other way.</q> · 보조 에이전트든 프로젝트 작업자든 에이전트를 띄울 때 지시문의 첫 줄은 “다른 무엇보다 먼저 worker.md를 읽어라”이다. 운영자의 규칙은 슬래시 명령으로만 불리는 스킬 안에 있으므로, 다른 에이전트에게는 이 방법 말고는 전해지지 않는다.<br>20번째 줄의 첫 문장 앞부분과 둘째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L20">인용 위치 열기</a></p>
+<p id="ref-4"><b>4) 배경지식: 관심사 분리</b><br><q lang="en">It is what I sometimes have called "the separation of concerns", which, even if not perfectly possible, is yet the only available technique for effective ordering of one's thoughts, that I know of.</q> · 내가 때때로 “관심사 분리”라고 불러 온 것이다. 완벽하게 할 수는 없더라도, 내가 아는 한 생각을 효과적으로 정리하는 유일한 방법이다.<br>Edsger W. Dijkstra, “On the role of scientific thought”(EWD447), 1974년 8월 30일. 바로 앞 문장은 한 측면만 따로 떼어 깊이 다루되 그것이 여러 측면 가운데 하나임을 늘 안다는 태도를 설명한다. <a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD447.html">E.W. Dijkstra Archive, University of Texas at Austin</a></p>
+<p id="ref-5"><b>5) 배경지식: Front Controller</b><br><q lang="en">The Front Controller consolidates all request handling by channeling requests through a single handler object.</q> · <q lang="en">The handler then dispatches to command objects for behavior particular to a request.</q> · Front Controller는 요청을 모두 처리기 객체 하나로 모아 요청 처리를 한곳에 합친다. 처리기는 요청마다 다른 동작을 명령 객체로 넘긴다.<br>같은 쪽은 입력 처리 동작이 여러 객체에 흩어지면 많은 부분이 중복된다고 이유를 든다. Martin Fowler, <i>Patterns of Enterprise Application Architecture</i>, 14장. <a href="https://martinfowler.com/eaaCatalog/frontController.html">martinfowler.com 패턴 카탈로그</a></p>
+<p id="ref-6"><b>6) 스킬이 불리는 길</b><br><q lang="en">Only `/setup-pstack` loads from the user's words. The others load when the user types them or when `/poteto-mode` runs them, and it doesn't run every skill.</q> · 사용자의 말만 보고 불려 나오는 것은 /setup-pstack뿐이다. 나머지는 사용자가 직접 입력하거나 /poteto-mode가 실행할 때 불리며 poteto-mode가 모든 스킬을 실행하지도 않는다.<br>145번째 줄 표의 오른쪽 칸 문장 둘. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-help/SKILL.md">skills/poteto-help/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-help/SKILL.md#L145">인용 위치 열기</a></p>
+<p id="ref-7"><b>7) 요청에 스킬 순서를 늘어놓지 말라, 예외는 하나</b><br><q lang="en">don't enumerate skills in your prompt ("use /architect, then /arena, then /interrogate..."). The playbook already sequences them, and a hand-written sequence usually reorders or drops steps the playbook would have kept. Name a skill only when you want to override a specific choice.</q> · 요청에 스킬을 늘어놓지 마라. 플레이북이 이미 순서를 정해 두었다. 손으로 쓴 순서는 플레이북이 지켰을 단계를 바꾸거나 빠뜨리기 쉽다. 특정 선택을 바꾸고 싶을 때만 스킬 이름을 명시하라.<br>143번째 줄의 첫째·둘째·셋째 문장. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/02-poteto-mode.md">docs/guide/02-poteto-mode.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/02-poteto-mode.md#L143">인용 위치 열기</a></p>
+<p id="ref-8"><b>8) 하나만 기억한다면</b><br><q lang="en">/poteto-mode the export writes duplicate rows when a retry lands mid-run. repro first, then fix and verify.</q> · 실행 도중에 재시도가 끼어들면 내보내기가 같은 행을 두 번 쓴다. 먼저 재현한 다음 고치고 확인해.<br>33번째 줄 전체. 36번째 줄은 이 요청이 버그 수정 플레이북으로 간다고 설명한다. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/README.md">docs/guide/README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/README.md#L28-L36">인용 위치 열기</a></p>
+<p id="ref-9"><b>9) 첫 답에서 목표를 다시 말하고, 적용할 원칙은 끝까지 읽는다</b><br><q lang="en">First message → restate the user's goal and the smallest change that meets it, then proceed.</q> · 첫 메시지에서는 사용자의 목표와 그 목표를 이루는 가장 작은 변경을 다시 말하고 진행한다. (19번째 줄의 첫 문장)<br><q lang="en">Read the leaf skill in full for any principle you apply.</q> · 적용하는 원칙은 그 원칙 스킬 파일을 끝까지 읽어라. (33번째 줄의 첫 문장) <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L19-L33">인용 위치 열기</a><br>가이드 2장의 흐름도는 poteto-mode가 원칙 절을 읽은 다음 작업에 맞는 플레이북을 고른다고 그린다(<code>B --&gt; C[Read the Principles section]</code>, <code>C --&gt; D{Match the task}</code>, 12번째 줄부터 13번째 줄까지 두 줄). <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/02-poteto-mode.md">docs/guide/02-poteto-mode.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/02-poteto-mode.md#L9-L26">인용 위치 열기</a></p>
+<p id="ref-10"><b>10) 플레이북 고르기와 맞는 것이 없을 때</b><br><q lang="en">Copy its steps into the todolist tool first.</q> · 고른 플레이북의 단계를 먼저 할 일 목록 도구에 옮겨 적어라.<br>108번째 줄의 둘째 문장. 같은 줄의 셋째 문장은 크거나 여러 영역에 걸치거나 지켜보지 않는 일, 그리고 맞는 플레이북이 없는 일을 figure-it-out 스킬로 보낸다고 적는다. 110번째 줄은 플레이북 22개의 이름을 나열한다. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L108-L110">인용 위치 열기</a></p>
+<p id="ref-11"><b>11) 버그 수정 플레이북의 여섯 단계</b><br><q lang="en">Be scientific. Every shipped line traces to runtime evidence.</q> · 과학적으로 하라. 내보내는 코드 한 줄 한 줄이 실행해서 얻은 증거로 거슬러 올라가야 한다. (5번째 줄의 첫째·둘째 문장)<br><q lang="en">If it crosses a function boundary, `architect` first.</q> · 수정이 함수 경계를 넘으면 먼저 architect를 거쳐라. (9번째 줄의 둘째 문장)<br><q lang="en">See the **tdd** skill for the failing-test-first cadence when the bug has a cheap local test path.</q> · 버그를 값싸게 로컬에서 테스트할 길이 있으면 실패하는 테스트를 먼저 두는 tdd 스킬의 순서를 따르라. (11번째 줄의 둘째 문장. 셋째 문장은 테스트가 비싸거나 통합이 무겁거나 불분명하면 건너뛰라고 한다.)<br>단계: 직접 재현(7번째 줄), 원인을 이분 탐색으로 좁히고 why로 변경 기록 찾기(8번째 줄), 수정 계획과 구현 위임(9번째 줄), 같은 환경에서 확인(10번째 줄), 실패하는 재현을 수정보다 먼저 커밋(11번째 줄), Opening a PR 실행(13번째 줄). 3번째 줄은 조사와 수정을 보조 에이전트에게 맡기라고 하고, 15번째 줄은 실패하던 재현 출력과 통과한 출력을 그대로 붙이라고 한다. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/bug-fix.md">skills/poteto-mode/playbooks/bug-fix.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/bug-fix.md#L3-L15">인용 위치 열기</a></p>
+<p id="ref-12"><b>12) 묻지 말고 되돌릴 수 있는 선택은 직접</b><br><q lang="en">Never call a tool that shows a person a question. Make any choice you can undo, then say what you chose and why.</q> · 사람에게 질문을 보여 주는 도구를 쓰지 마라. 되돌릴 수 있는 선택은 직접 내리고 무엇을 왜 골랐는지 말하라.<br>7번째 줄의 첫째·둘째 문장. 같은 줄의 셋째 문장은 배포, 데이터 삭제, 공유 브랜치 강제 푸시, 외부로 나가는 메시지에서만 멈추라고 한다. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/worker.md">skills/poteto-mode/worker.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/worker.md#L7">인용 위치 열기</a></p>
+<p id="ref-13"><b>13) PR 열기 플레이북과 그 예외</b><br><q lang="en">Invoked at the end of every other playbook.</q> · 다른 모든 플레이북의 끝에서 불린다. (opening-a-pr.md 3번째 줄 전체) <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/opening-a-pr.md">skills/poteto-mode/playbooks/opening-a-pr.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/opening-a-pr.md#L3">인용 위치 열기</a><br><q lang="en">No PR, no babysit, no `architect` unless the investigation precedes a code change.</q> · 조사가 코드 변경으로 이어지지 않는 한 PR도, PR 돌보기도, architect도 없다. (investigation.md 12번째 줄의 첫 문장. 둘째 문장은 코드 변경이 이어지면 사용자에게 돌려주고 Bug fix나 Feature로 다시 보내라고 한다.) <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/investigation.md">skills/poteto-mode/playbooks/investigation.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/investigation.md#L12">인용 위치 열기</a></p>
+<p id="ref-14"><b>14) 답변 쓰는 법</b><br><q lang="en">In your reply, name each principle that shaped a decision and the specific choice it changed.</q> · 답변에서 결정을 만든 원칙과 그 원칙이 바꾼 구체적인 선택을 하나하나 밝혀라. (15번째 줄의 둘째 문장)<br><q lang="en">Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run.</q> · 주장마다 증거를 붙이거나, 측정·추론·짐작 가운데 무엇인지 표시하라. 직접 돌려 볼 수 있는 확인을 사람에게 넘기지 마라. (104번째 줄의 넷째·다섯째 문장) <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L15-L104">인용 위치 열기</a></p>
+<p id="ref-15"><b>15) 보조 에이전트를 따로 정의한 이유</b><br><q lang="en">it reads `poteto-mode` in full, including its inline principles index, before doing any work. substituting `generalPurpose` skips that read and drifts.</q> · poteto-agent는 일을 하기 전에 poteto-mode를 원칙 목록까지 끝까지 읽는다. 일반 에이전트로 바꾸면 이 읽기를 건너뛰어 방향이 흐트러진다.<br>217번째 줄의 둘째·셋째 문장. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L217">인용 위치 열기</a></p>
+<p id="ref-16"><b>16) 요청에 들어갈 다섯 가지</b><br><q lang="en">A useful prompt carries up to five things, and each one fits in a sentence</q> · 쓸모 있는 요청은 다섯 가지까지 담으며 하나하나가 한 문장에 들어간다. (42번째 줄)<br>목표(44), 완료 확인(45), 보고 싶은 증거(46), 이미 아는 것(47), 진짜 제약(48). 다섯 가지를 모두 담은 예는 53번째 줄이고, 위 표의 예는 여기서 가져왔다. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/02-poteto-mode.md">docs/guide/02-poteto-mode.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/02-poteto-mode.md#L40-L54">인용 위치 열기</a></p>
+<p id="ref-17"><b>17) 빼는 것이 나은 두 가지</b><br><q lang="en">Say what to achieve, and leave the agent room to find a better path than the one you'd pick.</q> · 무엇을 이룰지 말하라. 그리고 내가 고를 길보다 나은 길을 에이전트가 찾을 여지를 남겨라. (58번째 줄)<br><q lang="en">A stated guess narrows the search to wherever you pointed. Let the agent restate the problem before you share your hunch.</q> · 말해 버린 추측은 가리킨 곳으로 탐색을 좁힌다. 짐작을 말하기 전에 에이전트가 문제를 다시 말하게 하라. (59번째 줄) <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/02-poteto-mode.md">docs/guide/02-poteto-mode.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/02-poteto-mode.md#L56-L59">인용 위치 열기</a></p>
+<p id="ref-18"><b>18) 제약 한마디와 “new task”</b><br><q lang="en">"new task" tells `/poteto-mode` to re-match rather than continue the prior playbook. "don't change any code yet" pins this one to Investigation. Without those two phrases, a mode mid-Feature tends to treat your question as the next feature step.</q> · “new task”는 이전 플레이북을 이어 가지 말고 다시 고르라고 알린다. “don't change any code yet”은 이 요청을 조사 플레이북에 묶어 둔다. 이 두 표현이 없으면 기능 작업 중인 모드는 질문을 기능의 다음 단계로 다루기 쉽다.<br>111번째 줄 전체. 짧은 후속 요청이 통하는 이유는 101번째 줄(<q lang="en">Short works because the playbook holds the structure</q>). <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/02-poteto-mode.md">docs/guide/02-poteto-mode.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/02-poteto-mode.md#L101-L111">인용 위치 열기</a></p>
+<p id="ref-19"><b>19) 플레이북 22개의 끝 단계</b><br>폴더 <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/">skills/poteto-mode/playbooks/</a>. Opening a PR을 마지막 단계로 부르는 줄: bug-fix.md 13번째 줄, perf-issue.md 21번째 줄, hillclimb.md 19번째 줄, feature.md 17번째 줄, refactoring.md 14번째 줄, visual-parity.md 9번째 줄, authoring-a-skill.md 8번째 줄. 중간에 따르는 곳: autopilot-full.md 8번째 줄, autopilot-stack.md 6번째 줄. PR을 만들지 않거나 다른 결과물을 내는 곳: investigation.md 5·12번째 줄, runtime-forensics.md 3·11번째 줄, trace-forensics.md 12번째 줄, prototype.md 12번째 줄, eval.md 25번째 줄, babysit.md 3·10번째 줄, shipping.md 3번째 줄, autonomous-run.md 9·11번째 줄, session-pickup.md 8번째 줄, pause-safely.md 6번째 줄, multi-phase-plan.md 3·9번째 줄, worktree-cleanup.md 12번째 줄, opening-a-pr.md 9번째 줄. 플레이북 목록 순서는 <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> 110번째 줄. <a href="https://github.com/cursor/plugins/tree/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks">인용 위치 열기</a></p>
+<p id="ref-20"><b>20) 역할별 모델 규칙</b><br><q lang="en">Write `~/.cursor/rules/pstack-models.mdc`, an always-applied rule that sets pstack's model per role.</q> · 늘 적용되는 규칙 파일을 써서 pstack이 역할마다 쓸 모델을 정한다. (setup-pstack 8번째 줄) 규칙 파일의 모양과 역할 9개의 기본값은 50번째 줄부터 68번째 줄까지. <a href="../01-originals/cursor--pstack/files/pstack/skills/setup-pstack/SKILL.md">skills/setup-pstack/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/setup-pstack/SKILL.md#L46-L68">인용 위치 열기</a><br><q lang="en">a small rule every pstack skill reads</q> · 모든 pstack 스킬이 읽는 작은 규칙. (가이드 1장 25번째 줄의 마지막 문장 끝부분) <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/01-setup.md">docs/guide/01-setup.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/01-setup.md#L25">인용 위치 열기</a></p>
+<p id="ref-21"><b>21) 다른 회사 모델에게 검토를 맡긴다</b><br><q lang="en">The judge is never from the parent's vendor</q> · 채점자는 주 대화 모델과 같은 회사 모델이 아니어야 한다. (arena 28번째 줄의 둘째 문장 앞부분) <a href="../01-originals/cursor--pstack/files/pstack/skills/arena/SKILL.md">skills/arena/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/arena/SKILL.md#L28">인용 위치 열기</a><br><q lang="en">Before handing back, spawn a subagent on another vendor's model than the one that did the work. Self-review is not a substitute.</q> · 넘기기 전에 일을 한 모델과 다른 회사의 모델로 보조 에이전트를 띄워라. 자기 검토는 이를 대신하지 못한다. (show-me-your-work 67번째 줄의 첫째·둘째 문장) <a href="../01-originals/cursor--pstack/files/pstack/skills/show-me-your-work/SKILL.md">skills/show-me-your-work/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/show-me-your-work/SKILL.md#L67">인용 위치 열기</a></p>
+<p id="ref-22"><b>22) Fable 5.2는 예외로만, 검증은 swarm workers로</b><br><q lang="en">It runs outside a panel only when the user named it for this task or two Opus 5.5 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.</q> · 검토단 밖에서는 사용자가 이 작업에 이름을 댔거나, 같은 지시로 Opus 5.5 xhigh를 두 번 돌려 확인을 통과하지 못했을 때만 쓴다. 어느 쪽인지 밝혀라. 어렵다는 이유만으로는 안 된다. (94번째 줄의 둘째·셋째·넷째 문장)<br><q lang="en">Verification always runs on the `swarm workers` model</q> · 검증은 언제나 swarm workers 모델로 돌린다. (96번째 줄 여덟째 문장의 앞부분) <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L94-L96">인용 위치 열기</a></p>
+<p id="ref-23"><b>23) 검증 스킬 제안은 받아들여라</b><br><q lang="en">An agent that can check its own work keeps going until the check passes. An agent that can't hands every result back to you to check by hand.</q> · 자기 일을 확인할 수 있는 에이전트는 확인이 통과할 때까지 계속 일한다. 그렇지 못한 에이전트는 모든 결과를 사람에게 돌려보내 손으로 확인하게 한다.<br>39번째 줄의 둘째·셋째 문장. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/01-setup.md">docs/guide/01-setup.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/01-setup.md#L39">인용 위치 열기</a></p>
+<p id="ref-24"><b>24) Claude Code에 설치하기</b><br><q lang="en">claude code prefixes plugin commands and agents, so `/poteto-mode` is `/pstack:poteto-mode`.</q> · Claude Code는 플러그인 명령과 에이전트 앞에 접두어를 붙이므로 /poteto-mode는 /pstack:poteto-mode가 된다.<br>설치 명령은 24번째 줄부터 25번째 줄까지, 인용은 30번째 줄의 첫 문장. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L21-L30">인용 위치 열기</a></p>
+<p id="ref-25"><b>25) Claude Code 대응표</b><br><q lang="en">pstack skills use Cursor names. In Claude Code, read this file once per session, then map each Cursor name in a skill with the tables below.</q> · pstack 스킬은 Cursor의 이름을 쓴다. Claude Code에서는 세션마다 이 파일을 한 번 읽고 스킬 속 Cursor 이름을 아래 표로 바꿔 읽는다. (3번째 줄의 첫째·둘째 문장)<br>위 표의 대응은 9번째 줄(Task), 12번째 줄(다른 스킬 실행), 22번째 줄(readonly), 24번째 줄(cloud), 38번째 줄(모델 규칙), 46번째 줄(Gemini 기본값)에서 가져왔다. 건너뛰는 규칙은 61번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/harness/claude-code.md">docs/harness/claude-code.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/harness/claude-code.md">인용 위치 열기</a></p>
+<p id="ref-26"><b>26) 그림 1의 나머지 관계</b><br><q lang="en">It answers, hands you a prompt to send</q> · 답하고 보낼 요청을 건넨다. (가이드 README 26번째 줄 첫 문장의 앞부분) <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/README.md">docs/guide/README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/README.md#L26">인용 위치 열기</a><br><q lang="en">Use `subagent_type: "poteto-agent"` for any subagent you spawn directly inside a playbook step.</q> · 플레이북 단계 안에서 직접 띄우는 보조 에이전트는 모두 poteto-agent로 띄워라. (86번째 줄의 첫 문장)<br><q lang="en">`/setup-pstack` writes `~/.cursor/rules/pstack-models.mdc`, whose per-role lines override the defaults below</q> · /setup-pstack이 쓰는 규칙 파일의 역할별 줄이 아래 기본값보다 우선한다. (88번째 줄 셋째 문장의 앞부분)<br><q lang="en">Before review → **no-comments**.</q> · 검토 전에는 no-comments. (24번째 줄의 둘째 문장. 22번째 줄부터 29번째 줄까지가 작업 스킬을 부르는 규칙이다.) <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L22-L88">인용 위치 열기</a><br><q lang="en">Read the `poteto-mode` skill's `SKILL.md` in full before doing any work, including its inline Principles index.</q> · 일을 하기 전에 poteto-mode의 SKILL.md를 원칙 목록까지 끝까지 읽어라. (10번째 줄의 넷째 문장) <a href="../01-originals/cursor--pstack/files/pstack/agents/poteto-agent.md">agents/poteto-agent.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/agents/poteto-agent.md#L10">인용 위치 열기</a><br><q lang="en">Spawn Comment Sicko.</q> · Comment Sicko를 띄워라. (9번째 줄의 첫 문장) <a href="../01-originals/cursor--pstack/files/pstack/skills/no-comments/SKILL.md">skills/no-comments/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/no-comments/SKILL.md#L9">인용 위치 열기</a><br><q lang="en">On GitHub, status comes from the mode's watcher at `scripts/watch-pr/watch-pr`.</q> · GitHub에서는 PR 상태를 모드의 감시 스크립트에서 받는다. (babysit.md 6번째 줄의 셋째 문장) <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/babysit.md">babysit.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/babysit.md#L6">인용 위치 열기</a><br><q lang="en">run `scripts/worktree-audit.sh [-b &lt;pr-base-ref&gt;] [repo-path]`</q> · 워크트리 점검 스크립트를 실행한다. (worktree-cleanup.md 3번째 줄 둘째 문장의 일부) <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md">worktree-cleanup.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md#L3">인용 위치 열기</a><br><q lang="en">Use the helper `scripts/log.sh &lt;logfile&gt; &lt;phase&gt; &lt;decision&gt; &lt;why&gt; &lt;evidence&gt; &lt;result&gt;`.</q> · 결정 기록은 보조 스크립트 log.sh로 남겨라. (38번째 줄의 첫 문장) <a href="../01-originals/cursor--pstack/files/pstack/skills/show-me-your-work/SKILL.md">skills/show-me-your-work/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/show-me-your-work/SKILL.md#L38">인용 위치 열기</a></p>
+<p id="ref-27"><b>27) 그림 3의 갈림길</b><br>가이드 2장 흐름도의 조건: <code>Read-only question</code>→Investigation(14번째 줄), <code>Defect</code>→Bug fix(15), <code>New behavior</code>→Feature(16), <code>Structure only</code>→Refactoring(17), <code>Measured slowness</code>→Perf issue(18), <code>Large work or no match</code>→figure-it-out(19). <q lang="en">The diagram shows the common routes.</q> · 이 그림은 흔한 경로를 보여 준다. (28번째 줄의 첫 문장) <q lang="en">Work you'll review later routes through `/figure-it-out`, which designs the run's phases and keeps a `/show-me-your-work` decision log.</q> · 나중에 검토할 일은 figure-it-out으로 간다. figure-it-out은 실행 단계를 설계하고 show-me-your-work 결정 기록을 남긴다. (141번째 줄의 첫 문장) <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/02-poteto-mode.md">docs/guide/02-poteto-mode.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/02-poteto-mode.md#L9-L28">인용 위치 열기</a><br><q lang="en">PR status → the **Babysit** playbook, not Cursor's built-in babysit skill. Landing a green stack → the **Shipping** playbook.</q> · PR 상태는 Cursor 내장 babysit 스킬이 아니라 Babysit 플레이북으로, 검증을 통과한 PR 묶음 병합은 Shipping 플레이북으로. (27번째 줄 전체) <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L27">인용 위치 열기</a><br><q lang="en">When the task matches no playbook, design one.</q> · 맞는 플레이북이 없으면 하나를 설계하라. (9번째 줄의 첫 문장) <a href="../01-originals/cursor--pstack/files/pstack/skills/figure-it-out/SKILL.md">skills/figure-it-out/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/figure-it-out/SKILL.md#L9">인용 위치 열기</a><br>Opening a PR을 마지막 단계로 부르는 줄: feature.md 17번째 줄, refactoring.md 14번째 줄, perf-issue.md 21번째 줄(bug-fix.md 13번째 줄은 주석 11). Babysit과 Shipping의 끝은 주석 19.</p>
+</section>
+
+</main></body></html>

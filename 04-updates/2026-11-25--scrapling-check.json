@@ -1,0 +1,13 @@
+{
+  "version": "0.5.1",
+  "selector": true,
+  "http": {
+    "status": 200,
+    "title": null
+  },
+  "browser": {
+    "status": 200,
+    "title": "Example Domain",
+    "body_length": 2373
+  }
+}

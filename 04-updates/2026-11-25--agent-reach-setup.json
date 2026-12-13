@@ -1,0 +1,8 @@
+{
+  "status": "failed_then_manual_initialization_completed",
+  "command": "agent-reach setup",
+  "error": "PrivatePathError: skill directory cannot traverse C:/Users/rihee/.agents symlink",
+  "existing_symlink_target": "D:/SymLinks/.agents",
+  "resolution": "Preserved existing link; used packaged render_skill and _write_copy with verified resolved physical target, then official add commands for all default channels. No package code or safety checks modified.",
+  "future_limitation": "setup/update may encounter the same upstream symlink incompatibility; do not replace the existing link automatically."
+}

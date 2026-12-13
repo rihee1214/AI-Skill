@@ -1,0 +1,271 @@
+/* Course reader. The same HTML remains usable offline and in print. */
+:root {
+  --ink: #23372f;
+  --forest: #173e34;
+  --paper: #fcfbf7;
+  --rule: #d3d9ce;
+  --muted: #506357;
+  --note: #f2efe2;
+  background: var(--paper);
+  color: var(--ink);
+  scroll-padding-top: 1rem;
+}
+::selection { background: #d1e4d3; color: #18352a; }
+a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 3px solid #996118; outline-offset: 3px; }
+.skip-reader { position: absolute; left: 1rem; top: -8rem; z-index: 30; background: white; padding: .65rem 1rem; }
+.skip-reader:focus { top: .5rem; }
+.reader-shell { display: grid; grid-template-columns: minmax(13.5rem, 17rem) minmax(0, 52rem); gap: clamp(2rem, 5vw, 6rem); max-width: 89rem; margin: auto; align-items: start; padding-right: clamp(1rem, 4vw, 5rem); }
+.course-rail { background: var(--forest); color: #f2f4e9; padding: 2.3rem clamp(1rem, 1.8vw, 2rem); min-height: 100vh; min-height: 100dvh; max-height: 100vh; overflow-y: auto; position: sticky; top: 0; box-sizing: border-box; }
+.course-rail a { color: inherit; text-decoration: none; }
+.course-rail a:focus-visible, .course-rail summary:focus-visible { outline-color: #ffd893; }
+.course-brand { display: block; font-family: Georgia, serif; font-weight: 700; font-size: 2.1rem; line-height: 1.2; letter-spacing: -.035em; }
+.course-brand.brand-long { font-size: 1.8rem; }
+.course-brand span { display: block; font: 400 .86rem/1.55 "Malgun Gothic", sans-serif; color: #ccded0; margin: .3rem 0 1.45rem; letter-spacing: 0; }
+.course-rail details { margin: 0; }
+.course-rail summary { color: #f4f5eb; border-top: 1px solid #59776a; padding: .85rem 0; }
+.course-rail nav { display: block; margin: 0; padding: 0; border: 0; }
+.course-rail .rail-stage { color: #b9d0bf; font-size: .78rem; font-weight: 700; margin: 1.3rem 0 .2rem; }
+.course-rail nav a { display: block; padding: .57rem .65rem; margin: .08rem -.15rem; line-height: 1.55; font-size: .92rem; border-radius: .16rem; }
+.course-rail nav a:hover, .course-rail nav a:focus-visible { background: #295246; }
+.course-rail nav a[aria-current="page"] { color: #173c31; background: #e4eedc; font-weight: 700; }
+.reader-shell main { margin: 0; max-width: 100%; min-width: 0; width: 100%; padding: clamp(1.8rem, 4vw, 4rem) 0 4rem; }
+main header { border: 0; padding: 0 0 1.65rem; border-bottom: 1px solid var(--rule); }
+main h1 { font-size: clamp(2rem, 3.8vw, 3.65rem); line-height: 1.26; letter-spacing: -.035em; text-wrap: balance; margin: 0 0 .8rem; }
+main header .byline { color: var(--muted); margin: 0 0 1rem; }
+main p { max-width: 42rem; line-height: 1.85; }
+main section { margin-block-start: 2.3rem; }
+main h2 { font-size: clamp(1.35rem,2.1vw,1.85rem); letter-spacing: -.022em; margin: 0 0 .65rem; }
+main h3 { margin-block-start: 1.55rem; }
+main .opening { padding: .85rem 1.15rem; background: var(--note); border: 0; font-size: 1.06rem; line-height: 1.75; }
+main details { padding-block: .25rem; }
+main summary { padding: .45rem 0; font-size: .95rem; }
+main details[open] > summary { margin-bottom: .6rem; }
+main .recall { background: #e8f0e6; border: 0; border-radius: .15rem; padding: clamp(1.15rem,3vw,2rem); margin: 2.8rem 0 1rem; }
+main .recall label { font-size: .88rem; font-weight: 700; }
+main .recall textarea { min-height: 6rem; background: #fffefa; color: var(--ink); caret-color: #225a43; }
+main .citations { margin: 2.75rem 0 0; padding-top: 1.4rem; }
+main .citations p[id] { padding-block: .55rem; border-bottom: 1px solid var(--rule); }
+main .citations q { font-size: 1.04em; }
+main a { text-decoration-thickness: .07em; }
+main .chapter-nav { border: 0; border-top: 1px solid var(--rule); padding: 1.1rem 0; align-items: center; }
+.chapter-nav a { display:inline-block; padding: .42rem .08rem; }
+.chapter-nav .forward, .start-reading { background: var(--forest); color: #fff; padding: .72rem 1rem; text-decoration: none; border-radius: .2rem; }
+main .study-tools { border: 0; margin: 0; padding: .4rem 0; }
+.course-index .stage-list { list-style: none; margin: 0; padding: 0; }
+.stage-list li { padding: 1.05rem 0; border-top: 1px solid var(--rule); }
+.stage-list a { display: inline-block; font-size: 1.14rem; font-weight: 700; text-decoration-thickness: 1px; }
+.stage-list p { margin: .35rem 0 0; color: var(--muted); font-size: .94rem; }
+.course-index header nav { border: 0; padding: 0; }
+.course-rail { font-family: "Malgun Gothic",sans-serif; }
+.course-rail nav a { display:flex; gap:.6rem; }
+.chapter-number { flex:0 0 2em; font-size:.85em; padding-top:.12em; opacity:.83; }
+.review-pane:empty,.review-dialog:not([open]) { display:none; }
+.review-open,.review-close { font:inherit; cursor:pointer; border:1px solid var(--forest); border-radius:.25rem; padding:.55rem 1rem; }
+.review-open { background:transparent; color:#f4f5eb; border-color:#8ea797; margin-bottom:1rem; font-size:.88rem; }
+.review-close { display:block; margin:0 0 0 auto; background:transparent; color:var(--forest); }
+button:focus-visible { outline:3px solid #a77324; outline-offset:3px; }
+.review-dialog { bottom:0; top:auto; width:min(34rem,100%); max-height:85vh; max-height:85dvh; border:1px solid var(--rule); border-radius:.55rem .55rem 0 0; padding:1.25rem; margin:0 auto; color:var(--ink); background:#eef3e9; }
+.review-dialog::backdrop { background:#152c2466; }
+.review-dialog .recall,.review-pane .recall { margin:0; border:0; background:transparent; padding:0; }
+.review-dialog h2,.review-pane h2 { font-size:1.25rem; margin:.5rem 0; }
+.review-dialog label,.review-pane label { font-weight:700; font-size:.85rem; }
+.review-pane { background:#edf2e7; padding:1rem 1.15rem; border-top:3px solid #517562; position:sticky; top:2rem; max-height:calc(100vh - 4rem); overflow:auto; font-size:.91rem; }
+.review-pane p { margin:.7rem 0; }
+.review-pane textarea { min-height:6rem; }
+.review-evidence summary { padding:.4rem 0; }
+.review-evidence ul { padding-left:1.25rem; }
+.review-evidence li { margin:.5rem 0; }
+.review-excerpt { display:block; font-size:.93em; line-height:1.65; margin:.15rem 0 .7rem; color:var(--muted); }
+.index-guide { color:var(--muted); margin-top:1.1rem; font-size:.92rem; }
+.section-guide { display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; border:0; margin-top:1rem; padding:0; }
+.section-guide a { font-size:.85rem; }
+.course-index .stage-list small { display:block; margin-top:.35rem; }
+.course-index .source-link { font-size:.87rem; margin-top:.9rem; }
+@media(min-width:1240px) {
+ .with-review { max-width:104rem; grid-template-columns:minmax(12rem,15rem) minmax(0,48rem) minmax(15rem,20rem); gap:clamp(1.7rem,2.8vw,3rem); padding-right:2vw; }
+ .review-open { display:none; }
+}
+@media(max-width:1239px) { .with-review main { padding-bottom:5rem; } }
+@media(min-width:861px) { .course-rail nav { padding-bottom:1.2rem; } }
+@media(max-width:860px) {
+ .reader-shell { display:block; padding:0; }
+ .course-rail { position:static; min-height:0; max-height:none; padding:.85rem max(1.1rem,calc((100vw - 43rem)/2)); }
+ .with-review .course-rail { position:sticky; z-index:5; max-height:55vh; overflow:auto; }
+ :root:has(.with-review) { scroll-padding-top:7rem; }
+ .course-rail .review-open { float:right; margin:0; padding:.35rem .65rem; }
+ .course-rail details { clear:both; }
+ .course-brand, .course-brand.brand-long { display:inline; font-size:1.6rem; }
+ .course-brand span { display:inline; margin-left:.7rem; }
+ .course-rail summary { margin-top:.4rem; padding:.4rem 0; }
+ .reader-shell main { padding:1.6rem clamp(1.1rem,4vw,2rem) 3rem; max-width:46rem; margin:auto; }
+ main section { margin-block-start:1.85rem; }
+}
+@media print {
+ .review-open,.review-dialog,.review-pane,main .section-guide { display:none !important; }
+ :root { background:#fff; }
+ .reader-shell { display:block; max-width:none; padding:0; }
+ .course-rail,.skip-reader,main .chapter-nav,main .study-tools { display:none; }
+ .reader-shell main { max-width:none; padding:0; }
+ main h1 { font-size:24pt; }
+ main p { max-width:none; }
+ main section { margin-block-start:1.2rem; }
+ main .recall { break-inside:avoid; }
+}
+
+.course-rail nav .planned {
+  display: block;
+  padding: .35rem .5rem;
+  color: #8a8a8a;
+  font-size: .9em;
+}
+.stage-list > li > .planned { display: inline-block; font-size: 1.14rem; font-weight: 700; color: var(--muted); }
+
+/* ── 화면 맞춤 (2026-12-13): 휴대폰과 PC에서 읽기 쉽게. 글은 그대로 두고 배치만 바꾼다. ── */
+
+/* 절 안내: 손가락으로 누르기 쉬운 알약 버튼 */
+.section-guide { gap: .45rem; margin-top: 1.1rem; }
+.section-guide a {
+  display: inline-flex; align-items: center;
+  padding: .3rem .8rem; min-height: 2.1rem;
+  border: 1px solid #c7d2c6; border-radius: 999px;
+  background: #f5f6ef; color: #1e4c3f;
+  font-size: .84rem; line-height: 1.35; text-decoration: none;
+  transition: background-color .15s ease-out, border-color .15s ease-out;
+}
+.section-guide a:hover { background: #e4eedc; border-color: #8fae99; }
+
+/* 표: 머리 줄 고정 없이 둥근 테두리 안에 담는다 */
+.table-wrap { margin: .8rem 0 1.1rem; }
+.table-wrap > table { margin: 0; }
+main table code { overflow-wrap: anywhere; }
+
+/* 배경지식·비용과 한계 상자: 한쪽 굵은 줄 대신 전체 테두리와 바탕색 */
+aside.background, aside.tradeoff { border-radius: .5rem; padding: 1rem 1.2rem; }
+aside.background { border: 1px solid #c9d8e1; }
+aside.tradeoff { border: 1px solid #e3cbbb; }
+aside.background > h3 { color: #2f5366; }
+aside.tradeoff > h3 { color: #7a4120; }
+details.deep { border-radius: .5rem; }
+details.deep > summary { padding-block: .55rem; }
+
+/* 그림: 옆으로 밀 수 있으면 오른쪽 끝에 그림자가 보인다 */
+.diagram-scroll {
+  max-width: 100%;
+  background:
+    linear-gradient(to right, #fbfaf4 30%, #fbfaf400) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, #fbfaf4 30%, #fbfaf400) right / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, #23372f30, transparent) left / .9rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, #23372f30, transparent) right / .9rem 100% no-repeat scroll,
+    #fbfaf4;
+}
+
+/* 이전 장·다음 장 */
+.chapter-pager { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 2.2rem 0 .4rem; }
+.chapter-pager a {
+  display: flex; flex-direction: column; gap: .15rem;
+  padding: .85rem 1.05rem; min-height: 4.2rem;
+  border: 1px solid var(--rule); border-radius: .5rem;
+  background: #f6f7f0; color: var(--forest); text-decoration: none;
+  transition: background-color .15s ease-out, border-color .15s ease-out;
+}
+.chapter-pager a:hover { background: #e9f0e3; border-color: #9db4a4; }
+.chapter-pager .pager-next { grid-column: 2; text-align: right; background: var(--forest); border-color: var(--forest); color: #fff; }
+.chapter-pager .pager-next:hover { background: #22574a; border-color: #22574a; }
+.pager-label { font-size: .78rem; font-weight: 700; opacity: .8; }
+.pager-title { font-weight: 700; line-height: 1.45; }
+.pager-prev .pager-label::before { content: "← "; }
+.pager-next .pager-label::after { content: " →"; }
+main .chapter-nav a, main .study-tools a { padding-block: .45rem; }
+
+/* 넓은 PC: 본문 폭은 유지하고 여백을 고르게 */
+@media (min-width: 1500px) {
+  .reader-shell:not(.with-review) { max-width: none; grid-template-columns: 16rem minmax(0, 1fr); padding-right: 4vw; }
+  .reader-shell:not(.with-review) main { max-width: 52rem; justify-self: center; }
+  .with-review { max-width: none; grid-template-columns: 16rem minmax(0, 1fr) minmax(17rem, 21rem); padding-right: 2.5vw; }
+  .with-review main { max-width: 50rem; justify-self: center; }
+}
+.chapter-number { flex-basis: 2.6em; white-space: nowrap; }
+.table-wrap:has(> table:not(.stack)) {
+  background:
+    linear-gradient(to right, var(--paper) 30%, #fcfbf700) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--paper) 30%, #fcfbf700) right / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, #23372f30, transparent) left / .8rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, #23372f30, transparent) right / .8rem 100% no-repeat scroll;
+}
+
+/* 태블릿·좁은 노트북: 목차를 위에 접고 본문을 가운데 */
+@media (max-width: 860px) {
+  .course-rail summary { padding: .65rem 0; }
+  .course-rail nav a { padding: .7rem .65rem; }
+}
+
+/* 휴대폰 */
+@media (max-width: 40rem) {
+  :root { font-size: 16px; scroll-padding-top: 6.5rem; }
+  .reader-shell main { padding: 1.3rem 1.1rem 3rem; }
+  main h1 { font-size: clamp(1.75rem, 7.4vw, 2.2rem); line-height: 1.3; letter-spacing: -.025em; }
+  main h2 { font-size: 1.32rem; line-height: 1.4; margin-bottom: .55rem; }
+  main section { margin-block-start: 2.1rem; }
+  main p, main li { line-height: 1.8; }
+  main ul, main ol { padding-left: 1.25rem; }
+  blockquote { font-size: 1.08rem; }
+
+  .course-brand, .course-brand.brand-long { font-size: 1.45rem; }
+  .course-brand span { font-size: .8rem; margin-left: .5rem; }
+
+  /* 절 안내는 한 줄로 두고 옆으로 민다 */
+  .section-guide {
+    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
+    margin-inline: -1.1rem; padding: .15rem 1.1rem .5rem;
+    scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: 1.1rem;
+  }
+  .section-guide::-webkit-scrollbar { display: none; }
+  .section-guide a { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; }
+
+  /* 표: 행마다 세로로 쌓는다 */
+  .table-wrap { margin-inline: -.2rem; }
+  table.stack, table.stack tbody, table.stack tr, table.stack th, table.stack td { display: block; width: auto !important; }
+  table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  table.stack caption { display: block; padding: .2rem 0 .55rem; }
+  table.stack tbody tr { padding: .8rem .9rem; border-top: 1px solid #bdc8bc; }
+  table.stack tbody tr:first-child { border-top: 2px solid #244f43; }
+  table.stack tbody tr:last-child { border-bottom: 1px solid #bdc8bc; }
+  table.stack tbody th, table.stack td { padding: 0; border: 0; }
+  table.stack tbody th { font-size: 1rem; margin-bottom: .3rem; color: #193e34; }
+  table.stack td + td, table.stack th + td + td { margin-top: .55rem; }
+  table.stack td[data-label]::before {
+    content: attr(data-label); display: block;
+    font-size: .74rem; font-weight: 700; letter-spacing: .02em; color: #5b6d62; margin-bottom: .1rem;
+  }
+  /* 합친 칸이 있는 표는 옆으로 민다 */
+  .table-wrap:has(> table:not(.stack)) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table-wrap > table:not(.stack) { min-width: 34rem; }
+
+  aside.background, aside.tradeoff { padding: .9rem 1rem; margin-inline: -.2rem; }
+  details.deep { padding: .2rem .9rem .5rem; margin-inline: -.2rem; }
+  main .recall { padding: 1.1rem 1rem; margin-inline: -.2rem; }
+
+  .chapter-pager { grid-template-columns: 1fr; }
+  .chapter-pager .pager-next { grid-column: auto; order: -1; }
+  main .chapter-nav, main .study-tools { gap: .2rem 1.1rem; }
+}
+
+/* 손가락 입력: 누르는 자리를 44px 이상으로 */
+@media (pointer: coarse) {
+  .section-guide a { min-height: 2.75rem; padding-inline: .95rem; }
+  .course-rail summary { padding-block: .7rem; }
+  main summary { padding-block: .65rem; }
+  main .chapter-nav a, main .study-tools a { min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .review-open, .review-close { min-height: 2.75rem; }
+  sup a { padding: .2rem .15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-guide a, .chapter-pager a { transition: none; }
+}
+@media print {
+  .chapter-pager { display: none; }
+  table.stack thead { position: static; width: auto; height: auto; clip-path: none; }
+}
+/* 이전·다음 버튼과 겹치는 하단 링크는 숨긴다 */
+main .chapter-nav a[hidden] { display: none !important; }

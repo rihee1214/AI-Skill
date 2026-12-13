@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matt Pocock Skills 용어집</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+<header>
+<p class="byline">Matt Pocock Skills · 용어집</p>
+<h1>Matt Pocock Skills 용어집</h1>
+<p>수업에 나오는 말을 모았습니다. 모든 수업에서 이 뜻으로 씁니다. 새 수업에 처음 나오는 말은 여기에도 올립니다. 컨텍스트 창, 보조 에이전트, 린트처럼 pstack 과정에서 먼저 설명한 말은 <a href="pstack-glossary.html">pstack 용어집</a>에 있습니다.</p>
+</header>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th><th scope="col">처음 나온 곳</th></tr></thead>
+<tbody>
+<tr><th scope="row">바이브 코딩(vibe coding)</th><td>AI가 내놓은 코드를 자세히 읽거나 설계를 따지지 않고 말로 시킨 뒤 나오는 대로 받아 쓰는 개발 방식입니다. Pocock은 자기 스킬을 이와 대비시킵니다.</td><td><a href="../lessons/0016-mattpocock-philosophy.html#stance">개관</a></td></tr>
+<tr><th scope="row">그릴링(grilling)</th><td>만들기 전에 에이전트가 계획을 두고 사용자에게 끈질기게 질문을 이어 가는 인터뷰입니다. grilling 스킬에 그 방법이 담겨 있습니다.</td><td><a href="../lessons/0016-mattpocock-philosophy.html#failures">개관</a></td></tr>
+<tr><th scope="row">공통 언어(ubiquitous language)</th><td>프로젝트에서 쓰는 낱말의 뜻을 정해 두고 사람과 에이전트가 같은 말을 쓰게 하는 것입니다. 이 컬렉션에서는 GLOSSARY.md에 적습니다. Evans의 『도메인 주도 설계』에서 나온 말입니다.</td><td><a href="../lessons/0016-mattpocock-philosophy.html#failures">개관</a></td></tr>
+<tr><th scope="row">피드백 루프</th><td>코드를 바꾼 뒤 그 코드가 맞는지 곧바로 알려 주는 장치입니다. 정적 타입, 자동 테스트, 브라우저 확인 등이 있습니다.</td><td><a href="../lessons/0016-mattpocock-philosophy.html#failures">개관</a></td></tr>
+<tr><th scope="row">진흙 덩어리(ball of mud)</th><td>구조 없이 뒤엉켜 손대기 어려운 코드베이스입니다.</td><td><a href="../lessons/0016-mattpocock-philosophy.html#failures">개관</a></td></tr>
+<tr><th scope="row">깊은 모듈(deep module)</th><td>작고 단순한 인터페이스 뒤에 많은 기능을 감춘 모듈입니다.</td><td><a href="../lessons/0016-mattpocock-philosophy.html#failures">개관</a></td></tr>
+<tr><th scope="row">사용자 호출 스킬 · 모델 호출 스킬</th><td>사용자 호출 스킬(user-invoked, 16개)은 사람이 /이름을 입력해야만 실행되고 여러 스킬을 지휘합니다. 모델 호출 스킬(model-invoked, 11개)은 에이전트가 일에 맞으면 스스로 꺼내 쓸 수도 있으며 다시 쓸 수 있는 규율을 담습니다. 사용자 호출 스킬은 다른 사용자 호출 스킬을 부르지 않습니다.</td><td><a href="../lessons/0016-mattpocock-philosophy.html#compose">개관</a></td></tr>
+<tr><th scope="row">플러그인에 등록된 묶음(promoted)</th><td>engineering/과 productivity/ 두 묶음입니다. 이 27개만 README와 플러그인 명세에 올립니다. in-progress, misc, deprecated 묶음은 빠집니다.</td><td><a href="../lessons/0016-mattpocock-philosophy.html#map">개관</a></td></tr>
+<tr><th scope="row">Skill 도구</th><td>에이전트가 다른 스킬을 불러올 때 쓰는 도구입니다. 스킬 본문에는 “Call the Skill tool with "이름"”처럼 적습니다.</td><td><a href="../lessons/0017-mattpocock-architecture.html#terms">구조</a></td></tr>
+<tr><th scope="row">이슈 트래커</th><td>할 일을 이슈로 관리하는 곳입니다. GitHub, GitLab, 저장소 안 .scratch/ 마크다운 등이 있습니다. setup이 docs/agents/issue-tracker.md에 어느 것을 쓰는지 적습니다.</td><td><a href="../lessons/0017-mattpocock-architecture.html#setup">구조</a></td></tr>
+<tr><th scope="row">Agent skills 블록</th><td>setup이 CLAUDE.md(없으면 AGENTS.md)에 쓰는 안내 블록입니다. 항목마다 한 줄 요약과 docs/agents/ 파일 위치만 담습니다.</td><td><a href="../lessons/0017-mattpocock-architecture.html#setup">구조</a></td></tr>
+<tr><th scope="row">주 흐름</th><td>ask-matt가 정한 기본 경로입니다. grill-with-docs → to-spec → to-tickets → implement(또는 implement-spec) → retro 순서로 갑니다. 스킬끼리 부르지 않고 사람이 다음 스킬을 입력합니다.</td><td><a href="../lessons/0017-mattpocock-architecture.html#flow">구조</a></td></tr>
+<tr><th scope="row">ADR</th><td>되돌리기 어렵고, 맥락 없이는 의외이며, 실제로 저울질한 결정을 짧게 적은 기록입니다. docs/adr/에 두며 domain-modeling이 필요할 때 만듭니다.</td><td><a href="../lessons/0017-mattpocock-architecture.html#layers">구조</a></td></tr>
+<tr><th scope="row">설계 나무(design tree)</th><td>정할 결정들을 가지처럼 이은 그림입니다. 한 결정이 정해져야 물을 수 있는 결정이 그 아래 달립니다. grilling은 인터뷰를 이 그림에 따라 진행합니다.</td><td><a href="../lessons/0018-mattpocock-grilling.html#term-design-tree">1장</a></td></tr>
+<tr><th scope="row">지금 물을 수 있는 질문(frontier)</th><td>먼저 정할 결정이 모두 정해져서 아직 듣지 못한 답을 짐작하지 않고도 물을 수 있는 질문들입니다. 에이전트가 계산이 아니라 판단으로 고릅니다.</td><td><a href="../lessons/0018-mattpocock-grilling.html#term-frontier">1장</a></td></tr>
+<tr><th scope="row">라운드(round)</th><td>지금 물을 수 있는 질문을 한꺼번에, 번호와 권하는 답을 붙여 묻고 답을 받는 한 차례입니다.</td><td><a href="../lessons/0018-mattpocock-grilling.html#term-round">1장</a></td></tr>
+<tr><th scope="row">공용 부품(primitive)</th><td>여러 스킬이 가져다 쓰도록 한 곳에 둔 기본 스킬입니다. grilling이 인터뷰의 공용 부품이고 grill-me, grill-with-docs, triage, wayfinder, improve-codebase-architecture가 부릅니다.</td><td><a href="../lessons/0018-mattpocock-grilling.html#term-primitive">1장</a></td></tr>
+<tr><th scope="row">하네스 고유 질문 도구</th><td>하네스(Claude Code, Codex처럼 에이전트를 돌리는 프로그램)가 따로 띄우는 질문 창입니다. Claude Code의 AskUserQuestion처럼 선택지를 눌러 답하게 합니다. 그릴링은 이 도구를 쓰지 않습니다.</td><td><a href="../lessons/0018-mattpocock-grilling.html#term-question-tool">1장</a></td></tr>
+<tr><th scope="row">도메인 모델</th><td>프로젝트가 다루는 업무(주문, 청구, 고객 등)를 어떤 개념과 관계로 이해하는지 정리한 것입니다. domain-modeling이 대화 중에 세우고 다듬습니다.</td><td><a href="../lessons/0019-mattpocock-shared-language.html#terms">2장</a></td></tr>
+<tr><th scope="row">GLOSSARY.md</th><td>공통 언어를 적는 용어집 파일입니다. 용어마다 한두 문장 정의와 대신 쓰지 말 말(_Avoid_)을 적고 구현 세부는 넣지 않습니다. 1.3.0 전 이름은 CONTEXT.md입니다.</td><td><a href="../lessons/0019-mattpocock-shared-language.html#where">2장</a></td></tr>
+<tr><th scope="row">맥락(context) · GLOSSARY-MAP.md</th><td>말뜻이 하나로 통하는 영역입니다. 맥락이 여럿인 저장소는 맨 위 GLOSSARY-MAP.md가 맥락별 GLOSSARY.md를 가리킵니다. 기본은 맥락 하나입니다.</td><td><a href="../lessons/0019-mattpocock-shared-language.html#where">2장</a></td></tr>
+<tr><th scope="row">미뤄서 만들기(lazily)</th><td>파일을 미리 만들지 않고 처음 적을 내용이 생겼을 때 만드는 방식입니다. GLOSSARY.md와 docs/adr/가 이렇게 생깁니다.</td><td><a href="../lessons/0019-mattpocock-shared-language.html#terms">2장</a></td></tr>
+<tr><th scope="row">ASD-STE100</th><td>항공기 정비 문서용으로 만든 쉬운 기술 영어 규격입니다. wait-what이 다시 설명할 때 이 말투를 쓰라고 합니다.</td><td><a href="../lessons/0019-mattpocock-shared-language.html#wait-what">2장</a></td></tr>
+<tr><th scope="row">1차 자료(primary source)</th><td>답을 가진 당사자가 직접 낸 자료입니다. 공식 문서, 소스 코드, 명세, 제공자 API가 여기에 들고, 그것을 요약한 글은 2차 자료입니다. Pocock은 결론을 낸 시제품도 1차 자료라고 부릅니다.</td><td><a href="../lessons/0020-mattpocock-beyond-talk.html#term-primary">3장</a></td></tr>
+<tr><th scope="row">상태 모델</th><td>데이터가 가질 수 있는 상태와, 어떤 행동이 상태를 어떻게 바꾸는지 정한 규칙입니다. prototype의 로직 갈래가 확인하는 대상입니다.</td><td><a href="../lessons/0020-mattpocock-beyond-talk.html#term-state-model">3장</a></td></tr>
+<tr><th scope="row">main 밖 브랜치</th><td>main에 병합하지 않을 생각으로 따로 만든 Git 브랜치입니다. prototype은 prototype/&lt;이름&gt;, wayfinder가 부른 research는 research/&lt;이름&gt;을 씁니다.</td><td><a href="../lessons/0020-mattpocock-beyond-talk.html#term-throwaway-branch">3장</a></td></tr>
+<tr><th scope="row">컨텍스트 포인터</th><td>내용을 옮겨 적지 않고 어디에 있는지만 가리키는 표시입니다. 구현 이슈에 시제품 브랜치를 적어 두는 식입니다.</td><td><a href="../lessons/0020-mattpocock-beyond-talk.html#term-pointer">3장</a></td></tr>
+<tr><th scope="row">백그라운드 에이전트</th><td>주 대화가 기다리지 않는 동안 새 컨텍스트 창에서 따로 일하고, 끝나면 결과를 알려 주는 하위 에이전트입니다. research가 이 방식으로 돕니다.</td><td><a href="../lessons/0020-mattpocock-beyond-talk.html#term-background">3장</a></td></tr>
+<tr><th scope="row">추적탄(tracer bullet)</th><td>스키마·API·화면·테스트 같은 층을 모두 얇게 꿰뚫어 혼자 시연하거나 검증할 수 있게 만든 수직 슬라이스를 원문이 부르는 말입니다. to-tickets는 티켓을 이 단위로 나눕니다.</td><td><a href="../lessons/0021-mattpocock-spec-and-tickets.html#slices">4장</a></td></tr>
+<tr><th scope="row">막는 관계(blocking edge)</th><td>티켓 B를 시작하려면 티켓 A가 먼저 끝나야 하는 관계입니다. 로컬 트래커에서는 파일 속 “Blocked by” 글로, 실제 트래커에서는 트래커 자체의 막는 관계 링크로 남습니다.</td><td><a href="../lessons/0021-mattpocock-spec-and-tickets.html#terms">4장</a></td></tr>
+<tr><th scope="row">인수 조건(acceptance criteria)</th><td>티켓이 끝났다고 인정할 조건을 체크 상자로 적은 목록입니다.</td><td><a href="../lessons/0021-mattpocock-spec-and-tickets.html#terms">4장</a></td></tr>
+<tr><th scope="row">확장–축소(expand–contract)</th><td>기계적인 변경 하나가 코드베이스 전체로 퍼져 어떤 수직 슬라이스도 green으로 들어갈 수 없을 때 쓰는 방법입니다. 옛 형태 옆에 새 형태를 더하고(확장), 호출 지점을 묶음별로 옮긴 뒤(이전), 옛 형태를 지웁니다(축소).</td><td><a href="../lessons/0021-mattpocock-spec-and-tickets.html#expand">4장</a></td></tr>
+<tr><th scope="row">명세 · 티켓</th><td>명세는 대화에서 정한 것을 일곱 절로 합성한 문서이고, 티켓은 명세를 수직 슬라이스로 나눈 작업 단위입니다. 원문 GLOSSARY.md는 작업 단위를 Issue로 부르라고 하지만, 이 과정은 스킬 이름(to-tickets)을 따라 티켓이라고 씁니다.</td><td><a href="../lessons/0021-mattpocock-spec-and-tickets.html#place">4장</a></td></tr>
+<tr><th scope="row">진입로(on-ramp)</th><td>주 흐름 밖에서 생긴 일을 주 흐름에 합류시키는 길입니다. ask-matt는 triage, diagnosing-bugs, wayfinder를 꼽습니다.</td><td><a href="../lessons/0022-mattpocock-intake-and-big-work.html#term-on-ramp">5장</a></td></tr>
+<tr><th scope="row">triage 역할</th><td>triage가 이슈에 붙이는 정해 둔 이름입니다. 분류 둘(bug, enhancement)과 상태 다섯(needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix)이 있고, 이슈마다 분류 하나와 상태 하나를 붙입니다. 실제 라벨 글자와는 docs/agents/triage-labels.md에서 짝짓습니다.</td><td><a href="../lessons/0022-mattpocock-intake-and-big-work.html#roles">5장</a></td></tr>
+<tr><th scope="row">AFK · HITL</th><td>AFK는 사람이 자리를 비운 동안 에이전트 혼자 하는 일, HITL(human in the loop)은 사람과 주고받아야 끝나는 일입니다.</td><td><a href="../lessons/0022-mattpocock-intake-and-big-work.html#term-afk">5장</a></td></tr>
+<tr><th scope="row">에이전트 지시서(agent brief)</th><td>triage가 이슈를 ready-for-agent로 옮길 때 다는 정해진 형식의 댓글로, 구현할 일의 기준이 됩니다. 파일 경로와 줄 번호 대신 인터페이스와 동작, 완료 조건, 범위 밖을 적습니다.</td><td><a href="../lessons/0022-mattpocock-intake-and-big-work.html#term-brief">5장</a></td></tr>
+<tr><th scope="row">거절 기록(.out-of-scope/)</th><td>거절한 기능 요청을 개념마다 파일 하나로 남기는 폴더입니다. triage는 새 요청을 지난 거절 기록과 맞춰 봅니다. 이미 구현돼 닫은 요청은 여기에 쓰지 않습니다.</td><td><a href="../lessons/0022-mattpocock-intake-and-big-work.html#triage-steps">5장</a></td></tr>
+<tr><th scope="row">지도 · 결정 티켓</th><td>wayfinder가 트래커에 만드는 wayfinder:map 부모 이슈가 지도이고, 그 자식 이슈가 결정 티켓입니다. 결정 티켓 하나에는 만들 조각 대신 정할 질문 하나가 들어갑니다.</td><td><a href="../lessons/0022-mattpocock-intake-and-big-work.html#term-map">5장</a></td></tr>
+<tr><th scope="row">안개(Not yet specified)</th><td>올 것은 알지만 아직 질문으로 쓰지 못한 일입니다. wayfinder 지도에 따로 적어 둡니다.</td><td><a href="../lessons/0022-mattpocock-intake-and-big-work.html#term-frontier">5장</a></td></tr>
+<tr><th scope="row">테스트 경계(seam)</th><td>내부를 들여다보지 않고 동작을 관찰하는 공개된 자리입니다. 모듈의 공개 인터페이스가 놓이는 곳입니다. tdd는 미리 합의한 경계에서만 테스트합니다.</td><td><a href="../lessons/0023-mattpocock-implement-with-feedback.html#term-seam">6장</a></td></tr>
+<tr><th scope="row">빨강·초록(red-green)</th><td>실패하는 테스트를 먼저 쓰고 통과할 만큼만 코드를 쓰는 순환입니다. 이 컬렉션의 tdd에는 리팩터링 단계가 없고, 리팩터링은 code-review가 맡습니다.</td><td><a href="../lessons/0023-mattpocock-implement-with-feedback.html#term-red-green">6장</a></td></tr>
+<tr><th scope="row">수직·수평 슬라이스</th><td>동작 하나를 끝까지 좁게 만드는 단위가 수직, 한 층(또는 테스트 전부)을 먼저 몰아 만드는 방식이 수평입니다. tdd는 수평 슬라이스를 반패턴으로 꼽습니다.</td><td><a href="../lessons/0023-mattpocock-implement-with-feedback.html#term-slice">6장</a></td></tr>
+<tr><th scope="row">동어반복 테스트(tautological)</th><td>기대값을 코드와 같은 방식으로 다시 계산해서 처음부터 통과하게 되어 있는 테스트입니다. 기대값은 이미 아는 값이나 명세처럼 독립된 출처에서 가져옵니다.</td><td><a href="../lessons/0023-mattpocock-implement-with-feedback.html#good-test">6장</a></td></tr>
+<tr><th scope="row">worktree · 통합 브랜치</th><td>worktree는 브랜치마다 작업 폴더를 따로 여는 git 기능입니다. 통합 브랜치는 implement-spec이 모든 티켓의 결과를 모으는 브랜치 하나입니다.</td><td><a href="../lessons/0023-mattpocock-implement-with-feedback.html#term-worktree">6장</a></td></tr>
+<tr><th scope="row">작업 그래프 · 시작 가능 티켓(frontier)</th><td>티켓을 “이것이 끝나야 저것을 시작한다”는 관계로 이은 그림과, 그 가운데 지금 바로 시작할 수 있는 티켓들입니다. 1장의 ‘지금 물을 수 있는 질문’과 같은 원어(frontier)를 티켓에 쓴 것입니다.</td><td><a href="../lessons/0023-mattpocock-implement-with-feedback.html#term-frontier">6장</a></td></tr>
+<tr><th scope="row">재현(repro)</th><td>버그가 나는 상황을 다시 일으키는 일, 또는 그 절차와 명령입니다.</td><td><a href="../lessons/0024-mattpocock-diagnosing-bugs.html#term-repro">7장</a></td></tr>
+<tr><th scope="row">빨강을 낼 수 있는 명령(red-capable)</th><td>버그가 있으면 실패(빨강)하고 고치면 통과(초록)하는 명령입니다. diagnosing-bugs는 이 명령이 생기기 전에는 가설을 세우지 못하게 합니다.</td><td><a href="../lessons/0024-mattpocock-diagnosing-bugs.html#term-red-capable">7장</a></td></tr>
+<tr><th scope="row">간헐적 버그(flaky)</th><td>같은 조건에서도 날 때가 있고 안 날 때가 있는 버그입니다. 깔끔하게 재현하는 대신 재현율을 올리는 것을 목표로 삼습니다.</td><td><a href="../lessons/0024-mattpocock-diagnosing-bugs.html#term-flaky">7장</a></td></tr>
+<tr><th scope="row">계측 · 이분 탐색(bisection)</th><td>계측은 실행 중 상태를 보려고 로그나 측정 코드를 넣는 일이고, 이분 탐색은 잘 되던 상태와 고장 난 상태 사이를 반씩 나눠 언제부터 고장 났는지 찾는 일입니다.</td><td><a href="../lessons/0024-mattpocock-diagnosing-bugs.html#term-instrument">7장</a></td></tr>
+<tr><th scope="row">고정점(fixed point)</th><td>code-review가 “여기서부터 바뀐 것을 본다”고 정하는 기준 커밋입니다. 커밋 해시, 브랜치, 태그, HEAD~5 등으로 가리키며, 비교는 merge-base 기준(git diff 고정점...HEAD)으로 합니다.</td><td><a href="../lessons/0025-mattpocock-review-and-pr.html#term-fixed-point">8장</a></td></tr>
+<tr><th scope="row">Standards 축 · Spec 축</th><td>code-review의 두 기준입니다. Standards는 저장소에 문서로 적힌 코딩 표준과 냄새 기준선을, Spec은 원래 이슈나 명세를 봅니다. 두 축의 결과는 따로 보고하고 합치지 않습니다.</td><td><a href="../lessons/0025-mattpocock-review-and-pr.html#term-axes">8장</a></td></tr>
+<tr><th scope="row">냄새 기준선(smell baseline)</th><td>저장소에 표준 문서가 없어도 Standards 축이 늘 보는 Fowler의 코드 냄새 열두 가지입니다. 저장소 표준이 우선하고, 냄새는 언제나 판단 사항입니다.</td><td><a href="../lessons/0025-mattpocock-review-and-pr.html#smells">8장</a></td></tr>
+<tr><th scope="row">되돌릴 수 있는 결정 · 되돌릴 수 없는 결정</th><td>pr의 Merge Danger 칸에 적는 two-way door와 one-way door입니다. 병합한 뒤 값싸게 원래대로 돌릴 수 있는지를 가르며 영향 범위(blast radius)와 함께 씁니다.</td><td><a href="../lessons/0025-mattpocock-review-and-pr.html#term-door">8장</a></td></tr>
+<tr><th scope="row">경계(seam)</th><td>그 자리를 고치지 않고도 동작을 바꿀 수 있는 곳, 곧 모듈의 인터페이스가 놓이는 위치입니다. tdd는 이곳을 테스트를 두는 자리(테스트 경계)로 씁니다. 원문이 피하라는 영어 낱말 boundary와는 다른 말입니다.</td><td><a href="../lessons/0026-mattpocock-design-daily.html#terms">9장</a></td></tr>
+<tr><th scope="row">인터페이스(interface)</th><td>호출하는 쪽이 모듈을 바르게 쓰려면 알아야 하는 모든 것입니다. 타입 시그니처에 더해 지켜야 할 조건, 호출 순서, 실패 방식, 설정, 성능 특성까지 들어갑니다.</td><td><a href="../lessons/0026-mattpocock-design-daily.html#terms">9장</a></td></tr>
+<tr><th scope="row">어댑터(adapter)</th><td>경계에서 인터페이스를 실제로 채우는 것입니다. 운영용 저장소도 테스트용 가짜도 어댑터입니다. 어댑터가 둘은 있어야 진짜 경계로 봅니다.</td><td><a href="../lessons/0026-mattpocock-design-daily.html#principles">9장</a></td></tr>
+<tr><th scope="row">호출 이득(leverage)</th><td>모듈이 깊을 때 호출하는 쪽이 얻는 것입니다. 인터페이스를 조금만 배우고 많은 기능을 씁니다.</td><td><a href="../lessons/0026-mattpocock-design-daily.html#terms">9장</a></td></tr>
+<tr><th scope="row">지역성(locality)</th><td>모듈이 깊을 때 유지보수하는 쪽이 얻는 것입니다. 변경, 버그, 검증이 한곳에 모여 한 번 고치면 모든 곳이 고쳐집니다.</td><td><a href="../lessons/0026-mattpocock-design-daily.html#terms">9장</a></td></tr>
+<tr><th scope="row">삭제 시험(deletion test)</th><td>모듈을 지운다고 상상해 보는 판단법입니다. 복잡함이 사라지면 넘겨주기만 하던 모듈이고, 여러 호출처에 다시 나타나면 제값을 하던 모듈입니다.</td><td><a href="../lessons/0026-mattpocock-design-daily.html#principles">9장</a></td></tr>
+<tr><th scope="row">깊게 만들 기회(deepening opportunity)</th><td>얕은 모듈을 깊은 모듈로 바꿀 수 있는 리팩터링 후보입니다. improve-codebase-architecture가 찾아 카드로 보여 줍니다.</td><td><a href="../lessons/0026-mattpocock-design-daily.html#survey">9장</a></td></tr>
+<tr><th scope="row">환경(environment)</th><td>에이전트가 일하는 조건입니다. 지시 파일, 문서, 스킬, 자동 검사, 도구가 여기에 들고 제품 코드는 들지 않습니다. retro는 코드가 아니라 이것을 고칩니다.</td><td><a href="../lessons/0027-mattpocock-environment-and-handoff.html#term-environment">10장</a></td></tr>
+<tr><th scope="row">지시 파일(steering file)</th><td>CLAUDE.md, AGENTS.md처럼 에이전트가 늘 읽는 파일입니다. 모든 세션에 실리므로 위치 안내 정도만 둡니다.</td><td><a href="../lessons/0027-mattpocock-environment-and-handoff.html#term-steering">10장</a></td></tr>
+<tr><th scope="row">위치 안내(navigation pointer)</th><td>내용을 옮겨 적지 않고 필요한 파일이 어디 있는지만 알려 주는 한 줄입니다.</td><td><a href="../lessons/0027-mattpocock-environment-and-handoff.html#term-nav-pointer">10장</a></td></tr>
+<tr><th scope="row">자동 검사 장치(guardrail)</th><td>pre-commit 훅이나 CI 작업처럼 린트·타입 검사·테스트를 저절로 돌리는 장치입니다. 이것이 없는 저장소라면 retro는 그 자체를 문제로 보고합니다.</td><td><a href="../lessons/0027-mattpocock-environment-and-handoff.html#term-guardrail">10장</a></td></tr>
+<tr><th scope="row">단계 · 단계 경계(phase boundary)</th><td>단계는 세션 안의 한 덩어리 일(그릴링, 구현, QA)이고, 두 단계 사이가 단계 경계입니다. 계속, /clear, /handoff, 하위 에이전트, /compact 가운데 무엇을 고를지는 경계에서 이 순서로 묻습니다.</td><td><a href="../lessons/0027-mattpocock-environment-and-handoff.html#boundary">10장</a></td></tr>
+<tr><th scope="row">스마트 존(smart zone)</th><td>모델이 아직 날카롭게 추론하는 컨텍스트 범위입니다. 원문은 최신 모델에서 약 15만 토큰으로 봅니다.</td><td><a href="../lessons/0027-mattpocock-environment-and-handoff.html#term-smart-zone">10장</a></td></tr>
+<tr><th scope="row">하네스(harness)</th><td>Claude Code, Codex처럼 에이전트를 돌리는 프로그램입니다. pstack 용어집의 테스트용 하네스와는 뜻이 다릅니다.</td><td><a href="../lessons/0027-mattpocock-environment-and-handoff.html#term-harness">10장</a></td></tr>
+<tr><th scope="row">인계 문서(handoff document)</th><td>handoff가 OS 임시 폴더에 쓰는 Markdown 파일입니다. 일이 다른 하네스, 다른 폴더, 동료, 곁가지 작업으로 갈 때만 쓰고, 이미 적힌 것은 경로로 가리킵니다.</td><td><a href="../lessons/0027-mattpocock-environment-and-handoff.html#handoff">10장</a></td></tr>
+<tr><th scope="row">컨텍스트 부담 · 인지 부담</th><td>컨텍스트 부담은 늘 창에 올라가는 글이 매 턴 차지하는 자리와 주의이고, 인지 부담은 어떤 문서가 있고 언제 꺼낼지 사람이 기억하는 수고입니다.</td><td><a href="../lessons/0028-mattpocock-writing-and-teaching.html#term-loads">11장</a></td></tr>
+<tr><th scope="row">점진적 공개(progressive disclosure)</th><td>일부 경우에만 필요한 내용을 별도 파일로 빼고 포인터로만 가리키는 방식입니다.</td><td><a href="../lessons/0028-mattpocock-writing-and-teaching.html#term-disclosure">11장</a></td></tr>
+<tr><th scope="row">효과 없는 지시(no-op)</th><td>모델이 이미 기본으로 하는 일을 시키는 문장입니다. 지웠을 때 행동이 달라지지 않으면 통째로 지웁니다.</td><td><a href="../lessons/0028-mattpocock-writing-and-teaching.html#term-noop">11장</a></td></tr>
+<tr><th scope="row">저장 강도 · 유창성</th><td>저장 강도는 오래 남는 기억의 힘이고, 유창성은 지금 쉽게 떠오르는 정도입니다. teach는 저장 강도를 목표로 합니다.</td><td><a href="../lessons/0028-mattpocock-writing-and-teaching.html#term-storage">11장</a></td></tr>
+<tr><th scope="row">근접 발달 영역</th><td>혼자서는 못 하지만 도움을 받으면 해낼 수 있는 범위입니다. teach가 다음 수업을 고르는 기준입니다.</td><td><a href="../lessons/0028-mattpocock-writing-and-teaching.html#term-zpd">11장</a></td></tr>
+<tr><th scope="row">학습 기록(learning record)</th><td>학습자가 확실히 알게 된 것을 남기는 짧은 문서입니다. ADR처럼 다음 결정을 바꾸는 것만 적습니다.</td><td><a href="../lessons/0028-mattpocock-writing-and-teaching.html#term-record">11장</a></td></tr>
+</tbody>
+</table>
+<nav><a href="mattpocock-course.html">전체 목차</a></nav>
+</main></body></html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5장 · 들어오는 일과 큰 일 · 복습</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+<header><p class="byline">Matt Pocock Skills · 이해 단계 · 5장 · 복습</p><h1>들어오는 일과 큰 일: triage, wayfinder</h1><p><small>학습 기준 원본: Matt Pocock Skills · 플러그인 버전 1.3.2 · 개별 버전 미표기 · 2026-12-02 수집 · fe3b143d · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p></header>
+
+<section>
+<h2>한 문단 요약</h2>
+<p>triage는 내가 만들지 않은 이슈만 맡습니다. 분류 역할(<code>bug</code>, <code>enhancement</code>) 하나와 상태 역할(<code>needs-triage</code>, <code>needs-info</code>, <code>ready-for-agent</code>, <code>ready-for-human</code>, <code>wontfix</code>) 하나를 붙이고, 추천한 뒤 관리자를 기다리며, 그릴링보다 주장 확인을 먼저 합니다. 요청을 다듬어야 할 때만 grilling과 domain-modeling을 부릅니다. wayfinder는 한 세션에 담기지 않고 길도 보이지 않는 일을 결정 티켓의 지도로 바꾸고, 세션마다 티켓 하나를 종류(grilling, prototype, research, task)에 맞는 스킬로 푼 뒤 걷힌 지도를 to-spec에 넘깁니다. 설정이 없으면 triage는 사용자에게 setup을 실행하라고 말하고, wayfinder는 로컬 마크다운 트래커로 진행합니다.</p>
+</section>
+
+<section>
+<h2>기억할 원문</h2>
+<table>
+<thead><tr><th scope="col">원문</th><th scope="col">뜻과 판단의 근거</th></tr></thead>
+<tbody>
+<tr><th scope="row"><q lang="en">Tickets that `/to-tickets` produced are already agent-ready, so **don't triage them**.</q> <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></th><td>두 길은 <code>ready-for-agent</code> 이슈에서 만납니다. 내가 만든 티켓을 다시 triage하면 <code>needs-triage</code>가 붙어 실행기가 집어 가지 못합니다.</td></tr>
+<tr><th scope="row"><q lang="en">Tell the maintainer your category and state recommendation with reasoning … Wait for direction.</q> <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></th><td>에이전트는 라벨을 스스로 바꾸고 넘어가지 않습니다. 확인 단계도 그릴링보다 먼저입니다.</td></tr>
+<tr><th scope="row"><q lang="en">recording it would poison the dedup checks with false rejections</q> <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></th><td>이미 구현돼 닫는 이슈는 거절 기록 <code>.out-of-scope/</code>에 쓰지 않습니다. 거절한 기능 요청만 씁니다.</td></tr>
+<tr><th scope="row"><q lang="en">Wayfinder is **planning** by default</q> · <q lang="en">produce decisions, not deliverables</q> <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></th><td>지도의 티켓은 구현 조각 대신 정할 질문을 담습니다. 지도와 티켓에는 triage 라벨을 붙이지 않습니다.</td></tr>
+<tr><th scope="row"><q lang="en">If no tracker has been provided, default to the local-markdown tracker.</q> <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></th><td>ADR 0001은 강한 의존으로 to-tickets, to-spec, triage만 꼽습니다. wayfinder는 멈추지 않고 <code>.scratch/</code>로 갑니다. 안내 문서는 로컬 마크다운을 권하지 않습니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>배운 개념</h2>
+<ul>
+<li><b>triage 상태 전이</b>: 라벨 없음 → <code>needs-triage</code> → <code>needs-info</code> / <code>ready-for-agent</code> / <code>ready-for-human</code> / <code>wontfix</code>. <code>needs-info</code>는 보고자가 답하면 <code>needs-triage</code>로 돌아옵니다. 관리자는 언제든 덮어씁니다.</li>
+<li><b>triage 다섯 단계</b>: 맥락 모으기(중복 구현, 지난 거절 확인) → 추천하고 기다리기 → 주장 확인 → 필요하면 그릴링 → 결과 반영(지시서, 사람용 지시서, 질문 기록, 세 갈래의 wontfix).</li>
+<li><b>라벨 짝짓기</b>: setup의 <code>triage-labels.md</code>는 상태 역할 다섯 개만 실제 라벨과 짝짓습니다. 분류 역할 둘은 표에 없습니다.</li>
+<li><b>wayfinder 지도</b>: <code>wayfinder:map</code> 이슈 하나, 본문은 Destination, Notes, Decisions so far, Not yet specified, Out of scope. 티켓 종류는 grilling(HITL), prototype(HITL), research(AFK), task(둘 다).</li>
+<li><b>wayfinder 세션</b>: 지도 그리기(목적지 → 넓은 그릴링, 안개가 없으면 멈춤 → 지도 → 티켓과 막는 관계 → research 하위 에이전트 → 멈춤), 지도 따라가기(시작 가능 티켓 하나를 맡아 풀고 닫고 한 줄 추가). research를 빼면 세션마다 티켓 하나.</li>
+</ul>
+</section>
+
+<section>
+<h2>배경지식과 비용</h2>
+<p><b>배경지식</b> (Pocock이 참고했다는 뜻이 아니라 이해를 돕는 연관 개념입니다. 원문은 스파이크나 Mozilla 문서를 언급하지 않습니다)</p>
+<ul>
+<li>XP의 스파이크: 어려운 문제의 답을 찾으려고 그 문제만 다루는 단순한 프로그램을 만들고 대부분 버린다. 목적은 위험을 줄이는 것. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></li>
+</ul>
+<p><b>비용과 한계</b></p>
+<ul>
+<li><span class="claim author">원문</span> triage의 상태가 모자라다는 요청(blocked, deferred, implemented)이 가장 많고 반영되지 않았습니다. wayfinder는 티켓 27개가 쓸모없어진 사례와 세션 중 제품 코드를 쓰는 실패를 스스로 적습니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></li>
+<li><span class="claim reading">해석</span> triage에는 심각도 칸이 없어 급한 보고를 먼저 꺼내는 일이 사람 몫입니다. wayfinder의 로컬 대체는 설정을 잊었을 때 산출물을 조용히 저장소에 남길 수 있습니다.</li>
+<li>판단 단계에서 다룰 질문: “추천하고 기다린다”는 하루 몇 건까지 감당할 수 있나? 설정이 없을 때 멈추는 것과 로컬로 가는 것 중 어느 쪽이 더 안전한 기본값인가?</li>
+</ul>
+</section>
+
+<nav aria-label="관련 자료"><a href="../lessons/0022-mattpocock-intake-and-big-work.html#recall">수업 질문</a><a href="../lessons/0022-mattpocock-intake-and-big-work.html">수업</a><a href="../reference/mattpocock-course.html">전체 목차</a><a href="../reference/mattpocock-glossary.html">용어집</a><a href="../02-analysis/0022-mattpocock-intake-and-big-work.md">Obsidian 노트</a></nav>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 버전 미표기 · Matt Pocock Skills 플러그인 버전 1.3.2 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 fe3b143d</a>. 원본 링크는 보관본과 고정 커밋 fe3b143d813e0d9f0b22531e4e4c5f239745d643을 가리킵니다.</p>
+<p id="ref-1"><b>1) 내가 만들지 않은 이슈만</b><br>ask-matt 48번째 줄 둘째 문장. 54번째 줄은 걷힌 지도를 /to-spec에 넘기라고 한다. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/SKILL.md">skills/engineering/ask-matt/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/SKILL.md#L46-L54">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) 추천하고 기다리기</b><br>triage SKILL.md 72번째 줄(가운데 생략). 역할은 26번째 줄부터 37번째 줄, 상태 전이는 45번째 줄, 주장 확인은 74번째 줄, 그릴링은 76번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/triage/SKILL.md">skills/engineering/triage/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/triage/SKILL.md#L24-L90">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) 거절 기록을 오염시키지 않기</b><br>OUT-OF-SCOPE.md 88번째 줄 둘째 문장 끝부분. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/triage/OUT-OF-SCOPE.md">skills/engineering/triage/OUT-OF-SCOPE.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/triage/OUT-OF-SCOPE.md#L84-L88">인용 위치 열기</a></p>
+<p id="ref-4"><b>4) 계획이 기본</b><br>wayfinder SKILL.md 13번째 줄의 첫 문장 앞부분과 마지막 문장 끝부분. 티켓 종류는 73번째 줄부터 80번째 줄, 부르는 방식은 103번째 줄부터 128번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/wayfinder/SKILL.md">skills/engineering/wayfinder/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/wayfinder/SKILL.md#L11-L13">인용 위치 열기</a></p>
+<p id="ref-5"><b>5) 설정이 없으면 로컬 마크다운</b><br>wayfinder SKILL.md 25번째 줄 마지막 문장. ADR 0001의 강한 의존 목록은 7번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/wayfinder/SKILL.md">skills/engineering/wayfinder/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/wayfinder/SKILL.md#L25">인용 위치 열기</a> · <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/.agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md">ADR 0001</a></p>
+<p id="ref-6"><b>6) 로컬 마크다운은 권하지 않는다</b><br>wayfinder 안내 문서 78번째 줄. 세션 수가 기준이라는 설명은 11번째 줄과 60번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/wayfinder.md">docs/engineering/wayfinder.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/wayfinder.md#L78">인용 위치 열기</a></p>
+<p id="ref-7"><b>7) 배경지식: 스파이크</b><br><q lang="en">Most spikes are not good enough to keep, so expect to throw it away.</q> · 대부분의 스파이크는 남길 만하지 않으니 버릴 것을 예상하라. Don Wells, “Create a Spike Solution”, 1999. 2026-12-13 열어 확인. <a href="http://www.extremeprogramming.org/rules/spike.html">ExtremeProgramming.org</a></p>
+<p id="ref-8"><b>8) 안내 문서가 밝힌 한계</b><br>triage 안내 문서 80번째 줄부터 87번째 줄(모자란 상태), wayfinder 안내 문서 69번째 줄과 72번째 줄(제품 코드, 티켓 27개). <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/triage.md">docs/engineering/triage.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/triage.md#L80-L87">인용 위치 열기</a> · <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/wayfinder.md">docs/engineering/wayfinder.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/wayfinder.md#L68-L72">인용 위치 열기</a></p>
+</section>
+</main></body>
+</html>

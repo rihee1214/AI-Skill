@@ -1,0 +1,3250 @@
+{
+  "repository": "anthropics/skills",
+  "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+  "collected_date": "2026-12-02",
+  "download_url": "https://github.com/anthropics/skills.git",
+  "download_method": "Pinned official Git tree; symbolic links stored as inert Git blobs",
+  "files": [
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "bytes": 2213,
+      "git_blob_sha1": "1969092344b3405a5459f82c1dd252d30b335a6e",
+      "sha256": "9bafecba8a8fd0a4d73670cc442504fcb27394d3f8960a5171f570d443b81936",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 40,
+      "git_blob_sha1": "4ff6017419e28a4f54da2c777bc5b3fa4740921c",
+      "sha256": "2e959f6692e32ec34913e75202d399c4f20ee986abeb3303ab421435a18632e0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5547,
+      "git_blob_sha1": "4171c2c9eba15bf2bdefb496d941ba559368438b",
+      "sha256": "1fca448ca17ccf901bd068c661209b15300bc5be3f039ba1a616c3a13a374ccb",
+      "git_mode": "100644"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 46162,
+      "git_blob_sha1": "ffef92c48b351a3ed036556ed32dda934e8cf41a",
+      "sha256": "a8ff7a84dee9dfb42ab448de281784387ceafdf63881b7c070ee2de7f6ed865c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/academy-guide/LICENSE.txt",
+      "bytes": 11345,
+      "git_blob_sha1": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/academy-guide/SKILL.md",
+      "bytes": 7755,
+      "git_blob_sha1": "cefeaeb20cc29a803af0335d7c7155b066d8770f",
+      "sha256": "f27992510c051355dfe68c92394d509af730da5298094ec86834ee40bbd31376",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/algorithmic-art/LICENSE.txt",
+      "bytes": 11345,
+      "git_blob_sha1": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/algorithmic-art/SKILL.md",
+      "bytes": 19769,
+      "git_blob_sha1": "634f6fa42e4e697fa6afd293acd7fb8246574876",
+      "sha256": "3bc4092c09804853186524c826bc0621b940bb6122c05b84496dff95388e6eef",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/algorithmic-art/templates/generator_template.js",
+      "bytes": 7826,
+      "git_blob_sha1": "e263fbde985cd4b84b28e6a8eaf07fca3fcd3557",
+      "sha256": "9ee0f1da52ef8f7bbfde1917123654880890d43f2d388642d71eab6dd78f94c4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/algorithmic-art/templates/viewer.html",
+      "bytes": 20844,
+      "git_blob_sha1": "630cc1f62df51deac69b3246b2dfeb1e68dae024",
+      "sha256": "86c79d7ce97d2599ebe4bd9b97fdeb7295c9d3ed61ceeb513cbe1b2bb5d1ce29",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/brand-guidelines/LICENSE.txt",
+      "bytes": 11345,
+      "git_blob_sha1": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/brand-guidelines/SKILL.md",
+      "bytes": 2235,
+      "git_blob_sha1": "47c72c607bdb5dd81bdea5de2b5e4f3992a5fd59",
+      "sha256": "1120b3769e2985cefb3d25be981b1f914abeba57ae079b83c20c666c164fa9fe",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/LICENSE.txt",
+      "bytes": 11345,
+      "git_blob_sha1": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/SKILL.md",
+      "bytes": 11939,
+      "git_blob_sha1": "9f63fee82de84cd4230e1d0e322247b61eb4c94c",
+      "sha256": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/ArsenalSC-OFL.txt",
+      "bytes": 4373,
+      "git_blob_sha1": "1dad6ca6de2b041ef35c0f5009239ede4567e1f4",
+      "sha256": "8ddd61b18ba2c0d0dbe4a691cf5f1a0673f473d02fa0546e67ee88c006aeff6e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/ArsenalSC-Regular.ttf",
+      "bytes": 165848,
+      "git_blob_sha1": "fe5409b22e6b22a0ce80c65bdbb333d7d96e7a6a",
+      "sha256": "65e6f89df58f68fd905b3add34a79dd6106aa3b3044df0dad9676fff53d504b9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/BigShoulders-Bold.ttf",
+      "bytes": 94528,
+      "git_blob_sha1": "fc5f8fddee4c9e5810b1ab0e518a69acee3d2c50",
+      "sha256": "b43bcd198b9fdf717dd42aa61a34dba32e01aceaeae659d689afd0ca52c37ea2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/BigShoulders-OFL.txt",
+      "bytes": 4397,
+      "git_blob_sha1": "b220280e780d0b52a1efb259f44f332cfa9dcab4",
+      "sha256": "fbc746aabf0eb1847dfd92e2efc4596d79fa897d60b8e64062a22f585508fb3f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/BigShoulders-Regular.ttf",
+      "bytes": 94396,
+      "git_blob_sha1": "de8308ce32f3d6759e491dcdce37f65f538d6ac7",
+      "sha256": "18a879fc71978a4447150705caf880a9da3860083c259fd29e6dc03057b6842a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Boldonse-OFL.txt",
+      "bytes": 4390,
+      "git_blob_sha1": "1890cb1c226f32e581a9ca30cb06e01f2d251168",
+      "sha256": "45cc82ab4032273c0924025ffcf8f0665a68e1a5955e3f7247e5daf1deeb1326",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Boldonse-Regular.ttf",
+      "bytes": 77168,
+      "git_blob_sha1": "43fa30affce39b3649e6e94122fbe17cc5536dd2",
+      "sha256": "cc2e540604565c0f90a7d8d46194a2f42fc9c45512cd2e39bf03b50eb68c35a4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/BricolageGrotesque-Bold.ttf",
+      "bytes": 90952,
+      "git_blob_sha1": "f3b1deda1c594859a1f5197644142f73e2a85868",
+      "sha256": "a737b146fe0d77ffe8a86e3cd16700dd431d3b1e420d4fd80e142cd68a1cb50d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/BricolageGrotesque-OFL.txt",
+      "bytes": 4403,
+      "git_blob_sha1": "fc2b2167c3ccc6fa6f41ab38cb5bde9b3b808769",
+      "sha256": "0e4f4eb8534bc66a76aca13dd19c1f9731b2008866b29ccff182b764649df9b4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/BricolageGrotesque-Regular.ttf",
+      "bytes": 90920,
+      "git_blob_sha1": "0674ae3e4fc8c3f7baa53dbb582dd420ea73f224",
+      "sha256": "972a6d098c9867ae131d0ea99e221e63976b11a19d4b931c2c7ace525674e4f6",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/CrimsonPro-Bold.ttf",
+      "bytes": 107352,
+      "git_blob_sha1": "58730fb4c7b999b46537d613ab629b8e465251ad",
+      "sha256": "48f191e38355c8db100eb3ce157c20f9302a3b9a37b44a660f77ecfce3986609",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/CrimsonPro-Italic.ttf",
+      "bytes": 108828,
+      "git_blob_sha1": "786a1bd66d38006d94a7cb96db1f93a2f439b08e",
+      "sha256": "52318db3526b644e6efa60be0b3ca5a50e40fbe8bd026c261e0aa206f0772267",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/CrimsonPro-OFL.txt",
+      "bytes": 4394,
+      "git_blob_sha1": "f976fdc910257e3de8f4b24475963edb81b6ba46",
+      "sha256": "35680d14547b6748b6f362a052a46d22764ce5eccf96e18b74f567bb2ee58114",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/CrimsonPro-Regular.ttf",
+      "bytes": 106696,
+      "git_blob_sha1": "f5666b9beb8fb808ee56e78726a5b754e67d1ae7",
+      "sha256": "48fad08cb1917a7b2f2c6fe5135d6c07743a6663cf7631ec4481108aaf081422",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/DMMono-OFL.txt",
+      "bytes": 4392,
+      "git_blob_sha1": "5b17f0c628c0a76ceb057e1b44d0112ab9a63ad2",
+      "sha256": "bfe7842fcb88323e2981e24710c25202677385a8c75fb6a87217b275a0247ae3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/DMMono-Regular.ttf",
+      "bytes": 48852,
+      "git_blob_sha1": "7efe813da72c7b1c0294cae782e88f262ecb75be",
+      "sha256": "f98ada968dc3b6b2c08d3f5caaf266977df0bfe0929372b93df5a06cf2ace450",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/EricaOne-OFL.txt",
+      "bytes": 4410,
+      "git_blob_sha1": "490d012017f42bee136a3d3cb0d79ef9c3ba4561",
+      "sha256": "e0de629968b52255548d5fafcf30b24ff9edae0eda362380755a75816404d0fa",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/EricaOne-Regular.ttf",
+      "bytes": 24872,
+      "git_blob_sha1": "8bd91d11773f5b035a9e6b6d1bab2e59b08051e3",
+      "sha256": "db1d89e80e33a8a01beaaac7a85df582857d24a43f1e181461aa7ff5d701476a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/GeistMono-Bold.ttf",
+      "bytes": 78304,
+      "git_blob_sha1": "736ff7c3b1483081322cacc7c64e0995b52d8af6",
+      "sha256": "75c0828d5c1ee44b9ef9f4df577bf41595ec362e2ea3f1e558590c9e92c7949d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/GeistMono-OFL.txt",
+      "bytes": 4388,
+      "git_blob_sha1": "679a685a2343079632b0dd836fecb7cefbea6f0d",
+      "sha256": "6a873c900f584109b13ae0aaf81d6e3cf0a68751a216b03f7b6c68d547057bb4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/GeistMono-Regular.ttf",
+      "bytes": 78232,
+      "git_blob_sha1": "1a30262ab749ea7a56aedd91410d8be3787db548",
+      "sha256": "a55c1b51cda4afeab9e471e7947b85a20f7c8831d7e6b1470c1b7fbdc0f0f15e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Gloock-OFL.txt",
+      "bytes": 4381,
+      "git_blob_sha1": "363acd33d9e37e60b9941229448244b6a2d22461",
+      "sha256": "c0a3f3125ac491ef3d1f09f401be4834c646562f647e44f2bcbc49f0466c656d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Gloock-Regular.ttf",
+      "bytes": 95156,
+      "git_blob_sha1": "3e58c4e455cc143e9b02d05fdcb054fac62ed7ab",
+      "sha256": "e86b4ce66dbd3f1f83eee8db99ec96e0da1128c3f53df0e9b3b7472025dfe960",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf",
+      "bytes": 136008,
+      "git_blob_sha1": "247979caeb26c286a33cfd33234188d370c1c0ff",
+      "sha256": "dbd2a2fb024579438d6400a84e57579bfd2dbe67c306c8fd9fde92a61e4f2eea",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/IBMPlexMono-OFL.txt",
+      "bytes": 4363,
+      "git_blob_sha1": "e423b74780b16934a073769bd147d46479ceb8b2",
+      "sha256": "5294ce778857e1eb02e830b6ab06435537d38f43055327e73d03a2d4d57d5123",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf",
+      "bytes": 133796,
+      "git_blob_sha1": "601ae945ebe1a717ac3ab7ed393288975da83b32",
+      "sha256": "ab08018ccd276b79fb2c636bb95b9c543598f9d50505fe92506fcb4dae7810cd",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/IBMPlexSerif-Bold.ttf",
+      "bytes": 161000,
+      "git_blob_sha1": "78f6e500de7faaec05bbbc60ccfc81083440b1c8",
+      "sha256": "b8d294e9b5c5a0940f167c3ced0f7ef2e3f57082ca3ff096ef30e86e26c1c159",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/IBMPlexSerif-BoldItalic.ttf",
+      "bytes": 169840,
+      "git_blob_sha1": "369b89d261b2d6d186e46b49a5b1959d9e95b5d4",
+      "sha256": "da64b75f4284f53e7b5c71fa190a35b8bf3494fe19f1804c81c3a53340bca570",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/IBMPlexSerif-Italic.ttf",
+      "bytes": 170004,
+      "git_blob_sha1": "a4d859a77f0e52e36bf699cf55469c31a4664c18",
+      "sha256": "b11f1048745e715a55c9d837b3f10226ca3d78867b7db7251ddad8f98dcf0f38",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/IBMPlexSerif-Regular.ttf",
+      "bytes": 160380,
+      "git_blob_sha1": "35f454ceac6b101ea3f9bed9f57a68a61519b401",
+      "sha256": "77cd233a2af8dc6b1022faea3bb3b01f3c75af68bcf530cb6aeb15982ff3dbb7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/InstrumentSans-Bold.ttf",
+      "bytes": 68084,
+      "git_blob_sha1": "f602dcef23bb96d8d2f5c74c595ecf400c5ec722",
+      "sha256": "444f85bf1c4b0e1ce1ca624f6be54bcd832207714ccaf4ea99ee531341683bdf",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/InstrumentSans-BoldItalic.ttf",
+      "bytes": 70004,
+      "git_blob_sha1": "122b27305b6de88f6946bb171c055bd428124fc3",
+      "sha256": "3762f6cef95d6039489ad5ba5787d4c30f17a1ad01e9ac3c816ed69692722a68",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/InstrumentSans-Italic.ttf",
+      "bytes": 69900,
+      "git_blob_sha1": "4b98fb8dd753453f6e355a6dd1d4f483961c4017",
+      "sha256": "78e85858e371b2cb4e18f617c10f0f937c0e12a0887ffee98555b24ed305b3a7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/InstrumentSans-OFL.txt",
+      "bytes": 4403,
+      "git_blob_sha1": "4bb99142f612dfaa0053377934b47e466800b20e",
+      "sha256": "bf4dc6d13a8cccd4807133c77a1ee9619a16b92cb23322258725ab6731c2f6e5",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/InstrumentSans-Regular.ttf",
+      "bytes": 68028,
+      "git_blob_sha1": "14c6113cdd3abcfa360f8d27bb42034aa91accc0",
+      "sha256": "a22cb26e48fd79bcb01bf2fc92d36785474dce36d9c544ab0a8868c2657c4a87",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/InstrumentSerif-Italic.ttf",
+      "bytes": 70868,
+      "git_blob_sha1": "8fa958d9baf94bdf86c45d5340dc2ba171e2eb2c",
+      "sha256": "9c86e4d5a47b50224a2463a9eca8535835257c8e85c470c2c6b454b1af6f046e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/InstrumentSerif-Regular.ttf",
+      "bytes": 69312,
+      "git_blob_sha1": "976303184a522174d92bc8d1a82d7960850a94b0",
+      "sha256": "56ac3be03ac3ba283196b3e77850ab2ffcf56cfb6fd3212c5620109a972f8c99",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Italiana-OFL.txt",
+      "bytes": 4394,
+      "git_blob_sha1": "ba8af215bb486cc7f3f9acfa5df895d5ba2d89ae",
+      "sha256": "8373b11312ace78c4cec2e8f9f6aa9f2330601107dac7bcf899c6f2dbd40c5a5",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Italiana-Regular.ttf",
+      "bytes": 27184,
+      "git_blob_sha1": "a9b828c0f308eaf07a172cbf2aae823e0f762210",
+      "sha256": "15c4dd6ab8cf4a29ba8826f65edcbe2f6c266c557d34d081f25072dfd5605fd2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/JetBrainsMono-Bold.ttf",
+      "bytes": 114828,
+      "git_blob_sha1": "1926c804b95bcd44835689b0ddf1ac10d0b7a805",
+      "sha256": "a2349098b9e45419e7bf0e2958d6c4937a049dded37387b08be725be4c7615f3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/JetBrainsMono-OFL.txt",
+      "bytes": 4399,
+      "git_blob_sha1": "5ceee0025da23d2cd5fd14b28569708a8db4db2b",
+      "sha256": "a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/JetBrainsMono-Regular.ttf",
+      "bytes": 114904,
+      "git_blob_sha1": "436c982ff3209357305892181e61565d1e01d439",
+      "sha256": "b6b1ff4ddefe36d7f2a6174e1d001cab374e594519ee9049af028d577b64c5f5",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Jura-Light.ttf",
+      "bytes": 154308,
+      "git_blob_sha1": "dffbb3397409ebc91d53f4c4b29b7988c26a49f6",
+      "sha256": "c891a381df056b2c4dfe85841e911bf45da0890fa21a7b2692cbe5ea1f505e1e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Jura-Medium.ttf",
+      "bytes": 154488,
+      "git_blob_sha1": "4bf91a33951b960e4d579eb2e57cce624e4aec0a",
+      "sha256": "c72965cb732a92872643819fd1734128238583cc36b116313859137a51d3368a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Jura-OFL.txt",
+      "bytes": 4380,
+      "git_blob_sha1": "64ad4c67d29fb44d037a400881c3c7a3d227cacf",
+      "sha256": "eaf9bdb675f6d87e5feb88199ab3ea581d3bd2082f426e384fa9c394576d7260",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/LibreBaskerville-OFL.txt",
+      "bytes": 4449,
+      "git_blob_sha1": "8c531fa56848a48577f9aa3b3e8051f3682e87f4",
+      "sha256": "55959eef5b0c3b2e3c1c7631b8ff0f9447d75de20f29cfa7db5bcfb026763343",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/LibreBaskerville-Regular.ttf",
+      "bytes": 147584,
+      "git_blob_sha1": "c1abc2645f623b8ab8d71724df32746b1aa627aa",
+      "sha256": "2101302538d9e88adb679031c04623e4578b5745e89566284fd2c508d79acae0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Lora-Bold.ttf",
+      "bytes": 133828,
+      "git_blob_sha1": "edae21eb689cda1c1a7b7b1a69277b3c01112a4c",
+      "sha256": "7d74015e950c2fb66519c7295b8155621d22200ae2ca2a4c6b43ce3c490cac87",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Lora-BoldItalic.ttf",
+      "bytes": 140332,
+      "git_blob_sha1": "12dea8c6f5f3af6c7e066b9c6ae5c8b33741e45e",
+      "sha256": "152f87e71f5ddb60d5c57ecd9132807c947e65c42977193c9164e7c5a6690081",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Lora-Italic.ttf",
+      "bytes": 139328,
+      "git_blob_sha1": "e24b69b26b0e14a48fdbb65fd29db51ce1e95aad",
+      "sha256": "be627e595184e8afe521f08da0607eee613f1997d423bc8dadc5798995581377",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Lora-OFL.txt",
+      "bytes": 4423,
+      "git_blob_sha1": "4cf1b950d308edaee72401989e45410ea99e76a4",
+      "sha256": "62e37a82d3f1ef2a70712885fa8b3144b65fd144d8e748d6196b690a354d792c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Lora-Regular.ttf",
+      "bytes": 133888,
+      "git_blob_sha1": "dc751db00dc171fc19737d9da800d7a583bb2c6d",
+      "sha256": "7ed00e7c9cdf16ab7e2fd2361fe45d4f0b61263cd60aae398b27b7ee08108827",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/NationalPark-Bold.ttf",
+      "bytes": 79208,
+      "git_blob_sha1": "f4d7c021b6e0edd88bb152d8cee73154efa086c1",
+      "sha256": "69ac4c301c4a7233c6e602d12a92c54d7967b575f4449951c45ce773f7acff53",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/NationalPark-OFL.txt",
+      "bytes": 4399,
+      "git_blob_sha1": "f4ec3fba915df6e072b72fed691f1032d440544d",
+      "sha256": "81c6c71d83b5b45d7344f96df12bb4a2477a5b092a9144757ee1d0f50f855175",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/NationalPark-Regular.ttf",
+      "bytes": 76424,
+      "git_blob_sha1": "e4cbfbf5eb9569b2f0bcfe2f55ea1625123fc14c",
+      "sha256": "a477338b7e18308d476650dfe31235ef86a883572665e56ffb5fb80f82009b58",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/NothingYouCouldDo-OFL.txt",
+      "bytes": 4363,
+      "git_blob_sha1": "c81eccdee9a75cebdd400cc39ff5a0bb7bd1eaa3",
+      "sha256": "7c2a6970584ddad04919816163746f83b378078015899b18468b40f05e9ce128",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/NothingYouCouldDo-Regular.ttf",
+      "bytes": 32020,
+      "git_blob_sha1": "b086bced91e7b587e8cbe5d7e13e3363e18bc812",
+      "sha256": "d866f985896d3280f4fce72db7e17302c24a0c1fdb0699b6b5ed3af14f944d57",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Outfit-Bold.ttf",
+      "bytes": 55392,
+      "git_blob_sha1": "f9f2f72afdee8011d61048072576ceee2f95ea60",
+      "sha256": "6654b93d21301ec61887d3cedd6c11d9df1b1dfb63f9cf45ac7995f6e2235ab1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Outfit-OFL.txt",
+      "bytes": 4389,
+      "git_blob_sha1": "fd0cb995c0cadfa28394e7f9b88b7e43c783b453",
+      "sha256": "1945b62cd76da9a3051a1660dde72afaa64ffc2666d30e7a78356d651653ba2f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Outfit-Regular.ttf",
+      "bytes": 54912,
+      "git_blob_sha1": "3939ab246e0736f7283a571a458db274088ed7b6",
+      "sha256": "f24945365147c9e783e91d8649959b59be6b00c9ee4ecd2f6b33afbb2dd871fe",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/PixelifySans-Medium.ttf",
+      "bytes": 51072,
+      "git_blob_sha1": "95cd372534b533c9cb7ce35b782f0623ecb4de00",
+      "sha256": "38397504f71c122b03d234ea6f55118e3d5bdbddffd82bedddbd7755d3b3be82",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/PixelifySans-OFL.txt",
+      "bytes": 4395,
+      "git_blob_sha1": "b02d1b6767c0cd44a3a3afeddef03778f10e6ad2",
+      "sha256": "7f54d1d9f1ae1ba9f2722f978145f90324fea34ca3c2304b3a29cfa96ac6037e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/PoiretOne-OFL.txt",
+      "bytes": 4366,
+      "git_blob_sha1": "607bdad3fd41bf7915b74271cd4c67f3319c00e6",
+      "sha256": "2eaf541f7eb8b512e4c757a5212060abf5b6edfef230e9d7640bf736b315c33a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/PoiretOne-Regular.ttf",
+      "bytes": 45244,
+      "git_blob_sha1": "b339511b02ea2c25722c8c975e7018e8efcaa217",
+      "sha256": "9cf265b139648b36b6c0afdfeb0bf27f7e66db9a16094bc40f644d8da05bc318",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/RedHatMono-Bold.ttf",
+      "bytes": 34420,
+      "git_blob_sha1": "a6e3cf157ad71c0620620c9da48a8c8d0ca26cdf",
+      "sha256": "7ef48353f4be5ddb90f000f6fad48f2b62b3e8c27d9818d8d45ff46c201065e0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/RedHatMono-OFL.txt",
+      "bytes": 4394,
+      "git_blob_sha1": "16cf394bb1bd5100686703ebc4a3772a568e0e6a",
+      "sha256": "435fbfb7e66988b2a06686a4cb966faec733f35d8fe100a1601573c27f3e0bb8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/RedHatMono-Regular.ttf",
+      "bytes": 34488,
+      "git_blob_sha1": "3bf6a698bbb3ab2caefdd2cd0456fc08b35ecf1d",
+      "sha256": "452fe826871b37539f5212b20c87cf30f82f58dd2741f1c96edd1dcbdc0db6b4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Silkscreen-OFL.txt",
+      "bytes": 4394,
+      "git_blob_sha1": "a1fe7d5fbe4182d1071a23f8a8c46b9766eec81c",
+      "sha256": "6b849745119bbe85ec01fd080c9cd50234da9f52ac6e48b55d1a424a0c4d7ca9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Silkscreen-Regular.ttf",
+      "bytes": 31960,
+      "git_blob_sha1": "8abaa7c500d4555073f9e303ec2e5e343d3b8f3f",
+      "sha256": "49567408600809e25147e9225ac4f37f410e2df45a750696c45027531fb65f1b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/SmoochSans-Medium.ttf",
+      "bytes": 59704,
+      "git_blob_sha1": "0af9ead07bc2b95a691a63c72d328595b93183a0",
+      "sha256": "dd76e6e77cce82f827a8654cd906e9ce58f3aaf78adda63c4a7f655b8ecb41f0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/SmoochSans-OFL.txt",
+      "bytes": 4396,
+      "git_blob_sha1": "4c2f033ac0e041f61d88d255c4bb02ee28b6f3cb",
+      "sha256": "74c9c4eb88e891483e1b7bc54780b452cbf4f4df66d4e71881d7569aa2130749",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Tektur-Medium.ttf",
+      "bytes": 76248,
+      "git_blob_sha1": "34fc797195169923bad8e76181d60ae02019fef0",
+      "sha256": "52bbe8c9b057b3d2da4eeace31a524b1ea26a1375ae34319cf6900ccc57a4c82",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Tektur-OFL.txt",
+      "bytes": 4385,
+      "git_blob_sha1": "2cad55f1b2d239571560773c92801166cb2be635",
+      "sha256": "3f1466cb5438f31782eeb6e895f3a655bc4d090e24263e331f555357d1cb734e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/Tektur-Regular.ttf",
+      "bytes": 75604,
+      "git_blob_sha1": "f280fba407441453779b16f7021a286219421486",
+      "sha256": "162e1b36c4718c5b051b36c971ad7e50d341944f35618f480422ebbe72988f98",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/WorkSans-Bold.ttf",
+      "bytes": 191304,
+      "git_blob_sha1": "5c97989292020632435b96e6622c74b1f1c6e5cd",
+      "sha256": "240d125fc9f8561363dc1ea3f513501253bd70942f41468f48f0b0cafb0c82e2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/WorkSans-BoldItalic.ttf",
+      "bytes": 175772,
+      "git_blob_sha1": "54418b8a6303d1b0cd6b6a206ca3014eba71bc3a",
+      "sha256": "a5b2cad813df0aaa7d16621f2e93b5117c25e9bc788bc9a3ad218e9d6348ce34",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/WorkSans-Italic.ttf",
+      "bytes": 174280,
+      "git_blob_sha1": "40529b68f7784c96872fa7ed9bfb46d72bf699e2",
+      "sha256": "6b7f7002e0b0c8b261fe878658ef5551e3e59d9f6b609b04efb90dde1e2c1ada",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/WorkSans-OFL.txt",
+      "bytes": 4397,
+      "git_blob_sha1": "070f3416c4767c3396120b5942627f6d3d5bab10",
+      "sha256": "ace8c22a3326318b54e67c3691857929634205533f454a70ef5a3473ddb2e2ba",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/WorkSans-Regular.ttf",
+      "bytes": 188916,
+      "git_blob_sha1": "d24586cc0336949d49a1c2bf3fb3b306c47b431e",
+      "sha256": "e67985a843df0d3cdee51a3d0f329eb1774a344ad9ff0c9ab923751f1577e2a4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/YoungSerif-OFL.txt",
+      "bytes": 4398,
+      "git_blob_sha1": "f09443cbe4dfca41153edf6f9dd8fd63138a24b3",
+      "sha256": "cdcb8039606b40a027a6d24586ec62d5fe29c701343d82a048c829cb28a3dd28",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/canvas-design/canvas-fonts/YoungSerif-Regular.ttf",
+      "bytes": 105136,
+      "git_blob_sha1": "f454fbedd4c8b00833d17fffa1f89acb5149b02c",
+      "sha256": "f8dc08f77abad753a00670af70756a8ace938e5c3f0b770f4f4c2071c4bd8fc6",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/LICENSE.txt",
+      "bytes": 11345,
+      "git_blob_sha1": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/SKILL.md",
+      "bytes": 112918,
+      "git_blob_sha1": "f5a0283647b4a7714a5f18cb1199c07ff4f46b7d",
+      "sha256": "287dc5468f4631f692b364c0766cf6a2dd8bbc747fe6fe5deabbce2aa174b28d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/csharp/claude-api/README.md",
+      "bytes": 19067,
+      "git_blob_sha1": "79e3dfbe2482913b95d39f4938069a07925672e4",
+      "sha256": "11923a3b627e9b328b49c6d42abcb8e3557d22ec41c3db1b83408a7e3f3237f1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/csharp/claude-api/batches.md",
+      "bytes": 413,
+      "git_blob_sha1": "629f983660dc4681c10643f438699c868782fcca",
+      "sha256": "ec276fccf21757ed00803dfa4bc35f14f334138629fa53c77a025d718eda96a1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/csharp/claude-api/files-api.md",
+      "bytes": 900,
+      "git_blob_sha1": "46f85ca24528c5605d95c6a39bc44aafab1d58e5",
+      "sha256": "766ccf5dca9ef3caba8cefeddde10f6d171a7bd2ff4c97689462fad2d0d18e4b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/csharp/claude-api/opentelemetry.md",
+      "bytes": 2537,
+      "git_blob_sha1": "435ff9fbd950f7a2f5cd0f4b1655cf7cddab3f0c",
+      "sha256": "58f011deb089d2a00740c68fcb399014a1bf066c3f4b46b61b30cecd7a11ccb2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/csharp/claude-api/streaming.md",
+      "bytes": 784,
+      "git_blob_sha1": "e794cff40c38e6994a142c377d20a20d7f58c0e4",
+      "sha256": "182bf4be5493cc8c05184d92805dbf660e6d890db08ef9caaa2264075dc16871",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/csharp/claude-api/tool-use.md",
+      "bytes": 7656,
+      "git_blob_sha1": "70c6f6cc1ac04e7679149dfe93f0d1c101061ad8",
+      "sha256": "ad644f50773aa3f250f35593ad55d130520c678534f75cf3d5e74c810614c311",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/curl/examples.md",
+      "bytes": 9715,
+      "git_blob_sha1": "5a65ab0c5a8d29550ab68a5506fd445c0328189c",
+      "sha256": "853488aec52e46e6ec3542d1c366472b3bf25e689cfb552d8731f07acbae48f4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/curl/managed-agents.md",
+      "bytes": 11008,
+      "git_blob_sha1": "77b991d4644b8f37bfc740fb4b6fed73092cc5da",
+      "sha256": "34bca185990673ace89408c1a28faa8844f4cc631e5c129aa874de509afb8976",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/go/claude-api/README.md",
+      "bytes": 8596,
+      "git_blob_sha1": "07e0686f07fb63aaacc4daf06f90c808834b6784",
+      "sha256": "c56a33ac30c51fb63f28805e6c3b823802a7d8156d035e367cab7cd2ca792aa6",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/go/claude-api/files-api.md",
+      "bytes": 936,
+      "git_blob_sha1": "b62f163fcf38c823812ec4181ad2ee75e0c3c2e7",
+      "sha256": "7bf67ece5e4d18b1fb07085a55b680420cc7bd4de94a1fb2bb73cb23f39c20f0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/go/claude-api/opentelemetry.md",
+      "bytes": 2129,
+      "git_blob_sha1": "e3d2e85c8c850604ba0452e10c9527031dba6908",
+      "sha256": "900bc47c139d4e12302ceec37cf5a8e7e7ae2c1e6d3135492023981745699fc5",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/go/claude-api/streaming.md",
+      "bytes": 1026,
+      "git_blob_sha1": "7b5eb9ee273db754b27d55ed2f403bef6b14f252",
+      "sha256": "a523e992e438309ca1bbc075ded2b652eb257242fd0ce521afd3b8ea024ed94d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/go/claude-api/tool-use.md",
+      "bytes": 10107,
+      "git_blob_sha1": "e3c8b2df04c261ec0378396cf4ac04930f8b3d50",
+      "sha256": "a816c29b8a024f35fc3747864cdebd793c58a79420e799ee25475284a29b3ecc",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/go/managed-agents/README.md",
+      "bytes": 20896,
+      "git_blob_sha1": "4fe005f2c100df4bc879fd9e1b08d4ed2a4af71b",
+      "sha256": "f77e08c6b8951ea654736deea0db5ae1c34a1b6cbe67ae339c4707713f83b551",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/java/claude-api/README.md",
+      "bytes": 12047,
+      "git_blob_sha1": "7e344b88af4b4d05a8a245d495eb2d45a1eb5052",
+      "sha256": "7b68b09241428b59d1aa59761abf499d34ca9ac658aa32185a346a3110fbe580",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/java/claude-api/files-api.md",
+      "bytes": 1163,
+      "git_blob_sha1": "5d537e348b5f8e36f07f058aee13e37d65e06019",
+      "sha256": "067133c821cad15d495de2317c24c95f6046307e14867b439cc3092cb6b5a485",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/java/claude-api/opentelemetry.md",
+      "bytes": 2692,
+      "git_blob_sha1": "08a4cc5895dcddeddbf49d10b5737116425222c3",
+      "sha256": "939edd41104bf18b85e83ffef6b6fdb46b72169a99ab0ba654497a6cf93c9fff",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/java/claude-api/streaming.md",
+      "bytes": 655,
+      "git_blob_sha1": "683b153550a2c4f99b8dba35927a789082e31d88",
+      "sha256": "de13bc9573b37edb5af69606853c4fde3d494ee10ff47d1a030ecef9cc17463b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/java/claude-api/tool-use.md",
+      "bytes": 11098,
+      "git_blob_sha1": "9f40a0c59561bf131c3670c116e08b458264ea37",
+      "sha256": "00bef181efa973f15d835a2dac5ae9887c1b4c98e854f00a6419ffed51d1d240",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/java/managed-agents/README.md",
+      "bytes": 19620,
+      "git_blob_sha1": "65fdc34dd84f458fadc34bb1599dc81b1386bf3c",
+      "sha256": "0212244ce8aaa7d8759e3671c5bafd081f6959be293a2d430456c0ea65cf8f17",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/php/claude-api/README.md",
+      "bytes": 6966,
+      "git_blob_sha1": "ead6cd40827d5710379612e3c86c3af0f12eff14",
+      "sha256": "4383eaf55f4a906c7bfd7fc0642d25177a2ab322e4479f8f1d821ab73bf0e059",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/php/claude-api/batches.md",
+      "bytes": 447,
+      "git_blob_sha1": "3cd4a818b9fd5b1ba6329e0ab7ebfce9eae0b613",
+      "sha256": "6f82a29f718ff6e6b02aaaee3cfd6cda2feb82aca57d945f11a2c021214a699d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/php/claude-api/files-api.md",
+      "bytes": 476,
+      "git_blob_sha1": "26bd142dcdb34b63d7158409fac0e89f08745695",
+      "sha256": "0715a0d4cce88fd885f57bd33b4654071a9068d5f8a892143b062c78fe51afc9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/php/claude-api/opentelemetry.md",
+      "bytes": 2666,
+      "git_blob_sha1": "00dc8039a6010a25c953767420eeb8d3846d69f3",
+      "sha256": "fde6e4007b291a63ac33efad9e67cb054d1c2a6f2edb57a527b92134f88270fe",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/php/claude-api/streaming.md",
+      "bytes": 677,
+      "git_blob_sha1": "0d5aca1003d7e34df38cc47cb3862a7c4f4e5924",
+      "sha256": "bd5649ed8df7e86d34fda8977c611f49e7038174637a892b9ef5f9952774386d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/php/claude-api/tool-use.md",
+      "bytes": 9764,
+      "git_blob_sha1": "35cba868063c9b8b4199443d23e0e296c9bd26c9",
+      "sha256": "41df9736f97fa808e60b871a89bce5684b04dc4cc17e0a737416cc87ef62293b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/php/managed-agents/README.md",
+      "bytes": 16586,
+      "git_blob_sha1": "5851268202e9cd43621e47a215a4e987a7c1e737",
+      "sha256": "80dc90eef8a988f12c7e49b89bef74d13a1caab96a5706fce4cccd385c3f414b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/python/claude-api/README.md",
+      "bytes": 20722,
+      "git_blob_sha1": "0a4a7fe7199b7523adc6118564181a90fac7cd47",
+      "sha256": "2a0d9fae853c67b80d3ce1235cc6b93d5e08f1d205045399d4ddd3e0d3bfbd4d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/python/claude-api/batches.md",
+      "bytes": 5801,
+      "git_blob_sha1": "1833f55a90b6b2c6b2d1f6942d3644c293facb46",
+      "sha256": "d4e62eefcbb3a56cbaa035b3783bc1629703b14b359605f50f8b6cf6666c947d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/python/claude-api/files-api.md",
+      "bytes": 4499,
+      "git_blob_sha1": "8c0db2f6be7acbaad0186e7cd3443af82453bfef",
+      "sha256": "2aa142978660d9ae3200d21a4d333531ca101898706f620834304e8a7d534580",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/python/claude-api/opentelemetry.md",
+      "bytes": 2683,
+      "git_blob_sha1": "81444f1bc3714cd9464f1ede16f119b6e34b883d",
+      "sha256": "45f6d000fb873fad20ffadd052cd8b0f8062f080f3019a3246d718d8b3c9791f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/python/claude-api/sdk-upgrade.md",
+      "bytes": 29391,
+      "git_blob_sha1": "d92dd561ef46a683f1ca572a87a3d28dc4202609",
+      "sha256": "a67b4450842724d8c5b8435b8307ee32114cbaa266068de02e786227beef8956",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/python/claude-api/streaming.md",
+      "bytes": 12058,
+      "git_blob_sha1": "861e523b0146c30e55cb30591b715e2505524f87",
+      "sha256": "de72fb967d5ad034a092efed4b192e62cdf15f6af1c8c682e2621e9a4c37ec97",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/python/claude-api/tool-use.md",
+      "bytes": 20168,
+      "git_blob_sha1": "b5acdfbe74c9d5a7ecc3631bfb6957b0e301d3bf",
+      "sha256": "d2611aa75749a72a4aa3b234c860ceb362a74d63f9fbbae45514a4b9378bcf41",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/python/managed-agents/README.md",
+      "bytes": 15040,
+      "git_blob_sha1": "0d352391313bee39a840cabf2cf6edf1717ec1cf",
+      "sha256": "240e1f1f7ccef996c81a2f14bc9fe6da3c792ce8b1e2a7fb642ae29e96387b7c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/ruby/claude-api/README.md",
+      "bytes": 4874,
+      "git_blob_sha1": "a6738698315b3781203bd5ed71c207fc8aaaef1d",
+      "sha256": "544ba0f25fd63dcc79a6701b658dc3e9e08264cb02e169f2dd8a53aa997aa4b1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/ruby/claude-api/opentelemetry.md",
+      "bytes": 1832,
+      "git_blob_sha1": "87b886d00ea789b43a34386f3ecaf8b8520d23c7",
+      "sha256": "4c3dc73176f32635182dd52f0a86e1781b0bb7c2b57def38c9d35654ac35a35f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/ruby/claude-api/streaming.md",
+      "bytes": 235,
+      "git_blob_sha1": "31ca4ea54c9dd0211e30989c0f6116e06a1fd603",
+      "sha256": "09b784f2ab0a5fd17e0589225408c618d26c6dd3cd601364ff92f409d5b104a0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/ruby/claude-api/tool-use.md",
+      "bytes": 2730,
+      "git_blob_sha1": "9cfa5e88a1d48df57ac05a39385a59513986ba5f",
+      "sha256": "9606e13b3e37a624429072bfcd1685a68ad1307c73044ef287184769f7c54b7e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/ruby/managed-agents/README.md",
+      "bytes": 12397,
+      "git_blob_sha1": "8abbafefcae46ba4a6c9d8e955228a89ec186f88",
+      "sha256": "ed14e3230e3977807fe38b191ecd39d15bb015f5f32967598c14d7ab10285745",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/admin-api.md",
+      "bytes": 20946,
+      "git_blob_sha1": "0f2781783b530e4a46d6ab45a1dee4f32315cc5e",
+      "sha256": "b519f06742ada3742f0cacdf5bef1d77ee9b4c2c2a22db6bab9be5c56517c892",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/agent-design.md",
+      "bytes": 8736,
+      "git_blob_sha1": "517cec6b2a5529296b999916f43533425d30effb",
+      "sha256": "9960728faf6976a2ddfceed02ed72af122d3b2558af573a9a0ea207b3adec2bc",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/anthropic-cli.md",
+      "bytes": 26184,
+      "git_blob_sha1": "edba9f17c69fea5ca507dbbb90eeae31bbc28aa4",
+      "sha256": "24f8b53cf304de2f54f33c8a954d2f33cdf62a594e6bd9a7833b619487d10d1b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/api-version-migration.md",
+      "bytes": 36759,
+      "git_blob_sha1": "e73b35df38f106c11a98e185d263b9c413526979",
+      "sha256": "fb7a0933dba63c310aad1fdc5621c87c9f3c9ab757a46946101b35a78e52a400",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/claude-platform-on-aws.md",
+      "bytes": 4692,
+      "git_blob_sha1": "df160df1f4cf4164197f92a7cbf0cf7b5d01216f",
+      "sha256": "3d3e3af4b29e2e92139eb669d30a3b6fbba24fdd723f08d4433ca942ce589ac1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/cost-optimization.md",
+      "bytes": 61199,
+      "git_blob_sha1": "d7f71cde9172d42473f6e8e992216b5871d0af1b",
+      "sha256": "7226b14209e3eae705f7cffcc8d2889864893b7e121720156e8fad8e6816cff2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/error-codes.md",
+      "bytes": 22403,
+      "git_blob_sha1": "bba7cb85aadf6dfd8768f99d6600947692858d97",
+      "sha256": "e7738e7dce529a012f41e441ac5352d24e992efe223316131e0892a2e06eabd4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/evals/build-eval.md",
+      "bytes": 55147,
+      "git_blob_sha1": "9bfb04f5d26caf2103c5cb26ebdee1dd9012bb50",
+      "sha256": "62e7eee1d970d6eb417391a05de1064f48352bb64eab9121dbd0594d03d21627",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/evals/cost-hillclimb.md",
+      "bytes": 31933,
+      "git_blob_sha1": "19eed817344d4e0be90a5b5afc31762820d0cdde",
+      "sha256": "ed930c960c16c3ff5719eda917cfc789eb00108d9c6024a90793e4340cfa2783",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/evals/eval-audit.md",
+      "bytes": 28037,
+      "git_blob_sha1": "fe00c9115831ec9d00b06d633631607f03eec533",
+      "sha256": "d2c66766ceeb0dab07a715b401f1ff7697f00dae2bee3927303f2d88dd1a44d4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/evals/eval-hillclimb.md",
+      "bytes": 70926,
+      "git_blob_sha1": "d8f78bf721f87fe63067d8beadd668a3877693b2",
+      "sha256": "b1d5b89d741d3b2cf9172ded0e6371815fab852e793f3328b1be2ccbcbb8c02a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/evals/report/SCHEMA.md",
+      "bytes": 16121,
+      "git_blob_sha1": "fb0d09db801f163809cdf184eb94cd74e0c5bc20",
+      "sha256": "9a83404a9b3c413113df39d9bdf08e003ff4d6a75386f4010887da3298766687",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/evals/report/build-report-lite.mjs",
+      "bytes": 27329,
+      "git_blob_sha1": "ba1c1ba05eadd9b121a1a1cc07cf59443e70754a",
+      "sha256": "af79ca5fa5f06747dbcaa1d40017c8c8e81e0aa11cb8e32b848043893cdb03c7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/evals/report/runner-scaffold.mjs",
+      "bytes": 33142,
+      "git_blob_sha1": "2f0220b41b4b30eb12606aa7ff95a9fee2f6e924",
+      "sha256": "c3a87ba4b94b3018b83c075d5148ba7760580aa447699d513d45ab55b82a531a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/google-cloud-anthropic-managed.md",
+      "bytes": 9488,
+      "git_blob_sha1": "23c72c0a847dce5aa50d154f98a4c151b38da608",
+      "sha256": "ea6bf34a359186d876f50d1c1357050da453be4a16330c5adf5ff798bd0bd9ca",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/latency-optimization.md",
+      "bytes": 35595,
+      "git_blob_sha1": "dcea39c812ee9bc3f58ec4fdf80e67fdab8b5dd3",
+      "sha256": "031db9d7b9a322fc727952a7ee0c5f33fa2ca9287fadf8ec99a4d84c1ba6834c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/latency-optimization/latency_probe.py",
+      "bytes": 61961,
+      "git_blob_sha1": "58e1b78483ff316f8fabba7a18a4d54bca1ef006",
+      "sha256": "4820cd8b889f5013b1a3678302fcd1a90977eb0a97fa4a61f2885b97b47c2766",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/latency-optimization/levers.md",
+      "bytes": 25510,
+      "git_blob_sha1": "8ffb9571bd4e94fa79ea3fec0bf5e5da2c2ad45f",
+      "sha256": "f7238f1e44b0fac70f1df8c08505c14616ae5d93165e120b5ea8f5b97b4df092",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/latency-optimization/measuring.md",
+      "bytes": 20732,
+      "git_blob_sha1": "4c03ba3715ca74d771339e692d60eb200ab76012",
+      "sha256": "1e15d5be910f8a0f900777e5ef1c019c580ce95f8997b054b18e405b05027345",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/latency-optimization/search.md",
+      "bytes": 16898,
+      "git_blob_sha1": "71521179776b3a3dd268f09fb00168c5d337042c",
+      "sha256": "3fb01e8cc93dc71bc70226506b7ad21734ea528190e7290d8a0e041239ffe903",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/live-sources.md",
+      "bytes": 25237,
+      "git_blob_sha1": "9d1b94e599ffeef09705205c2444b6c3c22fda34",
+      "sha256": "8bfb70ed3ec02bcab03f92ac9b93d49179533eda8f5bbef00d20b78b5f316cdd",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-api-reference.md",
+      "bytes": 35585,
+      "git_blob_sha1": "f0a03c0a25fcf82e1274076505da9016f054c71b",
+      "sha256": "c3b9f3551cfc8654580639e1d11609c6772a81e580b29386865769dba1b5b1e6",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-client-patterns.md",
+      "bytes": 12478,
+      "git_blob_sha1": "fa7920089e401c25cbf074c912801cb7e988ba40",
+      "sha256": "043d7eeff816ca4afddfabe07f19ce6586e4aab3b973a66d10811dfb7d1b12fc",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-core.md",
+      "bytes": 33774,
+      "git_blob_sha1": "f69f1a014322e68346076493f5aae38a3a956e15",
+      "sha256": "26ffa0b9282539909c5a9687c8ac1b126910853470ebd9b084f1a172bbdbee69",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-environments.md",
+      "bytes": 14387,
+      "git_blob_sha1": "5ac5cc0deaf3871d13c163f566a883995bce7058",
+      "sha256": "e45fcc3e1e831e6b2b6281ffc6d820e17296be46bf5f80a4501a6a754bd536bf",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-events.md",
+      "bytes": 26057,
+      "git_blob_sha1": "dab61a79866f16db185a60fc4363730b43bc69c1",
+      "sha256": "6a63a59902ce36e4cbcc6719d67b523991d5f6f664d1fee60bd79cd3e849185d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-memory.md",
+      "bytes": 11610,
+      "git_blob_sha1": "5ac1ed39d4d2be79dd4da326f5a1d8023ce6c390",
+      "sha256": "eaa7df6264d2e63de074a14e35d23cda5a2b2f339aae0317de7da4f6813db949",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-multiagent.md",
+      "bytes": 75277,
+      "git_blob_sha1": "e92df11768ddba18bb8ba823f9b8ba5e292546f6",
+      "sha256": "567fcf1f6d04ecc15fcb27d8a2cb7912b005068d81a8119928c6066d84899aa1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-onboarding-from-quickstart.md",
+      "bytes": 19835,
+      "git_blob_sha1": "e050a32491e462744838d00a09212043a0e10c1e",
+      "sha256": "4f8d226d4eece24eee1262e0abfc25d5b5f502c39b6fc40e17be452006b72cb6",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-onboarding-from-url.md",
+      "bytes": 37391,
+      "git_blob_sha1": "72343771c3ee0fcc9fbc500b68e7e6aa6765fc84",
+      "sha256": "a9dace86f0d552bf250d5db0301a1bfad3b4a305008aab25987da3720ca6c012",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-onboarding.md",
+      "bytes": 17188,
+      "git_blob_sha1": "584735aa905db8ec074c853bf49a499a81ce3516",
+      "sha256": "29c01470156a53de71b46bff14a5582c6744b22b5e7914b5de69ef4352719b24",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-outcomes.md",
+      "bytes": 8957,
+      "git_blob_sha1": "e8080c35fb02c0c2dee77b611d8ee492ce2cd847",
+      "sha256": "d36e1703b5d4f72c3e5463437699b0057ff18b4d915ba255742571a7e787821e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-overview.md",
+      "bytes": 14924,
+      "git_blob_sha1": "de3fbf9399ef16cc1406556ee091f2049457ad70",
+      "sha256": "addfe47cf8065aeb812dbd6d13c13fa066df760538acbc5378014c2a0b0ddaab",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/bug-hunter.md",
+      "bytes": 8132,
+      "git_blob_sha1": "1ad643731eda7ee07febd5eb6d25ce6b7feffa37",
+      "sha256": "30939fb9ebc72a950e5fc25ff0d388c8551caf0586b22e2d652ba57f44b0e131",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/contract-tracker.md",
+      "bytes": 1917,
+      "git_blob_sha1": "373ab7171f52604ff1f10b5c41bcf088151a912c",
+      "sha256": "ac389ddbb8359d7e9b35ec8c665f2dfa9ebb1cc319c52b922364384728f85536",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/data-analyst.md",
+      "bytes": 1561,
+      "git_blob_sha1": "bfc48475e91d7beb9bb8dfa8e2fb53f723392146",
+      "sha256": "c2116bac43972f2b40311104bd7cd4e084cca806dd40a1ddf8462845d785bd57",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/deep-researcher.md",
+      "bytes": 2430,
+      "git_blob_sha1": "090fde54dfff5fa3eeb0a789622b57fc2329f14c",
+      "sha256": "a680856d874dff23cd3f016e36d0a58bc4db36c56d790d216743f236ee37a48c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/field-monitor.md",
+      "bytes": 2105,
+      "git_blob_sha1": "79268b6c4b552850bc69597a6ad925e5aa378e2b",
+      "sha256": "f17f26eee0109f4172134c5bea5761c52b8459e44ae03608c701cd3492f4a3af",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/incident-commander.md",
+      "bytes": 1831,
+      "git_blob_sha1": "ddeb5c9859594b1fb4b0a70ce0b3a5ff5c701d10",
+      "sha256": "96ace7f3f76e26c5f4b8ab49de814af3605825eb40cb8f7e71c4e8d400340910",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/sprint-retro-facilitator.md",
+      "bytes": 2199,
+      "git_blob_sha1": "e9e0bc4a94485246491f62ea41cf87b1f708b315",
+      "sha256": "3da107720e701a8647d0c4fb2d1c2cf8e5543486ef4e0270f620052cd3cf840a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/stock-watchlist-scanner.md",
+      "bytes": 5447,
+      "git_blob_sha1": "813a193d60a107dc8d77cb5048a1c80b0942e3c3",
+      "sha256": "03104f407e73c6d6f4e884189f938716bad39b872cc3dbc467820cefb2de2e1a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/structured-extractor.md",
+      "bytes": 1649,
+      "git_blob_sha1": "05a0d8d0eb79efa75a3c38e6d7416b40a3557bec",
+      "sha256": "6f2629f28f24def303111d38a8fedd16ebcfd3ef501c676843b3336deef8fcec",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/support-agent.md",
+      "bytes": 1589,
+      "git_blob_sha1": "30485b28907568140290e6fcb53caf8a72ffdad6",
+      "sha256": "39e38a7f59e60b3f2d6dda1d040309247d34d9827bac42d8b4c298023632bed4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/support-to-eng-escalator.md",
+      "bytes": 1842,
+      "git_blob_sha1": "0558741c0411149d98bfb696f949ba917b3879cc",
+      "sha256": "46720e5341808a9938825be44f936c91f83739ebdef9e1d17d9f0ec22738346b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/video-explainer-maker.md",
+      "bytes": 4736,
+      "git_blob_sha1": "6988448be9bc74d734f67d88c6246eea6a612c2e",
+      "sha256": "6ab5bb49f95c09118ca4496e31750a77c669a92f13f9e7061d00592a47ca907e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-scheduled-deployments.md",
+      "bytes": 10112,
+      "git_blob_sha1": "e1feeb954e1254470dc3864bbe8a42b46caa9a9c",
+      "sha256": "cdae7a6e4be7fa05dac556d80851ee6aa5f092acdccef5c9e48547354be23137",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-self-hosted-sandboxes.md",
+      "bytes": 29401,
+      "git_blob_sha1": "79bf5b518410b172ea42145f83bd803e14a5136c",
+      "sha256": "c535b00bb826f9aaf0e64fb550a721cca3763216c8375d2d89106ffb24ea6cee",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-tools.md",
+      "bytes": 39078,
+      "git_blob_sha1": "14a60f4f4ff1c8593cbab7c1133c577fd44fb28b",
+      "sha256": "78a6e9c291978f24c81757967d52dde00990114b6b86b7f5007e7fefe0c6aa6b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-webhooks.md",
+      "bytes": 11336,
+      "git_blob_sha1": "e0b312ffd5a90327fe66c45a9f659b47bf347249",
+      "sha256": "dbced77607ee5692a06b9b2d091cfa050dc7464528a21d2efc35bbf1474d84d3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/message-threads.md",
+      "bytes": 17895,
+      "git_blob_sha1": "a166bef7eb24cbedc4c24adeae4b65e1152b82bf",
+      "sha256": "22d86dd685ae13e1449a8b064e428753b7f4f3a7f885008d393754b05f2aea77",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/model-migration.md",
+      "bytes": 397687,
+      "git_blob_sha1": "18a68b08f56c22ba0fdde1ead33fda8043e6eac8",
+      "sha256": "73ff6bdbf9ca79ea90ee7ac588610f8d82181fef72bd5e683919998458426d21",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/models.md",
+      "bytes": 20492,
+      "git_blob_sha1": "44e858f54ac87f32fd713da72a89f9d7cdd0635b",
+      "sha256": "01f38fead6b199c8af7c0fdbf2f54a2aff10a0364df7374c69e4c2638357a17f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/opentelemetry.md",
+      "bytes": 56083,
+      "git_blob_sha1": "29853d2dd6a2c0b3639634909f42975ba760f072",
+      "sha256": "bf3dc65a7800d03ff8fc22f024ebfe8749c2b3d0f5b031d9c945cdb3d8594373",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/platform-availability.md",
+      "bytes": 13304,
+      "git_blob_sha1": "5f19257608205505a32d74319e6f59ee82d273c4",
+      "sha256": "e4cd1d41889a2dbbfbac206b310c866e610277ee1350d275f8c4b1cd172323b5",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/preserved-thinking-migration.md",
+      "bytes": 64729,
+      "git_blob_sha1": "97676fc2ab2165207a13d0e5cae0214feafb979c",
+      "sha256": "079fe80a907a2c98cb19b638da1c00b86cbf14b3f68901e5f276d4e9557f0117",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/preserved-thinking-migration/causes.md",
+      "bytes": 48848,
+      "git_blob_sha1": "bf1a7092fb61e93f8efda375781f2124097c4382",
+      "sha256": "a1a84e6086fbeb4ee2460788e13c7496ddd69c765edabf0bbdb8e28219f6a8e3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/preserved-thinking-migration/drop_block_probe.py",
+      "bytes": 73802,
+      "git_blob_sha1": "bc8a8103bbc669c2a71f12c06ad05823573c44ec",
+      "sha256": "e5af02bca8852ba007ba6ed6260c42bb5fd49f247a282f7c023c5cbd2d19fd06",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/preserved-thinking-migration/prefix_diff.py",
+      "bytes": 93951,
+      "git_blob_sha1": "8781594c08b59d2b4be114bb85e8e927a0e87fee",
+      "sha256": "27d97148e6f507079c183c22d2d7c2ce3e8ccaab61ebd1fc8571e0ef8fb1c588",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/prompt-audit.md",
+      "bytes": 55404,
+      "git_blob_sha1": "e0328e6ee59037c31697035f546710d05cb1c7a8",
+      "sha256": "1064566d6aaf48a5b9e1c9bdb319d18517f7dabea2f6e885e8a66836742ed778",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/prompt-caching.md",
+      "bytes": 33903,
+      "git_blob_sha1": "61662733db5419f2dc856d8be1246ec20afa5f36",
+      "sha256": "b03e5a4c86e9a697c2e386c2e509cd8d514f254997d80bc76e7e3900cd3b5f32",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/token-counting.md",
+      "bytes": 1603,
+      "git_blob_sha1": "65dbb4427e7018d527fc82dab07f3665ebfb3591",
+      "sha256": "8674e246c165decdc13106a4861a254ededb0421caf7fa4015ed0fb36e6c60dc",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/shared/tool-use-concepts.md",
+      "bytes": 48409,
+      "git_blob_sha1": "4d5127da47a1c77506f64abddab958460f8627d1",
+      "sha256": "817e0fbad028a888b47e9767ac0d8fa1b5bafcb717548b43b5f691c31e21c43e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/typescript/claude-api/README.md",
+      "bytes": 15932,
+      "git_blob_sha1": "ab1396257fd7f1515e589454be250994588edc60",
+      "sha256": "5b9bed06ae09b5a661d3b6c7a153881a4d813e73c41f48dd9bc102afe48acc0d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/typescript/claude-api/batches.md",
+      "bytes": 2672,
+      "git_blob_sha1": "903b7e84f4018c3e99c2f7f8359b2f1c48fde840",
+      "sha256": "c90a10af7724eb4c9a11f1959b70c28fcdbd62b6e7ab93eae8f3ab939327eead",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/typescript/claude-api/files-api.md",
+      "bytes": 2441,
+      "git_blob_sha1": "075a742a6f5128ad287d0e05234d9bede33c9a1b",
+      "sha256": "e2cc41091a500440abae834f3fdf33db4c6e43543526981f5107e7d78bf1567e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/typescript/claude-api/opentelemetry.md",
+      "bytes": 2454,
+      "git_blob_sha1": "b3e92329014f0b70e57a183748fe4c7048025ac4",
+      "sha256": "6f13c7425ec1d15a3082721c703c54d2923bd8d813e7b394bebcd93dd1f850c5",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/typescript/claude-api/streaming.md",
+      "bytes": 9711,
+      "git_blob_sha1": "7cd3c0434acd3d37db9aa8e4c0274bfc007ee563",
+      "sha256": "1f4091b4f10a73bc0db1ce8f1ca9a4ab3db888d035e42b5f220491ca300f7d3e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/typescript/claude-api/tool-use.md",
+      "bytes": 23521,
+      "git_blob_sha1": "9707fc943a47424e8dc6555ad4c77aeb2135a117",
+      "sha256": "19078eb136e2ee4de4549eddd9b67e7b2ba6eb485fae519d31a25461d3ff8915",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/claude-api/typescript/managed-agents/README.md",
+      "bytes": 14229,
+      "git_blob_sha1": "ee53d4965eca41be3046b285425bda8071218821",
+      "sha256": "e3bd61c66aed6c075dc0e29a596a5ed50b5cf59ce36b747cbd0034dbebcc6665",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/discernment-nudge/LICENSE.txt",
+      "bytes": 11345,
+      "git_blob_sha1": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/discernment-nudge/SKILL.md",
+      "bytes": 10592,
+      "git_blob_sha1": "49ebbcad692ffdf70e518087468609a5c4ab9e22",
+      "sha256": "9191177c4a8ef11a20dace786d708506b22d43e748c71287bb823de0dc812dad",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/doc-coauthoring/SKILL.md",
+      "bytes": 15815,
+      "git_blob_sha1": "a5a69839ef4a161131d80b6daef10037a9686f4a",
+      "sha256": "2e47d78846faeea4a56e9809c52700087a15a2155a3f293a3efbaded81398ef4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/LICENSE.txt",
+      "bytes": 11357,
+      "git_blob_sha1": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/SKILL.md",
+      "bytes": 7488,
+      "git_blob_sha1": "a95379e1bb058bbca8c51edbd30de4d31ae4785b",
+      "sha256": "895d5aa6c4cd98e4aed4c995d846f056f3549086e79bcd6617afea6014f82288",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/__init__.py",
+      "bytes": 1,
+      "git_blob_sha1": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/docx/scripts/accept_changes.py",
+      "bytes": 4051,
+      "git_blob_sha1": "8e363161915d3720409bb8b6ef9bc4ade33b64e4",
+      "sha256": "0c991d2bc7304a1248e9f3bf9b1498f0b6e76641fc457e7cbd73c99b4eef3a74",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/docx/scripts/comment.py",
+      "bytes": 14054,
+      "git_blob_sha1": "46ed5f52eb639934a8ead383976eecc2a6867fa7",
+      "sha256": "37d116e5f56bb142b208c6c6a4bbcf960495abf470ddb7c6675ccfac864ba3d7",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/docx/scripts/merge_runs.py",
+      "bytes": 9398,
+      "git_blob_sha1": "4c7c1bf261b1ec3febe4112e30f46c2aa9f4a141",
+      "sha256": "3ab367fd7fba4647943d0aa5e65203b15458551410f5ffc821d902616a4b9f40",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/docx/scripts/office/helpers/__init__.py",
+      "bytes": 4042,
+      "git_blob_sha1": "4902e2ad85e6789b71d7d944bc8e16d978f8cb6e",
+      "sha256": "5c456ffc522900399b5f9402f92d66aaf2d9f87655d236c69f60bf07f4fd7c9b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/helpers/pptx_chart.py",
+      "bytes": 9938,
+      "git_blob_sha1": "0e86aed6ed60c248001c7fa007f1ac4bb498d65f",
+      "sha256": "aed734e9a6c743ae712fc228c868bf0f6abcfb6a53549eefb19081b15d240fda",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/helpers/pptx_slide.py",
+      "bytes": 3352,
+      "git_blob_sha1": "55274b837847f0b918dcf5cc692b775f06723f0a",
+      "sha256": "06fe06953bf038826b85ecc142f4dc9299a37fa0c4e4dd9b00b10486df33524d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/helpers/pptx_theme.py",
+      "bytes": 3510,
+      "git_blob_sha1": "84466201cf22ca237cd640c80a08e9e2cabcce90",
+      "sha256": "ebb54c56e9c13807f5f98f0cae22d47cdd0162da8525eaa664e3f2c8c8d6bb03",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+      "bytes": 74984,
+      "git_blob_sha1": "6454ef9a94d52512e4905df61280a3fd1dafc0a4",
+      "sha256": "41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+      "bytes": 6956,
+      "git_blob_sha1": "afa4f463e3140a3f626c73f7966d689270d89b2c",
+      "sha256": "3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+      "bytes": 51302,
+      "git_blob_sha1": "64e66b8abd496d2e450c08110e40607e90b3fe13",
+      "sha256": "29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+      "bytes": 624,
+      "git_blob_sha1": "687eea8297caa298581aa06c40ca40ef7b8a58bc",
+      "sha256": "5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "bytes": 152039,
+      "git_blob_sha1": "6ac81b06b7a3ef916d677953084ae225504a77bc",
+      "sha256": "5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+      "bytes": 1231,
+      "git_blob_sha1": "1dbf05140d07fa014f18a5630acc0613d8058e52",
+      "sha256": "5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+      "bytes": 8862,
+      "git_blob_sha1": "f1af17db4e83b1c40152577eca4a575ab63a1ca7",
+      "sha256": "b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+      "bytes": 14795,
+      "git_blob_sha1": "0a185ab6ed0c2dd9b383a403c56c909bbab8b9a1",
+      "sha256": "bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+      "bytes": 83612,
+      "git_blob_sha1": "14ef488865f3ae6150776220ebbcf4788f89066a",
+      "sha256": "d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+      "bytes": 1269,
+      "git_blob_sha1": "c20f3bf14720d34247e8e1302dc3c40f7b832099",
+      "sha256": "3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+      "bytes": 7328,
+      "git_blob_sha1": "ac60252262534e7b87523fd04d252f085b38bec0",
+      "sha256": "0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+      "bytes": 6382,
+      "git_blob_sha1": "424b8ba8d1f9ebb22ba72cdd174c8a2ade0ecf89",
+      "sha256": "e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+      "bytes": 1248,
+      "git_blob_sha1": "2bddce29214882eb9fdf2be8a50ed5bdd0c69dfc",
+      "sha256": "0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+      "bytes": 880,
+      "git_blob_sha1": "8a8c18ba2d5caa7e60a365e77ae0d1b872141bb0",
+      "sha256": "0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+      "bytes": 2608,
+      "git_blob_sha1": "5c42706a0d53c5e8b96818d9c29a292d1504f720",
+      "sha256": "9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+      "bytes": 3507,
+      "git_blob_sha1": "853c341c87feb51e10d757aea28b4185ae4c2731",
+      "sha256": "bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+      "bytes": 7507,
+      "git_blob_sha1": "da835ee82d5cc31be9fa9792512930f7ae3fb5ce",
+      "sha256": "7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+      "bytes": 23313,
+      "git_blob_sha1": "87ad2658fa51cb4c172f82d0fdf33a492a750eca",
+      "sha256": "3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+      "bytes": 1367,
+      "git_blob_sha1": "9e86f1b2be0d431cd3c250ddeaf4efabdbcb088b",
+      "sha256": "12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+      "bytes": 242277,
+      "git_blob_sha1": "d0be42e757f3cce533c1c80770239f0097d3de6b",
+      "sha256": "beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+      "bytes": 26148,
+      "git_blob_sha1": "8821dd183caf9c8c3b809e0e2d9e0df56c4e9ed9",
+      "sha256": "f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+      "bytes": 25279,
+      "git_blob_sha1": "ca2575c753be78cdaa96de56b3ff8770173c324d",
+      "sha256": "585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+      "bytes": 535,
+      "git_blob_sha1": "dd079e603f5770176212776a1d565b108875cf64",
+      "sha256": "133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+      "bytes": 5712,
+      "git_blob_sha1": "3dd6cf625a740398c2a4dc8abbe18e25e0ac5e9f",
+      "sha256": "6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+      "bytes": 4010,
+      "git_blob_sha1": "f1041e34ef365926f5670b896f5bb23e553ac36d",
+      "sha256": "475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+      "bytes": 171367,
+      "git_blob_sha1": "9c5b7a633411c2313ce839f748e4623bb0a70efe",
+      "sha256": "c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+      "bytes": 4646,
+      "git_blob_sha1": "0f13678d80a762375223f060e23b56c7b2eac89e",
+      "sha256": "a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+      "bytes": 1963,
+      "git_blob_sha1": "a6de9d2733d3f0eea12ae87b24122495df1f0928",
+      "sha256": "9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+      "bytes": 2515,
+      "git_blob_sha1": "10e978b661fc291cbeea9ab0c248601cf216f96d",
+      "sha256": "451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+      "bytes": 2856,
+      "git_blob_sha1": "4248bf7a39c793c9f319bae7d09f92983efe5368",
+      "sha256": "6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+      "bytes": 1344,
+      "git_blob_sha1": "56497467120b52b742756379959d4b2536be6df7",
+      "sha256": "f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/mce/mc.xsd",
+      "bytes": 3127,
+      "git_blob_sha1": "ef725457cf39116672e285d021be69b7ad022574",
+      "sha256": "3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/microsoft/wml-2010.xsd",
+      "bytes": 26549,
+      "git_blob_sha1": "f65f777730d82162f4248f03c703b1b85fda5fe2",
+      "sha256": "568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/microsoft/wml-2012.xsd",
+      "bytes": 3745,
+      "git_blob_sha1": "6b00755a9a8733f0fb171a47b25d0d7b4c70dee8",
+      "sha256": "0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/microsoft/wml-2018.xsd",
+      "bytes": 901,
+      "git_blob_sha1": "f321d333a5e6ef98cbdfeeeaa334923e4cfc8a6c",
+      "sha256": "be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+      "bytes": 1778,
+      "git_blob_sha1": "364c6a9b8df6e252bb5ae39e2ca031fcbfc4e8a5",
+      "sha256": "fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/microsoft/wml-cid-2016.xsd",
+      "bytes": 1002,
+      "git_blob_sha1": "fed9d15b7f504e14ac82793d79db2d7ad83d56ed",
+      "sha256": "127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+      "bytes": 600,
+      "git_blob_sha1": "680cf15400cd57ce2bf17a58ecd29caa0d8a8422",
+      "sha256": "842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/schemas/microsoft/wml-symex-2015.xsd",
+      "bytes": 745,
+      "git_blob_sha1": "89ada90837b2db3f3d453212ae426520acedbbea",
+      "sha256": "16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/soffice.py",
+      "bytes": 9100,
+      "git_blob_sha1": "59b18d91ba8dfc523fbc436d8aebceb2ddb2af9d",
+      "sha256": "bcfa227707681ffbecc0f0af5c4e7155407b3baaf5cec5cdd41387c97cdd40c7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/validate.py",
+      "bytes": 7808,
+      "git_blob_sha1": "cdd6a91e0bc95f00e339a046517c78a586691330",
+      "sha256": "8c10ec61d8e880877515019e1fe8fab9a1f590c9e50ed0631418e960aca1e313",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/docx/scripts/office/validators/__init__.py",
+      "bytes": 336,
+      "git_blob_sha1": "db092ece7e21de98f87bd81471578259a1bc642f",
+      "sha256": "83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/validators/base.py",
+      "bytes": 34369,
+      "git_blob_sha1": "04d6169c1cb489dc94aa78ece22e60ee5911b854",
+      "sha256": "6129ec6a4fc0a4aa78af1434f9baa73994cc24d3261afda4e680e00f215cbf3b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/validators/docx.py",
+      "bytes": 19745,
+      "git_blob_sha1": "2acdaf4ef4e5ec84c7191dadf9eeb73b00a81cc2",
+      "sha256": "7b0f1a23c9cd9ff07187d9d7d359f62317f94a5e389d63fd19766e1688a195a2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/validators/pptx.py",
+      "bytes": 21058,
+      "git_blob_sha1": "bb06b825e3dad82c3859243f294a963868d7dc8f",
+      "sha256": "3a100ec5f00ae183bca67f4aaa8e3e902caee60254e141b8120f32c53d85cee7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/office/validators/redlining.py",
+      "bytes": 18983,
+      "git_blob_sha1": "4406912e654dca3fc1869dc6bdd7099ac6573041",
+      "sha256": "f9c4455adc32b3890d5203d6c25d868d98d7e970bbad76b686f502950737599a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/templates/comments.xml",
+      "bytes": 2603,
+      "git_blob_sha1": "cd01a7d7155f9a78cf3d11470e2ce2b5ccdac640",
+      "sha256": "a08ba83ee8790ac9e3dc61921f4988f19edd7e06ac09d6f1897a877c1581818d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/templates/commentsExtended.xml",
+      "bytes": 2611,
+      "git_blob_sha1": "411003cc485356c560e29687ca359d64cd89d4b4",
+      "sha256": "544eeecfeceed4b468fff163cd9c366d33641c8b8ab691ce002576197846afe8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/templates/commentsExtensible.xml",
+      "bytes": 2707,
+      "git_blob_sha1": "f5572d710826dd7a1f455af7487e2157ef01ada0",
+      "sha256": "bad10b3283e6ad6e7ef6d1ca5169683721ed690ee331282c65df04017e080631",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/templates/commentsIds.xml",
+      "bytes": 2619,
+      "git_blob_sha1": "32f1629f2a8bb9aafebb0699349d0d799edce9f3",
+      "sha256": "db20f9616e004ec42ef736e80c2384e45db0f8d1194d31dc8b37c7d6ecdd6420",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/docx/scripts/templates/people.xml",
+      "bytes": 115,
+      "git_blob_sha1": "3803d2de0faa635687a48947b52ab98b9655f631",
+      "sha256": "056f63aa1197fd8c9dda980c9f1b9ff016fd5fa4a462df8aec5f384f39d23e37",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/frontend-design/LICENSE.txt",
+      "bytes": 10174,
+      "git_blob_sha1": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/frontend-design/SKILL.md",
+      "bytes": 9390,
+      "git_blob_sha1": "a5333457c414d20d625f307df945842c0952ecc3",
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/internal-comms/LICENSE.txt",
+      "bytes": 11345,
+      "git_blob_sha1": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/internal-comms/SKILL.md",
+      "bytes": 1511,
+      "git_blob_sha1": "56ea935b74f371bfeb4c7d3c19d5139df866e73b",
+      "sha256": "067b7587a344a928fc6534ef66b1bcd591fc7c26d207ea7ca3334aeb678d6475",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/internal-comms/examples/3p-updates.md",
+      "bytes": 3274,
+      "git_blob_sha1": "5329bfbf3b47035946a3995dd63025799b582f8c",
+      "sha256": "087e4363c0f3513728a7e695eeb9ead5c3ecd12a4681b59340691180e65b68fc",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/internal-comms/examples/company-newsletter.md",
+      "bytes": 3295,
+      "git_blob_sha1": "4997a072b62ed7f65a9fd113903db3d9eba34b98",
+      "sha256": "30f81cfbdb03858a006169c72169024089c7c5d3d32611d337782da4f38c86b5",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/internal-comms/examples/faq-answers.md",
+      "bytes": 2366,
+      "git_blob_sha1": "395262a860636434593cd3c3da258000231ea4f6",
+      "sha256": "5ecd3356cd6666937f2ebefa753253edfdbdca15e368d07baf398bfcced72484",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/internal-comms/examples/general-comms.md",
+      "bytes": 602,
+      "git_blob_sha1": "0ea977018ca8167d39bfc9adb253f80336819578",
+      "sha256": "4d3a4bb198a77626bcf018e96b2b45a2dbabed172d4ade0fcd70d23ae8a47a47",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/mcp-builder/LICENSE.txt",
+      "bytes": 11345,
+      "git_blob_sha1": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/mcp-builder/SKILL.md",
+      "bytes": 11129,
+      "git_blob_sha1": "d61a9056202a0f8b2d064c896e62f415c45b1bf1",
+      "sha256": "b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/mcp-builder/reference/evaluation.md",
+      "bytes": 21663,
+      "git_blob_sha1": "87e9bb78840fac113d93b4a27ab5b229a18cf226",
+      "sha256": "8c99479f8a2d22a636c38e274537aac3610879e26f34e0709825077c4576f427",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/mcp-builder/reference/mcp_best_practices.md",
+      "bytes": 7330,
+      "git_blob_sha1": "b9d343cc3ae89b1fc139dae96bdb2b7e29ba3648",
+      "sha256": "80fb4369a349447cf18ecdd7494fe7938b6065377e9f08c077cec411093a3007",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/mcp-builder/reference/node_mcp_server.md",
+      "bytes": 28745,
+      "git_blob_sha1": "738ec1fb8b1a41661b0bb5d32a26234a14c4e3f0",
+      "sha256": "ee3c95d812e450f6168b734390d0c9ef6f8ebeef041d73a122c972dfbd4d476a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/mcp-builder/reference/node_mcp_server_v2.md",
+      "bytes": 35171,
+      "git_blob_sha1": "5d61f896d9707c8797c33ac8ac03c5aebf9b163f",
+      "sha256": "49b2fe48f33910b743ae3a56353fffa5d5f252f531053f24f2da4e5914c0d3aa",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/mcp-builder/reference/python_mcp_server.md",
+      "bytes": 25099,
+      "git_blob_sha1": "cf7ec996d2e6e3655bc75ff6902738d03a37334e",
+      "sha256": "2da52f77e675191014ca2e146a4b95aa04d0ca7dd7e2b100322df15ade685e80",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/mcp-builder/scripts/connections.py",
+      "bytes": 4875,
+      "git_blob_sha1": "ffcd0da3fbe1539320d022017ae83b61a9587a5c",
+      "sha256": "9403668a2041568772082a8b334122c1f88daf0541fb393af4522d0094a47a6e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/mcp-builder/scripts/evaluation.py",
+      "bytes": 12579,
+      "git_blob_sha1": "41778569c45a458e0eea839b8917692ad65be2d5",
+      "sha256": "49ed1d17cdce5da101b210197740713f49b935c29d4f339542a14b132658e6f7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/mcp-builder/scripts/example_evaluation.xml",
+      "bytes": 1194,
+      "git_blob_sha1": "41e4459b5af861e61f1ca87d2f8f5ab5543dc054",
+      "sha256": "9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/mcp-builder/scripts/requirements.txt",
+      "bytes": 29,
+      "git_blob_sha1": "e73e5d1e356edafadb9dc9243e6f300f2c5529b3",
+      "sha256": "d5d7558b2368ecea9dfeed7d1fbc71ee9e0750bebd1282faa527d528a344c3c7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pdf/FORMS.md",
+      "bytes": 11857,
+      "git_blob_sha1": "13493857340a31c41970faf407327b57b0aac8e1",
+      "sha256": "d5df5757e23634cd8a1a37e092af6c3b3b63afb3fd3ce86337fce9017cc3ee9f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pdf/LICENSE.txt",
+      "bytes": 11357,
+      "git_blob_sha1": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pdf/REFERENCE.md",
+      "bytes": 16724,
+      "git_blob_sha1": "7748e376a0f174cb36738599268c30227ebe1f3c",
+      "sha256": "07af9a8f59e77e88fe9b238a403348244f38a4771c54911c412716d8f88f0ea9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pdf/SKILL.md",
+      "bytes": 8058,
+      "git_blob_sha1": "9f606f1cd68dcab9dabb75b548e90c1de028b8a2",
+      "sha256": "d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pdf/scripts/check_bounding_boxes.py",
+      "bytes": 2774,
+      "git_blob_sha1": "2cc5e348f359b7aa7179e6a26772dacfdbbeba53",
+      "sha256": "0ced522402dd7b3c82a0be9518cf4e485fa9cc0467d7beab6ddb04cb36fcc3e1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pdf/scripts/check_fillable_fields.py",
+      "bytes": 268,
+      "git_blob_sha1": "36dfb9513e2f54e051820b58c3cdd1f09bc6ff37",
+      "sha256": "1fe10b9980a5493c9bbec8c20630c603eaa475b45403751c08f26738736647b8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pdf/scripts/convert_pdf_to_images.py",
+      "bytes": 1008,
+      "git_blob_sha1": "7939cef56c1220dd9dd0d04ec9594b2fe089ee74",
+      "sha256": "7f58e292a67e18a8ff000d30bad2469389546731f7e8a698cc1d0aed001ea15d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pdf/scripts/create_validation_image.py",
+      "bytes": 1258,
+      "git_blob_sha1": "10eadd8124b1f94f9b1a78708c2d947a3f6773e7",
+      "sha256": "8fa9fd7962c9f940045b81cf6b991e7c1057c1838e3f9cc6d305007a222ffebf",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pdf/scripts/extract_form_field_info.py",
+      "bytes": 4300,
+      "git_blob_sha1": "64cd4703a4af80bf6abe16f4c3065d8abd55d173",
+      "sha256": "bb235b36f497bbb1c7c6821cecf527bbba7213520de11219da99f7b13a38c109",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pdf/scripts/extract_form_structure.py",
+      "bytes": 3945,
+      "git_blob_sha1": "f219e7d5b5e30616b2259abb924253afd0240aee",
+      "sha256": "6814e3fe8f78c2b16d766c132b5a727ff7a31b71d76a7d46bd6e40fe50bc97c5",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/pdf/scripts/fill_fillable_fields.py",
+      "bytes": 3819,
+      "git_blob_sha1": "51c2600f3895723cac15ec3ffcd8a482e42f95d7",
+      "sha256": "d140872c2e92e41b1e05370ae8d270c5b7f5ebdf55d9905f03bc974a9c708ff5",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pdf/scripts/fill_pdf_form_with_annotations.py",
+      "bytes": 3235,
+      "git_blob_sha1": "b430069fd016cff11560d0f2b95c63074736e5e4",
+      "sha256": "8a56e063a49ed53c0b0e1d312ecf8023af76816ed139486ec3b539873de202fd",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/LICENSE.txt",
+      "bytes": 11357,
+      "git_blob_sha1": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/SKILL.md",
+      "bytes": 28365,
+      "git_blob_sha1": "6857031b6d9942039b9fe1871887910e8f5c5ff5",
+      "sha256": "598c981d93f2173b251f86a4bc94e9fb4e4f5ddaa314ba2dd4eca24b7a07808e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/__init__.py",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/add_slide.py",
+      "bytes": 18831,
+      "git_blob_sha1": "9b418bceb49ef063d8f32d4b98a364de669588d2",
+      "sha256": "23a4c66a9f43e651189cbc9f82ba0a8271d19dc8d44cf0c426dda66f7eb6a93a",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/pptx/scripts/apply_theme.js",
+      "bytes": 7291,
+      "git_blob_sha1": "ea6e45a11ca11a4ce64dd1c1dcd7335ca746831e",
+      "sha256": "e440b33c43f2e707076cb64b57ca926ce886564b115c19ee23ac487bdb1a6259",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/clean.py",
+      "bytes": 10415,
+      "git_blob_sha1": "551dd23192f6eae8e79d4b59b08a3cd9d10feadd",
+      "sha256": "5c808cd4dff7e02661ef3c68b5917f4e25097cc6610c92a3a7df4a6366a5c3c1",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/pptx/scripts/office/helpers/__init__.py",
+      "bytes": 4042,
+      "git_blob_sha1": "4902e2ad85e6789b71d7d944bc8e16d978f8cb6e",
+      "sha256": "5c456ffc522900399b5f9402f92d66aaf2d9f87655d236c69f60bf07f4fd7c9b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/helpers/pptx_chart.py",
+      "bytes": 9938,
+      "git_blob_sha1": "0e86aed6ed60c248001c7fa007f1ac4bb498d65f",
+      "sha256": "aed734e9a6c743ae712fc228c868bf0f6abcfb6a53549eefb19081b15d240fda",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/helpers/pptx_slide.py",
+      "bytes": 3352,
+      "git_blob_sha1": "55274b837847f0b918dcf5cc692b775f06723f0a",
+      "sha256": "06fe06953bf038826b85ecc142f4dc9299a37fa0c4e4dd9b00b10486df33524d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/helpers/pptx_theme.py",
+      "bytes": 3510,
+      "git_blob_sha1": "84466201cf22ca237cd640c80a08e9e2cabcce90",
+      "sha256": "ebb54c56e9c13807f5f98f0cae22d47cdd0162da8525eaa664e3f2c8c8d6bb03",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+      "bytes": 74984,
+      "git_blob_sha1": "6454ef9a94d52512e4905df61280a3fd1dafc0a4",
+      "sha256": "41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+      "bytes": 6956,
+      "git_blob_sha1": "afa4f463e3140a3f626c73f7966d689270d89b2c",
+      "sha256": "3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+      "bytes": 51302,
+      "git_blob_sha1": "64e66b8abd496d2e450c08110e40607e90b3fe13",
+      "sha256": "29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+      "bytes": 624,
+      "git_blob_sha1": "687eea8297caa298581aa06c40ca40ef7b8a58bc",
+      "sha256": "5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "bytes": 152039,
+      "git_blob_sha1": "6ac81b06b7a3ef916d677953084ae225504a77bc",
+      "sha256": "5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+      "bytes": 1231,
+      "git_blob_sha1": "1dbf05140d07fa014f18a5630acc0613d8058e52",
+      "sha256": "5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+      "bytes": 8862,
+      "git_blob_sha1": "f1af17db4e83b1c40152577eca4a575ab63a1ca7",
+      "sha256": "b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+      "bytes": 14795,
+      "git_blob_sha1": "0a185ab6ed0c2dd9b383a403c56c909bbab8b9a1",
+      "sha256": "bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+      "bytes": 83612,
+      "git_blob_sha1": "14ef488865f3ae6150776220ebbcf4788f89066a",
+      "sha256": "d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+      "bytes": 1269,
+      "git_blob_sha1": "c20f3bf14720d34247e8e1302dc3c40f7b832099",
+      "sha256": "3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+      "bytes": 7328,
+      "git_blob_sha1": "ac60252262534e7b87523fd04d252f085b38bec0",
+      "sha256": "0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+      "bytes": 6382,
+      "git_blob_sha1": "424b8ba8d1f9ebb22ba72cdd174c8a2ade0ecf89",
+      "sha256": "e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+      "bytes": 1248,
+      "git_blob_sha1": "2bddce29214882eb9fdf2be8a50ed5bdd0c69dfc",
+      "sha256": "0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+      "bytes": 880,
+      "git_blob_sha1": "8a8c18ba2d5caa7e60a365e77ae0d1b872141bb0",
+      "sha256": "0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+      "bytes": 2608,
+      "git_blob_sha1": "5c42706a0d53c5e8b96818d9c29a292d1504f720",
+      "sha256": "9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+      "bytes": 3507,
+      "git_blob_sha1": "853c341c87feb51e10d757aea28b4185ae4c2731",
+      "sha256": "bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+      "bytes": 7507,
+      "git_blob_sha1": "da835ee82d5cc31be9fa9792512930f7ae3fb5ce",
+      "sha256": "7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+      "bytes": 23313,
+      "git_blob_sha1": "87ad2658fa51cb4c172f82d0fdf33a492a750eca",
+      "sha256": "3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+      "bytes": 1367,
+      "git_blob_sha1": "9e86f1b2be0d431cd3c250ddeaf4efabdbcb088b",
+      "sha256": "12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+      "bytes": 242277,
+      "git_blob_sha1": "d0be42e757f3cce533c1c80770239f0097d3de6b",
+      "sha256": "beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+      "bytes": 26148,
+      "git_blob_sha1": "8821dd183caf9c8c3b809e0e2d9e0df56c4e9ed9",
+      "sha256": "f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+      "bytes": 25279,
+      "git_blob_sha1": "ca2575c753be78cdaa96de56b3ff8770173c324d",
+      "sha256": "585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+      "bytes": 535,
+      "git_blob_sha1": "dd079e603f5770176212776a1d565b108875cf64",
+      "sha256": "133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+      "bytes": 5712,
+      "git_blob_sha1": "3dd6cf625a740398c2a4dc8abbe18e25e0ac5e9f",
+      "sha256": "6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+      "bytes": 4010,
+      "git_blob_sha1": "f1041e34ef365926f5670b896f5bb23e553ac36d",
+      "sha256": "475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+      "bytes": 171367,
+      "git_blob_sha1": "9c5b7a633411c2313ce839f748e4623bb0a70efe",
+      "sha256": "c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+      "bytes": 4646,
+      "git_blob_sha1": "0f13678d80a762375223f060e23b56c7b2eac89e",
+      "sha256": "a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+      "bytes": 1963,
+      "git_blob_sha1": "a6de9d2733d3f0eea12ae87b24122495df1f0928",
+      "sha256": "9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+      "bytes": 2515,
+      "git_blob_sha1": "10e978b661fc291cbeea9ab0c248601cf216f96d",
+      "sha256": "451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+      "bytes": 2856,
+      "git_blob_sha1": "4248bf7a39c793c9f319bae7d09f92983efe5368",
+      "sha256": "6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+      "bytes": 1344,
+      "git_blob_sha1": "56497467120b52b742756379959d4b2536be6df7",
+      "sha256": "f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/mce/mc.xsd",
+      "bytes": 3127,
+      "git_blob_sha1": "ef725457cf39116672e285d021be69b7ad022574",
+      "sha256": "3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/microsoft/wml-2010.xsd",
+      "bytes": 26549,
+      "git_blob_sha1": "f65f777730d82162f4248f03c703b1b85fda5fe2",
+      "sha256": "568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/microsoft/wml-2012.xsd",
+      "bytes": 3745,
+      "git_blob_sha1": "6b00755a9a8733f0fb171a47b25d0d7b4c70dee8",
+      "sha256": "0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/microsoft/wml-2018.xsd",
+      "bytes": 901,
+      "git_blob_sha1": "f321d333a5e6ef98cbdfeeeaa334923e4cfc8a6c",
+      "sha256": "be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+      "bytes": 1778,
+      "git_blob_sha1": "364c6a9b8df6e252bb5ae39e2ca031fcbfc4e8a5",
+      "sha256": "fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/microsoft/wml-cid-2016.xsd",
+      "bytes": 1002,
+      "git_blob_sha1": "fed9d15b7f504e14ac82793d79db2d7ad83d56ed",
+      "sha256": "127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+      "bytes": 600,
+      "git_blob_sha1": "680cf15400cd57ce2bf17a58ecd29caa0d8a8422",
+      "sha256": "842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/schemas/microsoft/wml-symex-2015.xsd",
+      "bytes": 745,
+      "git_blob_sha1": "89ada90837b2db3f3d453212ae426520acedbbea",
+      "sha256": "16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/soffice.py",
+      "bytes": 9100,
+      "git_blob_sha1": "59b18d91ba8dfc523fbc436d8aebceb2ddb2af9d",
+      "sha256": "bcfa227707681ffbecc0f0af5c4e7155407b3baaf5cec5cdd41387c97cdd40c7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/validate.py",
+      "bytes": 7808,
+      "git_blob_sha1": "cdd6a91e0bc95f00e339a046517c78a586691330",
+      "sha256": "8c10ec61d8e880877515019e1fe8fab9a1f590c9e50ed0631418e960aca1e313",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/pptx/scripts/office/validators/__init__.py",
+      "bytes": 336,
+      "git_blob_sha1": "db092ece7e21de98f87bd81471578259a1bc642f",
+      "sha256": "83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/validators/base.py",
+      "bytes": 34369,
+      "git_blob_sha1": "04d6169c1cb489dc94aa78ece22e60ee5911b854",
+      "sha256": "6129ec6a4fc0a4aa78af1434f9baa73994cc24d3261afda4e680e00f215cbf3b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/validators/docx.py",
+      "bytes": 19745,
+      "git_blob_sha1": "2acdaf4ef4e5ec84c7191dadf9eeb73b00a81cc2",
+      "sha256": "7b0f1a23c9cd9ff07187d9d7d359f62317f94a5e389d63fd19766e1688a195a2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/validators/pptx.py",
+      "bytes": 21058,
+      "git_blob_sha1": "bb06b825e3dad82c3859243f294a963868d7dc8f",
+      "sha256": "3a100ec5f00ae183bca67f4aaa8e3e902caee60254e141b8120f32c53d85cee7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/office/validators/redlining.py",
+      "bytes": 18983,
+      "git_blob_sha1": "4406912e654dca3fc1869dc6bdd7099ac6573041",
+      "sha256": "f9c4455adc32b3890d5203d6c25d868d98d7e970bbad76b686f502950737599a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/pptx/scripts/slide_text.py",
+      "bytes": 4446,
+      "git_blob_sha1": "c583efabc4fc3e5d3b4d569fe9e5ca77d8dc5249",
+      "sha256": "0deab09d4ae494411ee893f9c69fffc19fe264a6053990a2f066334c0d88d422",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/pptx/scripts/thumbnail.py",
+      "bytes": 9802,
+      "git_blob_sha1": "d49cac0e1a138fd0cbf46dece32b0da153cdc4f7",
+      "sha256": "94ef83a84346aa2d63913de0d42bb2fe902ccdc17bfac6130096ca758381793c",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/skill-creator/LICENSE.txt",
+      "bytes": 11345,
+      "git_blob_sha1": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/skill-creator/SKILL.md",
+      "bytes": 33168,
+      "git_blob_sha1": "65b3a402dbd09b8e83f9d637c6b553875189085c",
+      "sha256": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/skill-creator/agents/analyzer.md",
+      "bytes": 10376,
+      "git_blob_sha1": "14e41d6068635f4dd3fb878fd1626312395dda63",
+      "sha256": "bf68f4cac5a56c673a928c2e6d619586c5b93ea364026ab37547772cb45a663a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/skill-creator/agents/comparator.md",
+      "bytes": 7287,
+      "git_blob_sha1": "80e00eb45db3ee53a132fc2ba97fd59a7339e563",
+      "sha256": "fe1fc9787c495d864c5d6eada47396478572325fde1b33a96d78bf4b849b7a3e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/skill-creator/agents/grader.md",
+      "bytes": 9049,
+      "git_blob_sha1": "558ab05c0a9a8bb062ef4c51823d4d76c3acf7c4",
+      "sha256": "57134da0c1a4eea33fbd74a1c9c44aa814f07d6bc64de303edb586f941e5d21a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/skill-creator/assets/eval_review.html",
+      "bytes": 7058,
+      "git_blob_sha1": "938ff32aed9bffabf723bd5492d720f4736c8e4d",
+      "sha256": "ce477dcc74dc1c0d1d3352646a79167b5a63634e936b1019160025065974e452",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/skill-creator/eval-viewer/generate_review.py",
+      "bytes": 16365,
+      "git_blob_sha1": "7fa5978631fed1ed545591dbb2b0eb21ce3f3d08",
+      "sha256": "fc9d1b9243fe5ab6012ebd579bd76d0035de1b79fd3b969de114defab26478fb",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/skill-creator/eval-viewer/viewer.html",
+      "bytes": 44998,
+      "git_blob_sha1": "6d8e96348a02e66c3363d2ff3b3ae58ac11e6382",
+      "sha256": "a53213426ee1100441d701a3a0d49cda7a842f992d2c36463f4d3cc0258575fa",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/skill-creator/references/schemas.md",
+      "bytes": 12061,
+      "git_blob_sha1": "b6eeaa2d4a34c1653069585c6c5603da39a5bdbe",
+      "sha256": "8e8876180a8989b406a4d3edddf875b04cdfd5805cc8616686d552b11ce4455f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/skill-creator/scripts/__init__.py",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/skill-creator/scripts/aggregate_benchmark.py",
+      "bytes": 14386,
+      "git_blob_sha1": "3e66e8c105be9bab9f0e9c61f0d1482619401580",
+      "sha256": "123ef128ea5ccc01a4b1ac212ef5567f21e9c13d3d240609780beeb3200c49aa",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/skill-creator/scripts/generate_report.py",
+      "bytes": 12847,
+      "git_blob_sha1": "959e30a0014ec165c41a2bb7420b7dfe1416bbac",
+      "sha256": "13df7118a3c50c83c4c3250a606d5f2b20b25a3d44cbc392b3d669ec75281453",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/skill-creator/scripts/improve_description.py",
+      "bytes": 11116,
+      "git_blob_sha1": "06bcec76122446986e3610c20a39c466de36f495",
+      "sha256": "87d864570220b699fac52da309d2d6efdb060647bfebc74f768128e646accf80",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/skill-creator/scripts/package_skill.py",
+      "bytes": 4234,
+      "git_blob_sha1": "f48eac444656ddc41204aac1760a217951ce609e",
+      "sha256": "1a33059b0db1ef73375d46d513e5ea81369d2e8838c970597b0d52ddef8d1c0f",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/skill-creator/scripts/quick_validate.py",
+      "bytes": 3972,
+      "git_blob_sha1": "ed8e1dddce77b16af13c6f36b3fe86c4ac7c590c",
+      "sha256": "67cf5703402013936c8fb75ad6a1afecd8841d45cc5e606b634eb05825fde365",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/skill-creator/scripts/run_eval.py",
+      "bytes": 11464,
+      "git_blob_sha1": "e58c70bea39d5b252a1e819f242bbdcdf20e8b87",
+      "sha256": "43e3b8f80dbf69c343967ba77e268fae991d9fa3ed68b32a0ff02532cd48657f",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/skill-creator/scripts/run_loop.py",
+      "bytes": 13605,
+      "git_blob_sha1": "30a263d674ef19de11c756d6f7537f91a421909e",
+      "sha256": "7bd6f674203168520517eec94c55f493c0d154339b061b4d7c0f0dad187d0f21",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/skill-creator/scripts/utils.py",
+      "bytes": 1661,
+      "git_blob_sha1": "51b6a07dd57174197a937034b7eecebd5768ff8a",
+      "sha256": "3af8ae62c40c73ab712207436a0d9a981e845f25c5a7040229eb189cc8e45bb1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/slack-gif-creator/LICENSE.txt",
+      "bytes": 11345,
+      "git_blob_sha1": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/slack-gif-creator/SKILL.md",
+      "bytes": 7841,
+      "git_blob_sha1": "16660d8ceb77af47986bba1c9176c2ff3f287a91",
+      "sha256": "2efca615ce55a3edd8fc05c779068a8085816617991987e446606403cd3abb22",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/slack-gif-creator/core/easing.py",
+      "bytes": 6265,
+      "git_blob_sha1": "772fa830235dac37ba995ee66778111f59c2ee31",
+      "sha256": "60bc943449802541f0f0881a874faa7ef408aaaf0b758fde756664ada7740452",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/slack-gif-creator/core/frame_composer.py",
+      "bytes": 4548,
+      "git_blob_sha1": "1afe434811bd4a8a1bdb4df7961147f2c9afd130",
+      "sha256": "a127ea8f2a58893ea10a5c7b5cab4e2010af6515adc538676eb0cc14f5a03985",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/slack-gif-creator/core/gif_builder.py",
+      "bytes": 9847,
+      "git_blob_sha1": "5759f144fe3cef50f3dfd3b8911e612e80099cea",
+      "sha256": "b6f50d738c491ee0438a2e86e897f71cdab9792494ba4605f140befb0bddbf89",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/slack-gif-creator/core/validators.py",
+      "bytes": 3785,
+      "git_blob_sha1": "a6f5bdf28ddd0a9613f2e076e37d940e03ad997c",
+      "sha256": "56bd19e3aae05f8387d78ec8185d6098b3dc909d1fa041211753da37212528a3",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/slack-gif-creator/requirements.txt",
+      "bytes": 66,
+      "git_blob_sha1": "8bc4493e9163cb513d4be38ab9fe5c1ff763e0d7",
+      "sha256": "edc7108a0c6b56183566c71ee96830f6dc791e3b41952112d9cb56b33a6bd757",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/theme-factory/LICENSE.txt",
+      "bytes": 11345,
+      "git_blob_sha1": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/theme-factory/SKILL.md",
+      "bytes": 3124,
+      "git_blob_sha1": "90dfceaf2ecdc191a4dcfb0069768a9560638998",
+      "sha256": "c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/theme-factory/theme-showcase.pdf",
+      "bytes": 124310,
+      "git_blob_sha1": "24495d145c95917aba3a3445f7105444b6f7cfcc",
+      "sha256": "3e126eca9fe99088051f7cb984c97cedb31c7d9e09ce0ba5d61bd01e70a0d253",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/theme-factory/themes/arctic-frost.md",
+      "bytes": 544,
+      "git_blob_sha1": "e9f1eb0574e377ec8be59a71a1c206958f8b253e",
+      "sha256": "868a75a8fb5b2a61d0f0ab87c437fe632d3cbab6371c418f06aa2816ac109ae0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/theme-factory/themes/botanical-garden.md",
+      "bytes": 519,
+      "git_blob_sha1": "0c95bf7349c26996c7d43d6c0276a285287a9ffe",
+      "sha256": "222cb8e7496abc9b75b29453c809fb9839e7e4b01fa45deecdd896b38d087765",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/theme-factory/themes/desert-rose.md",
+      "bytes": 496,
+      "git_blob_sha1": "ea7c74eb80794fe15f870e12c5588b2a988f77a1",
+      "sha256": "bd065b8629be3b64655183927e248e3d892a27b8d184b009cfba89c96102744f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/theme-factory/themes/forest-canopy.md",
+      "bytes": 506,
+      "git_blob_sha1": "90c2b26518d8d7ff1d58981def5e93e2eca01780",
+      "sha256": "ecb722efa24688e808b5bf323c334ca2349e989cfddd72ce8400ce5d4c4bd3e7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/theme-factory/themes/golden-hour.md",
+      "bytes": 528,
+      "git_blob_sha1": "ed8fc256f4e9b2dfffd46e82fdc451c32f87dbb1",
+      "sha256": "3444a00df971d3c2f06b665e21a2e9eb5d7d7d6f6281f2758773b8345776a139",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/theme-factory/themes/midnight-galaxy.md",
+      "bytes": 513,
+      "git_blob_sha1": "97e1c5f380eba51cd8956ec96114629c6540b76e",
+      "sha256": "0e134c4c0324df41e34ac314269aa6829cd378cf3c304b31858d0cd158d2f944",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/theme-factory/themes/modern-minimalist.md",
+      "bytes": 549,
+      "git_blob_sha1": "6bd26a29beb09e663a1c049f5f8ec86189ae2db2",
+      "sha256": "b8bc572b75948d4df69c401af703b9262ed6820a3ceb270da30a529e92763614",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/theme-factory/themes/ocean-depths.md",
+      "bytes": 555,
+      "git_blob_sha1": "b675126f53c49af7b6c3e00793a6d4773fb77af6",
+      "sha256": "a7ad8eec85341dbfcb2665da827a4b6a4baee08ab3335ac02421f18e6b46b2e2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/theme-factory/themes/sunset-boulevard.md",
+      "bytes": 558,
+      "git_blob_sha1": "df799a0cc0e61c9226e52725afb45a1c6388f242",
+      "sha256": "658af11ab04be4923692571081ffb42a428141ae537703117b9236d9f8ee22a3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/theme-factory/themes/tech-innovation.md",
+      "bytes": 547,
+      "git_blob_sha1": "e029a435fb02647e6fd0b440618ae21f326d35e1",
+      "sha256": "183648163026dd5eeba3df5effa335b55ba333c3ee1fe215278605e55f40a52a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/web-artifacts-builder/LICENSE.txt",
+      "bytes": 11345,
+      "git_blob_sha1": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/web-artifacts-builder/SKILL.md",
+      "bytes": 3087,
+      "git_blob_sha1": "8b39b19f259b4216ecb07574741dd8eaa9863a07",
+      "sha256": "81c5002c6643b0de7b8710b00e7a9038daa6fb9b68d59870ee6adb12da8d10f8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/web-artifacts-builder/scripts/bundle-artifact.sh",
+      "bytes": 1517,
+      "git_blob_sha1": "c13d229e0523623a23f979771ccf99ac149c8bfb",
+      "sha256": "abf0e480bf6585b56fab8526a407dfb7dc740812bddd70c636e1e8f3df5f9618",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/web-artifacts-builder/scripts/init-artifact.sh",
+      "bytes": 9924,
+      "git_blob_sha1": "7d1022d88bec529f00ef385e10ed6084601d710b",
+      "sha256": "355e5dd4382aaaee91f01f1627eaeab30b2676ffa8d9b3ec328a1ae450ebccaa",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/web-artifacts-builder/scripts/shadcn-components.tar.gz",
+      "bytes": 19967,
+      "git_blob_sha1": "cdbe7cdd1e724a7c9840387e17a6a7f26d3477e1",
+      "sha256": "1296f069e825de7933de7e8ac63672495cacce3f88f2dc45554dbcddbcbca60f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/webapp-testing/LICENSE.txt",
+      "bytes": 11345,
+      "git_blob_sha1": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/webapp-testing/SKILL.md",
+      "bytes": 3913,
+      "git_blob_sha1": "4726215301db64a0cc4d41fc3219c61f37a30f4a",
+      "sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/webapp-testing/examples/console_logging.py",
+      "bytes": 1027,
+      "git_blob_sha1": "9329b5e232ed53d944bfe95e750070117d31b9ab",
+      "sha256": "ea46877289acb82da7e7ce59d0bc37c8977cd57e2a006d0c88d7a1c625bf95da",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/webapp-testing/examples/element_discovery.py",
+      "bytes": 1463,
+      "git_blob_sha1": "917ba72f52421a1b324f93ae8e38af72010a87b9",
+      "sha256": "d63c89604a22f8845d724e95dda45db49b1bf57c25ce0a83afbb7b8da3d402f0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/webapp-testing/examples/static_html_automation.py",
+      "bytes": 953,
+      "git_blob_sha1": "90bbedcc08cdb345c74fb938ebad02c0baf56603",
+      "sha256": "9d533aafb875ee3ab8b8ebf8f5b9003ac8d999da3d09b285cce252e623140064",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/webapp-testing/scripts/with_server.py",
+      "bytes": 3693,
+      "git_blob_sha1": "431f2eba16b268b7f3e2ae4daae9db41c0289b6d",
+      "sha256": "b0dcf4918935b795f4eda9821579b9902119235ff4447f687a30286e7d0925fd",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/xlsx/LICENSE.txt",
+      "bytes": 11357,
+      "git_blob_sha1": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/SKILL.md",
+      "bytes": 9770,
+      "git_blob_sha1": "419ecd344b776826107eef93a9727af3772cb755",
+      "sha256": "f32b1c2b5d5d31e02964df110d6489613d9345f86830c118cfe24159d8448ce6",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/helpers/__init__.py",
+      "bytes": 4042,
+      "git_blob_sha1": "4902e2ad85e6789b71d7d944bc8e16d978f8cb6e",
+      "sha256": "5c456ffc522900399b5f9402f92d66aaf2d9f87655d236c69f60bf07f4fd7c9b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/helpers/pptx_chart.py",
+      "bytes": 9938,
+      "git_blob_sha1": "0e86aed6ed60c248001c7fa007f1ac4bb498d65f",
+      "sha256": "aed734e9a6c743ae712fc228c868bf0f6abcfb6a53549eefb19081b15d240fda",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/helpers/pptx_slide.py",
+      "bytes": 3352,
+      "git_blob_sha1": "55274b837847f0b918dcf5cc692b775f06723f0a",
+      "sha256": "06fe06953bf038826b85ecc142f4dc9299a37fa0c4e4dd9b00b10486df33524d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/helpers/pptx_theme.py",
+      "bytes": 3510,
+      "git_blob_sha1": "84466201cf22ca237cd640c80a08e9e2cabcce90",
+      "sha256": "ebb54c56e9c13807f5f98f0cae22d47cdd0162da8525eaa664e3f2c8c8d6bb03",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+      "bytes": 74984,
+      "git_blob_sha1": "6454ef9a94d52512e4905df61280a3fd1dafc0a4",
+      "sha256": "41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+      "bytes": 6956,
+      "git_blob_sha1": "afa4f463e3140a3f626c73f7966d689270d89b2c",
+      "sha256": "3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+      "bytes": 51302,
+      "git_blob_sha1": "64e66b8abd496d2e450c08110e40607e90b3fe13",
+      "sha256": "29b254ee0d10414a8504b5a08149c7baec35a60d5ff607d6b3f492aa36815f40",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+      "bytes": 624,
+      "git_blob_sha1": "687eea8297caa298581aa06c40ca40ef7b8a58bc",
+      "sha256": "5cb76dabd8b97d1e9308a1700b90c20139be4d50792d21a7f09789f5cccd6026",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "bytes": 152039,
+      "git_blob_sha1": "6ac81b06b7a3ef916d677953084ae225504a77bc",
+      "sha256": "5375417f0f5394b8dd1a7035b9679151f19a6b65df309dec10cfb4a420cb00e9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+      "bytes": 1231,
+      "git_blob_sha1": "1dbf05140d07fa014f18a5630acc0613d8058e52",
+      "sha256": "5d389d42befbebd91945d620242347caecd3367f9a3a7cf8d97949507ae1f53c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+      "bytes": 8862,
+      "git_blob_sha1": "f1af17db4e83b1c40152577eca4a575ab63a1ca7",
+      "sha256": "b4532b6d258832953fbb3ee4c711f4fe25d3faf46a10644b2505f17010d01e88",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+      "bytes": 14795,
+      "git_blob_sha1": "0a185ab6ed0c2dd9b383a403c56c909bbab8b9a1",
+      "sha256": "bdad416b096b61d37b71603b2c949484f9070c830bdaeba93bf35e15c8900614",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+      "bytes": 83612,
+      "git_blob_sha1": "14ef488865f3ae6150776220ebbcf4788f89066a",
+      "sha256": "d173c3e5d61e42e2e3a97226c632fd2ab7cc481fc4e492365b87024ab546daff",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+      "bytes": 1269,
+      "git_blob_sha1": "c20f3bf14720d34247e8e1302dc3c40f7b832099",
+      "sha256": "3c6709101c6aaa82888df5d8795c33f9e857196790eb320d9194e64be2b6bdd8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+      "bytes": 7328,
+      "git_blob_sha1": "ac60252262534e7b87523fd04d252f085b38bec0",
+      "sha256": "0b364451dc36a48dd6dae0f3b6ada05fd9b71e5208211f8ee5537d7e51a587e2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+      "bytes": 6382,
+      "git_blob_sha1": "424b8ba8d1f9ebb22ba72cdd174c8a2ade0ecf89",
+      "sha256": "e2abacbb9a55ce1365f8961bc1b1395bbc811e512b111000d8c333f98458dece",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+      "bytes": 1248,
+      "git_blob_sha1": "2bddce29214882eb9fdf2be8a50ed5bdd0c69dfc",
+      "sha256": "0ef4bb354ff44b923564c4ddbdda5987919d220225129ec94614a618ceafc281",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+      "bytes": 880,
+      "git_blob_sha1": "8a8c18ba2d5caa7e60a365e77ae0d1b872141bb0",
+      "sha256": "0d103b99a4a8652f8871552a69d42d2a3760ac6a5e3ef02d979c4273257ff6a4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+      "bytes": 2608,
+      "git_blob_sha1": "5c42706a0d53c5e8b96818d9c29a292d1504f720",
+      "sha256": "9c085407751b9061c1f996f6c39ce58451be22a8d334f09175f0e89e42736285",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+      "bytes": 3507,
+      "git_blob_sha1": "853c341c87feb51e10d757aea28b4185ae4c2731",
+      "sha256": "bc92e36ccd233722d4c5869bec71ddc7b12e2df56059942cce5a39065cc9c368",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+      "bytes": 7507,
+      "git_blob_sha1": "da835ee82d5cc31be9fa9792512930f7ae3fb5ce",
+      "sha256": "7b5b7413e2c895b1e148e82e292a117d53c7ec65b0696c992edca57b61b4a74b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+      "bytes": 23313,
+      "git_blob_sha1": "87ad2658fa51cb4c172f82d0fdf33a492a750eca",
+      "sha256": "3213ef1631606250f5010b42cad7ef716f7c59426367798e33c374c0ec391d3a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+      "bytes": 1367,
+      "git_blob_sha1": "9e86f1b2be0d431cd3c250ddeaf4efabdbcb088b",
+      "sha256": "12264f3c03d738311cd9237d212f1c07479e70f0cbe1ae725d29b36539aef637",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+      "bytes": 242277,
+      "git_blob_sha1": "d0be42e757f3cce533c1c80770239f0097d3de6b",
+      "sha256": "beffeed56945c22a77440122c8bdc426f3fcbe7f3b12ea0976c770d1f8d54578",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+      "bytes": 26148,
+      "git_blob_sha1": "8821dd183caf9c8c3b809e0e2d9e0df56c4e9ed9",
+      "sha256": "f5ee623b08b6a66935e5aced2f5d8ad0fc71bf9e8e833cd490150c0fa94b8763",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+      "bytes": 25279,
+      "git_blob_sha1": "ca2575c753be78cdaa96de56b3ff8770173c324d",
+      "sha256": "585bedc1313b40888dcc544cb74cd939a105ee674f3b1d3aa1cc6d34f70ff155",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+      "bytes": 535,
+      "git_blob_sha1": "dd079e603f5770176212776a1d565b108875cf64",
+      "sha256": "133c9f64a5c5d573b78d0a474122b22506d8eadb5e063f67cdbbb8fa2f161d0e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+      "bytes": 5712,
+      "git_blob_sha1": "3dd6cf625a740398c2a4dc8abbe18e25e0ac5e9f",
+      "sha256": "6bdeb169c3717eb01108853bd9fc5a3750fb1fa5b82abbdd854d49855a40f519",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+      "bytes": 4010,
+      "git_blob_sha1": "f1041e34ef365926f5670b896f5bb23e553ac36d",
+      "sha256": "475dcae1e7d1ea46232db6f8481040c15e53a52a3c256831d3df204212b0e831",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+      "bytes": 171367,
+      "git_blob_sha1": "9c5b7a633411c2313ce839f748e4623bb0a70efe",
+      "sha256": "c2dd9f61f892deae6acd8d20771ea79b12018af25f3bf8d06639c8542d218cfd",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+      "bytes": 4646,
+      "git_blob_sha1": "0f13678d80a762375223f060e23b56c7b2eac89e",
+      "sha256": "a539aa2fb154fa50e0f5cc97e6ad7cbc66f8ec3e3746f61ec6a8b0d5d15ecdf2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+      "bytes": 1963,
+      "git_blob_sha1": "a6de9d2733d3f0eea12ae87b24122495df1f0928",
+      "sha256": "9e0b7209fc69ab11987900404540969976000c5ebe4d4f58c43dc3842886bf3a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+      "bytes": 2515,
+      "git_blob_sha1": "10e978b661fc291cbeea9ab0c248601cf216f96d",
+      "sha256": "451958454e8588dfc7cd945981ada142ca06ff3307937f5700df059c2b307fa8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+      "bytes": 2856,
+      "git_blob_sha1": "4248bf7a39c793c9f319bae7d09f92983efe5368",
+      "sha256": "6de111e11403f7cd49027400755bae0ea1cabef2815f09bd40a24f0017613b24",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+      "bytes": 1344,
+      "git_blob_sha1": "56497467120b52b742756379959d4b2536be6df7",
+      "sha256": "f565adfef5a502044abc3a9153e157edc25af78304d335994afb958874b15e26",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/mce/mc.xsd",
+      "bytes": 3127,
+      "git_blob_sha1": "ef725457cf39116672e285d021be69b7ad022574",
+      "sha256": "3a37e461ecf5a8670fdec34029703401f8728ab9c96ec1739a6ae58d55212413",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/microsoft/wml-2010.xsd",
+      "bytes": 26549,
+      "git_blob_sha1": "f65f777730d82162f4248f03c703b1b85fda5fe2",
+      "sha256": "568b26ee156cb9549aa439ca2158965f77b7c1602b7e0316f40ac6cf586e35f2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/microsoft/wml-2012.xsd",
+      "bytes": 3745,
+      "git_blob_sha1": "6b00755a9a8733f0fb171a47b25d0d7b4c70dee8",
+      "sha256": "0fa75578a000439a7988ba0c59fdc69f774bbd416cbacc14d07125b3f686cb74",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/microsoft/wml-2018.xsd",
+      "bytes": 901,
+      "git_blob_sha1": "f321d333a5e6ef98cbdfeeeaa334923e4cfc8a6c",
+      "sha256": "be0ff793a22dd31384650c3a4da14c2fa8062751c2e97b0e5ee852bda13c60ad",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+      "bytes": 1778,
+      "git_blob_sha1": "364c6a9b8df6e252bb5ae39e2ca031fcbfc4e8a5",
+      "sha256": "fddc2b880cabb9005aebbc7e783e53c19fec1c03df7d0e2f2076a33a0fdfd081",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/microsoft/wml-cid-2016.xsd",
+      "bytes": 1002,
+      "git_blob_sha1": "fed9d15b7f504e14ac82793d79db2d7ad83d56ed",
+      "sha256": "127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+      "bytes": 600,
+      "git_blob_sha1": "680cf15400cd57ce2bf17a58ecd29caa0d8a8422",
+      "sha256": "842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/schemas/microsoft/wml-symex-2015.xsd",
+      "bytes": 745,
+      "git_blob_sha1": "89ada90837b2db3f3d453212ae426520acedbbea",
+      "sha256": "16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/soffice.py",
+      "bytes": 9100,
+      "git_blob_sha1": "59b18d91ba8dfc523fbc436d8aebceb2ddb2af9d",
+      "sha256": "bcfa227707681ffbecc0f0af5c4e7155407b3baaf5cec5cdd41387c97cdd40c7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/validate.py",
+      "bytes": 7808,
+      "git_blob_sha1": "cdd6a91e0bc95f00e339a046517c78a586691330",
+      "sha256": "8c10ec61d8e880877515019e1fe8fab9a1f590c9e50ed0631418e960aca1e313",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/validators/__init__.py",
+      "bytes": 336,
+      "git_blob_sha1": "db092ece7e21de98f87bd81471578259a1bc642f",
+      "sha256": "83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/validators/base.py",
+      "bytes": 34369,
+      "git_blob_sha1": "04d6169c1cb489dc94aa78ece22e60ee5911b854",
+      "sha256": "6129ec6a4fc0a4aa78af1434f9baa73994cc24d3261afda4e680e00f215cbf3b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/validators/docx.py",
+      "bytes": 19745,
+      "git_blob_sha1": "2acdaf4ef4e5ec84c7191dadf9eeb73b00a81cc2",
+      "sha256": "7b0f1a23c9cd9ff07187d9d7d359f62317f94a5e389d63fd19766e1688a195a2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/validators/pptx.py",
+      "bytes": 21058,
+      "git_blob_sha1": "bb06b825e3dad82c3859243f294a963868d7dc8f",
+      "sha256": "3a100ec5f00ae183bca67f4aaa8e3e902caee60254e141b8120f32c53d85cee7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/office/validators/redlining.py",
+      "bytes": 18983,
+      "git_blob_sha1": "4406912e654dca3fc1869dc6bdd7099ac6573041",
+      "sha256": "f9c4455adc32b3890d5203d6c25d868d98d7e970bbad76b686f502950737599a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/xlsx/scripts/recalc.py",
+      "bytes": 34340,
+      "git_blob_sha1": "9f1d1b9abf0b602fac6ab75d5d0f9b923287b9fd",
+      "sha256": "7265aa4a41f5273596ee5694ce8a4d881c18adafb6203fece769107d08403263",
+      "git_mode": "100755"
+    },
+    {
+      "path": "spec/agent-skills-spec.md",
+      "bytes": 87,
+      "git_blob_sha1": "772512097afe01955bd635c46b71cd351ce42e9a",
+      "sha256": "ff22f2be775f4b757c9a7a2df0421de4c94021d34d9382cea5dd567ff0cdad2c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "template/SKILL.md",
+      "bytes": 140,
+      "git_blob_sha1": "50a4f9b104357d96361e257adb70454604cd15c0",
+      "sha256": "eb685d91de039ed864fbd790cddf31684b017fd4a34ee1a55760d8d7cdbadefa",
+      "git_mode": "100644"
+    }
+  ]
+}

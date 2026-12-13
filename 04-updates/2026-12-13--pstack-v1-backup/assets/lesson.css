@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light;
+  font: 17px/1.72 "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  background: #faf8f2;
+  color: #252b27;
+}
+* { box-sizing: border-box; }
+body { margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+main { max-width: 61rem; margin: auto; padding: 2.8rem clamp(1rem, 5vw, 3.2rem); }
+p { margin: .65rem 0; max-width: 49rem; }
+header { border-top: 4px solid #215649; }
+.byline, small { font-size: .8rem; color: #52645b; }
+.byline { margin: 1.05rem 0 .3rem; }
+h1, h2, h3 { line-height: 1.36; color: #193e34; }
+h1 { font: 700 clamp(1.9rem, 5vw, 3.1rem)/1.35 "Batang", Georgia, serif; margin: .35em 0; }
+h2 { font-size: 1.55rem; margin: 1.75em 0 .45em; }
+h3 { font-size: 1.1rem; margin: 1.3em 0 .25em; }
+a { color: #18594b; text-underline-offset: .18em; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #914d24; outline-offset: .2rem; }
+nav { display: flex; gap: .5rem 1.4rem; flex-wrap: wrap; margin-top: 1rem; padding: .55rem 0; border-block: 1px solid #bdc8bc; font-size: .9rem; }
+.opening { padding-left: .8rem; border-left: .2rem solid #ad753d; }
+table { border-collapse: collapse; width: 100%; margin: .7rem 0 1rem; font-size: .94rem; }
+caption { text-align: left; font-weight: bold; padding: .65rem 0; }
+thead { background: #244f43; color: white; }
+th, td { padding: .7rem .8rem; vertical-align: top; text-align: left; }
+tbody th, td { border-bottom: 1px solid #bdc8bc; }
+tbody th { width: 21%; color: #204438; }
+td:nth-child(2) { width: 28%; }
+tbody tr:nth-child(even) { background: #f0f2e9; }
+th small, .source { display: block; }
+.source { color: #485950; font-size: .86rem; }
+q, blockquote { font-family: Georgia, "Malgun Gothic", serif; }
+blockquote { padding-left: .8rem; border-left: .2rem solid #a56c36; margin: .6rem 0; font-size: 1.25rem; }
+.aside, footer { color: #46584e; font-size: .9rem; }
+details { margin: .8rem 0; }
+summary { cursor: pointer; color: #18594b; font-weight: 600; }
+.recall { background: #e9efe5; border-top: 2px solid #517562; padding: .5rem 1.2rem; margin: 1.75rem 0 1rem; }
+.recall h2 { margin-top: .4rem; }
+footer { padding: .65rem 0; border-top: 1px solid #bdc8bc; }
+@media (max-width: 37rem) {
+  :root { font-size: 15px; }
+  main { padding-top: 1rem; }
+  th, td { padding: .45rem .3rem; }
+  tbody th { width: 21%; }
+  td:nth-child(2) { width: 26%; }
+  th small { font-size: .78rem; }
+}
+@media print {
+  :root { font-size: 10pt; background: white; color: black; }
+  main { max-width: none; padding: 0; }
+  nav { display: none; }
+  thead { background: white; color: black; border-block: 1.5pt solid; }
+  tr, blockquote, .recall { break-inside: avoid; }
+  h2, h3, caption { break-after: avoid; }
+}
+.inventory tbody th { width: 35%; }
+.inventory td:nth-child(2) { width: auto; }
+.inventory code { font-size: .88em; }
+.file-index { columns: 2 17rem; padding-left: 1.3rem; font-size: .88rem; }
+.file-index li { break-inside: avoid; }
+.citations { margin-top: 2rem; border-top: 1px solid #bdc8bc; }
+.citations p { font-size: .9rem; }
+.citations p[id] { padding-block: .5rem; }
+.citations p:target { background: #e9efe5; }
+sup a { white-space: nowrap; font-weight: 600; }
+
+.citation-preview {
+  position: fixed;
+  z-index: 10;
+  width: min(26rem, calc(100% - 16px));
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+  padding: .8rem 1rem;
+  border: 1px solid #9eafa3;
+  border-radius: .4rem;
+  background: #fffef9;
+  color: #263a31;
+  box-shadow: 0 .25rem 1rem #203a3026;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.citation-preview small { display: block; margin-top: .4rem; }
+@media print { .citation-preview { display: none; } }
+.recall textarea {
+  display: block;
+  width: 100%;
+  margin: .25rem 0 .75rem;
+  padding: .6rem;
+  font: inherit;
+  color: inherit;
+  border: 1px solid #849b8d;
+  border-radius: .25rem;
+  resize: vertical;
+}
+.catalog { font-size: .9rem; }
+.catalog tbody th { width: 17%; }
+.catalog td:nth-child(2) { width: 22%; }
+.catalog td:nth-child(4) { width: 24%; }
+.catalog td code, .catalog th code { overflow-wrap: anywhere; }
+.catalog th small { margin-top: .25rem; font-weight: normal; }
+.catalog.compact td:nth-child(2) { width: auto; }

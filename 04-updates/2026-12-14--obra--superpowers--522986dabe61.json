@@ -1,0 +1,1132 @@
+{
+  "schema_version": 1,
+  "source_id": "obra--superpowers",
+  "material_name": "Superpowers",
+  "checked_at": "2026-12-14T00:00:00+09:00",
+  "base_commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+  "observed_commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+  "tracking_scope": {
+    "exact_paths": [],
+    "directory_rules": [
+      {
+        "prefix": "",
+        "extensions": null
+      }
+    ]
+  },
+  "comparison_complete": true,
+  "result": "tracked_files_changed",
+  "evidence_urls": [
+    "https://github.com/obra/superpowers/commit/522986dabe61efd8bee711a6ffe30df679cf6195",
+    "https://github.com/obra/superpowers/compare/22f0b463e7a5e579904dd6211a520321035526f7...522986dabe61efd8bee711a6ffe30df679cf6195",
+    "https://github.com/obra/superpowers/releases/tag/v7.1.0"
+  ],
+  "changes": [
+    {
+      "path": ".antigravity-plugin/plugin.json",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "4bcf9e6905d397c016aa8e5bd1dab138bc87a986",
+      "new_blob_sha1": "193f6019a1a1e167670b4f732e487985fc17ad5a",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "214374d14f115512f481b3f68aca7cd7d4011bc3",
+      "new_blob_sha1": "f08c7cd6a8b46242823e825712ee0d7f3ce1a05e",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "c3d4e538ab3c9002e784ea20458dba84bb6bbaf8",
+      "new_blob_sha1": "060776de4f6564c2a9a341a0b61b6c8385da7465",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".codex-plugin/plugin.json",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "b0bc1308ee4be8082cb5919660478bed2268496f",
+      "new_blob_sha1": "31a60e1c240e4bcb4009c9a0f9d829f3a3d3eeaa",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".cursor-plugin/plugin.json",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "2d2ebe9ba7ce91502f02d612ce537ff9844e93f6",
+      "new_blob_sha1": "2401207cbd14fcc6b70cf03a1f9e3186b4eb6cde",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".devin-plugin/plugin.json",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "dc98aa66cb5e659ef1645637171eae00154d129f",
+      "new_blob_sha1": "d681b784ad8cdb205854d04a907dc755eb25c551",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".gitattributes",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "def8027c9d57f718d0817f54158d4073b4a8e300",
+      "new_blob_sha1": "bf86da3df0b7f2c0a8b62162e3b6640797b6b54a",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".hermes-plugin/plugin.yaml",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "143962456e52966a64c8d5200d74efc45976dc64",
+      "new_blob_sha1": "c6c870fc30865fcc103ec17c5aab8dec13d85692",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".kimi-plugin/plugin.json",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "412a82e9b38bb9e40423f7595161e82f168bdb16",
+      "new_blob_sha1": "7ede1b0ca481e285ffbcb7a5a3b4b6a97d45f936",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".muse-plugin/marketplace.json",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "bb546f9e84adc257168bc06c2f5eecd87135d3c2",
+      "new_blob_sha1": "87e9f93ed6e52ad5233b1d0f470957d783cfd440",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".muse-plugin/plugin.json",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "7399a9230e16e2de1943bba3f276d047ad52ed7b",
+      "new_blob_sha1": "85e238aed00abe7d669206c4ac05b40e0bc5783f",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".opencode/INSTALL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "e3f5fd7459de7ca2c4cde63bad8e5a57bf355490",
+      "new_blob_sha1": "b2aa0c64f79a96886accd4e77d3e4859b0050dbd",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".opencode/plugins/superpowers.js",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "d39c1ec28d5424dd9c3cc0e89862237580ebf3b1",
+      "new_blob_sha1": "6890a57ee06bcd08976226a1ae714e1c19be5f9a",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": ".pi/extensions/superpowers.ts",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "3b38adfc56b093ad931fec3e1ecf5ece8f650056",
+      "new_blob_sha1": "a4022cddf9f3e06b48db1cf7d83c0d2423c3c3c1",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "AGENTS.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "2828661a9909d8b3a9e0ba82380294bf10b9f0da",
+      "new_blob_sha1": "35f68f6cb384004fe7aedc984b3cc316a6788237",
+      "categories": [
+        "documentation"
+      ],
+      "summary": null
+    },
+    {
+      "path": "README.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "c5bb59fdaf17ba154e803c549cd71a73ef36c24b",
+      "new_blob_sha1": "881663f720be7160e1502c790eab011796d3f278",
+      "categories": [
+        "documentation"
+      ],
+      "summary": null
+    },
+    {
+      "path": "RELEASE-NOTES.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "67397fda0f0693c03d6156380be8457276b26514",
+      "new_blob_sha1": "f4d3e34cb4652e1e31e7574e032853e916603465",
+      "categories": [
+        "documentation"
+      ],
+      "summary": null
+    },
+    {
+      "path": "docs/README.kimi.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "0d7cd74d0b5d65c60ae44d51dcf11691ae1041f6",
+      "new_blob_sha1": "aa0019f08c612d77034ebc80046ef27eaac1a2c8",
+      "categories": [
+        "documentation"
+      ],
+      "summary": null
+    },
+    {
+      "path": "docs/README.opencode.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "6509d8428b1d018efd8e77507191cc1b55ab6e90",
+      "new_blob_sha1": "782a685587d51e3e22d4649853be647c7e2b333e",
+      "categories": [
+        "documentation"
+      ],
+      "summary": null
+    },
+    {
+      "path": "docs/porting-to-a-new-harness.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "a48ecdf5608c8761a8a641fa7bed60f665198107",
+      "new_blob_sha1": "2d526b55a258376ec42571453001ad3703aca336",
+      "categories": [
+        "documentation"
+      ],
+      "summary": null
+    },
+    {
+      "path": "docs/releasing.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "73e7b86939d92a5102f45ac28629de6894289fbd",
+      "categories": [
+        "documentation"
+      ],
+      "summary": null
+    },
+    {
+      "path": "docs/windows/polyglot-hooks.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "d753d900a5157968606b711c55e7001b6131eb11",
+      "new_blob_sha1": "285a2a7fa58eefe76cb71227e8c92ca73c1e6752",
+      "categories": [
+        "documentation"
+      ],
+      "summary": null
+    },
+    {
+      "path": "gemini-extension.json",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "1274bf543a74cffd310536a4ec2b62cd27d0ae04",
+      "new_blob_sha1": "9ad5634f28ca1b6623a451ac1e5e3bef64736ee0",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "hooks/run-hook.cmd",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "45010215c0a644c031685b25a18deb43f15e81ca",
+      "new_blob_sha1": "9a71119d075d9fd39c1040b8650dcddf6fb8667d",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "hooks/session-start",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "d88e50f0f2a45dbe4a8e72c20cb61ea38366bacd",
+      "new_blob_sha1": "b2731ef3583d78b34ed3a82496257ddfa8a92dad",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "package.json",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "b85349517b645d5aab26e34812a69d59758ce28c",
+      "new_blob_sha1": "f958b01e712538a35a4dd26f0f85a5b14b5911f0",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "scripts/lint-shell.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "190db0140d9e250af4cd8edabb42995c0201803c",
+      "new_blob_sha1": "11f143878b87f4ff5034748c426688b6148ff690",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "scripts/package-codex-plugin.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "fe908627cebcec8dd8800ad408eac484591c65cf",
+      "new_blob_sha1": "d20a13e15b3d26659427c381ad23dfd551e19120",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/brainstorming/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "9eb0edc7fedf26e1d3e2f3f223e5bcc5058aed6a",
+      "new_blob_sha1": "742286abdee17f63de7dde95b3e665ab0ebea124",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/brainstorming/scripts/frame-template.html",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "f540bb8a4f88107e2b37b2871a4c1a55a3b6f720",
+      "new_blob_sha1": "87002a988149b0ec7b642d99439a71b683bfa7a6",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/brainstorming/scripts/helper.js",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "e11d26489ce248f37af3e4dd01ddec6a4e88287f",
+      "new_blob_sha1": "2a84135e54916be053e9897f593860bacc48c619",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/brainstorming/scripts/start-server.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "f6d538a47b14aed925a856e34411ba8258ec54c9",
+      "new_blob_sha1": "1c10313564e134aa33eb293309924a13bc7af38e",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/brainstorming/visual-companion.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "8dca065bd9adb9d4fa82a66acbb4176ea23259c6",
+      "new_blob_sha1": "7b45c1aef86cf976c0fccb6c30a4317a8e335bfe",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/diagnosing-superpowers/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "dda2692d528574c410b118a6de545d6afc7eb047",
+      "new_blob_sha1": "4fc8bcc051b20add71312a7f6e9303551853d449",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/diagnosing-superpowers/prompts/analyst-common.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "d7c4033065f1390b4bb681a5d81968cd2190867d",
+      "new_blob_sha1": "647733dbbeec562c2a324e8ca60e41b13988a77c",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/diagnosing-superpowers/prompts/scrub-audit.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "12e8e6d39a5a62a3b6f8f0cfbc970ed8a0054a38",
+      "new_blob_sha1": "601fe52b379c4c05b146bd7d563a427b5c65c741",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/diagnosing-superpowers/prompts/scrub.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "d4f8dd6429678ea960d9b10f9647d77644dbc121",
+      "new_blob_sha1": "103a175e2a3c76892fe76d492c946a18e363a8fc",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/diagnosing-superpowers/prompts/similar-session.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "d012001d25ead6f885b229edf3cbd2f0f8ca8de9",
+      "new_blob_sha1": "566c8fa391bd5b6cce09f41388b6feda9e25e862",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/diagnosing-superpowers/references/context-safety.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "be09ed84fb5c30b770f3700b723c64adbe4f09ae",
+      "new_blob_sha1": "af78c0666bc1e55c7482ed29bbd68e210321eedb",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/diagnosing-superpowers/references/github-issues.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "de787f7b7c10566e0cbb0dc9fb060a0f4714b32a",
+      "new_blob_sha1": "4131c03de2d354183a5dd0d3e1fbbad5716191b7",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/diagnosing-superpowers/references/redaction-policy.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "c80b6232abef32fa1868b70585203b6e623380d6",
+      "new_blob_sha1": "12ad69efa4c17e828ad33fd88b48041f44072899",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/diagnosing-superpowers/templates/issue.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "dec8cfc25bcdf9d78c012f1459c3d332f79ba4f1",
+      "new_blob_sha1": "a4a9877a9c3d989bddb39a9f595164ba08445049",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/executing-plans/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "ea23196d745043eefb0287387112825d2ca99f05",
+      "new_blob_sha1": "b6c166c6fa75ae20ee19e37708ea0119089d21db",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/executing-plans/scripts/task-done",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "d6400b40f4404586ab7557747ae64be83cd02998",
+      "new_blob_sha1": "b968e9876cbc13e75cf3ca30c464dbbe1d34b877",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/executing-plans/scripts/task-start",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "04f1c6588be8d4fca7e9f83b20d01d0b0a165d97",
+      "new_blob_sha1": "9090803d409d0cf5cfdf52b40f65a06c740f09cb",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/finishing-a-development-branch/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "fa8aecaf8813f1b19d19996f7957d1b0121f2d9c",
+      "new_blob_sha1": "88794d2723179b2eb546c9145b981df462dfab9e",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/requesting-code-review/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "68d338a58ecdd8b77bfbb519b781ef223dbbb842",
+      "new_blob_sha1": "be75605981baf26ef0b1d450129894c8fbb92c52",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/subagent-driven-development/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "45195787cb3f5d141af203e2fdc12f158be14522",
+      "new_blob_sha1": "a58a66434953139af6c04fde9afd69028f96eb80",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/subagent-driven-development/implementer-prompt.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "5c8ecd61fba036263bf88d0af24d47125780efa0",
+      "new_blob_sha1": "a14d5b64a84ada9c4baea59d0cf7b3b6353df016",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/subagent-driven-development/references/branch-guard.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "cff98b87ff36e076e2c494c854f9a0311f7587a7",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/subagent-driven-development/references/final-review.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "cf035464bd8b585532b2c01b5a78226ac3ba39dd",
+      "new_blob_sha1": "e33205af0e316de14fd6b09be1c13d3144f2d39f",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/subagent-driven-development/scripts/review-package",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "04c2b918c6289b49e716fe1faa0afc98a4e465f9",
+      "new_blob_sha1": "80415f3a1bc8dc20646b6070fe5400ec02e74c47",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/subagent-driven-development/scripts/sdd-workspace",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "ca3ac3b087fed24e460a249b6686910ea4ef5a95",
+      "new_blob_sha1": "a3e0d205895a865ff008a5c03788b712e8ad1083",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/subagent-driven-development/scripts/task-brief",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "a490211ad85b3236de038df27261395ac107befc",
+      "new_blob_sha1": "00eebac8ea8d83d4868d1335a1cd619c5681847b",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/systematic-debugging/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "62fc752aaef59a8bbed5d305f4cadc60f8ae07ed",
+      "new_blob_sha1": "49ac00f03e8d6cd4e5bcc231baab562530e0841d",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/systematic-debugging/condition-based-waiting.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "70994f777c586f7d4c43033aac34c7cf0da6688b",
+      "new_blob_sha1": "8f08dfe34600651e502bf09e0546f987c6f250f9",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/systematic-debugging/defense-in-depth.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "e2483354dc2b62478a2624e34ca18bc0efe887b2",
+      "new_blob_sha1": "3505fb0df769b4ae1a6b52687a4f04dfaefabb3e",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/using-git-worktrees/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "1381dacb3516b94382dd6ec736ede21ee8ede2b3",
+      "new_blob_sha1": "6c582179f7859f267ff34de225828f69dd208430",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/using-superpowers/references/claude-code-tools.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "550b8e456db58b549bfc2bfc6388dcf01b020a14",
+      "new_blob_sha1": "0ee4b5f3165bbaeb5d4095dc0d7e245e534c861e",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/using-superpowers/references/codex-tools.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "e4488fb224bb0fa0a33e9ac7dc961174e9f0c150",
+      "new_blob_sha1": "b12cae7b43e13220af807720c164569e7c59f383",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/using-superpowers/references/gemini-tools.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "b01b65238a50981aeed22ae52ee20f8b55d16b42",
+      "new_blob_sha1": "f1953bb655bd5246197e13c47504ccb6160f6e5c",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/using-superpowers/references/hermes-tools.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "0f1fa57bc1b495462e75c6ce11e798245a34987e",
+      "new_blob_sha1": "e1b685e3f4c4b5641ccf6bd18746ff5cbb343ce5",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/using-superpowers/references/muse-tools.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "a87d6d83878518ba4f748be8dcd1ac9aad4b99e5",
+      "new_blob_sha1": "12e3ca1549a1e16cc8e4e693b0e8713ab9489d80",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/writing-plans/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "4cf0275d88d67aa4ef09f4bbca9970ed6ff74a00",
+      "new_blob_sha1": "28c09bbf30026af83b23a6f51749f6cbbe65b7df",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/writing-skills/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "09d76b79dd4080fe4dcc9bfb3c54d05dbff8a563",
+      "new_blob_sha1": "fc60efbf2fef0eef1a2380a003eaa690ae4d246e",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/writing-skills/references/bulletproofing.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "38e26fb39d6e7f21ad82f82d98800c1317ff741e",
+      "new_blob_sha1": "3f0564d481468f66b82e435916734ce5a5f79aa3",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/writing-skills/references/discovery.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "fc3009d178f1de3f85de3b5625fa131c7f0bf616",
+      "new_blob_sha1": "d924a849758fc4d56cfb6c7e04791fe80821227d",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/writing-skills/references/testing-skills-with-subagents.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "e5bf682cb4099b220d3a2fa65d170f3b9e62af21",
+      "new_blob_sha1": "b13812e70c7377b7dbb939567bd4e23c37726283",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/writing-skills/render-graphs.js",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "59e74b54e8538ff0a358d05c770479b3eb8484aa",
+      "new_blob_sha1": "09292c1e10bd080fc5520a48798d23e544be9260",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/antigravity/test-plugin-manifest.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "ca2dad74a287025071aab32ee4c1d681302de8e3",
+      "new_blob_sha1": "dbba8339494d03782c317592f6459a7d3887ad7a",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/brainstorm-server/helper.test.js",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "604b611ad4315f82919b45505d776f74922d8d4d",
+      "new_blob_sha1": "1cc483b67106437bd6c6019e6ba2ed20eb8dea1e",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/brainstorm-server/package-lock.json",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "c194943f0e6cd346cbf459c1367121527a0dce32",
+      "new_blob_sha1": "e4a89f23f8767cec3dd7a14cd2cb038cda2372d4",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/brainstorm-server/package.json",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "0cb87f9dabbfd4e9dc754835e9d30e3af74f3088",
+      "new_blob_sha1": "5d4933a2dfb35c25d0a0e637ff53bf816b3cd310",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/brainstorm-server/start-server.test.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "37fb216f447e363ee0d20e19d4688af11d278c57",
+      "new_blob_sha1": "f2b02b8d33d5842d1a38a778f3459f185f7c9081",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/claude-code/run-skill-tests.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "97bce6d190bc2482ba6c71e9b59dba8d41c32e4e",
+      "new_blob_sha1": "233e3630cc11113444ad77586908b6a17d186129",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/claude-code/test-executing-plans-scripts.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "8ad9e81c5d606f56694650d109052b318e6bd44c",
+      "new_blob_sha1": "b3b9f1312ca4bf858f954ae24a419de0616b719a",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/claude-code/test-sdd-workspace.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "bbf0fca2468cd7e3b3f73905c058b992c4c5b8be",
+      "new_blob_sha1": "3fbfb9cafafede6f47d6ce121556e8989c0a86e4",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/claude-code/test-worktree-finishing-mechanics.sh",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "a745b3a7c976fcbd4630013440027d8b9722d856",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/claude-code/test-worktree-path-policy.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "58caad7a09bc395fb2f4aefede6db56dfd0223de",
+      "new_blob_sha1": "8c5133322213f025f699fcc45b006d1429b95580",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/codex/test-marketplace-manifest.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "4301a06eec1cd4d8874571ac5f95b8295d459fd6",
+      "new_blob_sha1": "db647c4d9a726d8dc742af1be5fe12618336c79c",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/codex/test-package-codex-plugin.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "05e150afe2bf682386e74e2dc292d6b6b93f99d0",
+      "new_blob_sha1": "bb137589c6c57433106b928d92bd7d3dc5044afe",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/devin/test-devin-plugin.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "16ea31f4d6fab49994d0e92ac73a5f150edcb627",
+      "new_blob_sha1": "98e5bf1f4ebb346b37586a18e7eb90d4b70f2544",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/diagnosing-superpowers/test-skill-structure.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "9c3159170d4d0e5b06b3b0a731d38db2cbaf7b39",
+      "new_blob_sha1": "3f657bde853998105845d0c603c4a456d6bbf5f1",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/hermes/test_bootstrap.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "8b60153c697cc0d4f2e9963101b20ac7009c6208",
+      "new_blob_sha1": "7fda8cf286c316546ef0cf7cb585172196fc0a3a",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/hooks/test-session-start.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "1fc6ace87a897ed958b867ad67ff310b8404f524",
+      "new_blob_sha1": "010a9c9f8431ac87e55a0e7d84b8c99b505a9fa6",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/kimi/test-plugin-manifest.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "073ab84c1cef8bb71a025e8643e282d12e3c9bc1",
+      "new_blob_sha1": "498c8bc89bef3b59aedd9b79bacb9d7241430e8e",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/opencode/setup.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "cd2a732cd2d5ad030414b953e21b9e403ab88699",
+      "new_blob_sha1": "448e08cf5f45dd3cb1b702feb7fbf88e8265878a",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/opencode/test-bootstrap-caching.mjs",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "39e4daa7e180ff1be2c02818b3d35d5264857caa",
+      "new_blob_sha1": "06c43ac6722d39fdf6bc4e04a4163381f23d64e0",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/opencode/test-skill-registration.mjs",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "a31fe4abdd4cd8d92d3c84e0f3d0041bb93edcbc",
+      "new_blob_sha1": "d3dcde06787c42905dc7d53a77610676d5ba20e0",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/pi/test-pi-extension.mjs",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "65d65e09ca109596b41ba4645144ff9d82e38107",
+      "new_blob_sha1": "947abbd5a7291c9798b6cfc17958af207ed72199",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/shell-lint/test-lint-shell.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "141bcd9e4d912be2986a6b1ad9d1b6eaa4c69295",
+      "new_blob_sha1": "4d233b8d3210a3d80629a9982eb56624510bcabb",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/systematic-debugging/pressure-scenarios/test-academic.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "23a6ed7a2044e0c44d74c3101406140f4851aa41",
+      "new_blob_sha1": "56794c2cb86f0ca7ac261dcdb32f59a90993d9a2",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/systematic-debugging/pressure-scenarios/test-pressure-1.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "8d13b467e4a98abfffd12161cbc3c418021d6023",
+      "new_blob_sha1": "79568fe62688e2ed96f796ce3adcbb67681ef034",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/systematic-debugging/pressure-scenarios/test-pressure-2.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "2d2315ec8a24ca872bc80d2f4056468ba051462a",
+      "new_blob_sha1": "3df75f5c56a72acd99b480d2a662b339ca5e9cb7",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/systematic-debugging/pressure-scenarios/test-pressure-3.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "89734b86fdc756488df315d53e5c3ac2d3752cd8",
+      "new_blob_sha1": "ff752dd44c7544ef8e1caadaba4d0c575a89a5f3",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "tests/writing-skills/test-render-graphs.sh",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "8bda6265bb5caa6f9eee0b480f8e0bbf1affd04d",
+      "new_blob_sha1": "f2d37b5c523518f16c1caeaa3c4ec294fa305cf7",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    }
+  ],
+  "reason_search_status": "found",
+  "upstream_reasons": [
+    {
+      "statement": "최신 커밋 제목: Release v7.1.0: fewer brainstorming questions, quicker small fixes, safer worktree cleanup (#2792)",
+      "evidence_urls": [
+        "https://github.com/obra/superpowers/commit/522986dabe61efd8bee711a6ffe30df679cf6195"
+      ]
+    },
+    {
+      "statement": "릴리스 노트: brainstorming은 분명한 질문을 줄이고 작은 수정은 설계 문서와 계획을 건너뛴다. 실행 스킬은 main에서 새 브랜치를 만들고, worktree 정리는 커밋하지 않은 파일을 지우기 전에 묻는다. 노트에 7.0.2 대비 테스트 수치(예: main 무단 커밋 21/21 → 0/21, 미커밋 파일 삭제 24/24 → 0/9)가 있다.",
+      "evidence_urls": [
+        "https://github.com/obra/superpowers/releases/tag/v7.1.0"
+      ]
+    }
+  ],
+  "inferences": [],
+  "impacts": [
+    {
+      "target_type": "analysis",
+      "path": "02-analysis/obra--superpowers/2026-11-01--2ce8aa15d05b/STUDY.md",
+      "decision_ids": [],
+      "explanation": "7.0.1(2ce8aa15) 기준의 역사적 분석이다. 7.1.0에서 brainstorming·writing-plans·실행·마무리 스킬의 단계 전환 조건이 바뀌었다.",
+      "proposed_action": "기존 판단은 보존하고, 수집 정보 링크만 새 스냅샷으로 옮긴다. superpowers 수업은 7.1.0 원본을 근거로 새로 작성한다."
+    },
+    {
+      "target_type": "analysis",
+      "path": "02-analysis/obra--superpowers/2026-11-01--2ce8aa15d05b/DECISIONS.md",
+      "decision_ids": [],
+      "explanation": "7.0.1(2ce8aa15) 기준의 역사적 분석이다. 7.1.0에서 brainstorming·writing-plans·실행·마무리 스킬의 단계 전환 조건이 바뀌었다.",
+      "proposed_action": "기존 판단은 보존하고, 수집 정보 링크만 새 스냅샷으로 옮긴다. superpowers 수업은 7.1.0 원본을 근거로 새로 작성한다."
+    }
+  ],
+  "disposition": {
+    "status": "applied",
+    "reason": "이전 보관본 236개를 최신 전체 Git 트리 239개로 교체했다.",
+    "applied_paths": [
+      "01-originals/obra--superpowers/2026-12-14--522986dabe61"
+    ],
+    "verification": [
+      "이전 로컬 236개 파일의 Git blob SHA-1, SHA-256, 바이트 수 확인(불일치 0)",
+      "새 트리 239개 파일을 git blob 그대로 추출하고 blob SHA-1 재계산으로 대조",
+      "릴리스 태그 v7.1.0과 원격 main이 같은 커밋을 가리키는지 확인"
+    ],
+    "remaining_actions": [
+      "이전 스냅샷 폴더 01-originals/obra--superpowers/2026-12-02--22f0b463e7a5 삭제(사용자 실행)"
+    ]
+  },
+  "new_snapshot_id": "522986dabe61efd8bee711a6ffe30df679cf6195",
+  "baseline_advanced": true,
+  "errors": []
+}

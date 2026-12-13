@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "source_id": "agentskills--agent-skills",
+  "material_name": "Agent Skills",
+  "checked_at": "2026-12-02T22:00:34+09:00",
+  "base_commit": "69ef37e9424c0a7ea9dd2293b559e43ec8176379",
+  "observed_commit": "83021e2be457a9b6679148719c1f6074f0ad975e",
+  "tracking_scope": {
+    "exact_paths": [],
+    "directory_rules": [
+      {
+        "prefix": "",
+        "extensions": null
+      }
+    ]
+  },
+  "comparison_complete": true,
+  "result": "tracked_files_changed",
+  "evidence_urls": [
+    "https://github.com/agentskills/agentskills/commit/83021e2be457a9b6679148719c1f6074f0ad975e",
+    "https://github.com/agentskills/agentskills/compare/69ef37e9424c0a7ea9dd2293b559e43ec8176379...83021e2be457a9b6679148719c1f6074f0ad975e"
+  ],
+  "changes": [
+    {
+      "path": "GOVERNANCE.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "0a65f04ec272d7f84b68e3c4c0af1c2e99a80f67",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "MAINTAINERS.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "aad7b20227d6173c2cf9d8c1530c6c93bff83a2b",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "docs/footer.js",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "48d5aaf588d8d0938e673ae834cf60f05192ec07",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "docs/style.css",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "93b542d727b61efb5ee5a63bc014cb76b02f0297",
+      "new_blob_sha1": "97ccd03fcfba5b0587c6d09dfc0970da1e20b6cf",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    }
+  ],
+  "reason_search_status": "found",
+  "upstream_reasons": [
+    {
+      "statement": "최신 커밋 제목: AAIF Donation: Add governance and maintainers (#648)",
+      "evidence_urls": [
+        "https://github.com/agentskills/agentskills/commit/83021e2be457a9b6679148719c1f6074f0ad975e"
+      ]
+    }
+  ],
+  "inferences": [],
+  "impacts": [
+    {
+      "target_type": "analysis",
+      "path": "02-analysis/agentskills--agent-skills/2026-11-01--69ef37e9424c/STUDY.md",
+      "decision_ids": [],
+      "explanation": "역사적 분석의 근거는 검토 당시 공식 커밋을 가리킨다. 최신 원본은 자료 목록에서 확인한다.",
+      "proposed_action": "기존 판단을 보존하고 삭제되는 로컬 원본 링크를 고정 GitHub 링크로 교체"
+    },
+    {
+      "target_type": "analysis",
+      "path": "02-analysis/agentskills--agent-skills/2026-11-01--69ef37e9424c/DECISIONS.md",
+      "decision_ids": [],
+      "explanation": "역사적 분석의 근거는 검토 당시 공식 커밋을 가리킨다. 최신 원본은 자료 목록에서 확인한다.",
+      "proposed_action": "기존 판단을 보존하고 삭제되는 로컬 원본 링크를 고정 GitHub 링크로 교체"
+    }
+  ],
+  "disposition": {
+    "status": "applied",
+    "reason": "이전 보관본 29개를 최신 전체 Git 트리 142개로 교체하고 구버전 원본을 제거했다.",
+    "applied_paths": [
+      "01-originals/agentskills--agent-skills/2026-12-02--83021e2be457"
+    ],
+    "verification": [
+      "이전 로컬 29개 파일의 Git blob SHA-1 및 SHA-256 확인",
+      "공식 최신 Git 트리 142개 파일과 대상 범위 대조"
+    ],
+    "remaining_actions": []
+  },
+  "new_snapshot_id": "83021e2be457a9b6679148719c1f6074f0ad975e",
+  "baseline_advanced": true,
+  "errors": []
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "source_id": "addyosmani--agent-skills",
+  "material_name": "Agent Skills (Addy Osmani)",
+  "checked_at": "2026-12-02T22:00:34+09:00",
+  "base_commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+  "observed_commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+  "tracking_scope": {
+    "exact_paths": [],
+    "directory_rules": [
+      {
+        "prefix": "",
+        "extensions": null
+      }
+    ]
+  },
+  "comparison_complete": true,
+  "result": "same_commit",
+  "evidence_urls": [
+    "https://github.com/addyosmani/agent-skills/tree/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74"
+  ],
+  "changes": [],
+  "reason_search_status": "not_checked",
+  "upstream_reasons": [],
+  "inferences": [],
+  "impacts": [],
+  "disposition": {
+    "status": "not_needed",
+    "reason": "공식 최신 커밋과 보관 파일의 전체 경로 및 해시가 일치해 기존 원본을 사용한다.",
+    "applied_paths": [],
+    "verification": [
+      "이전 로컬 280개 파일의 Git blob SHA-1 및 SHA-256 확인",
+      "공식 최신 Git 트리 280개 파일과 대상 범위 대조"
+    ],
+    "remaining_actions": []
+  },
+  "new_snapshot_id": null,
+  "baseline_advanced": false,
+  "errors": []
+}

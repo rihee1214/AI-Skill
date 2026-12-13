@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matt Pocock Skills 학습 과정</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body class="course-index"><main>
+<header>
+<p class="byline">Matt Pocock Skills · Matt Pocock</p>
+<h1>Matt Pocock Skills 학습 과정: 엔지니어의 기본기를 스킬로 옮기기</h1>
+<p>이 과정은 Pocock이 에이전트와 일하며 겪은 실패를 어떻게 작은 스킬로 나눠 막으려 했는지 읽습니다. 개관에서 그가 무엇을 문제로 보았는지 확인하고, 구조와 흐름에서 스킬들이 무엇을 주고받는지 봅니다. 그다음 장부터는 스킬 묶음 하나씩 원문을 읽습니다.</p>
+<nav><a class="start-reading" href="../lessons/0016-mattpocock-philosophy.html">개관부터 읽기</a><a href="mattpocock-glossary.html">용어집</a><a href="pstack-course.html">pstack 과정</a></nav>
+</header>
+
+<p class="index-guide">pstack 과정과 같은 방식으로 씁니다. 각 장은 핵심 읽기와 접힌 심화 읽기로 나뉩니다. 파란 상자에는 관련 소프트웨어 공학 개념을, 주황 상자에는 그 설계가 비용이 되는 조건을 적습니다. 원문이 직접 말한 것과 우리가 해석한 것은 표시로 구분합니다. 2026-12-14 개정판부터는 장마다 머리에 “이 장에서 기억할 판단” 두세 개를 두고, 복습 질문은 판단 하나만 묻습니다.</p>
+
+<section>
+<h2>개관</h2>
+<ul class="stage-list">
+<li><a href="../lessons/0016-mattpocock-philosophy.html">바이브 코딩이 아니라 엔지니어링: Pocock이 고치려 한 네 가지 실패</a><p>Pocock이 꼽은 네 가지 실패(원하는 일을 안 함, 장황함, 돌아가지 않는 코드, 진흙 덩어리)와 각각에 내놓은 스킬, 작게 나눠 서로 부르게 한 이유, 스킬 27개 지도</p></li>
+<li><a href="../lessons/0017-mattpocock-architecture.html">구조와 흐름: 설정 한 번, 두 종류의 스킬, 사람이 잇는 흐름</a><p>setup이 남기는 설정 파일, 사람이 부르는 16개와 모델도 부르는 11개 스킬, 요청 하나가 grill-with-docs에서 implement까지 지나가는 길</p></li>
+</ul>
+</section>
+
+<section>
+<h2>1단계 이해</h2>
+<p>각 스킬은 어떤 조건에서 에이전트에게 무엇을 하라고 지시하며, Pocock은 그 이유를 어디서 밝히는가? 플러그인에 등록된 27개를 모두 한 장씩 배치했습니다. 다음에 읽을 장은 학습자가 고릅니다.</p>
+<ul class="stage-list">
+<li><a href="../lessons/0018-mattpocock-grilling.html">1장 · 질문으로 생각 맞추기</a><p>grilling · grill-me · grill-with-docs<br>설계 나무와 라운드로 묻는 순서, 사실은 에이전트가 찾고 결정은 사람이 하는 분담, 한 줄짜리 두 입구, 질문 수 상한과 하네스 질문 창을 받지 않는 이유</p></li>
+<li><a href="../lessons/0019-mattpocock-shared-language.html">2장 · 공통 언어 정하기</a><p>domain-modeling · wait-what<br>domain-modeling은 말이 정해지는 순간 GLOSSARY.md에 적고, ADR은 세 조건이 모두 맞을 때만 제안한다. wait-what은 놓친 설명을 맥락과 쉬운 말로 다시 듣게 한다</p></li>
+<li><a href="../lessons/0020-mattpocock-beyond-talk.html">3장 · 대화로 풀리지 않는 질문</a><p>prototype · research · to-questionnaire<br>말로 정할 수 없는 질문을 답이 있는 곳으로 보낸다. 직접 봐야 하면 prototype, 작업 폴더 밖 사실이면 research, 다른 사람이 알면 to-questionnaire</p></li>
+<li><a href="../lessons/0021-mattpocock-spec-and-tickets.html">4장 · 명세와 티켓</a><p>to-spec · to-tickets<br>to-spec이 묻지 않고 대화를 일곱 절 명세로 합성하되 테스트 경계만 확인받는 이유, to-tickets가 일을 수직 슬라이스와 막는 관계로 나눠 승인받는 법, 넓은 리팩터링에만 쓰는 확장–축소</p></li>
+<li><a href="../lessons/0022-mattpocock-intake-and-big-work.html">5장 · 들어오는 일과 큰 일</a><p>triage · wayfinder<br>triage가 남이 올린 이슈에 분류 하나와 상태 하나를 붙여 ready-for-agent로 보내는 순서, wayfinder가 큰 일을 결정 티켓의 지도로 바꿔 to-spec에 넘기는 순서, 설정이 없을 때 두 스킬이 다르게 움직이는 이유</p></li>
+<li><a href="../lessons/0023-mattpocock-implement-with-feedback.html">6장 · 피드백 루프로 구현하기</a><p>tdd · implement · implement-spec<br>합의한 경계에서 빨강·초록을 한 조각씩 돌리고 리팩터링은 리뷰로 넘긴다. 티켓 하나는 현재 브랜치 커밋으로, 명세 전체는 하위 에이전트와 worktree를 거쳐 통합 브랜치로</p></li>
+<li><a href="../lessons/0024-mattpocock-diagnosing-bugs.html">7장 · 어려운 버그 진단</a><p>diagnosing-bugs<br>이론보다 먼저, 이 버그에서 빨강이 되는 명령 하나를 만들게 하는 이유와 그 루프를 만들고 다듬고 멈추는 법</p></li>
+<li><a href="../lessons/0025-mattpocock-review-and-pr.html">8장 · 리뷰와 PR</a><p>code-review · pr<br>고정점 이후 커밋된 변경을 저장소 표준과 명세 두 축으로 따로 검토하는 법, PR 본문에 담는 것(가장 작은 그림, 전후 증거, 되돌릴 수 있는지와 영향 범위)</p></li>
+<li><a href="../lessons/0026-mattpocock-design-daily.html">9장 · 설계를 날마다 챙기기</a><p>codebase-design · improve-codebase-architecture<br>깊은 모듈은 호출하는 쪽이 알아야 할 것은 적고 쓸 수 있는 동작은 많다. codebase-design의 여덟 낱말과 네 원칙, 최근 바뀐 곳을 조사해 후보만 내놓는 improve-codebase-architecture(조사이지 구출이 아니다)</p></li>
+<li><a href="../lessons/0027-mattpocock-environment-and-handoff.html">10장 · 환경을 고치고 일을 넘기기</a><p>retro · handoff · wizard<br>세션의 교훈은 CLAUDE.md 한 줄이 아니라 실패하는 검사나 리뷰용 표준으로 남기고, 단계 경계에서는 계속 → /clear → /handoff → 하위 에이전트 → /compact 순으로 묻고, 사람만 할 수 있는 손작업은 bash 스크립트로 넘긴다</p></li>
+<li><a href="../lessons/0028-mattpocock-writing-and-teaching.html">11장 · 에이전트를 위한 글쓰기와 배우기</a><p>writing-for-agents · teach<br>에이전트가 문서를 열어 보는지는 포인터의 문구가 정하고, 모든 경우에 필요한 것만 본문에 두며, 행동을 바꾸지 않는 문장은 지운다. teach는 수업 상태를 폴더에 남겨 세션을 잇는다. 이 작업공간이 그 사례다</p></li>
+</ul>
+</section>
+
+<section id="completion">
+<h2>이해 단계를 마쳤다고 볼 기준</h2>
+<p>각 장의 스킬마다 다음 네 가지를 원문 구절을 짚으며 자기 말로 설명할 수 있으면 이해 단계를 마친 것으로 봅니다. 장 머리에 있는 “이 장에서 기억할 판단”이 ①~③을, 주황 상자가 ④를 다룹니다.</p>
+<ol>
+<li>Pocock은 에이전트와 일하며 어떤 문제를 겪었나?</li>
+<li>그 문제를 막으려고 어떤 지시를 썼나?</li>
+<li>그 지시 때문에 에이전트의 행동이 어떻게 달라지나?</li>
+<li>그 선택에는 어떤 비용과 한계가 있나?</li>
+</ol>
+</section>
+
+<section>
+<h2>2단계 판단 · 3단계 응용</h2>
+<p>pstack 과정과 같이 이해 단계를 마친 뒤 이어 갑니다. 판단 단계에서는 각 장의 비용 상자에 남긴 질문으로 같은 설계가 이득이 되는 조건과 짐이 되는 조건을 비교하고, 응용 단계에서는 내 개발 환경에 가져올 설계를 고릅니다.</p>
+</section>
+
+<p>학습 기준 원본 · Matt Pocock Skills 플러그인 1.3.2 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 fe3b143d</a></p>
+</main></body></html>

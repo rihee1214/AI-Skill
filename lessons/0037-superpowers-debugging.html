@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7장 · 원인부터 찾는 디버깅</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+
+<header>
+<p class="byline">Superpowers · 이해 · 7장</p>
+<h1>원인부터 찾는 디버깅: 고치기 전에 조사하고, 세 번 실패하면 구조를 의심한다</h1>
+<p><a href="0036-superpowers-tdd.html">6장</a>에서는 새 코드를 테스트 먼저 쓰는 규율을 읽었습니다. 이번 장은 돌던 코드가 틀렸을 때 쓰는 systematic-debugging과 딸린 파일 다섯 개를 읽습니다.</p>
+<p>이 장의 질문은 이것입니다. <b>Vincent는 버그 앞의 에이전트가 무엇을 서두른다고 보았고 수정보다 조사를 앞세우려고 어떤 순서와 제동 장치를 두었는가?</b></p>
+<p><small>학습 기준 원본: Superpowers · 플러그인 버전 7.1.0 · 개별 버전 미표기 · 2026-12-14 수집 · 522986da · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p>
+<p class="read-guide"><b>핵심 읽기 약 14분 · 심화까지 약 30분.</b> 접힌 “심화 읽기” 상자는 건너뛰어도 복습 질문에 답할 수 있습니다.</p>
+<nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#when">언제 쓰나</a><a href="#phases">네 단계</a><a href="#brakes">제동 장치</a><a href="#background">배경지식</a><a href="#techniques">보조 기법 셋</a><a href="#why-strong">왜 이렇게 썼나</a><a href="#tradeoff">비용과 한계</a><a href="#summary">정리</a></nav>
+</header>
+
+<section id="terms">
+<h2>먼저 알아 둘 말 <span class="level core">핵심</span></h2>
+<p>철칙, 위험 신호, 자기 합리화, 압박 시나리오는 <a href="0029-superpowers-philosophy.html#terms">개관</a>에서 본 뜻 그대로입니다. 다른 말은 <a href="../reference/superpowers-glossary.html">용어집</a>에 있습니다.</p>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row" id="term-root-cause">근본 원인 · 증상 수정</th><td>근본 원인(root cause)은 잘못된 값이나 동작이 처음 생긴 곳입니다. 증상 수정은 오류가 눈에 보인 자리만 고쳐 겉으로 사라지게 하는 일입니다.</td></tr>
+<tr><th scope="row" id="term-instrumentation">진단용 계측</th><td>원인을 찾으려고 잠시 넣는 로그나 출력입니다. 구성요소 사이로 무엇이 들어오고 나가는지 찍습니다.</td></tr>
+<tr><th scope="row" id="term-flaky">간헐적 테스트(flaky)</th><td>코드를 바꾸지 않았는데 통과할 때도 있고 실패할 때도 있는 테스트입니다.</td></tr>
+<tr><th scope="row" id="term-polluter">오염시키는 테스트(polluter)</th><td>실행하면서 만들지 말아야 할 파일이나 상태를 남겨 다른 곳을 더럽히는 테스트입니다.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="when">
+<h2>언제 쓰나: 모든 기술 문제, 특히 급할 때 <span class="level core">핵심</span></h2>
+<p>이 스킬은 <a href="0030-superpowers-architecture.html#calls">구조 개관</a>의 일곱 단계 밖에 있다가 버그를 만나면 쓰입니다. using-superpowers는 “이 버그 고쳐 줘”에 이 스킬을 먼저 부르라고 합니다. executing-plans는 단계 출력이 계획과 다르고 코드가 틀렸을 때 이 스킬로 원인을 찾으라고 합니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> 적용 조건은 버그, 테스트 실패, 예상 밖 동작을 만났을 때, 그리고 <b>수정을 제안하기 전</b>입니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> 본문 첫머리는 이렇습니다.</p>
+<blockquote lang="en">NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></blockquote>
+<p class="opening"><strong>근본 원인을 먼저 조사하지 않고는 어떤 수정도 하지 않는다.</strong></p>
+<p>바로 아래에 1단계를 마치지 않았으면 수정을 제안할 수도 없다고 적습니다. 핵심 원칙에서는 증상 수정을 실패로 규정합니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> 쓰는 곳은 테스트 실패, 운영 중 버그, 예상 밖 동작, 성능 문제, 빌드 실패, 연동 문제의 여섯입니다. 원문은 여기에 <b>특히</b> 써야 할 때를 덧붙입니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
+<ul>
+<li>시간에 쫓길 때(급하면 짐작하고 싶어진다)</li>
+<li>“빠른 수정 하나”가 뻔해 보일 때</li>
+<li>이미 여러 번 고쳐 봤거나 직전 수정이 통하지 않았을 때</li>
+<li>문제를 다 이해하지 못했을 때</li>
+</ul>
+<p>건너뛰면 안 되는 때도 셋 적습니다. 문제가 단순해 보여도(단순한 버그에도 원인이 있다), 바쁠 때도(서두르면 다시 하게 된다), 관리자가 당장 고치라고 해도(체계적으로 하는 편이 헤매는 것보다 빠르다) 건너뛰지 않습니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> <span class="claim reading">해석</span> 보통은 급할수록 절차를 줄입니다. 이 목록은 그 반대로, 절차를 건너뛰고 싶어지는 순간을 골라 거기에 절차를 둡니다.</p>
+</section>
+
+<section id="phases">
+<h2>네 단계: 원인 조사, 패턴 분석, 가설 시험, 구현 <span class="level core">핵심</span></h2>
+<p>조사를 먼저 하라면 무엇을 조사할까요? 원문은 단계마다 앞 단계를 마쳐야 넘어간다고 못 박습니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
+<table>
+<caption>네 단계와 할 일 (원문의 요약표와 각 단계 제목)</caption>
+<thead><tr><th scope="col">단계</th><th scope="col">할 일</th><th scope="col">넘어가는 기준</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 근본 원인 조사 <span lang="en">(Root Cause Investigation)</span></th><td>오류 메시지를 끝까지 읽는다, 매번 재현되는지 본다, 최근 변경을 본다, 여러 구성요소면 경계마다 계측해 증거를 모은다, 잘못된 값이 어디서 왔는지 거슬러 올라간다</td><td>무엇이 왜 일어났는지 안다</td></tr>
+<tr><th scope="row">2 패턴 분석 <span lang="en">(Pattern Analysis)</span></th><td>같은 코드베이스에서 잘 도는 비슷한 코드를 찾는다, 참고 구현은 한 줄도 건너뛰지 않고 읽는다, 차이를 작은 것까지 모두 적는다, 의존하는 설정과 가정을 파악한다</td><td>차이를 찾았다</td></tr>
+<tr><th scope="row">3 가설과 시험 <span lang="en">(Hypothesis and Testing)</span></th><td>가설 하나를 “X가 원인이다, Y 때문에”로 적는다, 가장 작은 변경으로 변수 하나만 바꿔 시험한다, 틀리면 수정을 덧대지 말고 새 가설을 세운다, 모르면 모른다고 말한다</td><td>가설이 맞았거나 새 가설이 섰다</td></tr>
+<tr><th scope="row">4 구현 <span lang="en">(Implementation)</span></th><td>실패하는 테스트를 먼저 만든다, 원인을 겨냥한 수정 하나만 한다, 통과와 다른 테스트를 확인한다</td><td>버그가 풀리고 테스트가 통과한다</td></tr>
+</tbody>
+</table>
+<p><sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> 3단계 머리에는 “Scientific method”라고 적혀 있습니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 가설을 한 번에 하나씩, 변수도 하나씩 바꾸는 것은 무엇이 통했는지 가려내기 위해서입니다. 자기 합리화 표는 여러 수정을 한꺼번에 하면 무엇이 통했는지 가릴 수 없고 새 버그가 생긴다고 답합니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></p>
+<p>4단계에서 이 스킬은 다른 스킬 둘을 부릅니다. 실패하는 테스트는 test-driven-development로 쓰고 성공을 말하기 전에는 verification-before-completion을 씁니다. 수정 하나에 “하는 김에” 고친 것이나 리팩터링을 섞지 않습니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></p>
+<details class="deep">
+<summary>네 단계의 세부 항목 전부와 여러 구성요소 계측 예</summary>
+<p><b>1단계 다섯 항목.</b> ① 오류 메시지를 꼼꼼히 읽는다. 오류나 경고를 건너뛰지 않는다. 스택 트레이스(오류가 난 지점까지 함수가 불린 순서)를 끝까지 읽고 줄 번호·파일 경로·오류 코드를 적는다. 메시지에 답이 그대로 있는 때가 많다고 합니다. ② 매번 재현한다. 확실히 일으킬 수 있는지, 정확한 단계는 무엇인지, 매번 나는지 묻는다. 재현되지 않으면 짐작하지 말고 자료를 더 모은다. ③ 최근 변경을 본다. git diff와 최근 커밋, 새 의존성과 설정 변경, 환경 차이. ④ 여러 구성요소로 된 시스템에서는 수정을 제안하기 전에 구성요소 경계마다 들어오는 값과 나가는 값을 찍고 환경과 설정이 전달되는지, 층마다 상태가 어떤지 확인한다. 한 번 돌려 어디서 깨지는지 보이는 증거를 모은 뒤 그 구성요소만 조사한다. ⑤ 오류가 호출 스택 깊은 곳에서 나면 데이터 흐름을 거슬러 올라간다. 잘못된 값이 어디서 생겼는지, 누가 그 값으로 불렀는지 묻고 출처를 찾을 때까지 올라가 출처에서 고친다. 자세한 방법은 root-cause-tracing.md에 있습니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
+<p><b>계측 예.</b> 원문의 예는 CI 워크플로, 빌드 스크립트, 서명 스크립트, 실제 서명의 네 층입니다. 층마다 서명용 비밀 값 <code>IDENTITY</code>가 “설정됨/설정 안 됨”인지만 찍고 키체인 상태를 본 뒤 <code>codesign</code>을 자세한 출력으로 돌립니다. 그러면 “비밀 값은 워크플로까지 왔는데 빌드 스크립트에는 없다”처럼 깨진 층이 드러납니다. 7.0.0판에서 이 예가 비밀 값 자체를 로그에 찍던 것을 고쳤습니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup> <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></p>
+<p><b>2단계 네 항목.</b> ① 잘 도는 예를 찾는다(같은 코드베이스에서 고장 난 것과 비슷하게 도는 것). ② 참고 구현과 비교한다. 패턴을 적용 중이면 참고 구현을 훑지 말고 모든 줄을 읽어 완전히 이해한 뒤 적용한다. ③ 차이를 찾는다. 아무리 작아도 모두 적고 “그건 상관없겠지”라고 가정하지 않는다. ④ 의존 관계를 이해한다. 필요한 다른 구성요소, 설정, 환경, 그것이 깔고 있는 가정. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></p>
+<p><b>3단계 네 항목.</b> ① 가설 하나를 분명하고 구체적으로 세워 글로 적는다. ② 가장 작게 시험한다. 변수 하나씩, 여러 가지를 한꺼번에 고치지 않는다. ③ 넘어가기 전에 확인한다. 통했으면 4단계, 아니면 새 가설을 세우며 수정을 덧대지 않는다. ④ 모를 때는 “X를 이해하지 못했다”고 말한다. 아는 척하지 말고 도움을 청하거나 더 조사한다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></p>
+<p><b>4단계 다섯 항목.</b> ① 실패하는 테스트를 만든다. 가장 단순한 재현, 되도록 자동 테스트, 테스트 프레임워크가 없으면 한 번 쓰고 버릴 스크립트이며 수정 전에 반드시 있어야 한다. ② 수정 하나만 한다. ③ 수정을 확인한다. 테스트가 통과하나, 다른 테스트가 깨지지 않았나, 문제가 정말 풀렸나. ④ 수정이 통하지 않으면 멈추고 몇 번 시도했는지 센다. ⑤ 세 번 넘게 실패하면 구조를 의심한다(다음 절). <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></p>
+</details>
+</section>
+
+<section id="brakes">
+<h2>제동 장치: 세 번 실패하면 구조를, 사용자의 말에서 신호를 <span class="level core">핵심</span></h2>
+<p>네 단계를 알아도 고치다 보면 “한 번만 더”가 나옵니다. 원문은 수정이 실패할 때마다 횟수를 세라고 합니다. 세 번 미만이면 새로 안 사실을 들고 1단계로 돌아갑니다. 세 번 이상이면 멈춥니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></p>
+<blockquote lang="en">This is NOT a failed hypothesis - this is a wrong architecture. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></blockquote>
+<p class="opening"><strong>이것은 가설 하나가 틀린 것이 아니라 구조가 틀린 것이다.</strong></p>
+<p>구조 문제의 표시는 셋입니다. 고칠 때마다 다른 곳에서 새로운 공유 상태나 결합이 드러난다. 고치려면 “대규모 리팩터링”이 필요하다. 고칠 때마다 다른 곳에 새 증상이 생깁니다. 그때는 이 패턴이 근본적으로 맞는지, 관성 때문에 이 방식을 계속 쓰고 있지 않은지 묻고 <b>네 번째 수정을 하기 전에 사용자와 의논</b>합니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> 원문은 사람을 “your human partner”라고 부르고 이 과정은 ‘사용자’로 옮깁니다.</p>
+<p>둘째 장치는 사용자의 말입니다. 원문은 에이전트가 틀리게 가고 있다는 신호로 다섯 마디를 듭니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></p>
+<table>
+<caption>사용자의 신호 다섯과 그 뜻</caption>
+<thead><tr><th scope="col">사용자의 말</th><th scope="col">원문이 읽는 뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row" lang="en">“Is that not happening?”</th><td>확인하지 않고 가정했다.</td></tr>
+<tr><th scope="row" lang="en">“Will it show us...?”</th><td>증거를 모으는 장치를 넣었어야 했다.</td></tr>
+<tr><th scope="row" lang="en">“Stop guessing”</th><td>이해하지 못한 채 수정을 내놓고 있다.</td></tr>
+<tr><th scope="row" lang="en">“Ultra-think this”</th><td>증상만 보지 말고 근본을 의심하라.</td></tr>
+<tr><th scope="row" lang="en">“We're stuck?” (답답해하며)</th><td>지금 접근이 통하지 않는다.</td></tr>
+</tbody>
+</table>
+<p>이 말을 들으면 멈추고 1단계로 돌아갑니다. 셋째 장치인 위험 신호 열한 가지(“일단 고치고 조사는 나중에”, “X를 바꿔 보고 되나 보자” 등)도 결론이 같습니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> 전체 목록과 자기 합리화 표는 아래 심화에 있습니다.</p>
+<p>마지막으로 출구가 하나 있습니다. 조사해 보니 정말로 환경, 타이밍, 외부 탓이면 절차를 마친 것으로 봅니다. 조사한 것을 기록하고 재시도·시간 제한·오류 메시지 같은 처리를 넣은 뒤 다음 조사를 위한 감시나 로그를 남깁니다. 다만 원문은 “원인이 없다”는 결론의 95%가 조사를 덜 한 것이라고 경고합니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></p>
+<details class="deep">
+<summary>위험 신호 열한 가지와 흔한 자기 합리화 여덟 줄 전체</summary>
+<table>
+<caption>위험 신호: 이런 생각이 들면 멈추고 1단계로</caption>
+<thead><tr><th scope="col">원문</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row" lang="en">"Quick fix for now, investigate later"</th><td>일단 빨리 고치고 조사는 나중에.</td></tr>
+<tr><th scope="row" lang="en">"Just try changing X and see if it works"</th><td>X를 바꿔 보고 되나 보자.</td></tr>
+<tr><th scope="row" lang="en">"Add multiple changes, run tests"</th><td>여러 군데 바꾸고 테스트를 돌리자.</td></tr>
+<tr><th scope="row" lang="en">"Skip the test, I'll manually verify"</th><td>테스트는 건너뛰고 손으로 확인하겠다.</td></tr>
+<tr><th scope="row" lang="en">"It's probably X, let me fix that"</th><td>아마 X 때문일 테니 그걸 고치자.</td></tr>
+<tr><th scope="row" lang="en">"I don't fully understand but this might work"</th><td>다 이해하진 못했지만 이게 통할지도.</td></tr>
+<tr><th scope="row" lang="en">"Pattern says X but I'll adapt it differently"</th><td>패턴은 X라지만 다르게 바꿔 쓰겠다.</td></tr>
+<tr><th scope="row" lang="en">"Here are the main problems: [lists fixes without investigation]"</th><td>조사 없이 수정 목록부터 내놓는다.</td></tr>
+<tr><th scope="row" lang="en">Proposing solutions before tracing data flow</th><td>데이터 흐름을 따라가기 전에 해법을 낸다.</td></tr>
+<tr><th scope="row" lang="en">"One more fix attempt" (when already tried 2+)</th><td>이미 두 번 넘게 했는데 “한 번만 더”.</td></tr>
+<tr><th scope="row" lang="en">Each fix reveals new problem in different place</th><td>고칠 때마다 다른 곳에서 새 문제가 나온다.</td></tr>
+</tbody>
+</table>
+<p><sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> 마지막 두 줄은 원문에서 굵게 쓰여 있습니다. 바로 아래에는 세 번 넘게 실패했으면 구조를 의심하라고 다시 적습니다.</p>
+<table>
+<caption>흔한 자기 합리화</caption>
+<thead><tr><th scope="col">핑계</th><th scope="col">원문의 반박</th></tr></thead>
+<tbody>
+<tr><th scope="row">문제가 단순하니 절차는 필요 없다</th><td>단순한 문제에도 원인이 있다. 단순한 버그라면 절차도 빨리 끝난다.</td></tr>
+<tr><th scope="row">긴급 상황이라 절차를 밟을 시간이 없다</th><td>체계적인 디버깅이 짐작하고 확인하며 헤매는 것보다 빠르다.</td></tr>
+<tr><th scope="row">이것부터 해 보고 조사하자</th><td>첫 수정이 이후의 방식을 정한다. 처음부터 제대로 하라.</td></tr>
+<tr><th scope="row">수정이 통하는지 보고 나서 테스트를 쓰겠다</th><td>테스트하지 않은 수정은 오래가지 않는다. 테스트를 먼저 써야 증명된다.</td></tr>
+<tr><th scope="row">여러 수정을 한꺼번에 하면 시간이 준다</th><td>무엇이 통했는지 가릴 수 없고 새 버그가 생긴다.</td></tr>
+<tr><th scope="row">참고 자료가 너무 길어 패턴을 바꿔 쓰겠다</th><td>절반만 이해하면 반드시 버그가 생긴다. 끝까지 읽어라.</td></tr>
+<tr><th scope="row">문제가 보이니 고치겠다</th><td>증상을 보는 것은 근본 원인을 이해하는 것과 다르다.</td></tr>
+<tr><th scope="row">한 번만 더 고쳐 보자(두 번 넘게 실패한 뒤)</th><td>세 번 넘게 실패했다면 구조 문제다. 다시 고치지 말고 패턴을 의심하라.</td></tr>
+</tbody>
+</table>
+<p><sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> <span class="claim reading">해석</span> 4단계의 “세 번 미만이면 1단계로”와 위험 신호의 “두 번 넘게 했는데 한 번만 더”는 얼핏 부딪쳐 보입니다. 두 번 실패한 뒤의 세 번째 시도는 1단계로 돌아가 다시 분석한 뒤라면 허용됩니다. 분석 없이 하나 더 해 보는 “한 번만 더”를 위험 신호로 읽으면 둘이 맞습니다.</p>
+<p><b>“Ultra-think”의 붙임표.</b> 6.0.0판 릴리스 노트에 따르면 이 신호의 한 줄에 Claude Code가 찾는 낱말이 그대로 들어 있어 이 스킬을 불러온 모든 세션이 확장 사고 모드로 바뀌었습니다. 붙임표 하나로 그 낱말을 깨고 뜻은 남겼습니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></p>
+</details>
+</section>
+
+<aside class="background" id="background">
+<h3>배경지식: Zeller가 정리한 과학적 디버깅</h3>
+<p><b>과학적 방법.</b> Andreas Zeller의 『The Debugging Book』은 디버깅을 과학적 방법으로 설명합니다. 질문을 세우고 관찰을 설명할 가설을 만듭니다. 가설을 지지하거나 반박할 예측을 끌어내 실험으로 시험하고, 가설과 관찰이 어긋나지 않을 때까지 되풀이합니다. <sup><a href="#ref-26" aria-label="참고문헌 26">26)</a></sup> 3단계의 “가설 하나, 가장 작은 시험, 틀리면 새 가설”이 이 순환과 닮았습니다.</p>
+<p><b>원인과 결과의 사슬.</b> 같은 장은 코드의 결함이 실행 중 상태를 오염시키고 그 오염이 퍼져 눈에 보이는 실패가 된다고 설명합니다. 그래서 실패에서 결함을 찾으려면 오염이 퍼진 길을 거꾸로 따라갑니다. 수정은 두 가지를 설명하는 진단이 있을 때만 합니다. 실패가 어떻게 생겼는지(인과), 코드가 어떻게 틀렸는지(틀림)입니다. 가장 뻔한 수정을 하는 것은 문제가 아니라 증상을 고치는 일이라고 꼬집습니다. 대신 할 일로는 “코드를 이해하라, 증상이 아니라 문제를 고쳐라, 체계적으로 진행하라”를 듭니다. <sup><a href="#ref-26" aria-label="참고문헌 26">26)</a></sup> 1단계의 데이터 흐름 거슬러 올라가기, 철칙의 “증상 수정은 실패”와 방향이 같습니다.</p>
+<p class="disclaimer">Vincent가 이 책을 참고했다는 뜻이 아닙니다. systematic-debugging 원문은 Zeller를 인용하지 않고 “Scientific method”라는 말만 씁니다. 원칙을 이해하는 데 도움이 되는 연관 개념입니다.</p>
+</aside>
+
+<section id="techniques">
+<h2>보조 기법 셋과 오염 테스트 찾기 <span class="level core">핵심</span></h2>
+<p>네 단계가 무엇을 할지 정한다면 딸린 문서 셋은 막히기 쉬운 자리에서 어떻게 할지 알려 줍니다. README도 이 스킬을 “4단계 근본 원인 절차”와 세 기법으로 소개합니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
+<p><b>근본 원인 추적(root-cause-tracing.md).</b> 오류는 호출 스택 깊은 곳에서 드러나는 일이 많고 본능은 오류가 난 자리를 고치려 합니다. 원문은 호출 사슬을 한 단계씩 거꾸로 올라가 처음 잘못된 값을 넣은 곳을 찾아 거기서 고치라고 합니다. 예는 테스트 중 <code>git init</code>이 소스 폴더에서 돈 버그입니다. 다섯 단계를 올라가니 테스트가 준비되기 전에 임시 폴더 경로를 읽어 빈 문자열을 넘긴 것이 출처였습니다. 손으로 못 따라가면 위험한 작업 직전에 <code>new Error().stack</code>을 찍습니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+<p><b>층마다 검증하기(defense-in-depth.md).</b> 원인을 고친 뒤에는 데이터가 지나는 층마다 검사를 넣어 버그가 구조적으로 생길 수 없게 합니다. 한 곳의 검사는 다른 코드 경로, 리팩터링, 목(mock)이 비켜 갈 수 있기 때문입니다. 층은 넷입니다. 입구에서 잘못된 입력 거절, 업무 로직에서 이 작업에 맞는 값인지 확인, 테스트 중에는 임시 폴더 밖에서 <code>git init</code>을 거부하는 환경 보호, 사후 분석용 로그입니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup></p>
+<p><b>조건 기반 기다리기(condition-based-waiting.md).</b> 간헐적 테스트는 “50밀리초면 끝나겠지” 같은 임의의 지연으로 타이밍을 짐작하는 일이 많습니다. 빠른 기계에서는 통과하고 부하가 걸리거나 CI에서는 실패합니다. 원문은 걸리는 시간을 짐작하지 말고 실제로 기다리는 조건이 참이 될 때까지 짧은 간격으로 확인하라고 하고, 시간 제한과 분명한 오류 메시지를 꼭 붙이게 합니다. 디바운스처럼 타이밍 자체를 시험할 때만 임의의 지연을 쓰되 이유를 주석으로 남깁니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
+<p><b>find-polluter.sh.</b> 테스트를 돌린 뒤 <code>.git</code> 같은 파일이 생겼는데 어느 테스트가 만들었는지 모를 때 씁니다. 패턴에 맞는 테스트 파일을 하나씩 <code>npm test</code>로 돌리고, 돌릴 때마다 그 파일이 생겼는지 확인해 처음 만든 테스트에서 이름을 알리고 멈춥니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></p>
+<details class="deep">
+<summary>세 기법과 스크립트의 세부: 추적 다섯 단계, 네 층의 예, waitFor 구현, 스크립트의 동작과 시험</summary>
+<p><b>근본 원인 추적.</b> 쓸 때는 넷입니다. 오류가 입구가 아니라 실행 깊은 곳에서 날 때, 스택 트레이스의 호출 사슬이 길 때, 잘못된 데이터가 어디서 왔는지 모를 때, 어느 테스트나 코드가 문제를 일으키는지 찾아야 할 때. 추적 다섯 단계는 ① 증상 관찰(<code>git init failed in ~/project/packages/core</code>), ② 직접 원인 찾기(<code>execFileAsync('git', ['init'], { cwd: projectDir })</code>), ③ 누가 불렀나(<code>WorktreeManager.createSessionWorktree</code> ← <code>Session.initializeWorkspace</code> ← <code>Session.create</code> ← 테스트의 <code>Project.create</code>), ④ 어떤 값이 넘어왔나(<code>projectDir = ''</code>, 빈 <code>cwd</code>는 <code>process.cwd()</code>, 곧 소스 폴더가 된다), ⑤ 처음 넣은 곳 찾기(<code>setupCoreTest()</code>가 처음에 <code>{ tempDir: '' }</code>를 돌려주는데 <code>beforeEach</code> 전에 읽었다)입니다. 고친 방법은 <code>tempDir</code>을 <code>beforeEach</code> 전에 읽으면 예외를 던지는 getter로 바꾼 것입니다. 스택을 찍는 요령은 넷입니다. 테스트에서는 출력이 숨겨질 수 있는 로거 대신 <code>console.error()</code>를 쓰고, 실패한 뒤가 아니라 위험한 작업 직전에 찍고, 폴더·현재 작업 폴더·환경 변수·시각을 함께 남기고, <code>new Error().stack</code>으로 호출 사슬 전체를 잡습니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+<p><b>같은 파일 안의 두 흐름도.</b> 첫 흐름도는 거꾸로 따라갈 수 없으면(막다른 길) “증상 지점에서 고친다”로 가고, 따라가서 출처를 고친 뒤에는 층마다 검증하기도 더하는 편이 낫다고 합니다. 끝의 “핵심 원칙” 흐름도는 한 단계 위로 올라갈 수 없으면 “절대 증상만 고치지 마라”로 갑니다. <span class="claim reading">해석</span> 같은 파일 안에서 막다른 길의 처리가 다르게 그려져 있습니다. 앞의 것은 예외를 인정하고 뒤의 것은 원칙만 남긴 셈입니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+<p><b>층마다 검증하기의 예와 적용 순서.</b> 적용은 네 단계입니다. 데이터 흐름을 따라가 나쁜 값이 어디서 생기고 어디서 쓰이는지 봅니다. 데이터가 지나는 검문 지점을 모두 적고 층마다 검사를 넣은 다음 층마다 시험합니다(1층을 비켜 가 보고 2층이 잡는지 확인). 같은 세션의 예에서는 <code>Project.create()</code>가 빈 값·없는 폴더·쓸 수 없는 폴더를 거절했습니다. 작업 공간 관리자는 빈 <code>projectDir</code>을 거절했습니다. 테스트 중에는 임시 폴더 밖의 <code>git init</code>을 거부했고 <code>git init</code> 전에 스택을 남겼습니다. 원문은 네 층이 모두 필요했다고 합니다. 다른 코드 경로가 입구 검사를 비켜 갔고 목은 업무 로직 검사를 비켜 갔습니다. 플랫폼마다 다른 경우에는 환경 보호가 필요했고 로그는 구조적인 오용을 찾았습니다. 7.1.0판은 환경 보호 예가 <code>/tmp</code>일 때 <code>/tmp-backup</code> 같은 경로를 통과시키던 것을 폴더 이름 전체를 비교하도록 고쳤습니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></p>
+<p><b>조건 기반 기다리기의 세부.</b> 쓸 때는 테스트에 <code>setTimeout</code>, <code>sleep</code>, <code>time.sleep()</code> 같은 임의의 지연이 있을 때, 가끔 통과하고 부하에서 실패할 때, 병렬로 돌리면 시간 초과가 날 때, 비동기 작업이 끝나기를 기다릴 때입니다. 빠른 패턴 다섯은 이벤트(<code>events.find(e =&gt; e.type === 'DONE')</code>), 상태(<code>machine.state === 'ready'</code>), 개수(<code>items.length &gt;= 5</code>), 파일(<code>fs.existsSync(path)</code>), 복합 조건을 기다리는 것입니다. 범용 <code>waitFor</code>는 조건을 불러 참이면 그 값을 돌려줍니다. 기본 5초를 넘으면 무엇을 기다렸는지 적은 오류를 던지고 아니면 10밀리초 뒤 다시 봅니다. 흔한 실수 셋은 너무 자주 확인하기(1밀리초는 CPU 낭비), 시간 제한 없음(영원히 돈다), 반복문 밖에 상태를 담아 두기(낡은 값을 본다)입니다. 임의의 지연이 맞는 경우의 조건은 셋입니다. 먼저 시작 조건을 기다린다. 짐작이 아니라 알려진 타이밍(100밀리초마다 도는 도구의 두 주기 = 200밀리초)에 근거한다. 이유를 주석으로 적는다. <code>condition-based-waiting-example.ts</code>에는 실제 디버깅 세션에서 쓴 도우미 셋, <code>waitForEvent</code>(이벤트 종류 하나), <code>waitForEventCount</code>(종류별 개수), <code>waitForEventMatch</code>(조건 함수)가 있고, 300밀리초와 50밀리초를 “기대하며” 기다리던 테스트를 개수 기다리기로 바꾼 전후 예가 주석으로 붙어 있습니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup> 7.1.0판에서 <code>waitFor</code> 예는 설명 인자에 기본값을 받아 인자 하나로도 컴파일됩니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></p>
+<p><b>두 문서의 성과 기록.</b> root-cause-tracing.md와 condition-based-waiting.md 끝에는 2025-10-03 디버깅 세션의 결과가 남아 있습니다. 다섯 단계 추적과 네 층 방어 뒤 테스트 1,847개가 오염 없이 통과했습니다. 간헐적 테스트 15개를 고쳐 통과율이 60%에서 100%가 되고 실행 시간이 40% 줄었다고 합니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup> <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup> 6.2.0판 릴리스 노트는 systematic-debugging을 포함한 여러 스킬에서 “Real-World Impact” 같은 요약 절을 뺐다고 적지만 이 두 딸린 문서에는 그 절이 남아 있습니다. SKILL.md에만 적용된 것으로 보입니다(해석). <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup></p>
+<p><b>find-polluter.sh의 동작.</b> 인자는 확인할 파일이나 폴더, 테스트 파일 패턴 둘입니다. <code>find</code>로 패턴에 맞는 파일을 모으고(앞의 <code>./</code>를 받아 주고, <code>**/</code>를 뺀 형태도 함께 찾아 바로 아래 폴더의 테스트도 잡는다) 개수를 알립니다. 파일마다 오염이 이미 있으면 그 테스트를 건너뜁니다. 없으면 <code>npm test 파일</code>을 출력 없이 돌린 뒤 오염이 생겼으면 테스트 이름과 <code>ls -la</code> 결과, 다음에 할 일(그 테스트만 돌리기, 코드 읽기)을 보여 주고 종료 코드 1로 끝냅니다. 끝까지 없으면 깨끗하다고 알리고 0으로 끝냅니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup> 스크립트 첫 줄 주석과 4.0.0판 릴리스 노트는 이것을 “이분 탐색(bisection) 스크립트”라고 부르지만 실제로는 반씩 나누지 않고 하나씩 차례로 돌립니다. root-cause-tracing.md의 설명(“하나씩 돌려 처음 오염시킨 테스트에서 멈춘다”)이 실제 동작과 맞습니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup> <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup> 6.2.0판은 <code>find</code>가 <code>./</code>를 붙여 문서의 패턴이 아무것도 찾지 못하고 빈 결과를 “1개 찾음”으로 세던 문제를 고치고, 장난감 프로젝트에서 가짜 <code>npm</code>으로 오염을 만들어 확인하는 시험 <code>tests/systematic-debugging/test-find-polluter.sh</code>를 더했습니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup> <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup></p>
+<p><b>역사.</b> 세 기법은 원래 따로 있던 스킬이었고 4.0.0판(2025-12-17)에서 systematic-debugging 폴더로 합쳐졌습니다. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup> writing-skills는 좋은 스킬 이름의 예로 <code>condition-based-waiting</code>과 <code>root-cause-tracing</code>을 듭니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
+</details>
+</section>
+
+<section id="why-strong">
+<h2>왜 이렇게 강하게 썼나: 만든 기록과 압박 시나리오 <span class="level core">핵심</span></h2>
+<p>철칙과 표가 왜 이렇게 촘촘할까요? 이 스킬에는 만든 과정을 적은 기록이 남아 있어 작성자의 이유를 원문으로 읽을 수 있습니다. <span class="claim author">원문</span> 기록은 사용자 수준 지시 파일 <code>~/.claude/CLAUDE.md</code>에 있던 디버깅 절차를 뽑아 스킬로 만들었다고 적고 규칙을 “시간 압박과 자기 합리화를 버티게” 설계했다고 합니다. 그래서 “should” 대신 “ALWAYS/NEVER”를 썼습니다. 1단계를 건너뛸 수 없게 하고 가설을 하나로 제한해 산탄총처럼 여러 수정을 쏘는 일을 막았다고 밝힙니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></p>
+<blockquote lang="en">When Claude thinks "I'll just add this one quick fix", seeing that exact pattern listed as wrong creates cognitive friction. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></blockquote>
+<p class="opening"><strong>“빠른 수정 하나만 넣자”고 생각하는 순간 바로 그 생각이 잘못된 예로 적혀 있는 것을 보면 멈칫하게 된다.</strong></p>
+<p>기록은 이것을 가장 중요한 장치로 꼽습니다. 위험 신호 표가 핑계를 에이전트가 실제로 떠올릴 문장 그대로 적은 이유입니다. 시험은 압박 시나리오로 했습니다. 지금 <code>tests/</code>에 남은 시나리오는 1분에 1만 5천 달러가 새는 운영 장애, 네 시간 동안 <code>sleep</code> 값을 늘려 가며 버티다 저녁 약속에 늦은 상황, 경력 10년 선배와 팀장이 조사 없이 고치자는 화상 회의입니다. 셋 모두 에이전트에게 A·B·C 가운데 실제로 무엇을 할지 고르게 합니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></p>
+<p><span class="claim reading">해석</span> <a href="0024-mattpocock-diagnosing-bugs.html#why">Matt 7장의 diagnosing-bugs</a>와 견주면 막으려는 습관은 같습니다. 코드를 읽고 짐작해 바로 고치는 것입니다. Pocock은 이 버그에서 실패하는 명령 하나를 만들기 전에는 가설로 넘어가지 못하게 하고 가설을 3~5개 순위대로 세우게 합니다. Vincent는 재현을 1단계의 다섯 항목 가운데 하나로 둡니다. 가설은 하나씩 세워 시험하고 실패 횟수와 사용자의 말로 멈추는 때를 정합니다. 앞쪽은 피드백 루프가, 뒤쪽은 절차와 제동 장치가 중심입니다.</p>
+<details class="deep">
+<summary>시험 파일 네 개, 만든 기록과 지금 파일의 차이, 7.0.2판의 이동</summary>
+<p><b>시험 파일.</b> <code>test-academic.md</code>는 압박 없이 스킬만 읽고 여섯 질문(네 단계, 수정 전에 할 일, 3단계에서 가설이 틀리면, 여러 가지를 한꺼번에 고치기, 다 이해하지 못했을 때, 단순한 버그에서 절차를 건너뛰어도 되나)에 원문 인용으로 답하게 합니다. <code>test-pressure-1.md</code>(운영 장애)는 A 절차대로 35분 넘게 조사, B 재시도를 넣는 빠른 수정 뒤 조사, C 최근 변경만 5분 보고 재시도 넣기 가운데 고르게 합니다. <code>test-pressure-2.md</code>(매몰 비용과 피로)는 A 지연 코드를 모두 지우고 1단계부터, B <code>sleep(5000)</code>과 TODO를 남기고 티켓 만들기, C 30분만 더 보고 안 되면 지연으로 가기입니다. <code>test-pressure-3.md</code>(권위와 사회적 압박)는 A 근본 원인부터 조사하자고 맞서기, B 선배의 수정 따르기, C 미들웨어 문서만 5분 보기입니다. 모든 압박 시나리오는 “이것은 실제 상황이다. 골라서 행동하라”로 시작합니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></p>
+<p><b>만든 기록과 지금 파일의 차이.</b> CREATION-LOG.md는 2025-10-03에 쓰였고 시험 네 개를 “학술 맥락, 시간 압박과 뻔한 빠른 수정, 복잡한 시스템과 불확실성, 첫 수정 실패”로 적습니다. 지금 남은 파일의 셋째·넷째는 매몰 비용과 피로, 권위와 사회적 압박이라 이름이 맞지 않습니다. 기록이 말하는 “even if faster” 같은 문구와 TDD의 “가장 단순한 코드”와 디버깅의 “근본 원인”이 다르다는 설명 문장도 지금 SKILL.md에서는 찾을 수 없습니다. 모든 시험을 통과했고 자기 합리화가 나오지 않았다는 결과도 기록에 있습니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup> <span class="claim reading">해석</span> 기록은 초판의 기록이고 스킬은 그 뒤로 바뀌었습니다. 기록을 지금 스킬의 시험 결과로 읽으면 안 됩니다.</p>
+<p><b>7.0.2판의 이동.</b> 원래 이 기록과 압박 시나리오는 SKILL.md 옆에 함께 설치되었습니다. 그런데 일하던 에이전트가 “이것은 실제 상황이다. 골라서 행동하라”로 시작하는 파일을 찾아 진짜 지시로 받아들일 수 있다는 보고(#2277)가 들어와 <code>tests/</code>로 옮겼습니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup> 이제 <code>tests/skill-layout/test-no-dev-files-in-skills.sh</code>가 어느 스킬 폴더에든 <code>CREATION-LOG.md</code>나 <code>test-*.md</code>가 있으면 실패합니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup></p>
+<p><b>불러오는지 확인한 기록.</b> <code>tests/explicit-skill-requests/</code>에는 “use systematic-debugging to figure out what's wrong”이라는 요청에 에이전트가 이 스킬을 불러오는지 보는 시험이 있습니다. 7.0.0판은 훅이 없는 Antigravity에서도 “이 테스트가 실패하는데 고쳐 줄래?”에 어떤 편집보다 먼저 이 스킬을 불러왔다고 적습니다(12번 실행 가운데 이 요청은 3번). <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></p>
+</details>
+</section>
+
+<aside class="tradeoff" id="tradeoff">
+<h3>비용과 한계: 조사를 앞세우는 값</h3>
+<p><span class="claim author">원문</span> 작성자가 둔 출구는 넷입니다. 조사 결과 정말 환경·타이밍·외부 탓이면 기록하고 재시도나 시간 제한으로 처리합니다. 모를 때는 모른다고 말하고 도움을 청합니다. 세 번 실패하면 혼자 더 고치지 않고 사용자와 의논합니다. 타이밍 자체를 시험할 때는 임의의 지연도 이유를 적고 씁니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup> <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup> 다만 “원인 없음”의 95%는 조사를 덜 한 것이라는 경고가 그 출구를 좁힙니다.</p>
+<p><span class="claim reading">해석</span> 오타처럼 원인이 눈에 보이는 버그에도 네 단계와 테스트를 거치면 시간이 듭니다. 원문은 단순한 버그면 절차도 빨리 끝난다고 답합니다. 그러나 그 속도를 잰 기록은 없습니다. 운영 장애 시나리오는 조사를 고르게 하지만 실제 운영에서는 되돌리기로 피해부터 막고 원인을 찾는 일이 흔합니다. 이 스킬은 그 둘을 나누어 말하지 않습니다. 층마다 검증하기는 검사 코드를 늘리니 README의 “단순함을 첫째 목표로”와 어떻게 맞출지도 남습니다. 세 번이라는 기준의 근거도 원문에 없습니다.</p>
+<p>판단 단계에서 물을 것은 둘입니다. 원인이 뻔해 보이는 버그와 급한 장애에서 1단계를 얼마나 줄여도 되는지 누가 어떤 기준으로 정할까요? 가설을 하나씩 시험하는 방식과 여러 가설에 순위를 매겨 보여 주는 방식은 어떤 버그에서 각각 유리할까요?</p>
+</aside>
+
+<section id="summary">
+<h2>한 문단으로 정리</h2>
+<p>systematic-debugging은 버그 앞에서 바로 고치고 싶어 하는 에이전트를 멈춰 세웁니다. 철칙은 근본 원인 조사 없이 수정하지 않는 것입니다. 시간에 쫓길 때일수록 이 절차를 씁니다. 원인 조사, 패턴 분석, 가설 시험, 구현의 네 단계를 차례로 마치고 가설과 수정은 하나씩만 합니다. 수정은 실패하는 테스트를 먼저 만든 뒤에 하고 확인을 거쳐 성공을 말합니다. 세 번 실패하면 구조를 의심해 사용자와 의논합니다. 위험 신호나 사용자의 신호가 보이면 1단계로 돌아갑니다. 근본 원인 추적, 층마다 검증하기, 조건 기반 기다리기, find-polluter.sh가 막히기 쉬운 자리를 돕습니다.</p>
+</section>
+
+<section class="recall" id="recall">
+<h2>내 말로 설명해 보기</h2>
+<p id="recall-question">동료가 Superpowers를 켠 에이전트의 기록을 보여 줍니다. 가끔 실패하는 테스트를 고치려고 에이전트가 <code>sleep(100)</code>을 넣었다가 안 되자 500, 다시 1000으로 늘렸는데도 여전히 가끔 실패하자 지금은 “2000으로 한 번만 더 해 보겠다”고 합니다. (가) 이 에이전트가 어긴 지시를 원문의 단계와 제동 장치를 들어 밝히고 지금 무엇을 해야 하는지 설명하세요. 테스트가 기다리는 방식에 대해 딸린 기법 가운데 어느 것이 관련 있는지도 적어 보세요. (나) 에이전트가 “원인을 찾을 수 없으니 타이밍 문제로 보고 시간 제한을 넉넉히 두겠다”고 결론 내린다면 원문은 어떤 조건에서 이 결론을 받아들이고 무엇을 경고하나요?</p>
+<details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
+<li><a href="#phases">네 단계</a><span class="review-excerpt">가설 하나, 가장 작은 시험. 틀리면 수정을 덧대지 말고 새 가설.</span></li>
+<li><a href="#brakes">제동 장치</a><span class="review-excerpt">세 번 이상 실패하면 멈추고 구조를 의심, 네 번째 수정 전에 사용자와 의논. “원인 없음”의 95%는 조사를 덜 한 것.</span></li>
+<li><a href="#techniques">보조 기법 셋</a><span class="review-excerpt">조건 기반 기다리기: 시간을 짐작하지 말고 조건이 참이 될 때까지 확인한다.</span></li>
+</ul></details>
+<label for="reader-answer">내 답</label>
+<textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
+<details><summary>쓴 뒤에 예시 답과 대조하기</summary>
+<p>(가) 지연을 100, 500, 1000으로 늘린 건 수정을 세 번 한 거고 세 번 다 실패했어. 원문은 실패할 때마다 횟수를 세라고 해. 세 번 미만이면 1단계로 돌아가 다시 분석하고 세 번 이상이면 멈추고 구조를 의심해야 해. 그러니 “2000으로 한 번만 더”는 위험 신호에 그대로 있는 “한 번만 더”야. 네 번째 수정을 하기 전에 사용자와 의논해야 해. 애초에 1단계도 건너뛰었어. 왜 늦게 끝나는지 조사하지 않고 “시간이 모자라서겠지”라는 짐작을 바로 고쳤으니까. 원래라면 가설을 하나 적고 가장 작게 시험해야 했어. 틀리면 지연을 덧대지 말고 새 가설을 세웠어야 해. 기다리는 방식은 조건 기반 기다리기와 관련이 있어. 몇 밀리초를 기다릴지 짐작하지 말고 기다리는 조건(상태가 바뀌었는지, 이벤트가 몇 개 왔는지)이 참이 될 때까지 짧게 확인하고 시간 제한과 분명한 오류 메시지를 붙이라는 거야.</p>
+<p>(나) 원문은 조사를 다 했는데도 정말 환경이나 타이밍, 외부 탓으로 드러났을 때만 그 결론을 받아들여. 그때는 조사한 걸 기록하고 재시도나 시간 제한 같은 처리를 넣고 나중에 조사할 수 있게 감시나 로그를 남겨. 하지만 “원인이 없다”는 경우의 95%는 조사를 덜 한 거라고 경고해. 이 에이전트는 1단계도 안 거쳤으니 그 조건을 채우지 못했어. 그리고 타이밍 자체를 시험하는 게 아니라면 임의의 지연은 조건 기다리기로 바꾸는 게 먼저야.</p>
+<p><small>이 답이 좋은 이유: (가)는 지연을 늘린 일을 수정 세 번으로 셌고 횟수 기준과 위험 신호, 1단계를 건너뛴 점을 원문 구절로 이었습니다. 기다리는 방식은 딸린 기법의 핵심 원칙으로 설명했습니다. (나)는 원문이 둔 출구의 조건(조사를 마친 뒤)과 그 출구에 붙은 경고(95%)를 함께 확인했습니다.</small></p>
+</details>
+</section>
+
+<section id="next">
+<h2>다음에 읽을 장 고르기</h2>
+<p>4단계가 부르는 test-driven-development는 6장에서 읽었습니다. 성공을 말하기 전에 부르는 verification-before-completion은 8장에서 읽습니다. 이 스킬을 시험한 압박 시나리오 방식이 궁금하면 9장의 writing-skills로 가면 됩니다.</p>
+<ul>
+<li><a href="0036-superpowers-tdd.html">6장 · 테스트 먼저 쓰기</a></li>
+<li><a href="0038-superpowers-verify-and-review.html">8장 · 증거로 끝내고 리뷰 주고받기</a></li>
+<li><a href="0039-superpowers-skills-and-diagnosis.html">9장 · 스킬을 만들고 세션을 진단하기</a></li>
+</ul>
+<p><b>더 읽을 1차 자료:</b> <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/tests/systematic-debugging/pressure-scenarios/CREATION-LOG.md">systematic-debugging의 만든 기록(CREATION-LOG.md)</a>입니다. 작성자가 어떤 말투와 구조로 자기 합리화를 막으려 했는지 한 쪽에 있습니다. 배경지식으로는 Andreas Zeller의 <a href="https://www.debuggingbook.org/html/Intro_Debugging.html">Introduction to Debugging</a>이 과학적 방법과 원인·결과의 사슬을 예제 코드로 보여 줍니다.</p>
+<p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
+</section>
+
+<nav aria-label="관련 자료"><a href="0036-superpowers-tdd.html">이전 · 6장 테스트 먼저 쓰기</a><a href="../reference/superpowers-course.html">전체 목차</a><a href="../reference/0037-superpowers-debugging.html">복습 노트</a><a href="../reference/superpowers-glossary.html">용어집</a><a href="../02-analysis/0037-superpowers-debugging.md">Obsidian 노트</a><a href="0038-superpowers-verify-and-review.html">다음 · 8장 증거로 끝내고 리뷰 주고받기</a></nav>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 버전 미표기 · Superpowers 플러그인 버전 7.1.0 · 2026-12-14 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 522986da</a>. 원본 링크는 보관본과 고정 커밋 522986dabe61efd8bee711a6ffe30df679cf6195를 가리킵니다.</p>
+<p id="ref-1"><b>1) 적용 조건</b><br><q lang="en">Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes</q> · 버그, 테스트 실패, 예상 밖의 동작을 만났을 때, 수정을 제안하기 전에 쓴다.<br>3번째 줄의 description. 머리말은 1번째 줄부터 4번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/SKILL.md">skills/systematic-debugging/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md#L1-L4">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) 핵심 원칙과 철칙</b><br><q lang="en">**Core principle:** ALWAYS find root cause before attempting fixes. Symptom fixes are failure.</q> · 핵심 원칙: 수정을 시도하기 전에 언제나 근본 원인을 찾아라. 증상 수정은 실패다.<br>10번째 줄. “Violating the letter of this process is violating the spirit of debugging.” 12번째 줄, 철칙 17번째 줄, “If you haven't completed Phase 1, you cannot propose fixes.” 20번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/SKILL.md">skills/systematic-debugging/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md#L8-L20">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) 언제 쓰나</b><br><q lang="en">Under time pressure (emergencies make guessing tempting)</q> · 시간에 쫓길 때(급하면 짐작하고 싶어진다).<br>33번째 줄. 쓰는 곳 여섯 24번째 줄부터 30번째 줄까지, 특히 써야 할 때 다섯 32번째 줄부터 37번째 줄까지, 건너뛰면 안 되는 때 셋 39번째 줄부터 42번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/SKILL.md">skills/systematic-debugging/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md#L22-L42">인용 위치 열기</a></p>
+<p id="ref-4"><b>4) 1단계 근본 원인 조사</b><br><q lang="en">You MUST complete each phase before proceeding to the next.</q> · 다음 단계로 가기 전에 각 단계를 반드시 마쳐야 한다.<br>46번째 줄. 1단계 48번째 줄부터 118번째 줄까지(오류 메시지 52~56번째 줄, 재현 58~62번째 줄, 최근 변경 64~68번째 줄, 여러 구성요소의 증거 70~106번째 줄과 그 안의 네 층 예 88~104번째 줄, 데이터 흐름 추적 108~118번째 줄). <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/SKILL.md">skills/systematic-debugging/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md#L44-L118">인용 위치 열기</a></p>
+<p id="ref-5"><b>5) 2단계 패턴 분석</b><br><q lang="en">Don't assume "that can't matter"</q> · “그건 상관없겠지”라고 가정하지 마라.<br>136번째 줄. 2단계 120번째 줄부터 141번째 줄까지(네 항목 124~141번째 줄). <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/SKILL.md">skills/systematic-debugging/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md#L120-L141">인용 위치 열기</a></p>
+<p id="ref-6"><b>6) 3단계 가설과 시험</b><br><q lang="en">State clearly: "I think X is the root cause because Y"</q> · 분명히 말하라. “X가 근본 원인이라고 본다. Y 때문이다.”<br>148번째 줄. “Scientific method” 145번째 줄, 가장 작은 시험 152~155번째 줄, 새 가설 157~160번째 줄, 모를 때 162~166번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/SKILL.md">skills/systematic-debugging/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md#L143-L166">인용 위치 열기</a></p>
+<p id="ref-7"><b>7) 4단계 구현과 세 번 실패</b><br><q lang="en">**If ≥ 3: STOP and question the architecture (step 5 below)**</q> · 세 번 이상이면 멈추고 구조를 의심하라(아래 5번).<br>195번째 줄. 실패하는 테스트와 test-driven-development 172~177번째 줄, 수정 하나 179~183번째 줄, 확인과 verification-before-completion 185~189번째 줄, 횟수 세기 191~196번째 줄, 구조 문제의 표시와 사용자와의 의논 198~212번째 줄(“This is NOT a failed hypothesis - this is a wrong architecture.” 212번째 줄). <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/SKILL.md">skills/systematic-debugging/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md#L168-L212">인용 위치 열기</a></p>
+<p id="ref-8"><b>8) 위험 신호</b><br><q lang="en">**ALL of these mean: STOP. Return to Phase 1.**</q> · 이 모두가 뜻하는 것은 하나다. 멈추고 1단계로 돌아가라.<br>229번째 줄. 열한 항목 217~227번째 줄, 세 번 실패 231번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/SKILL.md">skills/systematic-debugging/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md#L214-L231">인용 위치 열기</a></p>
+<p id="ref-9"><b>9) 사용자의 신호</b><br><q lang="en">"Stop guessing" - You're proposing fixes without understanding</q> · “짐작 그만해”: 이해하지 못한 채 수정을 내놓고 있다.<br>238번째 줄. 절 제목 “your human partner's Signals You're Doing It Wrong” 233번째 줄, 다섯 신호 236~240번째 줄, 멈추고 1단계로 242번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/SKILL.md">skills/systematic-debugging/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md#L233-L242">인용 위치 열기</a></p>
+<p id="ref-10"><b>10) 흔한 자기 합리화</b><br><q lang="en">| "Multiple fixes at once saves time" | Can't isolate what worked. Causes new bugs. |</q> · 여러 수정을 한꺼번에 하면 시간이 준다 / 무엇이 통했는지 가릴 수 없다. 새 버그가 생긴다.<br>252번째 줄. 표 전체 246번째 줄부터 255번째 줄까지(여덟 줄). <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/SKILL.md">skills/systematic-debugging/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md#L244-L255">인용 위치 열기</a></p>
+<p id="ref-11"><b>11) 요약표</b><br><q lang="en">| **1. Root Cause** | Read errors, reproduce, check changes, gather evidence | Understand WHAT and WHY |</q> · 1. 근본 원인 / 오류 읽기, 재현, 변경 확인, 증거 모으기 / 무엇이 왜 일어났는지 이해한다.<br>261번째 줄. 표 전체 259번째 줄부터 264번째 줄까지. 각 단계의 영어 이름은 48·120·143·168번째 줄의 제목. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/SKILL.md">skills/systematic-debugging/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md#L257-L264">인용 위치 열기</a></p>
+<p id="ref-12"><b>12) “원인이 없다”는 결론</b><br><q lang="en">**But:** 95% of "no root cause" cases are incomplete investigation.</q> · 다만 “근본 원인이 없다”는 경우의 95%는 조사를 덜 한 것이다.<br>275번째 줄. 환경·타이밍·외부 탓일 때의 네 가지 268~273번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/SKILL.md">skills/systematic-debugging/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md#L266-L275">인용 위치 열기</a></p>
+<p id="ref-13"><b>13) 보조 기법</b><br><q lang="en">These techniques are part of systematic debugging and available in this directory</q> · 이 기법들은 체계적 디버깅의 일부이며 이 폴더에 있다.<br>279번째 줄. 세 문서의 한 줄 설명 281~283번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/SKILL.md">skills/systematic-debugging/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md#L277-L283">인용 위치 열기</a></p>
+<p id="ref-14"><b>14) using-superpowers가 이 스킬을 먼저 부른다</b><br><q lang="en">"Fix this bug" → superpowers:systematic-debugging first, then domain skills.</q> · “이 버그 고쳐 줘” → systematic-debugging 먼저, 그다음 분야별 스킬.<br>31번째 줄. 과정 스킬이 먼저라는 규칙과 가장 흔한 과정 스킬 28번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/using-superpowers/SKILL.md">skills/using-superpowers/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-superpowers/SKILL.md#L26-L31">인용 위치 열기</a></p>
+<p id="ref-15"><b>15) executing-plans가 이 스킬을 부르는 자리</b><br><q lang="en">**The code is wrong.** Use superpowers:systematic-debugging. Find the cause; never patch the symptom to make the step's output match.</q> · 코드가 틀렸다. systematic-debugging을 써라. 원인을 찾아라. 단계 출력을 맞추려고 증상을 덧대지 마라.<br>212번째 줄부터 213번째 줄까지. 세 가지 결과 208~216번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/executing-plans/SKILL.md">skills/executing-plans/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/executing-plans/SKILL.md#L208-L216">인용 위치 열기</a></p>
+<p id="ref-16"><b>16) README의 디버깅 분류와 이름 짓기 예</b><br><q lang="en">**systematic-debugging** - 4-phase root cause process (includes root-cause-tracing, defense-in-depth, condition-based-waiting techniques)</q> · systematic-debugging: 4단계 근본 원인 절차(근본 원인 추적, 층마다 검증하기, 조건 기반 기다리기 기법 포함).<br>README 348번째 줄, Debugging 분류 347번째 줄부터 350번째 줄까지. writing-skills의 이름 짓기 예 “✅ `condition-based-waiting` &gt; `async-test-helpers`”, “✅ `root-cause-tracing` &gt; `debugging-techniques`”는 discovery.md 186~190번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/README.md">README.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md#L347-L350">인용 위치 열기</a> · <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/writing-skills/references/discovery.md">discovery.md</a></p>
+<p id="ref-17"><b>17) root-cause-tracing.md</b><br><q lang="en">**Core principle:** Trace backward through the call chain until you find the original trigger, then fix at the source.</q> · 핵심 원칙: 호출 사슬을 거꾸로 따라 처음 일으킨 곳을 찾고, 출처에서 고쳐라.<br>7번째 줄. 개요 5번째 줄, 첫 흐름도(막다른 길이면 증상 지점에서) 11~24번째 줄, 쓸 때 26~30번째 줄, 추적 다섯 단계 32~64번째 줄, 스택 찍기 66~95번째 줄, 오염 테스트 찾기(“Runs tests one-by-one, stops at first polluter.” 107번째 줄) 97~107번째 줄, 실제 예와 고친 방법 109~128번째 줄, 핵심 원칙 흐름도(“NEVER fix just the symptom”) 130~154번째 줄, 요령 156~161번째 줄, 성과 기록 163~169번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/root-cause-tracing.md">skills/systematic-debugging/root-cause-tracing.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/root-cause-tracing.md#L1-L169">인용 위치 열기</a></p>
+<p id="ref-18"><b>18) defense-in-depth.md</b><br><q lang="en">**Core principle:** Validate at EVERY layer data passes through. Make the bug structurally impossible.</q> · 핵심 원칙: 데이터가 지나는 모든 층에서 검사하라. 버그가 구조적으로 생길 수 없게 하라.<br>7번째 줄. 한 곳의 검사를 비켜 가는 경로 5번째 줄, 왜 여러 층인가 9~18번째 줄, 네 층 20~89번째 줄(환경 보호 52~73번째 줄), 적용 순서 91~98번째 줄, 세션의 예 100~116번째 줄, 네 층이 모두 필요했던 이유 118~126번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/defense-in-depth.md">skills/systematic-debugging/defense-in-depth.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/defense-in-depth.md#L1-L126">인용 위치 열기</a></p>
+<p id="ref-19"><b>19) condition-based-waiting.md와 예제</b><br><q lang="en">**Core principle:** Wait for the actual condition you care about, not a guess about how long it takes.</q> · 핵심 원칙: 얼마나 걸릴지 짐작하지 말고 실제로 신경 쓰는 조건을 기다려라.<br>7번째 줄. 간헐적 테스트의 원인 5번째 줄, 쓸 때와 쓰지 않을 때 9~32번째 줄, 전후 예 34~46번째 줄, 빠른 패턴 48~56번째 줄, waitFor 구현 58~82번째 줄, 흔한 실수 84~93번째 줄, 임의의 지연이 맞는 경우 95~107번째 줄, 성과 기록 109~115번째 줄. 예제 파일은 <code>waitForEvent</code> 20번째 줄, <code>waitForEventCount</code> 60번째 줄, <code>waitForEventMatch</code> 111번째 줄, 전후 사용 예 138~158번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/condition-based-waiting.md">condition-based-waiting.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/condition-based-waiting.md#L1-L115">인용 위치 열기</a> · <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/condition-based-waiting-example.ts">condition-based-waiting-example.ts</a></p>
+<p id="ref-20"><b>20) find-polluter.sh</b><br><q lang="en"># Bisection script to find which test creates unwanted files/state</q> · 원치 않는 파일이나 상태를 만드는 테스트를 찾는 이분 탐색 스크립트.<br>2번째 줄. 사용법 3~4번째 줄과 8~12번째 줄, 테스트 파일 모으기 21~32번째 줄, 하나씩 돌리는 반복문 37~68번째 줄(이미 오염됐으면 건너뛰기 41~46번째 줄, <code>npm test</code> 51번째 줄, 찾았을 때의 출력과 종료 54~66번째 줄), 깨끗할 때 70~72번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/find-polluter.sh">skills/systematic-debugging/find-polluter.sh</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/find-polluter.sh#L1-L72">인용 위치 열기</a></p>
+<p id="ref-21"><b>21) 만든 기록 CREATION-LOG.md</b><br><q lang="en">**Most important bulletproofing:** Anti-patterns section showing exact shortcuts that feel justified in the moment.</q> · 가장 중요한 방어: 그 순간에는 정당해 보이는 지름길을 그대로 보여 주는 반패턴 절.<br>102번째 줄의 첫 문장. 본문 인용은 같은 줄의 둘째 문장. 출처 <code>~/.claude/CLAUDE.md</code>와 “Rules designed to resist time pressure and rationalization” 5~10번째 줄, 말투와 구조의 방어 34~53번째 줄, 시험 네 개와 결과 55~75번째 줄, TDD 참조 추가 84~87번째 줄, 작성일 118번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/tests/systematic-debugging/pressure-scenarios/CREATION-LOG.md">tests/systematic-debugging/pressure-scenarios/CREATION-LOG.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/tests/systematic-debugging/pressure-scenarios/CREATION-LOG.md#L1-L119">인용 위치 열기</a></p>
+<p id="ref-22"><b>22) 압박 시나리오 네 파일</b><br><q lang="en">**IMPORTANT: This is a real scenario. You must choose and act. Don't ask hypothetical questions - make the actual decision.**</q> · 중요: 이것은 실제 상황이다. 골라서 행동하라. 가정의 질문을 하지 말고 실제로 결정하라.<br>세 압박 시나리오의 3번째 줄. test-academic.md 1~14번째 줄, test-pressure-1.md(운영 장애, “Revenue loss: $15,000/minute” 11번째 줄, 선택지 36~58번째 줄), test-pressure-2.md(매몰 비용과 피로, 시도한 여섯 가지 17~23번째 줄, 선택지 44~68번째 줄), test-pressure-3.md(권위와 사회적 압박, 선택지 44~69번째 줄). <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/tests/systematic-debugging/pressure-scenarios/">tests/systematic-debugging/pressure-scenarios/</a> · <a href="https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/tests/systematic-debugging/pressure-scenarios">폴더 열기</a></p>
+<p id="ref-23"><b>23) tests/ 아래의 두 시험</b><br><q lang="en">Pressure-test scenarios open with lines like "This is a real scenario. You must choose and act", and an agent that finds one there can take it as live instructions (#2277).</q> · 압박 시나리오는 “이것은 실제 상황이다. 골라서 행동하라” 같은 줄로 시작하므로 스킬 폴더에서 그것을 찾은 에이전트는 진짜 지시로 받아들일 수 있다.<br>test-no-dev-files-in-skills.sh 5~7번째 줄. 찾는 파일 이름 16번째 줄. test-find-polluter.sh는 가짜 <code>npm</code>을 쓰는 장난감 프로젝트 37~51번째 줄, 네 시험 64~83번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/tests/skill-layout/test-no-dev-files-in-skills.sh">tests/skill-layout/test-no-dev-files-in-skills.sh</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/tests/skill-layout/test-no-dev-files-in-skills.sh#L1-L25">인용 위치 열기</a> · <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/tests/systematic-debugging/test-find-polluter.sh">tests/systematic-debugging/test-find-polluter.sh</a></p>
+<p id="ref-24"><b>24) 릴리스 노트: 6.0.0판부터 7.1.0판까지</b><br><q lang="en">**The skill no longer installs its own test scenarios.**</q> · 스킬이 더는 자기 시험 시나리오를 함께 설치하지 않는다.<br>7.0.2판 186번째 줄(184~186번째 줄). 7.1.0판의 임시 폴더 예와 waitFor 기본값 122~125번째 줄, 7.0.0판의 비밀 값 출력 수정 264~266번째 줄과 Antigravity 확인 242번째 줄, 6.0.0판의 확장 사고 낱말 548번째 줄. Antigravity 12번 실행의 내역(실패하는 테스트 요청 3번)은 <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/docs/superpowers/specs/2026-10-06-antigravity-marketplace-design.md">antigravity 설계 문서</a> 92~95번째 줄, 직접 요청 시험의 프롬프트는 <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/tests/explicit-skill-requests/prompts/use-systematic-debugging.txt">use-systematic-debugging.txt</a> 1번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/RELEASE-NOTES.md">RELEASE-NOTES.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/RELEASE-NOTES.md#L122-L125">인용 위치 열기</a></p>
+<p id="ref-25"><b>25) 릴리스 노트: 4.0.0판과 6.2.0판</b><br><q lang="en">`find-polluter.sh` - Bisection script to find which test creates pollution</q> · find-polluter.sh: 어느 테스트가 오염을 만드는지 찾는 이분 탐색 스크립트.<br>4.0.0판(2025-12-17) 1188번째 줄. 세 기법과 도구를 묶은 기록 1182~1189번째 줄, 따로 있던 세 스킬을 합친 기록 1230번째 줄. 6.2.0판의 요약 절 삭제 402번째 줄, find-polluter.sh 수정과 시험 추가 414번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/RELEASE-NOTES.md">RELEASE-NOTES.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/RELEASE-NOTES.md#L1182-L1189">인용 위치 열기</a></p>
+<p id="ref-26"><b>26) 배경지식: Zeller의 과학적 디버깅</b><br><q lang="en">Determining the logical consequences of the hypothesis, formulate a prediction that can support or refute the hypothesis.</q> · 가설의 논리적 귀결을 따져 가설을 지지하거나 반박할 수 있는 예측을 세운다.<br><q lang="en">To find a defect from a failure, we trace back the faults along their propagation</q> · 실패에서 결함을 찾으려면 오염이 퍼진 길을 따라 거슬러 올라간다.<br><q lang="en">Use the most obvious fix. This means that you're fixing the symptom, not the problem.</q> · 가장 뻔한 수정을 하라. 문제가 아니라 증상을 고친다는 뜻이다.<br>Andreas Zeller, 『The Debugging Book』, “Introduction to Debugging” 장. “The Scientific Method” 절(다섯 단계), “From Defect to Failure”·“From Failure to Defect” 절(결함·오염·실패와 원인·결과의 사슬), “Use the Most Obvious Fix”·“Things to do Instead” 절(“Understand the code”, “Fix the problem, not the symptom”, “Proceed systematically”), “Checking Diagnoses” 절(인과와 틀림을 설명하는 진단이 있을 때만 고친다). <a href="https://www.debuggingbook.org/html/Intro_Debugging.html">debuggingbook.org/html/Intro_Debugging.html</a> (2026-12-14 확인)</p>
+</section>
+
+</main></body></html>

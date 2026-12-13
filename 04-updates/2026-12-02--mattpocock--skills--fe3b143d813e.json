@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "source_id": "mattpocock--skills",
+  "material_name": "Matt Pocock Skills",
+  "checked_at": "2026-12-02T22:00:34+09:00",
+  "base_commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+  "observed_commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+  "tracking_scope": {
+    "exact_paths": [],
+    "directory_rules": [
+      {
+        "prefix": "",
+        "extensions": null
+      }
+    ]
+  },
+  "comparison_complete": true,
+  "result": "same_commit",
+  "evidence_urls": [
+    "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+  ],
+  "changes": [],
+  "reason_search_status": "not_checked",
+  "upstream_reasons": [],
+  "inferences": [],
+  "impacts": [],
+  "disposition": {
+    "status": "not_needed",
+    "reason": "공식 최신 커밋과 보관 파일의 전체 경로 및 해시가 일치해 기존 원본을 사용한다.",
+    "applied_paths": [],
+    "verification": [
+      "이전 로컬 205개 파일의 Git blob SHA-1 및 SHA-256 확인",
+      "공식 최신 Git 트리 205개 파일과 대상 범위 대조"
+    ],
+    "remaining_actions": []
+  },
+  "new_snapshot_id": null,
+  "baseline_advanced": false,
+  "errors": []
+}

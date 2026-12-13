@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2장 · 언제 설계를 다시 볼 것인가</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+
+<header>
+<p class="byline">pstack · 원칙 편 · 2장</p>
+<h1>언제 설계를 다시 볼 것인가: 설계를 다시 여는 다섯 원칙</h1>
+<p><a href="0003-pstack-how-much-to-build.html">1장</a>에서는 핵심 원칙 가운데 “얼마나 만들지”를 정하는 다섯 원칙을 읽었습니다. 모두 덜 만들고 작게 고치는 쪽으로 에이전트를 이끄는 원칙이었습니다. 그런데 자료 구조를 처음부터 잘못 잡았거나 새 요구가 기존 설계와 맞지 않으면 작게 고치기만 해서는 풀리지 않습니다. 같은 고장을 몇 번 고쳐도 계속 실패할 때도 그렇습니다.</p>
+<p>이 장이 답할 질문은 이것입니다. 핵심 원칙 가운데 “언제 설계를 다시 볼지”를 정하는 다섯 원칙은 각각 어떤 신호를 보고 설계를 다시 열게 할까요? 그때 무엇을 하라고 할까요? 이 장을 마치면 “지금은 덧붙일 때가 아니라 다시 볼 때다”라는 신호를 알아채고 맞는 원칙 이름으로 방향을 바꾸는 요청을 쓸 수 있습니다.</p>
+<nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#core">다섯 원칙의 자리</a><a href="#foundational">foundational-thinking</a><a href="#redesign">redesign-from-first-principles</a><a href="#design-space">exhaust-the-design-space</a><a href="#outcome">outcome-oriented-execution</a><a href="#premise">attack-the-premise</a><a href="#meet">덜 만들기와 다시 짜기</a><a href="#summary">정리</a></nav>
+</header>
+
+<section id="terms">
+<h2>먼저 알아 둘 말</h2>
+<p>원칙 스킬, 원칙 목록, 플레이북, 보조 에이전트, 시제품, CI는 <a href="../reference/pstack-glossary.html">용어집</a>에 있습니다. diff, 래퍼, 불변식, codemod, 단일 진실 공급원은 <a href="0003-pstack-how-much-to-build.html#terms">1장의 먼저 알아 둘 말</a>에 있습니다. 이 장에서 처음 나오는 말은 아래와 같습니다.</p>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row">타입과 자료 구조</th><td>타입은 값의 모양을 정한 틀이고 자료 구조는 값을 담고 찾는 방식입니다. 목록, 사전(키로 찾는 표), 트리가 그 예입니다.</td></tr>
+<tr><th scope="row">접근 패턴(access pattern)</th><td>코드가 데이터를 읽고 쓰는 방식입니다. 키 하나로 자주 찾는지, 처음부터 끝까지 훑는지 같은 것입니다.</td></tr>
+<tr><th scope="row">동시 실행 주체(concurrent actors)</th><td>같은 시간에 따로 움직이는 실행 단위입니다. 스레드, 프로세스, 동시에 돌아가는 에이전트가 그 예입니다.</td></tr>
+<tr><th scope="row">스캐폴드(scaffold)</th><td>건물의 비계처럼 기능보다 먼저 깔아 두는 바탕 작업입니다. 원문은 CI, 테스트, 공유 타입을 예로 듭니다.</td></tr>
+<tr><th scope="row">DRY</th><td>Don't Repeat Yourself. 같은 내용을 여러 곳에 되풀이해 쓰지 말라는 널리 쓰이는 프로그래밍 원리입니다.</td></tr>
+<tr><th scope="row">전제(premise)</th><td>어떤 수정이 맞으려면 참이어야 하는 가정입니다. 원문은 실패한 수정들이 모두 깔고 있던 한 문장이라고 합니다.</td></tr>
+<tr><th scope="row">게이트(gate)</th><td>작업이 통과해야 다음으로 넘어가는 검사입니다. 테스트, CI, 평가 기준이 여기에 듭니다. 원칙 파일에 정의는 없고 이 수업의 풀이입니다.</td></tr>
+<tr><th scope="row">마이그레이션(migration)</th><td>코드나 데이터를 옛 구조에서 새 구조로 옮기는 작업입니다.</td></tr>
+<tr><th scope="row">중간 상태와 호환 코드</th><td>큰 개편을 단계로 나눠 하면 옛 구조와 새 구조가 섞인 중간 상태가 생깁니다. 그 상태에서도 돌아가게 하려고 둘 사이에 잠시 끼워 두는 연결 코드가 호환 코드입니다.</td></tr>
+<tr><th scope="row">정적 검증과 런타임 검증</th><td>정적 검증은 코드를 실행하지 않고 하는 검사(타입 검사, 린트)입니다. 런타임 검증은 실제로 실행해 보며 하는 검사입니다.</td></tr>
+<tr><th scope="row">선택지 가치(option value)</th><td>나중에 다른 길을 고를 수 있는 여지가 지니는 가치입니다.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="core">
+<h2>다섯 원칙의 자리: “언제”를 알려 주는 신호</h2>
+<p>1장에서 본 대로 가이드 8장은 핵심 원칙 10개가 두 가지를 정한다고 소개합니다.</p>
+<blockquote lang="en">The core principles decide how much to build and when to rethink the design <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></blockquote>
+<p class="opening"><strong>핵심 원칙은 얼마나 만들지와 언제 설계를 다시 볼지를 정한다.</strong></p>
+<p>이 장은 뒤쪽 질문을 맡은 다섯 원칙을 읽습니다. 왜 따로 알아야 하는지는 발동 조건에서 드러납니다. 1장의 원칙들은 일을 하는 동안 늘 켜져 있는 기준에 가까웠습니다. 이 장의 원칙들은 대부분 특정한 사건이 일어났을 때 켜집니다. 로직을 쓰려는 순간, 새 요구 사항이 들어온 순간, 수정이 두 번 실패한 순간 같은 것입니다. 그 사건을 알아보는 눈이 있어야 에이전트가 덧붙이기를 계속할 때 멈춰 세울 수 있습니다.</p>
+<p>poteto-mode의 원칙 목록은 각 원칙이 언제 적용되는지를 한 줄로 밝힙니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> 아래 표는 그 발동 조건과 원칙 파일에서 하라고 하는 일을 나란히 놓았습니다. 이 수업은 일이 흘러가는 순서대로 원칙을 읽습니다. 짜기 전, 요구가 바뀔 때, 선례가 없을 때, 큰 개편을 실행할 때, 고쳐도 안 될 때의 순서입니다.</p>
+<table class="inventory">
+<caption>발동 조건(poteto-mode 원칙 목록)과 원칙 파일이 하라고 하는 일</caption>
+<thead><tr><th scope="col">원칙</th><th scope="col">발동 조건</th><th scope="col">하라고 하는 일</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#foundational">foundational-thinking</a></th><td><q lang="en">Before writing logic: core types and data structures, scaffold-vs-feature sequencing, what concurrent actors share.</q> 로직을 쓰기 전. 핵심 타입과 자료 구조를 고를 때, 스캐폴드와 기능의 순서를 정할 때, 동시 실행 주체가 무엇을 함께 쓰는지 따질 때.</td><td>자료 구조부터 바로잡고 공유 상태는 격리하며 스캐폴드를 먼저 깐다.</td></tr>
+<tr><th scope="row"><a href="#redesign">redesign-from-first-principles</a></th><td><q lang="en">Integrating a new requirement into an existing design.</q> 새 요구 사항을 기존 설계에 넣을 때.</td><td>덧붙이지 않고 그 요구가 처음부터 있었던 것처럼 다시 설계한다.</td></tr>
+<tr><th scope="row"><a href="#design-space">exhaust-the-design-space</a></th><td><q lang="en">A novel interaction or architectural decision with no precedent.</q> 선례가 없는 새 상호작용이나 아키텍처 결정.</td><td>경쟁하는 시제품 두세 개를 만들어 비교한 뒤 정한다.</td></tr>
+<tr><th scope="row"><a href="#outcome">outcome-oriented-execution</a></th><td><q lang="en">Planned rewrites and migrations with explicit phase boundaries.</q> 단계 경계를 분명히 정해 둔 계획된 재작성과 마이그레이션.</td><td>버릴 호환 코드로 중간 상태를 지키지 않고 목표 구조로 곧장 다가간다.</td></tr>
+<tr><th scope="row"><a href="#premise">attack-the-premise</a></th><td><q lang="en">Two or more fixes that share one premise have failed the same gate.</q> 전제 하나를 공유하는 수정 둘 이상이 같은 게이트에서 실패했을 때.</td><td>전제를 적고 다음 수정 전에 그 전제를 직접 시험한다.</td></tr>
+</tbody>
+</table>
+<p>이제 원칙 파일을 엽니다.</p>
+</section>
+
+<section id="foundational">
+<h2>foundational-thinking: 로직보다 자료 구조가 먼저</h2>
+<p>에이전트에게 새 기능을 맡기면 화면이나 함수부터 쓰기 시작할 때가 많습니다. 그런데 데이터를 담는 모양이 틀리면 그 위에 쓴 로직은 틀린 모양을 메우느라 복잡해집니다. 이 원칙은 일의 맨 앞에서 “무엇부터 정할지”를 정합니다.</p>
+<blockquote lang="en">Get the data structures right so downstream code becomes obvious. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></blockquote>
+<p class="opening"><strong>자료 구조를 바로잡아서 그 뒤에 오는 코드가 뻔해지게 하라.</strong></p>
+<p>머리말 설명의 끝에 있는 이 문장이 원칙의 목적입니다. 발동 조건은 “로직을 쓰기 전”이며 세 가지 경우를 꼽습니다. 핵심 타입과 자료 구조를 고를 때, 스캐폴드와 기능 중 무엇을 먼저 할지 정할 때, 동시에 움직이는 주체들이 무엇을 함께 쓰는지 따질 때입니다. 본문은 세 문단이고 세 경우와 하나씩 짝을 이룹니다.</p>
+<blockquote lang="en">Get the data shape right before writing logic. Define core types early, trace every access pattern, and choose structures that match the dominant paths. DRY the structure, not every line.</blockquote>
+<p class="opening"><strong>로직을 쓰기 전에 데이터의 모양을 바로잡아라. 핵심 타입을 일찍 정하고 모든 접근 패턴을 따라가 보고 주로 지나가는 경로에 맞는 구조를 골라라. 줄마다 DRY를 적용하지 말고 구조에 적용하라.</strong></p>
+<p>“모든 접근 패턴을 따라가 보라”고 했으니 데이터가 어디서 어떻게 읽히고 쓰이는지 전부 확인합니다. 그다음 가장 자주 지나가는 경로에 맞춰 구조를 고릅니다. 마지막 문장은 DRY를 어디에 적용할지 정합니다. 비슷한 줄 두 개를 억지로 합치는 것보다 같은 모양의 데이터를 한 구조로 정의하는 편이 중요하다는 뜻입니다.</p>
+<blockquote lang="en">Before sharing state between actors, ask what happens if another actor modifies it concurrently. If the answer is not "nothing", isolate.</blockquote>
+<p class="opening"><strong>상태를 여러 실행 주체가 함께 쓰게 하기 전에 다른 주체가 동시에 그것을 바꾸면 어떻게 되는지 물어라. 답이 “아무 일도 없다”가 아니면 격리하라.</strong></p>
+<p>두 작업이 같은 변수나 파일을 동시에 바꾸면 결과가 실행 순서에 따라 달라질 수 있습니다. 이 원칙은 그 위험을 자료 구조를 정할 때 묻고 안전하지 않으면 각자 따로 갖게 합니다. <small>아래는 해석입니다. 3장에서 읽을 separate-before-serializing-shared-state와 같은 방향의 질문을 설계 첫 단계로 끌어온 것으로 보입니다.</small></p>
+<blockquote lang="en">Scaffold first. Whatever helps every later phase (CI, tests, shared types) goes first, after removing dead code. Keep commits small and single-purpose.</blockquote>
+<p class="opening"><strong>스캐폴드를 먼저 하라. 뒤의 모든 단계를 돕는 것(CI, 테스트, 공유 타입)은 죽은 코드를 지운 다음 맨 앞에 온다. 커밋은 작게, 목적 하나씩 유지하라.</strong></p>
+<p>기능보다 먼저 할 일은 뒤의 모든 단계가 기대는 바탕입니다. 테스트와 CI가 먼저 있으면 기능을 넣을 때마다 바로 확인할 수 있습니다. 공유 타입이 먼저 있으면 기능들이 같은 모양의 데이터를 씁니다. “죽은 코드를 지운 다음에”라는 구절은 1장의 <a href="0003-pstack-how-much-to-build.html#subtract">subtract-before-you-add</a>와 같은 순서입니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
+<p>다른 스킬이 이 원칙을 부르는 곳을 보면 “순서”를 정하는 원칙임이 분명해집니다. 큰 일을 계획하는 figure-it-out은 일을 쪼갠 뒤 순서를 정할 때 이렇게 적습니다.</p>
+<blockquote lang="en">Scaffold and verification come before features <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></blockquote>
+<p>스캐폴드와 검증을 기능보다 먼저 하라는 문장이고 괄호에 이 원칙 이름이 붙어 있습니다. 리팩터링 플레이북 3단계는 목표 모양을 밝히라고 하면서 이 원칙과 다음 절의 redesign-from-first-principles를 함께 붙입니다. 오늘 새로 짠다면 모듈 배치, 타입, 호출 관계가 어때야 하는지 적으라는 단계입니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 1장의 experience-first는 이 원칙과 일을 나눕니다. 기초 설계는 경험을 위해 있어야 한다고 하면서 foundational thinking은 일의 순서를 정하고 experience-first는 목표를 정한다고 적습니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></p>
+</section>
+
+<section id="redesign">
+<h2>redesign-from-first-principles: 처음부터 있었던 것처럼</h2>
+<p>앞 원칙은 처음 짤 때의 순서를 정했습니다. 그런데 대부분의 개발은 이미 있는 코드에 새 요구를 넣는 일입니다. 에이전트는 이때 기존 함수에 조건문을 하나 더 붙이는 쉬운 길을 고르기 쉽습니다. 이 원칙은 그 순간에 설계를 다시 열게 합니다.</p>
+<blockquote lang="en">When integrating a change, don't bolt it onto the existing design. Redesign as if the requirement had been a foundational assumption from the start. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></blockquote>
+<p class="opening"><strong>변경을 넣을 때 기존 설계에 볼트로 박아 덧붙이지 마라. 그 요구 사항이 처음부터 기본 가정이었던 것처럼 다시 설계하라.</strong></p>
+<p>발동 조건은 새 요구 사항을 기존 설계에 넣을 때 하나뿐입니다. “볼트로 박는다(bolt on)”는 기존 구조는 두고 바깥에 부품을 붙이는 모습입니다. 이 원칙은 반대로 묻습니다. 그 요구를 처음부터 알았다면 설계가 어떻게 생겼을지 묻고 그 모양으로 옮겨 가라고 합니다. 본문의 네 단계는 아래와 같습니다.</p>
+<table>
+<thead><tr><th scope="col">원문</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><td><q lang="en">Read all affected files and understand the current design</q></td><td>영향을 받는 파일을 모두 읽고 지금의 설계를 이해한다.</td></tr>
+<tr><td><q lang="en">Ask: "if we were writing this from scratch with this new requirement, what would we build?"</q></td><td>“이 새 요구를 안고 처음부터 쓴다면 무엇을 만들까?”라고 묻는다.</td></tr>
+<tr><td><q lang="en">Propagate the change through every reference: types, docs, examples, rationale sections</q></td><td>변경을 모든 참조로 퍼뜨린다. 타입, 문서, 예제, 설계 이유를 적은 절까지 고친다.</td></tr>
+<tr><td><q lang="en">Think about the whole redesign, then deliver it incrementally</q></td><td>다시 짠 설계 전체를 생각한 다음 조금씩 나눠 내놓는다.</td></tr>
+</tbody>
+</table>
+<p>셋째 단계를 따르면 코드만 바꾸고 끝낼 수 없습니다. 문서와 예제가 옛 설계를 설명하고 있으면 새 설계는 처음부터 있었던 것처럼 보이지 않습니다. 넷째 단계는 생각은 전체로 하되 내놓는 일은 작게 나누라고 합니다. 파일 마지막 줄은 이 방법을 쓰는 이유를 밝힙니다.</p>
+<blockquote lang="en">This is the method for preserving option value when integrating changes into an existing design.</blockquote>
+<p class="opening"><strong>이것은 기존 설계에 변경을 넣을 때 선택지 가치를 지키는 방법이다.</strong></p>
+<p>작성자가 밝힌 이유는 이 한 문장입니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> <small>아래는 해석입니다. 덧붙인 조건문이 쌓이면 다음 변경은 그 조건문들을 모두 피해 가야 해서 고를 수 있는 길이 줄어듭니다. 처음부터 있었던 것처럼 다시 짜면 다음 변경도 깨끗한 설계에서 출발할 수 있다는 뜻으로 읽힙니다.</small></p>
+<p>이 원칙은 다른 스킬에서 “새로 들어온 것을 하나의 설계 안에 녹이는” 자리에 불립니다. arena는 후보 구현 여러 개 가운데 기반을 고른 뒤 다른 후보의 좋은 부분을 옮겨 올 때 그 조각을 이 원칙에 따라 손으로 하나씩 접어 넣으라고 합니다. 이유는 이어지는 구절에 있습니다.</p>
+<blockquote lang="en">so the result stays coherent under one mental model. Don't paste mechanically. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></blockquote>
+<p class="opening"><strong>그래야 결과가 하나의 머릿속 모델 아래에서 일관된다. 기계적으로 붙여 넣지 마라.</strong></p>
+<p>그대로 붙여 넣으면 따로 짠 두 설계가 한 파일에 섞입니다. 옮겨 온 조각도 새 요구 사항처럼 다뤄 기반 설계에 녹여 넣으라는 지시입니다.</p>
+<p>이 원칙에는 한계를 긋는 문장도 있습니다. 코드 주석을 정리하는 no-comments 스킬은 근본 원인을 고치는 단계에서 fix-root-causes와 이 원칙이 의도만 이끈다고 적은 뒤 이렇게 덧붙입니다.</p>
+<blockquote lang="en">Neither authorizes widening the fence nor fixing instances outside it. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></blockquote>
+<p class="opening"><strong>어느 쪽도 정해진 범위를 넓히거나 범위 밖의 사례를 고치는 것을 허락하지 않는다.</strong></p>
+<p>설계를 다시 생각하라는 원칙도 손대는 범위까지 넓혀 주지는 않습니다.</p>
+</section>
+
+<section id="design-space">
+<h2>exhaust-the-design-space: 선례가 없으면 여러 개를 만들어 본다</h2>
+<p>앞 원칙은 기존 설계가 있을 때 새 요구를 넣는 법이었습니다. 그런데 기댈 설계가 아예 없을 때도 있습니다. 코드베이스에 비슷한 화면도, 비슷한 구조도 없는 결정입니다. 이때 에이전트가 처음 떠오른 안 하나를 바로 구현하면 그 모양이 그대로 굳습니다. 이 원칙은 그 자리에서 한 안 대신 여러 안을 보게 합니다.</p>
+<blockquote lang="en">Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2-3 competing prototypes and compare side by side before committing. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></blockquote>
+<p class="opening"><strong>코드베이스에 선례가 없는 새 UI 상호작용이나 아키텍처 결정을 마주했을 때 적용하라. 경쟁하는 시제품을 두세 개 만들어 나란히 놓고 비교한 뒤 확정하라.</strong></p>
+<p>이 원칙은 파일이 특이합니다. 위 문장은 본문이 아니라 머리말 설명에 있습니다. 본문은 한 문장뿐입니다.</p>
+<blockquote lang="en">It also applies to product design decisions where user experience depends on feel, not logic.</blockquote>
+<p class="opening"><strong>사용자 경험이 논리가 아니라 느낌에 달린 제품 설계 결정에도 적용된다.</strong></p>
+<p>본문이 “also(~에도)”로 시작하므로 규칙의 중심은 머리말 설명에 있고 본문은 적용 범위를 하나 더 넓힙니다. README의 원칙 표도 이 원칙의 규칙으로 설명의 둘째 문장만 옮겨 둡니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> 발동 신호는 “선례가 없다”입니다. 따라 할 본보기가 코드에 없으면 첫 안을 고르기 전에 여러 안을 만들어 봅니다. 이 파일에는 작성자가 밝힌 이유가 따로 없습니다.</p>
+<p>이 원칙이 실제로 돌아가는 곳은 시제품 플레이북입니다. 4단계는 이렇게 적습니다.</p>
+<blockquote lang="en">When comparing alternatives, build them behind one switcher (buttons or a keypress), each variant labeled. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></blockquote>
+<p class="opening"><strong>대안을 비교할 때는 전환 장치 하나(버튼이나 키 입력) 뒤에 모아 만들고 각 변형에 이름표를 붙여라.</strong></p>
+<p>바로 다음 문장은 이것이 exhaust-the-design-space 원칙을 싸게 만든 것이라고 밝힙니다.</p>
+<p>시제품을 따로 띄우지 않고 한 화면에서 버튼으로 바꿔 가며 비교하게 합니다. 같은 플레이북 2단계는 설계 공간이 열려 있을 때 기존 사례를 찾아 무드보드로 정리하고 사용자가 방향을 고르게 하라고 합니다. 방향이 이미 정해져 있으면 건너뜁니다. 이 플레이북은 laziness-protocol의 “가장 작은 변경”이 뒤집히는 유일한 자리입니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup> 결과물은 버릴 시제품과 결정이며 실제 구현은 기능 플레이북으로 넘깁니다.</p>
+</section>
+
+<section id="outcome">
+<h2>outcome-oriented-execution: 중간 상태보다 도착 지점</h2>
+<p>앞의 세 원칙으로 설계를 다시 정했다면 이제 옮겨 가야 합니다. 큰 개편을 여러 단계로 나눠 하면 에이전트는 단계마다 모든 것이 돌아가게 하려고 옛 구조와 새 구조를 잇는 코드를 끼워 넣곤 합니다. 이 원칙은 그 코드를 넣을지 말지를 정합니다.</p>
+<blockquote lang="en">Optimize for the intended, verifiable end state rather than preserving smooth intermediate states. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup></blockquote>
+<p class="opening"><strong>중간 상태를 문제없이 유지하는 것보다 의도했고 검증할 수 있는 최종 상태에 맞춰 최적화하라.</strong></p>
+<p>발동 조건은 좁습니다. 단계 경계를 분명히 정해 둔 계획된 재작성과 마이그레이션에만 씁니다. 이 파일은 이유를 “Why” 항목으로 직접 적습니다.</p>
+<blockquote lang="en">Keeping every intermediate step fully stable often creates temporary compatibility code that becomes long-lived debt. Converge on the target architecture and prove correctness at explicit verification boundaries.</blockquote>
+<p class="opening"><strong>모든 중간 단계를 완전히 안정되게 유지하려 하면 임시 호환 코드가 생기기 쉽고 그 코드는 오래가는 부채가 된다. 목표 아키텍처로 수렴하고 정확성은 명시된 검증 경계에서 증명하라.</strong></p>
+<p>“잠깐만 쓰고 지울” 호환 코드는 지워지지 않고 남기 쉽다는 것이 작성자가 밝힌 이유입니다. 그래서 중간 단계의 안정을 조금 내주고 그 대신 미리 정한 지점에서 제대로 확인하라고 합니다. 핵심 규칙 두 개와 안전장치 네 개는 아래와 같습니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup></p>
+<table>
+<thead><tr><th scope="col">구분</th><th scope="col">원문</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row">핵심 규칙</th><td><q lang="en">Prioritize end-state integrity over transitional stability</q></td><td>옮겨 가는 동안의 안정보다 최종 상태가 온전한지를 앞에 둔다.</td></tr>
+<tr><th scope="row">핵심 규칙</th><td><q lang="en">Intermediate breakage is acceptable when it is planned, scoped, and reversible</q></td><td>중간에 무언가 깨지는 것은 계획됐고 범위가 정해졌고 되돌릴 수 있을 때 받아들인다.</td></tr>
+<tr><th scope="row">안전장치</th><td><q lang="en">Use this for planned rewrites and migrations with explicit phase boundaries</q></td><td>단계 경계가 분명한 계획된 재작성과 마이그레이션에만 쓴다.</td></tr>
+<tr><th scope="row">안전장치</th><td><q lang="en">Declare where temporary breakage is acceptable</q></td><td>어디가 잠시 깨져도 되는지 미리 밝힌다.</td></tr>
+<tr><th scope="row">안전장치</th><td><q lang="en">Keep high-signal checks for actively touched areas while migrating</q></td><td>옮기는 동안 지금 손대는 부분에는 문제를 잘 잡아내는 검사를 계속 돌린다.</td></tr>
+<tr><th scope="row">안전장치</th><td><q lang="en">Require full static and runtime verification at plan completion</q></td><td>계획이 끝나는 시점에는 정적 검증과 런타임 검증을 빠짐없이 요구한다.</td></tr>
+</tbody>
+</table>
+<p>안전장치를 보면 이 원칙이 허락하는 깨짐은 미리 계획한 것뿐입니다. 깨져도 되는 곳을 미리 밝히고 손대는 곳은 계속 검사하며 끝에서는 전부 검증합니다. 계획 없이 시작한 수정에는 이 원칙을 꺼내지 않습니다.</p>
+<p>리팩터링 플레이북 5단계도 같은 방향입니다. API 모양을 바꿀 때는 모든 호출 지점을 옮기고 옛 API를 같은 흐름에서 지우라고 합니다. 호환 코드도, 옛 경로와 새 경로를 나란히 두는 것도 허락하지 않습니다(<q lang="en">No compatibility shims, no parallel old-and-new paths.</q>). <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 이 단계에 붙은 원칙은 3장에서 읽을 migrate-callers-then-delete-legacy-apis입니다.</p>
+</section>
+
+<section id="premise">
+<h2>attack-the-premise: 같은 실패가 되풀이되면 전제를 의심한다</h2>
+<p>마지막 원칙은 설계를 다시 보는 신호 가운데 가장 알아채기 어려운 것을 다룹니다. 에이전트는 테스트가 실패하면 고치고 또 실패하면 조금 다르게 또 고칩니다. 매번 수정은 다르지만 모두 같은 가정 위에 서 있다면 몇 번을 고쳐도 같은 자리에서 막힙니다. 이 원칙은 그 반복을 끊는 때와 방법을 정합니다.</p>
+<blockquote lang="en">When two or more fixes that share one premise have failed the same gate, suspect the premise, not the fixes. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></blockquote>
+<p class="opening"><strong>전제 하나를 공유하는 수정 둘 이상이 같은 게이트에서 실패했다면 수정이 아니라 전제를 의심하라.</strong></p>
+<p>발동 조건이 이 장에서 가장 구체적입니다. 수정이 둘 이상이어야 하고 그 수정들이 전제 하나를 공유해야 하며 같은 게이트에서 실패했어야 합니다. 세 조건이 맞으면 세 번째 수정을 쓰기 전에 멈춥니다. 본문의 세 단계는 아래와 같습니다.</p>
+<table>
+<thead><tr><th scope="col">원문</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><td><q lang="en">Write the premise down: the one sentence every failed fix assumed.</q></td><td>전제를 적는다. 실패한 수정이 모두 가정했던 한 문장이다.</td></tr>
+<tr><td><q lang="en">Test it before the next fix. Find an observation that would come out differently if the premise were false, and make it. Look at how the failures are distributed, not only at how large they are.</q></td><td>다음 수정 전에 전제를 시험한다. 전제가 거짓이라면 다르게 나올 관찰을 찾아 실제로 해 본다. 실패가 얼마나 큰지만 보지 말고 어떻게 퍼져 있는지 본다.</td></tr>
+<tr><td><q lang="en">If the evidence contradicts the premise, look for what the failures share that it did not predict. If one part always lands on the losing side, change what puts it there instead of adding a mechanism that cleans up after it.</q></td><td>증거가 전제와 어긋나면 실패들이 공유하는데 전제로는 예측하지 못한 것을 찾는다. 어떤 부분이 늘 지는 쪽에 놓인다면 뒤처리 장치를 더하지 말고 그것을 그 자리에 놓는 원인을 바꾼다.</td></tr>
+</tbody>
+</table>
+<p>적어 두지 않은 가정은 시험할 수 없으니 먼저 한 문장으로 적게 합니다. 둘째 단계의 “다르게 나올 관찰”은 전제가 참일 때와 거짓일 때 결과가 갈리는 실험을 말합니다. 실패가 얼마나 큰지보다 어디에 몰려 있는지를 보라는 것도 같은 맥락입니다. 셋째 단계의 마지막 문장은 1장의 덜 만들기와 같은 쪽을 가리킵니다. 문제를 뒤에서 치우는 장치를 더하지 말고 문제를 만드는 쪽을 바꾸라고 합니다. 파일은 이렇게 끝납니다.</p>
+<blockquote lang="en">Do not start the next fix before the premise is written down and tested.</blockquote>
+<p class="opening"><strong>전제를 적고 시험하기 전에는 다음 수정을 시작하지 마라.</strong></p>
+<p>이 마지막 문장은 금지문입니다. 같은 테스트를 두 번 못 넘긴 에이전트가 세 번째 수정을 내놓으려 하면 이 원칙 이름으로 멈춰 세웁니다. 이 파일에는 작성자가 따로 밝힌 이유나 예가 없습니다.</p>
+</section>
+
+<section id="meet">
+<h2>덜 만들기와 다시 짜기는 어떻게 함께 가나</h2>
+<p>1장은 “덜 만들라”고 했고 이 장은 “다시 짜라”고 합니다. 다시 짜면 일이 커질 것 같아서 둘이 부딪혀 보입니다. 원문이 둘을 함께 엮어 둔 곳과 우리가 해석으로 잇는 곳을 나눠 봅니다.</p>
+<p><b>원문이 엮어 둔 곳.</b> 가장 분명한 곳은 리팩터링 플레이북입니다. 3단계에서 foundational-thinking과 redesign-from-first-principles로 오늘 새로 짠다면 어떤 모양일지 목표를 정합니다. 4단계에서 subtract-before-you-add로 먼저 지우고 laziness-protocol로 범위를 정합니다.</p>
+<blockquote lang="en">The smallest change that reaches the target shape ships (**principle-laziness-protocol**). <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></blockquote>
+<p class="opening"><strong>목표 모양에 이르는 가장 작은 변경을 내보낸다.</strong></p>
+<p>다시 짜는 원칙은 목표를 정하고 덜 만드는 원칙은 그 목표까지 가는 변경의 크기를 정합니다. redesign-from-first-principles 자신도 설계 전체를 생각한 다음 조금씩 나눠 내놓으라고 합니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> 앞 절들에서 본 foundational-thinking의 “죽은 코드를 지운 다음에”와 no-comments의 범위 제한도 같은 쪽입니다. 반대로 시제품 플레이북은 exhaust-the-design-space를 쓰는 자리에서 가장 작은 변경이 뒤집힌다고 밝힙니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></p>
+<p><b>해석으로 잇는 곳.</b> <small>아래는 모두 해석입니다. outcome-oriented-execution이 버리라는 임시 호환 코드와 attack-the-premise가 더하지 말라는 뒤처리 장치는 둘 다 “더 만드는 것”입니다. 그래서 이 두 원칙은 설계를 다시 보게 하면서 동시에 군더더기 코드를 막는 쪽으로도 읽힙니다. 다만 두 원칙 파일 어디에도 laziness-protocol을 언급하는 문장은 없습니다. 덜 만들기는 한 번에 얼마나 바꿀지를, 다시 짜기는 어느 모양을 향해 바꿀지를 다룬다고 보면 둘은 부딪히지 않습니다.</small></p>
+</section>
+
+<section id="summary">
+<h2>한 문단으로 정리</h2>
+<p>“언제 설계를 다시 볼지”를 정하는 다섯 원칙은 각각 분명한 신호에 반응합니다. foundational-thinking은 로직을 쓰기 전에 자료 구조를 먼저 바로잡고 공유 상태는 격리하며 스캐폴드를 먼저 깔게 합니다. redesign-from-first-principles는 새 요구 사항을 덧붙이지 않고 처음부터 있었던 것처럼 다시 설계해 타입과 문서까지 고치게 하며 이유로 선택지 가치를 듭니다. exhaust-the-design-space는 선례가 없는 결정 앞에서 시제품 두세 개를 나란히 비교하게 합니다. outcome-oriented-execution은 계획된 큰 개편에서 임시 호환 코드 대신 목표 구조로 곧장 가되 깨져도 되는 곳을 밝히고 끝에서 전부 검증하게 합니다. attack-the-premise는 같은 전제를 깐 수정 둘 이상이 같은 게이트에서 실패하면 전제를 적고 시험하기 전에는 다음 수정을 못 하게 합니다. 리팩터링 플레이북에서 다시 짜는 원칙은 목표 모양을 정하고 덜 만드는 원칙은 그 목표에 이르는 가장 작은 변경을 정합니다.</p>
+</section>
+
+<section class="recall" id="recall">
+<h2>내 말로 설명해 보기</h2>
+<p id="recall-question">에이전트가 일하는 동안 다섯 장면을 봤습니다. (가) 새 기능을 맡겼더니 데이터 모양을 정하지 않고 화면 코드부터 쓰기 시작했고 두 백그라운드 작업이 같은 캐시 객체에 쓰게 해 두었다. (나) 기존 주문 처리 함수에 “부분 환불” 요구를 넣으면서 함수 끝에 조건문 하나를 덧붙였다. (다) 코드베이스에 비슷한 것이 없는 새 편집 화면을 처음 떠오른 안 하나로 바로 구현하고 있다. (라) 단계를 나눈 저장 형식 마이그레이션에서 단계마다 옛 형식과 새 형식을 둘 다 읽는 임시 코드를 넣고 있다. (마) 같은 테스트를 “타이밍 문제다”라는 가정으로 두 번 고쳤는데 둘 다 실패했고 세 번째로 대기 시간을 늘리려 한다. 장면마다 어떤 신호가 이 장의 어느 원칙을 켜는지 말하고 그 원칙 이름을 넣어 방향을 바꾸는 한 줄 요청을 써 보세요. 요청이 원칙 파일의 어느 구절에 기대는지도 찾아 보세요.</p>
+<details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
+<li><a href="#core">다섯 원칙의 자리</a><span class="review-excerpt">원칙마다 발동 조건 한 줄. 로직을 쓰기 전, 새 요구, 선례 없음, 단계가 있는 계획된 개편, 같은 게이트에서 두 번 실패.</span></li>
+<li><a href="#foundational">foundational-thinking</a><span class="review-excerpt">로직을 쓰기 전에 데이터 모양을 바로잡는다. 다른 주체가 동시에 바꾸면 어떻게 되는지 묻고 답이 “아무 일도 없다”가 아니면 격리한다.</span></li>
+<li><a href="#outcome">outcome-oriented-execution</a><span class="review-excerpt">임시 호환 코드는 오래가는 부채가 된다. 깨져도 되는 곳을 밝히고 끝에서 전부 검증한다.</span></li>
+<li><a href="#premise">attack-the-premise</a><span class="review-excerpt">전제를 한 문장으로 적고 시험하기 전에는 다음 수정을 시작하지 않는다.</span></li>
+</ul></details>
+<label for="reader-answer">내 답</label>
+<textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
+<details><summary>쓴 뒤에 예시 답과 대조하기</summary>
+<p>(가)는 “로직을 쓰기 전”이라는 신호니까 foundational thinking이야. “foundational thinking으로 가. 화면 전에 핵심 타입이랑 자료 구조부터 정하고 캐시를 두 작업이 같이 쓰면 어떻게 되는지 따져서 안전하지 않으면 따로 갖게 해.” 데이터 모양을 먼저 바로잡으라는 문장이랑 답이 “아무 일도 없다”가 아니면 격리하라는 문장이 근거야.</p>
+<p>(나)는 기존 설계에 새 요구가 들어온 거라 redesign from first principles야. “덧붙이지 말고 부분 환불이 처음부터 있었던 것처럼 다시 짜. 타입이랑 문서, 예제까지 바꾸고 나눠서 내.” 볼트로 박지 말라는 문장이랑 모든 참조로 퍼뜨리라는 단계가 근거야. (다)는 선례가 없으니까 exhaust the design space. “안 하나로 정하지 말고 시제품 두세 개를 버튼으로 바꿔 보게 만들어서 비교하자.” 경쟁 시제품 두세 개를 나란히 비교하라는 설명이랑 시제품 플레이북의 전환 장치 단계가 근거야.</p>
+<p>(라)는 단계가 정해진 계획된 마이그레이션이니까 outcome oriented execution이야. “임시 코드 넣지 말고 목표 형식으로 바로 가. 어디가 잠깐 깨져도 되는지 먼저 적고 끝나면 정적·런타임 검증 다 돌려.” 임시 호환 코드가 오래가는 부채가 된다는 Why 문장이랑 안전장치 목록이 근거야. (마)는 같은 전제를 깐 수정 두 개가 같은 테스트에서 실패했으니까 attack the premise. “세 번째 수정 멈추고 ‘타이밍 문제다’라는 전제부터 시험해. 타이밍 문제가 아니라면 결과가 달라질 관찰을 하나 해 보고 실패가 어디에 몰리는지 봐.” 전제를 적고 시험하기 전에는 다음 수정을 시작하지 말라는 마지막 문장이 근거야.</p>
+<p><small>이 답이 좋은 이유: 장면마다 발동 조건 표의 신호를 먼저 찾고 그 신호로 원칙을 골랐습니다. 요청 문장에는 원칙 파일의 구체적인 지시(격리, 처음부터 다시 설계, 시제품 비교, 깨져도 되는 곳 밝히기, 전제 시험)를 옮기고 근거 문장도 밝혔습니다.</small></p>
+</details>
+</section>
+
+<section id="next">
+<h2>다음에 읽을 장 고르기</h2>
+<p>이 장에서 여러 번 3장의 원칙을 가리켰습니다. 공유 상태를 다루는 separate-before-serializing-shared-state와 옛 API를 지우는 migrate-callers-then-delete-legacy-apis입니다. 다른 묶음부터 읽어도 됩니다.</p>
+<ul>
+<li><a href="0003-pstack-how-much-to-build.html">1장 · 얼마나 만들 것인가</a></li>
+<li><a href="0005-pstack-where-state-lives.html">3장 · 상태와 검사, 호환성을 어디에 둘 것인가</a></li>
+<li><a href="0006-pstack-what-counts-as-proof.html">4장 · 무엇을 증거로 삼을 것인가</a></li>
+<li><a href="0007-pstack-delegation-and-lessons.html">5장 · 일을 나눠 맡기고 교훈을 남기는 법</a></li>
+<li><a href="0011-pstack-build-and-clean.html">9장 · 만들고 다듬기</a>(리팩터링과 시제품 플레이북을 자세히 읽습니다)</li>
+</ul>
+<p><b>더 읽을 1차 자료:</b> <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-attack-the-premise/SKILL.md">attack-the-premise 원칙 파일</a>입니다. 15줄짜리 파일 하나에 발동 조건, 세 단계, 금지 규칙이 모두 들어 있어 원칙 파일이 어떻게 생겼는지 한눈에 볼 수 있습니다.</p>
+<p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
+</section>
+
+<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0004-pstack-when-to-redesign.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../reference/pstack-glossary.html">용어집</a><a href="../02-analysis/0004-pstack-when-to-redesign.md">Obsidian 노트</a></nav>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 문서 버전 미표기 · pstack 플러그인 0.15.50 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 398a4386</a></p>
+<p id="ref-1"><b>1) 핵심 원칙이 정하는 것</b><br><q lang="en">The core principles decide how much to build and when to rethink the design</q> · 핵심 원칙은 얼마나 만들지와 언제 설계를 다시 볼지를 정한다.<br>31번째 줄 전체(끝의 쌍점 제외). 이 장 다섯 원칙의 한 줄 소개는 34번째, 35번째, 36번째, 39번째, 41번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/08-principles.md">docs/guide/08-principles.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/08-principles.md#L31-L41">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) poteto-mode 원칙 목록의 발동 조건</b><br><q lang="en">Read the leaf skill in full for any principle you apply. Each entry names when it applies.</q> · 적용하는 원칙은 그 원칙 스킬을 끝까지 읽어라. 목록의 각 항목은 그 원칙이 언제 적용되는지를 밝힌다. (33번째 줄의 첫째·둘째 문장)<br>위 표의 발동 조건은 각 항목의 첫 문장이다. foundational-thinking 38번째 줄, redesign-from-first-principles 39번째 줄, attack-the-premise 40번째 줄, outcome-oriented-execution 43번째 줄, exhaust-the-design-space 45번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L33-L45">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) README 원칙 표</b><br><q lang="en">Build 2-3 competing prototypes and compare side by side before committing.</q> · 경쟁하는 시제품을 두세 개 만들어 나란히 비교한 뒤 확정하라. (240번째 줄, exhaust-the-design-space 행의 rule 칸)<br>이 장 다섯 원칙의 행은 233번째, 234번째, 235번째, 238번째, 240번째 줄이며 모두 group 칸이 core다. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L230-L240">인용 위치 열기</a></p>
+<p id="ref-4"><b>4) foundational-thinking 전문</b><br><q lang="en">Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share.</q> · 로직을 쓰기 전에 적용하라. 핵심 타입과 자료 구조를 고를 때, 스캐폴드와 기능 작업의 순서를 정할 때, 동시 실행 주체가 무엇을 공유하는지 물을 때. (3번째 줄 설명의 첫 문장. 본문 첫 인용은 같은 줄의 둘째 문장)<br>본문은 9번째 줄 네 문장, 11번째 줄 두 문장, 13번째 줄 세 문장이 전부다. <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-foundational-thinking/SKILL.md">skills/principle-foundational-thinking/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-foundational-thinking/SKILL.md#L1-L13">인용 위치 열기</a></p>
+<p id="ref-5"><b>5) figure-it-out의 순서 정하기</b><br><q lang="en">Decompose into atomic, independently-landable units. Sequence riskiest-unknown-first.</q> · 더 쪼갤 수 없고 따로 반영할 수 있는 단위로 나눠라. 가장 위험한 미지수부터 순서를 정하라.<br>27번째 줄의 첫째·둘째 문장. 본문 인용은 같은 줄 셋째 문장의 괄호 앞부분이고 괄호 안에 foundational-thinking 원칙 스킬을 붙인다. <a href="../01-originals/cursor--pstack/files/pstack/skills/figure-it-out/SKILL.md">skills/figure-it-out/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/figure-it-out/SKILL.md#L27">인용 위치 열기</a></p>
+<p id="ref-6"><b>6) 리팩터링 플레이북의 3·4·5단계</b><br><q lang="en">Name the target shape. State what the module layout, types, and call graph should be if built today</q> · 목표 모양을 밝혀라. 오늘 새로 짠다면 모듈 배치, 타입, 호출 관계가 어때야 하는지 적어라. (9번째 줄 3단계의 첫째·둘째 문장, 괄호 안에 foundational-thinking과 redesign-from-first-principles)<br>가장 작은 변경 인용은 10번째 줄 4단계의 셋째 문장. 호환 코드 금지는 11번째 줄 5단계의 셋째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/refactoring.md">skills/poteto-mode/playbooks/refactoring.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/refactoring.md#L9-L11">인용 위치 열기</a></p>
+<p id="ref-7"><b>7) experience-first가 나눈 순서와 목표</b><br><q lang="en">Foundations should serve the experience.</q> · 기초 설계는 경험을 위해 있어야 한다.<br>19번째 줄의 첫 문장. 순서와 목표를 나누는 문장은 같은 줄의 둘째·셋째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-experience-first/SKILL.md">skills/principle-experience-first/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-experience-first/SKILL.md#L19">인용 위치 열기</a></p>
+<p id="ref-8"><b>8) redesign-from-first-principles 전문</b><br><q lang="en">Apply when integrating a new requirement into an existing design.</q> · 새 요구 사항을 기존 설계에 넣을 때 적용하라. (3번째 줄 설명 전체)<br>9번째 줄 두 문장, 11번째 줄부터 14번째 줄까지 네 단계, 16번째 줄 한 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-redesign-from-first-principles/SKILL.md">skills/principle-redesign-from-first-principles/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-redesign-from-first-principles/SKILL.md#L1-L16">인용 위치 열기</a></p>
+<p id="ref-9"><b>9) arena에서 다른 후보의 장점 옮겨 오기</b><br><q lang="en">Walk each losing candidate once more for what is worth porting into the base, usually one or two things per candidate, not most of it.</q> · 뽑히지 않은 후보를 한 번 더 훑어 기반으로 옮길 만한 것을 찾아라. 보통 후보마다 한두 가지이며 대부분은 아니다.<br>38번째 줄 Phase E의 첫째 문장. 손으로 접어 넣으라며 redesign-from-first-principles를 붙인 것은 둘째 문장이고 본문 인용은 둘째 문장의 뒷부분과 셋째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/arena/SKILL.md">skills/arena/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/arena/SKILL.md#L38">인용 위치 열기</a></p>
+<p id="ref-10"><b>10) no-comments가 그은 범위</b><br><q lang="en">Implement the smallest root-cause fix in scope.</q> · 범위 안에서 가장 작은 근본 원인 수정을 하라.<br>22번째 줄 4단계의 첫 문장. 두 원칙이 의도만 이끈다는 문장은 같은 줄의 넷째 문장, 본문 인용은 다섯째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/no-comments/SKILL.md">skills/no-comments/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/no-comments/SKILL.md#L22">인용 위치 열기</a></p>
+<p id="ref-11"><b>11) exhaust-the-design-space 전문</b><br><q lang="en">It also applies to product design decisions where user experience depends on feel, not logic.</q> · 사용자 경험이 논리가 아니라 느낌에 달린 제품 설계 결정에도 적용된다. (9번째 줄, 본문의 유일한 문장)<br>본문 첫 인용은 3번째 줄 설명의 두 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-exhaust-the-design-space/SKILL.md">skills/principle-exhaust-the-design-space/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-exhaust-the-design-space/SKILL.md#L1-L9">인용 위치 열기</a></p>
+<p id="ref-12"><b>12) 시제품 플레이북의 전환 장치</b><br><q lang="en">Gather references when the design space is open.</q> · 설계 공간이 열려 있으면 참고 자료를 모아라. (8번째 줄 2단계의 첫 문장, 방향이 정해졌으면 건너뛴다는 문장은 같은 줄 마지막)<br>본문 인용은 10번째 줄 4단계의 첫 문장, 원칙을 싸게 만든 것이라는 문장은 둘째 문장. 가장 작은 변경이 뒤집힌다는 문장은 5번째 줄, 실제 구현을 넘기는 곳은 12번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/prototype.md">skills/poteto-mode/playbooks/prototype.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/prototype.md#L5-L12">인용 위치 열기</a></p>
+<p id="ref-13"><b>13) outcome-oriented-execution 전문</b><br><q lang="en">Apply during planned rewrites and migrations with explicit phase boundaries.</q> · 단계 경계를 분명히 정해 둔 계획된 재작성과 마이그레이션 중에 적용하라. (3번째 줄 설명의 첫 문장)<br>9번째 줄 한 문장, Why는 11번째 줄 두 문장, 핵심 규칙은 14번째 줄부터 15번째 줄까지, 안전장치는 18번째 줄부터 21번째 줄까지. <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-outcome-oriented-execution/SKILL.md">skills/principle-outcome-oriented-execution/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-outcome-oriented-execution/SKILL.md#L1-L21">인용 위치 열기</a></p>
+<p id="ref-14"><b>14) attack-the-premise 전문</b><br><q lang="en">Write the premise down and test it directly before you write another fix that assumes it.</q> · 전제를 적고 그 전제를 가정하는 다음 수정을 쓰기 전에 직접 시험하라. (3번째 줄 설명의 둘째 문장)<br>9번째 줄 한 문장, 11번째 줄부터 13번째 줄까지 세 단계, 15번째 줄 한 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-attack-the-premise/SKILL.md">skills/principle-attack-the-premise/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-attack-the-premise/SKILL.md#L1-L15">인용 위치 열기</a></p>
+</section>
+
+</main></body></html>

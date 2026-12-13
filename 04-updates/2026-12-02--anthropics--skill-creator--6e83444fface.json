@@ -1,0 +1,1551 @@
+{
+  "schema_version": 1,
+  "source_id": "anthropics--skill-creator",
+  "material_name": "Skill Creator (Anthropic)",
+  "checked_at": "2026-12-02T22:00:34+09:00",
+  "base_commit": "ca45fc496a3436251f191354091d557da31c15b5",
+  "observed_commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+  "tracking_scope": {
+    "exact_paths": [],
+    "directory_rules": [
+      {
+        "prefix": "",
+        "extensions": null
+      }
+    ]
+  },
+  "comparison_complete": true,
+  "result": "tracked_files_changed",
+  "evidence_urls": [
+    "https://github.com/anthropics/skills/commit/6e83444ffacecd38b93d1be8381967de84a427f6",
+    "https://github.com/anthropics/skills/compare/ca45fc496a3436251f191354091d557da31c15b5...6e83444ffacecd38b93d1be8381967de84a427f6"
+  ],
+  "changes": [
+    {
+      "path": "README.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "eb54ee8b92f2d40b4b26569be0772be3c1e23156",
+      "new_blob_sha1": "4171c2c9eba15bf2bdefb496d941ba559368438b",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "fe7e28a55c713933ff98e017112e53c61d8f5537",
+      "new_blob_sha1": "f5a0283647b4a7714a5f18cb1199c07ff4f46b7d",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/csharp/claude-api/README.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "0fabfd79307e61df690faf01d3b076f4cae665d8",
+      "new_blob_sha1": "79e3dfbe2482913b95d39f4938069a07925672e4",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/csharp/claude-api/opentelemetry.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "435ff9fbd950f7a2f5cd0f4b1655cf7cddab3f0c",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/csharp/claude-api/streaming.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "5d0b5ad0a4e2c682298c86d3f811e16b115d1624",
+      "new_blob_sha1": "e794cff40c38e6994a142c377d20a20d7f58c0e4",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/csharp/claude-api/tool-use.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "6fc31f1338c84105d6329dadbcbd2b7d455c308b",
+      "new_blob_sha1": "70c6f6cc1ac04e7679149dfe93f0d1c101061ad8",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/curl/examples.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "78b19edc1cc37a43e7f163cfbe63f7bec8b32865",
+      "new_blob_sha1": "5a65ab0c5a8d29550ab68a5506fd445c0328189c",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/curl/managed-agents.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "3c64df0d89af4802f81452f34ebb9bc0bc5f299f",
+      "new_blob_sha1": "77b991d4644b8f37bfc740fb4b6fed73092cc5da",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/go/claude-api/README.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "5bfd6895aed807303c3edc77b9c97929025b2cf7",
+      "new_blob_sha1": "07e0686f07fb63aaacc4daf06f90c808834b6784",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/go/claude-api/opentelemetry.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "e3d2e85c8c850604ba0452e10c9527031dba6908",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/go/claude-api/tool-use.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "e66b1795c13755b4780ad7563b03a490d6b3c602",
+      "new_blob_sha1": "e3c8b2df04c261ec0378396cf4ac04930f8b3d50",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/go/managed-agents/README.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "7eb8c5f0a908a06ee39ebadc92a5a22c22dd3902",
+      "new_blob_sha1": "4fe005f2c100df4bc879fd9e1b08d4ed2a4af71b",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/java/claude-api/README.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "98f7113898f873cbefd55755830a94f4dbb0b9cb",
+      "new_blob_sha1": "7e344b88af4b4d05a8a245d495eb2d45a1eb5052",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/java/claude-api/files-api.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "e824fc3c8b0d280274dac380e3ccd9dd1817f094",
+      "new_blob_sha1": "5d537e348b5f8e36f07f058aee13e37d65e06019",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/java/claude-api/opentelemetry.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "08a4cc5895dcddeddbf49d10b5737116425222c3",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/java/claude-api/tool-use.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "89f22e1155e719fe537dd7e91428cfd943c4c324",
+      "new_blob_sha1": "9f40a0c59561bf131c3670c116e08b458264ea37",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/java/managed-agents/README.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "f212275486c1912fa20469f1221b2ed84dc8e631",
+      "new_blob_sha1": "65fdc34dd84f458fadc34bb1599dc81b1386bf3c",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/php/claude-api/README.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "27f2d69dfa5964123dc5f7cd1d309c2d3417a421",
+      "new_blob_sha1": "ead6cd40827d5710379612e3c86c3af0f12eff14",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/php/claude-api/opentelemetry.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "00dc8039a6010a25c953767420eeb8d3846d69f3",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/php/claude-api/streaming.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "b0f2cbbc54dbea98981825bd3ebafb7339aeaf3d",
+      "new_blob_sha1": "0d5aca1003d7e34df38cc47cb3862a7c4f4e5924",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/php/claude-api/tool-use.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "c22a090229ffcaabe24ad1fa28b54ded458e888f",
+      "new_blob_sha1": "35cba868063c9b8b4199443d23e0e296c9bd26c9",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/php/managed-agents/README.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "0117f4211a6a29205549795aa2a8fb8e158efeba",
+      "new_blob_sha1": "5851268202e9cd43621e47a215a4e987a7c1e737",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/python/claude-api/README.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "3d4f61468bcb46039fdd749c3eb2a7606aacc1da",
+      "new_blob_sha1": "0a4a7fe7199b7523adc6118564181a90fac7cd47",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/python/claude-api/batches.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "f129f51d791635c7b3de4e8cb60469dbc4cf2e58",
+      "new_blob_sha1": "1833f55a90b6b2c6b2d1f6942d3644c293facb46",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/python/claude-api/opentelemetry.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "81444f1bc3714cd9464f1ede16f119b6e34b883d",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/python/claude-api/sdk-upgrade.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "bff43ab37fad6ab7484fd9e53bb7402657faacf0",
+      "new_blob_sha1": "d92dd561ef46a683f1ca572a87a3d28dc4202609",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/python/claude-api/streaming.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "69788059f192d8f21ede6dae53f7e45bed376ddf",
+      "new_blob_sha1": "861e523b0146c30e55cb30591b715e2505524f87",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/python/claude-api/tool-use.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "3aaa8497bcd301dc39c3f8b20da9b6586885eb63",
+      "new_blob_sha1": "b5acdfbe74c9d5a7ecc3631bfb6957b0e301d3bf",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/python/managed-agents/README.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "25f37e3fd2c57bf0fa582c04d6c7be08f2f559cb",
+      "new_blob_sha1": "0d352391313bee39a840cabf2cf6edf1717ec1cf",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/ruby/claude-api/README.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "87024e190b69267c883c68b13b47abbae9687ccd",
+      "new_blob_sha1": "a6738698315b3781203bd5ed71c207fc8aaaef1d",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/ruby/claude-api/opentelemetry.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "87b886d00ea789b43a34386f3ecaf8b8520d23c7",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/ruby/claude-api/tool-use.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "adf440c7f5b8868d2241fae4d7bd1b7b9d5081ad",
+      "new_blob_sha1": "9cfa5e88a1d48df57ac05a39385a59513986ba5f",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/ruby/managed-agents/README.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "f293db0276a0f88480a5d22c953dfe6a76467fdc",
+      "new_blob_sha1": "8abbafefcae46ba4a6c9d8e955228a89ec186f88",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/admin-api.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "a688f7b5cafa17cfb14c9a676d692d4a9573ae5f",
+      "new_blob_sha1": "0f2781783b530e4a46d6ab45a1dee4f32315cc5e",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/anthropic-cli.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "13911dadc87be8d3829ad9a9cba53d33dbe06b22",
+      "new_blob_sha1": "edba9f17c69fea5ca507dbbb90eeae31bbc28aa4",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/api-version-migration.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "e73b35df38f106c11a98e185d263b9c413526979",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/claude-platform-on-aws.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "f2a9f84f2b63b553b4af7af2fddaae129247db06",
+      "new_blob_sha1": "df160df1f4cf4164197f92a7cbf0cf7b5d01216f",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/cost-optimization.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "f69f9d28880b6aa56ac33aa2f6987586c5ad7f74",
+      "new_blob_sha1": "d7f71cde9172d42473f6e8e992216b5871d0af1b",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/error-codes.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "f2d63f962bb522b7faac478cd3b21f81d2388e3f",
+      "new_blob_sha1": "bba7cb85aadf6dfd8768f99d6600947692858d97",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/evals/build-eval.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "ba875b712ba63135c60aaba4710bf84681ddf34b",
+      "new_blob_sha1": "9bfb04f5d26caf2103c5cb26ebdee1dd9012bb50",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/evals/cost-hillclimb.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "d929871e2663848dbf0872825d053c9e73efb938",
+      "new_blob_sha1": "19eed817344d4e0be90a5b5afc31762820d0cdde",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/evals/eval-audit.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "bc277162f32f11c98639621d94c4a3b90ce6d33d",
+      "new_blob_sha1": "fe00c9115831ec9d00b06d633631607f03eec533",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/evals/eval-hillclimb.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "7e16832bef17a195ee87da35a4fd4df1b6fc9264",
+      "new_blob_sha1": "d8f78bf721f87fe63067d8beadd668a3877693b2",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/google-cloud-anthropic-managed.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "23c72c0a847dce5aa50d154f98a4c151b38da608",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/latency-optimization.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "dcea39c812ee9bc3f58ec4fdf80e67fdab8b5dd3",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/latency-optimization/latency_probe.py",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "58e1b78483ff316f8fabba7a18a4d54bca1ef006",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/latency-optimization/levers.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "8ffb9571bd4e94fa79ea3fec0bf5e5da2c2ad45f",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/latency-optimization/measuring.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "4c03ba3715ca74d771339e692d60eb200ab76012",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/latency-optimization/search.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "71521179776b3a3dd268f09fb00168c5d337042c",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/live-sources.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "d0693be9bf69673c1737d95ce59e8511a7e29d3a",
+      "new_blob_sha1": "9d1b94e599ffeef09705205c2444b6c3c22fda34",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-api-reference.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "bafed57da6956e04d891b96c5a4fe36e46985141",
+      "new_blob_sha1": "f0a03c0a25fcf82e1274076505da9016f054c71b",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-client-patterns.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "99a349bae41e11ac20edbde5e14b885bacf413d2",
+      "new_blob_sha1": "fa7920089e401c25cbf074c912801cb7e988ba40",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-core.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "431dd2968ffe7af9a3df4adc298b7f5820b68b6b",
+      "new_blob_sha1": "f69f1a014322e68346076493f5aae38a3a956e15",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-environments.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "70cee556d5124244ae5998369cec3e3d0737ed4c",
+      "new_blob_sha1": "5ac5cc0deaf3871d13c163f566a883995bce7058",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-events.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "07b62eb6571f885713fbcdc465ce91af56e5386a",
+      "new_blob_sha1": "dab61a79866f16db185a60fc4363730b43bc69c1",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-memory.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "3c89bd781c1f42f10e8924ff661112fee6c1203f",
+      "new_blob_sha1": "5ac1ed39d4d2be79dd4da326f5a1d8023ce6c390",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-multiagent.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "a62973e38aa3bd9f13d2962591a792d93bcac75d",
+      "new_blob_sha1": "e92df11768ddba18bb8ba823f9b8ba5e292546f6",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-onboarding-from-quickstart.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "b66d076a622febeccfcba1bc02e49f0915e45227",
+      "new_blob_sha1": "e050a32491e462744838d00a09212043a0e10c1e",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-onboarding-from-url.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "c9ee7a224b8fcd0aaf9e193b0ef7e01f7abe8801",
+      "new_blob_sha1": "72343771c3ee0fcc9fbc500b68e7e6aa6765fc84",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-onboarding.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "a8619d167d5a2b78274d4bbb36961e6c70ce6394",
+      "new_blob_sha1": "584735aa905db8ec074c853bf49a499a81ce3516",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-outcomes.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "b5b2fe800394a971a28a8a086a674faba6f65f54",
+      "new_blob_sha1": "e8080c35fb02c0c2dee77b611d8ee492ce2cd847",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-overview.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "f9888171694b574e8d80c28d9e2b015f3b660fc8",
+      "new_blob_sha1": "de3fbf9399ef16cc1406556ee091f2049457ad70",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/bug-hunter.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "9e6a3d2ea7e694ce6c8459b7b3959d112f6426f3",
+      "new_blob_sha1": "1ad643731eda7ee07febd5eb6d25ce6b7feffa37",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/contract-tracker.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "44b0d20362632cf6de19ddb05e286d652154beb7",
+      "new_blob_sha1": "373ab7171f52604ff1f10b5c41bcf088151a912c",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/incident-commander.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "d91edb8597e48c8cfd9001c7dd8905e7e2c62b58",
+      "new_blob_sha1": "ddeb5c9859594b1fb4b0a70ce0b3a5ff5c701d10",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/performance-tuner.md",
+      "old_path": null,
+      "change_type": "deleted",
+      "old_blob_sha1": "b61d8e45a3170f0d17c7d6a0ea0c7dcdd3bdd586",
+      "new_blob_sha1": null,
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/sprint-retro-facilitator.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "1d7a11a325b12adaf2d2a79f8a9a100df9b3dbb9",
+      "new_blob_sha1": "e9e0bc4a94485246491f62ea41cf87b1f708b315",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/stock-watchlist-scanner.md",
+      "old_path": "skills/claude-api/shared/managed-agents-quickstarts/watchlist-scanner.md",
+      "change_type": "renamed",
+      "old_blob_sha1": "19c17c3fb14446afe0ffc1485d49268edc87bff9",
+      "new_blob_sha1": "813a193d60a107dc8d77cb5048a1c80b0942e3c3",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/structured-extractor.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "0f33adfe90087d93020b6261499a636d460330ad",
+      "new_blob_sha1": "05a0d8d0eb79efa75a3c38e6d7416b40a3557bec",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/support-agent.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "79eb2519e8a7b8f92433d5781a9e685d88bd98ca",
+      "new_blob_sha1": "30485b28907568140290e6fcb53caf8a72ffdad6",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-quickstarts/video-explainer-maker.md",
+      "old_path": "skills/claude-api/shared/managed-agents-quickstarts/explainer-video-maker.md",
+      "change_type": "renamed",
+      "old_blob_sha1": "55e97797cecfd8c905e12824ee3464aa79adb37d",
+      "new_blob_sha1": "6988448be9bc74d734f67d88c6246eea6a612c2e",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-scheduled-deployments.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "6a6fc063a04492e6158a848aab4dbba0b8859982",
+      "new_blob_sha1": "e1feeb954e1254470dc3864bbe8a42b46caa9a9c",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-self-hosted-sandboxes.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "6d00564d1275ace86cfa59fb5b6b42f361253502",
+      "new_blob_sha1": "79bf5b518410b172ea42145f83bd803e14a5136c",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-tools.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "f1cf836d38b89117275e8192795f8531e2290709",
+      "new_blob_sha1": "14a60f4f4ff1c8593cbab7c1133c577fd44fb28b",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/managed-agents-webhooks.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "25f0592cdf26bed177b36e9e2579dea9676357fd",
+      "new_blob_sha1": "e0b312ffd5a90327fe66c45a9f659b47bf347249",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/message-threads.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "a166bef7eb24cbedc4c24adeae4b65e1152b82bf",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/model-migration.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "eb523e50ece3627c2d945b11a658d4536829353c",
+      "new_blob_sha1": "18a68b08f56c22ba0fdde1ead33fda8043e6eac8",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/models.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "9dd5c7840d973be30c237b59aebe31182d2c55a5",
+      "new_blob_sha1": "44e858f54ac87f32fd713da72a89f9d7cdd0635b",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/opentelemetry.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "29853d2dd6a2c0b3639634909f42975ba760f072",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/platform-availability.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "61ad66dec946aeaba023a8c6cec74c20396e88a9",
+      "new_blob_sha1": "5f19257608205505a32d74319e6f59ee82d273c4",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/preserved-thinking-migration.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "4f2051849ad23e7878c14a88008b4b3a5c8e6a7b",
+      "new_blob_sha1": "97676fc2ab2165207a13d0e5cae0214feafb979c",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/preserved-thinking-migration/causes.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "f963b17494ac94c8ae06348f455db9470dd7ff6f",
+      "new_blob_sha1": "bf1a7092fb61e93f8efda375781f2124097c4382",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/preserved-thinking-migration/drop_block_probe.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "95f6a5146abcb3f111676c71b8a89feb3efb0495",
+      "new_blob_sha1": "bc8a8103bbc669c2a71f12c06ad05823573c44ec",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/preserved-thinking-migration/prefix_diff.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "cfa88044b45b4acb8b82044f51872f4f7e306c2f",
+      "new_blob_sha1": "8781594c08b59d2b4be114bb85e8e927a0e87fee",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/prompt-audit.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "9f75ebb58a7dae16c860a97b5ffb2ade650356d0",
+      "new_blob_sha1": "e0328e6ee59037c31697035f546710d05cb1c7a8",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/prompt-caching.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "3ac5a38dcbe407794dcad614476acce42e45b95d",
+      "new_blob_sha1": "61662733db5419f2dc856d8be1246ec20afa5f36",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/shared/tool-use-concepts.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "ed06b97d722c113f1f39ff1e2c94165e9f990b72",
+      "new_blob_sha1": "4d5127da47a1c77506f64abddab958460f8627d1",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/typescript/claude-api/README.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "79b18031da6014fd4b305af159838f0a0cdddb18",
+      "new_blob_sha1": "ab1396257fd7f1515e589454be250994588edc60",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/typescript/claude-api/batches.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "ff3de5eef7562bbaf501871ccbdafef38a2c20af",
+      "new_blob_sha1": "903b7e84f4018c3e99c2f7f8359b2f1c48fde840",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/typescript/claude-api/files-api.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "c8488c67140e1c4065f7ce2fb93d66ab2e817cd2",
+      "new_blob_sha1": "075a742a6f5128ad287d0e05234d9bede33c9a1b",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/typescript/claude-api/opentelemetry.md",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "b3e92329014f0b70e57a183748fe4c7048025ac4",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/typescript/claude-api/streaming.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "4ddc2b3faa1b5af33519167a8c803308bad04c9f",
+      "new_blob_sha1": "7cd3c0434acd3d37db9aa8e4c0274bfc007ee563",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/typescript/claude-api/tool-use.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "1f5ead7da17b4b985886be1a496fcbd5c235c160",
+      "new_blob_sha1": "9707fc943a47424e8dc6555ad4c77aeb2135a117",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/claude-api/typescript/managed-agents/README.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "e177acd6a47971d722f76d8c658b0260bf176b11",
+      "new_blob_sha1": "ee53d4965eca41be3046b285425bda8071218821",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/docx/LICENSE.txt",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "c55ab42224874608473643de0a85736b7fec0730",
+      "new_blob_sha1": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "categories": [
+        "license"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/docx/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "fb954a460a1ea2294e9595e87fecce8df043eeba",
+      "new_blob_sha1": "a95379e1bb058bbca8c51edbd30de4d31ae4785b",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/docx/scripts/office/helpers/__init__.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "d3c5817c7e50b23bdd82032c8f89fed497bce9fa",
+      "new_blob_sha1": "4902e2ad85e6789b71d7d944bc8e16d978f8cb6e",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/docx/scripts/office/helpers/pptx_chart.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "209cb7c58b91b90ee685c082f7e20be21a1a6686",
+      "new_blob_sha1": "0e86aed6ed60c248001c7fa007f1ac4bb498d65f",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/docx/scripts/office/helpers/pptx_slide.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "22f9aee0ff6c4797fa344f064d7cd6a1ab96b05b",
+      "new_blob_sha1": "55274b837847f0b918dcf5cc692b775f06723f0a",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/docx/scripts/office/soffice.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "0b4c99deca54013c550458c9244ee63eea748dca",
+      "new_blob_sha1": "59b18d91ba8dfc523fbc436d8aebceb2ddb2af9d",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/docx/scripts/office/validate.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "29ca186a12e5c102702029ab9e51e6c3b71b1403",
+      "new_blob_sha1": "cdd6a91e0bc95f00e339a046517c78a586691330",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/docx/scripts/office/validators/base.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "33fc97bbe351949f9a8bd88998c78f81cd842c6a",
+      "new_blob_sha1": "04d6169c1cb489dc94aa78ece22e60ee5911b854",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/docx/scripts/office/validators/docx.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "b18149945a7cf7ebd77c14655eb74d89baca3a00",
+      "new_blob_sha1": "2acdaf4ef4e5ec84c7191dadf9eeb73b00a81cc2",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/docx/scripts/office/validators/pptx.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "318f0e61483972fb08e02be39c94331dba46445e",
+      "new_blob_sha1": "bb06b825e3dad82c3859243f294a963868d7dc8f",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/docx/scripts/office/validators/redlining.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "4185c51f4f10eeaf3227168e440ed378ce120ec6",
+      "new_blob_sha1": "4406912e654dca3fc1869dc6bdd7099ac6573041",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pdf/FORMS.md",
+      "old_path": "skills/pdf/forms.md",
+      "change_type": "renamed",
+      "old_blob_sha1": "6e7e1e0d9e6ae17215db3e130aea3c3c546487e6",
+      "new_blob_sha1": "13493857340a31c41970faf407327b57b0aac8e1",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pdf/LICENSE.txt",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "c55ab42224874608473643de0a85736b7fec0730",
+      "new_blob_sha1": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "categories": [
+        "license"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pdf/REFERENCE.md",
+      "old_path": "skills/pdf/reference.md",
+      "change_type": "renamed",
+      "old_blob_sha1": "41400bf4fc67f15fb062d43695ec92f078226023",
+      "new_blob_sha1": "7748e376a0f174cb36738599268c30227ebe1f3c",
+      "categories": [
+        "documentation_or_assets"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pdf/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "d3e046a5ae107a6cb23cfb16c219837094ab35d3",
+      "new_blob_sha1": "9f606f1cd68dcab9dabb75b548e90c1de028b8a2",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pptx/LICENSE.txt",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "c55ab42224874608473643de0a85736b7fec0730",
+      "new_blob_sha1": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "categories": [
+        "license"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pptx/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "41cd2306977f269bb1d8169a9643b35053aa66bd",
+      "new_blob_sha1": "6857031b6d9942039b9fe1871887910e8f5c5ff5",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pptx/scripts/add_slide.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "f013ea94d1785c8cf767fb69284ffb5b8dd9d390",
+      "new_blob_sha1": "9b418bceb49ef063d8f32d4b98a364de669588d2",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pptx/scripts/apply_theme.js",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "ea6e45a11ca11a4ce64dd1c1dcd7335ca746831e",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pptx/scripts/office/helpers/__init__.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "d3c5817c7e50b23bdd82032c8f89fed497bce9fa",
+      "new_blob_sha1": "4902e2ad85e6789b71d7d944bc8e16d978f8cb6e",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pptx/scripts/office/helpers/pptx_chart.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "209cb7c58b91b90ee685c082f7e20be21a1a6686",
+      "new_blob_sha1": "0e86aed6ed60c248001c7fa007f1ac4bb498d65f",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pptx/scripts/office/helpers/pptx_slide.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "22f9aee0ff6c4797fa344f064d7cd6a1ab96b05b",
+      "new_blob_sha1": "55274b837847f0b918dcf5cc692b775f06723f0a",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pptx/scripts/office/soffice.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "0b4c99deca54013c550458c9244ee63eea748dca",
+      "new_blob_sha1": "59b18d91ba8dfc523fbc436d8aebceb2ddb2af9d",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pptx/scripts/office/validate.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "29ca186a12e5c102702029ab9e51e6c3b71b1403",
+      "new_blob_sha1": "cdd6a91e0bc95f00e339a046517c78a586691330",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pptx/scripts/office/validators/base.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "33fc97bbe351949f9a8bd88998c78f81cd842c6a",
+      "new_blob_sha1": "04d6169c1cb489dc94aa78ece22e60ee5911b854",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pptx/scripts/office/validators/docx.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "b18149945a7cf7ebd77c14655eb74d89baca3a00",
+      "new_blob_sha1": "2acdaf4ef4e5ec84c7191dadf9eeb73b00a81cc2",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pptx/scripts/office/validators/pptx.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "318f0e61483972fb08e02be39c94331dba46445e",
+      "new_blob_sha1": "bb06b825e3dad82c3859243f294a963868d7dc8f",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pptx/scripts/office/validators/redlining.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "4185c51f4f10eeaf3227168e440ed378ce120ec6",
+      "new_blob_sha1": "4406912e654dca3fc1869dc6bdd7099ac6573041",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/pptx/scripts/slide_text.py",
+      "old_path": null,
+      "change_type": "added",
+      "old_blob_sha1": null,
+      "new_blob_sha1": "c583efabc4fc3e5d3b4d569fe9e5ca77d8dc5249",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/xlsx/LICENSE.txt",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "c55ab42224874608473643de0a85736b7fec0730",
+      "new_blob_sha1": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "categories": [
+        "license"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/xlsx/SKILL.md",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "9da54804cc8c938586f89363c8da3b3a6e2a563d",
+      "new_blob_sha1": "419ecd344b776826107eef93a9727af3772cb755",
+      "categories": [
+        "instructions"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/xlsx/scripts/office/helpers/__init__.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "d3c5817c7e50b23bdd82032c8f89fed497bce9fa",
+      "new_blob_sha1": "4902e2ad85e6789b71d7d944bc8e16d978f8cb6e",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/xlsx/scripts/office/helpers/pptx_chart.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "209cb7c58b91b90ee685c082f7e20be21a1a6686",
+      "new_blob_sha1": "0e86aed6ed60c248001c7fa007f1ac4bb498d65f",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/xlsx/scripts/office/helpers/pptx_slide.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "22f9aee0ff6c4797fa344f064d7cd6a1ab96b05b",
+      "new_blob_sha1": "55274b837847f0b918dcf5cc692b775f06723f0a",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/xlsx/scripts/office/soffice.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "0b4c99deca54013c550458c9244ee63eea748dca",
+      "new_blob_sha1": "59b18d91ba8dfc523fbc436d8aebceb2ddb2af9d",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/xlsx/scripts/office/validate.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "29ca186a12e5c102702029ab9e51e6c3b71b1403",
+      "new_blob_sha1": "cdd6a91e0bc95f00e339a046517c78a586691330",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/xlsx/scripts/office/validators/base.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "33fc97bbe351949f9a8bd88998c78f81cd842c6a",
+      "new_blob_sha1": "04d6169c1cb489dc94aa78ece22e60ee5911b854",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/xlsx/scripts/office/validators/docx.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "b18149945a7cf7ebd77c14655eb74d89baca3a00",
+      "new_blob_sha1": "2acdaf4ef4e5ec84c7191dadf9eeb73b00a81cc2",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/xlsx/scripts/office/validators/pptx.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "318f0e61483972fb08e02be39c94331dba46445e",
+      "new_blob_sha1": "bb06b825e3dad82c3859243f294a963868d7dc8f",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/xlsx/scripts/office/validators/redlining.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "4185c51f4f10eeaf3227168e440ed378ce120ec6",
+      "new_blob_sha1": "4406912e654dca3fc1869dc6bdd7099ac6573041",
+      "categories": [
+        "verification"
+      ],
+      "summary": null
+    },
+    {
+      "path": "skills/xlsx/scripts/recalc.py",
+      "old_path": null,
+      "change_type": "modified",
+      "old_blob_sha1": "6232be2deea56cc97c1d8996e4d68adf2457059c",
+      "new_blob_sha1": "9f1d1b9abf0b602fac6ab75d5d0f9b923287b9fd",
+      "categories": [
+        "tool_or_environment"
+      ],
+      "summary": null
+    }
+  ],
+  "reason_search_status": "found",
+  "upstream_reasons": [
+    {
+      "statement": "최신 커밋 제목: Update claude-api skill: Claude Fable 5.2, API version 2026-10-21, and new guides (#2327)",
+      "evidence_urls": [
+        "https://github.com/anthropics/skills/commit/6e83444ffacecd38b93d1be8381967de84a427f6"
+      ]
+    }
+  ],
+  "inferences": [],
+  "impacts": [
+    {
+      "target_type": "analysis",
+      "path": "02-analysis/anthropics--skill-creator/2026-11-01--ca45fc496a34/STUDY.md",
+      "decision_ids": [],
+      "explanation": "역사적 분석의 근거는 검토 당시 공식 커밋을 가리킨다. 최신 원본은 자료 목록에서 확인한다.",
+      "proposed_action": "기존 판단을 보존하고 삭제되는 로컬 원본 링크를 고정 GitHub 링크로 교체"
+    },
+    {
+      "target_type": "analysis",
+      "path": "02-analysis/anthropics--skill-creator/2026-11-01--ca45fc496a34/DECISIONS.md",
+      "decision_ids": [],
+      "explanation": "역사적 분석의 근거는 검토 당시 공식 커밋을 가리킨다. 최신 원본은 자료 목록에서 확인한다.",
+      "proposed_action": "기존 판단을 보존하고 삭제되는 로컬 원본 링크를 고정 GitHub 링크로 교체"
+    }
+  ],
+  "disposition": {
+    "status": "applied",
+    "reason": "이전 보관본 19개를 최신 전체 Git 트리 463개로 교체하고 구버전 원본을 제거했다.",
+    "applied_paths": [
+      "01-originals/anthropics--skill-creator/2026-12-02--6e83444fface"
+    ],
+    "verification": [
+      "이전 로컬 19개 파일의 Git blob SHA-1 및 SHA-256 확인",
+      "공식 최신 Git 트리 463개 파일과 대상 범위 대조"
+    ],
+    "remaining_actions": []
+  },
+  "new_snapshot_id": "6e83444ffacecd38b93d1be8381967de84a427f6",
+  "baseline_advanced": true,
+  "errors": []
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pstack 학습 과정</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body class="course-index"><main>
+<header>
+<p class="byline">pstack · Lauren Tan</p>
+<h1>pstack 학습 과정: Tan의 개발관 읽기</h1>
+<p>이 과정에서는 어떤 생각으로 pstack을 만들었고 그 생각을 어떻게 구현했는지 살펴봅니다. 개관에서 Tan이 무엇을 목표로 삼았는지 본 뒤 구조 개관에서 그 생각이 어떤 파일과 도구로 짜여 있는지 봅니다. 이후에는 원칙 편과 도구 편을 오갑니다. 원칙 편에서는 원칙 24개를 묶음별로 읽고 도구 편에서는 스킬 파일을 층별로 펼쳐 봅니다.</p>
+<nav><a class="start-reading" href="../lessons/0001-pstack-philosophy.html">개관부터 읽기</a><a href="pstack-catalog.html">스킬 카탈로그</a><a href="pstack-glossary.html">용어집</a><a href="pstack-principle-map.html">철학·원칙·구현 색인</a><a href="mattpocock-course.html">Matt Pocock 과정</a></nav>
+</header>
+
+<p class="index-guide">개관과 구조 개관을 읽은 뒤에는 질문이 끌리는 장부터 골라 읽으세요. 각 장은 핵심 읽기와 접힌 심화 읽기로 나뉩니다. 핵심 읽기는 10~15분 분량이고 이것만 읽어도 장 끝의 질문에 답할 수 있습니다. 심화 읽기에는 원문 목록 전체, 다른 원문과의 비교, 원칙끼리 이어지는 곳을 모았습니다.</p>
+<p class="index-guide">장마다 파란 상자에는 그 원칙과 맞닿은 소프트웨어 공학 개념을, 주황 상자에는 그 설계가 오히려 비용이 되는 조건을 적었습니다. 파란 상자의 개념은 Tan이 참고했다는 뜻이 아니라 이해를 돕는 연관 개념입니다. 스킬 하나가 궁금하면 <a href="pstack-catalog.html">카탈로그</a>에서 찾아보면 됩니다.</p>
+
+<section>
+<h2>개관</h2>
+<ul class="stage-list">
+<li><a href="../lessons/0001-pstack-philosophy.html">빨리 가려면 먼저 깊이: Tan이 pstack에 담은 개발관</a><p>Tan은 왜 많이 만드는 것을 목표로 삼지 않았고, 그 생각을 어떤 장치로 에이전트에게 지키게 하는가?</p></li>
+<li><a href="../lessons/0002-pstack-architecture.html">pstack은 어떻게 움직이나: 구조와 사용 흐름</a><p>스킬이 59개인데 왜 두 단계면 되는가? 요청 하나는 어떤 층을 거쳐 처리되는가?</p></li>
+</ul>
+</section>
+
+<section>
+<h2>1단계 이해 · 원칙 편</h2>
+<p>각 원칙은 어떤 상황에서 에이전트의 어떤 선택을 바꾸며 Tan은 그 이유를 어떻게 밝히는가?</p>
+<ul class="stage-list">
+<li><a href="../lessons/0003-pstack-how-much-to-build.html">1장 · 얼마나 만들 것인가: 덜 만들게 하는 다섯 원칙</a><p>laziness-protocol · subtract-before-you-add · minimize-reader-load · experience-first · build-the-lever</p></li>
+<li><a href="../lessons/0004-pstack-when-to-redesign.html">2장 · 언제 설계를 다시 볼 것인가: 설계를 다시 여는 다섯 원칙</a><p>foundational-thinking · redesign-from-first-principles · attack-the-premise · outcome-oriented-execution · exhaust-the-design-space</p></li>
+<li><a href="../lessons/0005-pstack-where-state-lives.html">3장 · 상태와 검사, 호환성을 어디에 둘 것인가: 구조 묶음의 여섯 원칙</a><p>model-the-domain · boundary-discipline · type-system-discipline · make-operations-idempotent · migrate-callers-then-delete-legacy-apis · separate-before-serializing-shared-state</p></li>
+<li><a href="../lessons/0006-pstack-what-counts-as-proof.html">4장 · 무엇을 증거로 삼을 것인가: “끝났다” 앞에 놓인 다섯 원칙</a><p>prove-it-works · fix-root-causes · sequence-verifiable-units · test-behavior-not-implementation · explain-the-number</p></li>
+<li><a href="../lessons/0007-pstack-delegation-and-lessons.html">5장 · 일을 나눠 맡기고 교훈을 남기는 법: 위임 원칙 둘과 메타 원칙 하나</a><p>guard-the-context-window · never-block-on-the-human · encode-lessons-in-structure</p></li>
+</ul>
+</section>
+
+<section>
+<h2>1단계 이해 · 도구 편</h2>
+<p>각 층의 스킬 파일은 어떤 조건에서 무엇을 하라고 지시하는가? 그 지시는 어떤 원칙을 실제 절차로 옮긴 것인가?</p>
+<ul class="stage-list">
+<li><a href="../lessons/0008-pstack-entry-and-playbooks.html">6장 · 입구와 플레이북: poteto-mode는 무엇을 읽고 어떻게 고르나</a><p>poteto-mode · 플레이북 22개 · worker.md · poteto-agent · poteto-help · in-your-own-words · sharpen · reframe</p></li>
+<li><a href="../lessons/0009-pstack-understand-first.html">7장 · 고치기 전에 이해하기: how, why, teach, recall</a><p>how · why · teach · recall · Investigation · Session pickup</p></li>
+<li><a href="../lessons/0010-pstack-design-before-code.html">8장 · 코드보다 먼저 설계하기: architect, arena, swarm, interrogate</a><p>architect · arena · swarm · interrogate · Prototype · Multi-phase plan</p></li>
+<li><a href="../lessons/0011-pstack-build-and-clean.html">9장 · 만들고 다듬기: 증거를 요구하는 플레이북과 걷어 내는 스킬</a><p>Bug fix · Feature · Refactoring · Perf issue · Hillclimb · Runtime forensics · Trace forensics · tdd · typescript-best-practices · unslop · no-comments · technical-writing</p></li>
+<li><a href="../lessons/0012-pstack-prove-and-ship.html">10장 · 증명하고 내보내기: “작동한다”를 보이는 도구와 병합까지 가는 길</a><p>blast-radius · benchmark-checklist · 검증 스킬 4개 · statechart · Visual parity · Opening a PR · Babysit · Shipping</p></li>
+<li><a href="../lessons/0013-pstack-run-unattended.html">11장 · 맡겨 두고 자리 비우기: 밤새 돌린 일을 아침에 믿는 법</a><p>figure-it-out · show-me-your-work · Autonomous run · Autopilot-full · Autopilot-stack · Pause safely · Worktree cleanup · ketchup · ketchup-video · bro · benny</p></li>
+<li><a href="../lessons/0014-pstack-make-it-yours.html">12장 · 내 것으로 만들기: 모델 고르기, 교훈 남기기, 실수 막기, 고친 스킬 시험하기</a><p>setup-pstack · automate-me · reflect · correct · make-bot-ui · Authoring a skill · Eval</p></li>
+</ul>
+</section>
+
+<section>
+<h2>2단계 판단 · 3단계 응용</h2>
+<p>이해 단계를 마친 뒤 이어 갑니다. 판단 단계에서는 각 장의 ‘비용과 한계’ 상자에서 연 질문을 출발점으로 삼아 같은 설계가 도움이 되는 조건과 부담이 되는 조건을 비교합니다. 응용 단계에서는 내 개발 환경을 기준으로 가져올 설계, 바꿀 설계, 뺄 설계를 고릅니다.</p>
+<p>판단 단계는 <a href="../lessons/0015-pstack-judgment-overview.html">판단 단계 개관</a>에서 시작합니다. 한 설계를 여섯 질문(문제, 배경지식, 작성자의 선택, 구현, 트레이드오프, 판단)으로 읽고, 근거는 세 층(원문이 밝힌 이유, 우리가 추론한 효과, 실제로 확인한 결과)으로 나눕니다. 각 장의 비용 상자에 남긴 질문은 여섯 묶음으로 나눴고, 다음에 다룰 묶음은 학습자가 고릅니다.</p>
+</section>
+
+<p>학습 기준 원본 · pstack 플러그인 0.15.50 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 398a4386</a></p>
+</main></body></html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개관 · 빨리 가려면 먼저 깊이</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+
+<header>
+<p class="byline">pstack · 개관</p>
+<h1>빨리 가려면 먼저 깊이: Tan이 pstack에 담은 개발관</h1>
+<p>pstack은 Lauren Tan(활동명 poteto)이 Cursor에서 매일 쓰는 개발 방식을 에이전트용 스킬로 묶어 공개한 플러그인입니다. Tan은 Meta, Netflix, Cursor에서 일했고 React 핵심 팀에서 React Compiler를 만들고 있다고 자신을 소개합니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></p>
+<p>이 과정에서는 pstack을 쓰는 방법을 배우기 전에 어떤 생각으로 이 플러그인을 만들었는지 살펴봅니다. <b>Tan은 무엇을 목표로 삼았고 그 생각을 에이전트가 실제로 따르게 하려고 어떤 지시를 썼는가?</b> 다 읽으면 Tan의 개발관을 한 문단으로 설명하고 그 생각이 에이전트의 행동에 어떻게 반영되는지 장치 두 가지를 들어 말할 수 있습니다.</p>
+<p class="read-guide"><b>핵심 읽기 약 11분 · 심화까지 약 17분.</b> 처음에는 ‘핵심 읽기’만 읽고 복습 질문에 답해 보세요. ‘심화 읽기’는 나중에 펼쳐 봐도 됩니다. 원칙 24개 전체 목록은 심화 읽기에 있습니다.</p>
+<p><small>학습 기준 원본: pstack 플러그인 0.15.50 · 개별 문서 버전 미표기 · 2026-12-02 수집 · Git 398a4386 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p>
+<nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#against">Tan이 반대한 것</a><a href="#why-fast">깊이 가면 빨라지는 이유</a><a href="#devices">생각을 전하는 장치</a><a href="#map">원칙 24개 지도</a><a href="#code">계획서보다 코드</a><a href="#cost">비용과 한계</a><a href="#summary">정리</a></nav>
+</header>
+
+<section id="terms">
+<h2>먼저 알아 둘 말</h2>
+<p>이 장에 나오는 말 가운데 pstack을 읽는 내내 만나는 것들입니다. 다른 장에서도 같은 뜻으로 쓰며 <a href="../reference/pstack-glossary.html">용어집</a>에 모아 두었습니다.</p>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row">코딩 에이전트</th><td>코드를 읽고 고치고 명령을 실행하는 AI입니다. Cursor나 Claude Code 안에서 일하는 AI가 여기에 해당합니다.</td></tr>
+<tr><th scope="row">슬롭(slop)</th><td>본래 ‘질척한 찌꺼기’라는 뜻입니다. 요즘은 AI가 양만 많고 질은 낮게 만들어 낸 결과물을 비꼬는 말로 씁니다.</td></tr>
+<tr><th scope="row">poteto-mode</th><td>pstack의 입구 역할을 하는 스킬입니다. 사용자가 이 스킬을 부르면 요청을 읽고 알맞은 작업 절차를 골라 진행합니다. 에이전트가 알아서 부르지는 않습니다.</td></tr>
+<tr><th scope="row">원칙 스킬</th><td>개발할 때의 판단 기준 하나를 짧게 적은 스킬입니다. pstack에 24개가 있고 폴더 이름이 <code>principle-</code>로 시작합니다.</td></tr>
+<tr><th scope="row">병렬 작업</th><td>에이전트 여러 개에게 서로 다른 일을 맡겨 동시에 진행하는 것입니다.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="against">
+<h2>Tan이 반대한 것: 양만 많은 AI 코드 <span class="level core">핵심</span></h2>
+<p>왜 이것부터 읽을까요? pstack의 원칙 24개는 모두 한 가지 불만에서 출발합니다. 그 불만을 먼저 알아야 원칙 하나하나가 무엇을 막으려는지 보입니다.</p>
+<p>AI에게 코드를 맡기면 짧은 시간에 아주 많은 코드가 나옵니다. 그렇게 나온 코드의 질이 낮다는 불만도 함께 커지고 있습니다. Tan은 README 첫머리에서 이 불만에 동의한다고 밝힌 뒤 이렇게 씁니다.</p>
+<blockquote lang="en">throughput without quality is not a goal i aspire to. if you want to go fast, go deep first. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></blockquote>
+<p class="opening"><strong>품질을 희생하면서까지 처리량을 늘리고 싶지는 않다. 빨리 가고 싶다면 먼저 깊이 가라.</strong></p>
+<p>‘처리량’은 정해진 시간에 만들어 내는 결과물의 양입니다. Tan은 양을 목표로 삼지 않겠다고 말합니다. 바로 다음 문단에서는 더 분명하게, pstack의 목표가 코드 줄 수를 늘리는 것이 아니라 오히려 그 반대라고 씁니다. pstack은 더 적지만 더 좋은 코드를 쓰게 돕는 도구라는 것입니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
+<p>이 문장은 흔한 잣대를 뒤집습니다. AI 도구의 성과는 보통 얼마나 많이, 얼마나 빨리 만들었는지로 잽니다. Tan은 그 잣대를 받아들이지 않습니다. 앞으로 읽을 원칙이 왜 자꾸 ‘덜 만들기’와 ‘확인하기’로 돌아가는지는 이 출발점에서 나옵니다.</p>
+</section>
+
+<section id="why-fast">
+<h2>깊이 가면 왜 오히려 빨라지나 <span class="level core">핵심</span></h2>
+<p>앞 절의 ‘먼저 깊이 가라’는 천천히 가라는 말처럼 들립니다. 그런데 Tan은 분명히 ‘빨리 가고 싶다면’이라고 했습니다. 이 모순처럼 보이는 연결을 이해해야 Tan의 속도 개념을 오해하지 않습니다. README의 다음 문단이 답입니다.</p>
+<blockquote lang="en">when you can go deep on one agent and trust it to write good, verifiable code, you can truly parallelize with confidence. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></blockquote>
+<p>에이전트 하나에게 깊이 일을 맡길 수 있고, 그 에이전트가 좋은 코드, 맞는지 확인할 수 있는 코드를 쓴다고 믿을 수 있을 때 비로소 안심하고 여러 에이전트를 동시에 돌릴 수 있다는 뜻입니다.</p>
+<p>먼저 에이전트 하나가 낸 결과를 믿을 수 있어야 합니다. 그래야 여러 에이전트에게 일을 나눠 맡길 수 있습니다. 여러 작업을 동시에 진행하면 전체 작업을 더 빨리 끝낼 수 있습니다. Tan이 말하는 속도는 이렇게 전체 작업을 마치는 속도입니다. 에이전트 하나가 코드를 쓰는 속도와는 다릅니다.</p>
+<p>결과를 믿을 수 없다면 어떨까요? 그때는 사람이 에이전트가 쓴 코드를 한 줄씩 다시 확인해야 합니다. 그러면 에이전트를 아무리 많이 돌려도 전체 속도는 사람이 확인하는 속도를 넘지 못합니다. <small>이 문단은 README에 적힌 내용이 아니라 위 문장에서 이끌어 낸 해석입니다.</small></p>
+</section>
+
+<section id="devices">
+<h2>생각을 에이전트에게 전하는 장치 <span class="level core">핵심</span></h2>
+<p>그렇다면 에이전트가 ‘깊이 가게’ 하려면 어떻게 해야 할까요? “꼼꼼하게 해”라는 말만으로는 부족합니다. 무엇을 어떻게 꼼꼼하게 할지가 빠져 있으니까요. 이 장에서 가장 중요한 절입니다. 가치관이 에이전트가 따를 수 있는 지시로 바뀌는 과정을 여기서 봅니다.</p>
+<p>Tan은 자기 판단 기준을 원칙 24개로 나누고 원칙마다 짧은 스킬 파일을 하나씩 만들었습니다. 그리고 입구 스킬인 poteto-mode 안에 원칙 목록을 넣어, 작업을 시작할 때 에이전트가 그 목록을 읽게 했습니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup> 다만 이 목록을 언제나 적용하는 것은 아닙니다. 가이드는 사용자가 <code>/poteto-mode</code>를 부른 뒤 여러 단계짜리 작업을 시작할 때 목록을 읽고, 그 작업이 건드리는 원칙만 적용한다고 설명합니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 목록의 항목마다 ‘언제 적용하는지’가 붙어 있고, 적용하려는 원칙은 개별 파일을 끝까지 읽어야 합니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> 그 위에 원칙이 실제로 쓰이게 하는 장치 두 가지를 더했습니다.</p>
+
+<h3>장치 1 · 원칙의 이름으로 방향을 바꾼다</h3>
+<p>pstack 가이드 8장에 따르면 원칙은 사용자가 따로 실행하는 기능이 아닙니다. 사용자는 원칙의 이름을 말해 에이전트가 가는 방향을 바꿉니다. 에이전트가 원칙의 전체 내용을 이미 읽었으므로, 이름 하나만 말해도 긴 지시문 한 단락보다 정확하게 방향이 바뀐다는 것이 가이드의 설명입니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></p>
+<p>가이드에 나오는 예를 보겠습니다. 에이전트가 빌드가 통과했다는 이유만으로 작업이 성공했다고 보고했습니다. 이때 사용자는 이렇게 말합니다.</p>
+<blockquote lang="en">apply prove it works. run the real import flow and show me the written records. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></blockquote>
+<p>“‘작동함을 입증하라(prove it works)’를 적용해. 실제 가져오기 기능을 돌려 보고 기록된 데이터를 보여 줘.”라는 뜻입니다. 빌드가 통과했다는 것은 코드가 오류 없이 만들어졌다는 뜻일 뿐, 기능이 제대로 돌아간다는 증거는 아닙니다. 사용자는 원칙 이름 하나로 ‘실제 결과를 확인하라’는 기준 전체를 다시 꺼내게 합니다.</p>
+
+<h3>장치 2 · 원칙이 바꾼 결정을 말하게 한다</h3>
+<p>장치 1은 사용자가 원칙을 꺼내는 길입니다. 그런데 사용자가 아무 말도 하지 않을 때 에이전트가 원칙을 정말 썼는지는 어떻게 알까요? 두 번째 장치가 이 문제를 맡습니다. poteto-mode 맨 앞, 반드시 지켜야 할 규칙에 이렇게 적혀 있습니다.</p>
+<blockquote lang="en">In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></blockquote>
+<p class="opening"><strong>답변에서, 결정에 영향을 준 원칙마다 그 이름과 그 원칙이 바꾼 구체적인 선택을 밝혀라. 이번 세션에서 개별 SKILL.md를 읽은 원칙만 인용하라.</strong></p>
+<p>이 두 문장을 가치관, 구현 방법, 검증 방법의 세 요소로 나눠 읽으면 Tan이 생각을 지시로 바꾼 방법이 보입니다.</p>
+<table>
+<caption>poteto-mode 규칙을 세 요소로 나눠 읽기</caption>
+<thead><tr><th scope="col">요소</th><th scope="col">원문에서 해당하는 곳</th><th scope="col">무엇을 하나</th></tr></thead>
+<tbody>
+<tr><th scope="row">가치관</th><td>README의 “먼저 깊이 가라”와 “확인할 수 있는 코드”</td><td>원칙은 결정을 바꿔야 의미가 있다는 생각입니다. 원칙 목록을 읽었다는 사실만으로는 깊이 간 것이 아닙니다.</td></tr>
+<tr><th scope="row">구현 방법</th><td><q lang="en">name each principle that shaped a decision and the specific choice it changed</q></td><td>에이전트가 답변에 ‘원칙 이름 + 그 원칙 때문에 바뀐 선택’을 짝지어 쓰게 합니다. 읽은 원칙만 인용하게 해서, 읽지도 않은 원칙을 이름만 빌려 쓰는 길도 막습니다.</td></tr>
+<tr><th scope="row">검증 방법</th><td>가이드 8장의 판정 기준(아래 인용)</td><td>짝이 없는 인용, 곧 이름은 있는데 바뀐 선택이 없는 인용을 ‘적용하지 않음’으로 판정합니다. 사람은 답변만 읽고 이 판정을 내릴 수 있습니다.</td></tr>
+</tbody>
+</table>
+<p>검증 방법에 해당하는 가이드 8장의 문장은 이렇습니다.</p>
+<blockquote lang="en">A principle citation with no decision behind it means the agent named the rule without applying it. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></blockquote>
+<p>바뀐 결정 없이 원칙만 인용했다면 규칙의 이름을 말했을 뿐 적용하지는 않은 것으로 봅니다. 원칙 이름을 늘어놓기만 해도 꼼꼼해 보일 수는 있습니다. 그래서 Tan은 이름 옆에 ‘무엇이 바뀌었나’를 반드시 붙이게 했습니다. 예를 들어 “prove-it-works 적용”이라고만 쓰면 판정할 거리가 없지만, “prove-it-works 때문에 빌드 로그 대신 실제 가져오기 결과를 확인했다”라고 쓰면 사람이 그 확인이 정말 있었는지 따져 볼 수 있습니다. <small>예시 문장과 마지막 문장은 가이드에 적힌 내용이 아니라 위 규칙의 목적을 풀어 쓴 해석입니다.</small></p>
+<p>정리하면 “깊이 가라”라는 가치관은 그대로 두면 에이전트가 따를 수 없는 구호입니다. Tan은 그것을 답변에 쓸 형식(구현)과 사람이 그 형식을 보고 내릴 판정(검증)으로 바꿨습니다. 이 과정 전체에서 원칙을 읽을 때도 같은 질문을 던질 수 있습니다. 이 원칙은 어떤 가치관에서 나왔고, 무엇을 하게 하며, 했는지 어떻게 확인하는가?</p>
+</section>
+
+<section id="map">
+<h2>원칙 24개 지도 <span class="level core">핵심</span></h2>
+<p>앞 절에서 Tan이 판단 기준을 원칙 24개로 나눴다고 했습니다. 이 지도는 앞으로 이어질 과정의 목차이기도 합니다. Tan은 원칙을 다섯 묶음으로 나눴고, 가이드 8장은 묶음마다 그 묶음이 무엇을 정하는지 한 문장씩 붙였습니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup> 아래 표는 그 문장을 질문으로 바꾸고 각 묶음을 이 과정의 몇 장에서 읽을지 함께 적은 것입니다.</p>
+<table>
+<caption>다섯 묶음과 이 과정의 장</caption>
+<thead><tr><th scope="col">묶음 · 장</th><th scope="col">이 묶음이 답하는 질문</th><th scope="col">원칙 수</th></tr></thead>
+<tbody>
+<tr><th scope="row">핵심 (1/2) · <a href="0003-pstack-how-much-to-build.html">1장</a></th><td>얼마나 만들 것인가</td><td>5</td></tr>
+<tr><th scope="row">핵심 (2/2) · <a href="0004-pstack-when-to-redesign.html">2장</a></th><td>언제 설계를 다시 볼 것인가</td><td>5</td></tr>
+<tr><th scope="row">구조 · <a href="0005-pstack-where-state-lives.html">3장</a></th><td>상태와 검사, 호환성을 어디에 둘 것인가</td><td>6</td></tr>
+<tr><th scope="row">검증 · <a href="0006-pstack-what-counts-as-proof.html">4장</a></th><td>무엇을 증거로 삼을 것인가</td><td>5</td></tr>
+<tr><th scope="row">위임 · 메타 · <a href="0007-pstack-delegation-and-lessons.html">5장</a></th><td>일을 나눠 맡길 때 어떻게 질서를 지키고 같은 실수를 어떻게 막을 것인가</td><td>2 + 1</td></tr>
+</tbody>
+</table>
+<details class="deep"><summary>원칙 24개 전체와 한 줄 뜻</summary>
+<p>24개를 외울 필요는 없습니다. 가이드도 지금은 훑어만 보고, 나중에 에이전트가 원칙 하나로 막을 수 있었던 실수를 할 때 다시 찾아보라고 권합니다. 그래야 이름이 기억에 남는다고 합니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup></p>
+<p>가이드는 핵심 묶음 10개가 “얼마나 만들지와 언제 설계를 다시 볼지”를 정한다고 한 문장으로 설명합니다. 이 과정은 그 두 질문에 따라 핵심 묶음을 1장과 2장으로 나눴습니다. 위임 묶음(2개)과 메타 원칙(1개)은 분량이 적어 5장에서 함께 읽습니다.</p>
+<p>아래는 README의 원칙 표와 이름·묶음을 대조한 전체 목록입니다. 한국어 뜻은 README 표의 영어 규칙을 풀어 쓴 것입니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></p>
+<table class="inventory">
+<caption>원칙 24개와 이 과정의 장</caption>
+<thead><tr><th scope="col">묶음 · 장</th><th scope="col">이 묶음이 답하는 질문</th><th scope="col">원칙과 뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row">핵심 (1/2)<small>1장</small></th><td>얼마나 만들 것인가</td><td><ul>
+<li><code>laziness-protocol</code> · 지우는 쪽, 문제를 푸는 가장 작은 변경 쪽으로 기운다.</li>
+<li><code>subtract-before-you-add</code> · 새로 더하기 전에 필요 없는 것부터 덜어 낸다.</li>
+<li><code>minimize-reader-load</code> · 코드를 읽는 사람이 거쳐야 할 단계와 머릿속에 들고 있어야 할 상태를 줄인다.</li>
+<li><code>experience-first</code> · 구현하기 편한 쪽보다 사용자 경험을 먼저 고른다. 거친 기능 여러 개보다 다듬은 기능 몇 개를 낸다.</li>
+<li><code>build-the-lever</code> · 같은 일을 손으로 반복하지 말고 그 일을 해 주거나 결과를 증명하는 도구를 만든다.</li>
+</ul></td></tr>
+<tr><th scope="row">핵심 (2/2)<small>2장</small></th><td>언제 설계를 다시 볼 것인가</td><td><ul>
+<li><code>foundational-thinking</code> · 로직을 쓰기 전에 핵심 자료 구조부터 정한다.</li>
+<li><code>redesign-from-first-principles</code> · 새 요구 사항을 덧붙이지 말고 처음부터 있었던 것처럼 설계를 다시 짠다.</li>
+<li><code>attack-the-premise</code> · 같은 전제에 기댄 수정이 두 번 이상 실패하면, 다음 수정 전에 그 전제부터 시험한다.</li>
+<li><code>outcome-oriented-execution</code> · 큰 개편에서는 중간 단계를 끊김 없이 유지하는 임시 코드보다 최종 구조로 다가가는 쪽을 고른다.</li>
+<li><code>exhaust-the-design-space</code> · 앞선 사례가 없으면 시제품 두세 개를 만들어 나란히 비교한 뒤 정한다.</li>
+</ul></td></tr>
+<tr><th scope="row">구조<small>3장</small></th><td>상태와 검사, 호환성을 어디에 둘 것인가</td><td><ul>
+<li><code>model-the-domain</code> · 업무 규칙을 여기저기 흩어진 조건문이 아니라 하나의 구조에 담는다.</li>
+<li><code>boundary-discipline</code> · 입력 검사는 외부와 만나는 경계(명령줄, 설정, 네트워크, 외부 API)에 모으고 안쪽에서는 타입을 믿는다.</li>
+<li><code>type-system-discipline</code> · 허용되지 않는 상태는 아예 타입으로 표현할 수 없게 만든다.</li>
+<li><code>make-operations-idempotent</code> · 작업이 중간에 멈췄다가 다시 실행돼도 같은 최종 상태에 이르게 한다.</li>
+<li><code>migrate-callers-then-delete-legacy-apis</code> · 옛 API를 쓰는 곳을 모두 옮기고 같은 작업에서 옛 API를 지운다.</li>
+<li><code>separate-before-serializing-shared-state</code> · 여러 작업이 같은 상태를 나눠 쓰면, 순서를 정하기 전에 나눠 쓰는 것 자체를 없앨 수 있는지 본다.</li>
+</ul></td></tr>
+<tr><th scope="row">검증<small>4장</small></th><td>무엇을 증거로 삼을 것인가</td><td><ul>
+<li><code>prove-it-works</code> · 완료를 말하기 전에 실제 결과물을 직접 확인한다.</li>
+<li><code>fix-root-causes</code> · 증상을 거슬러 올라가 처음 잘못된 곳에서 고친다.</li>
+<li><code>sequence-verifiable-units</code> · 일을 확인할 수 있는 작은 단위로 나누고 하나를 확인한 뒤 다음으로 간다.</li>
+<li><code>test-behavior-not-implementation</code> · 내부 구현이 아니라 코드를 쓰는 쪽이 볼 수 있는 동작을 테스트한다.</li>
+<li><code>explain-the-number</code> · 측정한 숫자를 믿거나 보고하기 전에, 무엇이 그 숫자를 좌우했는지부터 밝힌다.</li>
+</ul></td></tr>
+<tr><th scope="row">위임 · 메타<small>5장</small></th><td>일을 나눠 맡길 때 어떻게 질서를 지키고 같은 실수를 어떻게 막을 것인가</td><td><ul>
+<li><code>guard-the-context-window</code> · 자료를 많이 읽는 일은 보조 에이전트에게 맡기고 주 대화에는 요약만 남긴다.</li>
+<li><code>never-block-on-the-human</code> · 되돌릴 수 있는 일은 묻지 말고 진행한 뒤 결과를 보여 준다. 되돌릴 수 없는 일만 먼저 확인받는다.</li>
+<li><code>encode-lessons-in-structure</code> · 두 번 반복한 조언은 글로 더 쓰지 말고 린트, 검사, 스크립트로 만든다. (메타 원칙)</li>
+</ul></td></tr>
+</tbody>
+</table>
+</details>
+</section>
+
+<section id="code">
+<h2>계획서보다 코드 <span class="level core">핵심</span></h2>
+<p>지금까지 Tan이 무엇을 목표로 삼는지, 그것을 에이전트에게 어떻게 전하는지 봤습니다. 마지막으로 Tan이 ‘깊이 간다’를 어떤 작업 습관으로 실천하는지 보겠습니다. 이 대목을 알아야 pstack을 쓸 때 왜 문서보다 시제품을 먼저 만들자고 하는지 이해할 수 있습니다. README에는 pstack에 왜 계획을 세우는 스킬이 없는지 답하는 항목이 있습니다.</p>
+<blockquote lang="en">but personally, i don't believe in planning. the best spec is code. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup></blockquote>
+<p>“하지만 개인적으로 나는 계획을 믿지 않는다. 가장 좋은 명세는 코드다.”라는 뜻입니다. 명세는 무엇을 만들지 적은 설계 문서입니다. Tan은 문서로 오래 계획하기보다 실제로 돌아가는 코드를 만들어 보는 편이 더 정확하다고 봅니다.</p>
+<p>이 생각은 poteto-mode의 규칙에도 들어 있습니다. 두 방법 가운데 무엇이 나은지를 무언가 실행해 보면 가릴 수 있다면, 사용자에게 묻지 말고 시제품을 만들어 확인하라는 규칙입니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> 말이나 문서로 판단하지 말고 실제로 만들어 확인하라는 점에서, 앞에서 본 ‘확인할 수 있는 코드’와 같은 방향입니다.</p>
+<p>그렇다고 pstack에서 계획을 아예 세울 수 없다고 읽으면 틀립니다. 같은 README 문장은 계획을 세우고 싶으면 poteto-mode가 그것도 다룬다고 덧붙입니다. 다만 기본값이 아닐 뿐입니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup></p>
+<details class="deep"><summary>계획 플레이북과 ‘개인적으로’라는 단서</summary>
+<p>실제로 poteto-mode에는 여러 단계·여러 PR에 걸친 계획서를 쓰는 플레이북이 있고, 이 플레이북조차 파일 한두 개짜리에 방법이 뻔한 변경이면 계획을 건너뛰라고 적어 둡니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup> 계획 플레이북은 <a href="0002-pstack-architecture.html">구조 개관</a> 이후의 도구 편에서 다룹니다.</p>
+<p>또 Tan은 이 말을 ‘개인적으로(personally)’라고 밝혔습니다. 모든 팀의 정답으로 내놓지 않고 자기 방식이라고 분명히 해 두었습니다.</p>
+</details>
+</section>
+
+<aside class="background">
+<h3>배경지식: 덜 만들기, 돌아가는 코드, 이름 붙은 어휘</h3>
+<p><b>코드 줄은 ‘쓴 비용’이다.</b> 컴퓨터 과학자 Edsger Dijkstra는 1988년 글에서, 코드 줄 수를 세려면 그것을 ‘만들어 낸 줄’이 아니라 ‘써 버린 줄’로 봐야 한다고 했습니다. 흔한 통념은 그 숫자를 장부의 엉뚱한 쪽에 적는다는 것입니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> 코드 줄 수를 늘리는 것이 목표가 아니라는 Tan의 README 문장과 같은 쪽을 봅니다.</p>
+<p><b>단순함과 돌아가는 소프트웨어.</b> 2001년 애자일 선언의 원칙에는 “단순함, 곧 하지 않아도 되는 일의 양을 최대로 늘리는 기술이 핵심이다”와 “돌아가는 소프트웨어가 진척을 재는 첫째 척도다”가 있습니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup> ‘덜 만들기’와 ‘가장 좋은 명세는 코드’를 읽을 때 겹쳐 볼 만한 생각입니다.</p>
+<p><b>이름은 어휘가 된다.</b> Martin Fowler는 소프트웨어 패턴의 큰 가치가 일하는 방법을 이야기할 어휘를 만드는 데 있다고 썼습니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup> 원칙 이름 하나로 에이전트의 방향을 바꾸는 장치 1과 닮았습니다. pstack 가이드도 원칙 목록을 ‘어휘(vocabulary)’라고 부르지만, 패턴 문헌을 언급하지는 않습니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></p>
+<p class="disclaimer">Tan이 이 개념들을 참고했다는 뜻이 아닙니다. 원칙을 이해하는 데 도움이 되는 연관 개념입니다. pstack 원문은 Dijkstra, 애자일 선언, Fowler를 직접 언급하지 않습니다.</p>
+</aside>
+
+<aside class="tradeoff" id="cost">
+<h3>비용과 한계: 원칙 이름을 보고하게 하는 비용</h3>
+<p><span class="claim author">원문</span> 원문은 이 장치가 형식만 남는 일을 막는 제동 장치를 스스로 두었습니다. 읽은 원칙만 인용하게 하고<sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup>, 바뀐 결정이 없는 인용은 적용하지 않은 것으로 봅니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> 원칙마다 적용 조건이 붙어 있어 작업이 건드리는 원칙만 씁니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> 그리고 Tan은 poteto-mode를 “내 스타일”이라 부르며 그대로 원하지 않을 수도 있다고 적었습니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></p>
+<p><span class="claim reading">해석</span> 그래도 비용은 남습니다. 적용하려는 원칙마다 파일을 끝까지 읽어야 하니 짧은 작업에서는 읽는 시간과 컨텍스트가 일에 비해 클 수 있습니다. 답변에 원칙과 바뀐 선택을 짝지어 쓰는 만큼 보고가 길어지고, 사람이 판정할 거리도 늘어납니다. 가장 큰 한계는 의식(ritual)이 될 위험입니다. ‘바뀐 선택’이 적혀 있어도 그 선택이 정말 원칙 때문에 바뀌었는지, 결정을 내린 뒤 원칙을 끼워 맞췄는지는 답변만으로 가릴 수 없습니다. 이 형식은 ‘결정이 없는 인용’은 걸러 내지만 ‘그럴듯한 결정’까지 걸러 내지는 못합니다.</p>
+<p>판단 단계에서 다룰 질문: 내 작업에서 이 보고 형식은 몇 단계짜리 일부터 비용보다 이득이 클까? 적힌 ‘바뀐 선택’이 사실인지 확인하려면 답변 말고 무엇을 더 봐야 할까?</p>
+</aside>
+
+<section id="summary">
+<h2>한 문단으로 정리</h2>
+<p>Tan은 AI가 코드를 많이, 빨리 쓰는 것을 목표로 삼지 않습니다. 에이전트 하나가 작성한 코드가 적어도 검증을 거쳤다면 그 결과를 믿고 여러 에이전트에게 일을 나눠 맡길 수 있습니다. 이렇게 하면 전체 작업이 빨라진다고 봅니다. pstack은 이 생각을 원칙 24개로 나눠 poteto-mode 작업에서 해당하는 원칙만 적용하게 합니다. 사용자는 원칙 이름을 들어 작업 방향을 바꿉니다. 에이전트는 각 원칙에 따라 어떤 선택을 바꿨는지 답변에 밝힙니다. 원칙을 인용해도 선택이 달라지지 않았다면 그 원칙을 적용했다고 보지 않습니다.</p>
+</section>
+
+<details class="deep"><summary>더 읽기: 원칙 이름으로 방향을 바꾸는 다른 예, 그리고 답변 쓰는 규칙</summary>
+<p><b>가이드 8장의 다른 두 예.</b> 장치 1에서 본 prove-it-works 말고도 가이드는 두 상황을 더 듭니다. 에이전트가 기존 어댑터 세 개 위에 새 어댑터를 하나 더 붙이려 할 때는 <q lang="en">use subtract before you add. delete the obsolete adapters first, then design what's left.</q>라고 말합니다. 낡은 어댑터부터 지운 뒤 남은 것을 설계하게 합니다. 병렬로 돌린 두 시도가 같은 브랜치에 쓰려 할 때는 <q lang="en">separate before serializing shared state. give each attempt its own worktree, no locks.</q>라고 말합니다. 잠금으로 순서를 정하는 대신 시도마다 작업 공간을 따로 주게 합니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup> 세 예 모두 원칙 이름 뒤에 그 상황에서 할 일을 한 문장 붙입니다. 가이드 10장도 방향을 바로잡을 때 말을 더 늘릴 필요는 드물고 알맞은 이름이 필요하다고 정리합니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></p>
+<p><b>원칙 파일이 따로 있는 이유.</b> README는 원칙이 poteto-mode 안의 목록과 별도 파일, 두 곳에 나뉘어 있는 까닭을 밝힙니다. 다른 스킬이 원칙을 이름으로 가리킬 수 있게 하고, 목록의 각 항목이 완결된 규칙을 가리키게 하려는 것입니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup> 목록에는 짧은 요약과 적용 조건만 두고, 실제로 적용할 때 개별 파일을 끝까지 읽게 하는 구조입니다. ‘읽은 원칙만 인용하라’는 규칙이 이렇게 두 곳에 나눠 둔 구조 위에서 의미를 갖습니다.</p>
+<p><b>답변 전체에 걸린 규칙.</b> poteto-mode는 원칙 인용과 별도로, 답변의 주장마다 증거를 붙이거나 ‘측정함·추론함·추측’ 가운데 하나로 표시하라고 합니다. 사람이 직접 돌려 봐야 하는 확인 작업을 사람에게 넘기지 말라는 규칙도 같은 줄에 있습니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup> 원칙 인용 규칙과 함께 보면, Tan은 답변 자체를 사람이 판정할 수 있는 증거물로 만들려 한다고 읽을 수 있습니다. <small>마지막 문장은 해석입니다.</small></p>
+</details>
+
+<section class="recall" id="recall">
+<h2>내 말로 설명해 보기</h2>
+<p id="recall-question">동료가 pstack을 흉내 내 자기 에이전트 지침에 “답변 끝에 참고한 원칙 이름을 적어라”라는 한 줄을 넣었습니다. (가) 이 한 줄을 poteto-mode의 실제 규칙과 비교해 빠진 요소 두 가지를 찾고, 각각이 빠지면 무엇을 확인할 수 없게 되는지 설명해 보세요. (나) 원문 규칙을 그대로 옮겨 와도 이 장치로 확인할 수 없는 것 하나를 들어 보세요.</p>
+<details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
+<li><a href="#devices">생각을 에이전트에게 전하는 장치</a><span class="review-excerpt">원칙 이름과 그 원칙이 바꾼 선택을 짝지어 쓰고, 읽은 원칙만 인용한다. 결정 없는 인용은 적용이 아니다.</span></li>
+<li><a href="#why-fast">깊이 가면 왜 오히려 빨라지나</a><span class="review-excerpt">결과를 믿을 수 있어야 여러 에이전트에게 맡길 수 있다.</span></li>
+<li><a href="#cost">비용과 한계</a><span class="review-excerpt">‘결정이 없는 인용’은 걸러 내지만 ‘그럴듯한 결정’까지 걸러 내지는 못한다.</span></li>
+</ul></details>
+<label for="reader-answer">내 답</label>
+<textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
+<details><summary>쓴 뒤에 예시 답과 대조하기</summary>
+<p>(가) 원문은 <q lang="en">name each principle that shaped a decision and the specific choice it changed</q>야. 동료 지침에는 먼저 ‘그 원칙이 바꾼 구체적인 선택’이 빠졌어. 이게 없으면 이름만 늘어놓은 답변과 원칙을 정말 쓴 답변을 가를 수 없어. 가이드가 결정 없는 인용은 적용하지 않은 거라고 판정하는데, 판정할 거리가 사라지는 셈이지. 둘째로 <q lang="en">Cite only principles whose leaf SKILL.md you read this session</q>가 빠졌어. 그러면 원칙 파일을 읽지도 않고 이름만 빌려 쓰는 경우를 막을 수 없어. 원칙마다 적용 조건이 붙어 있는데 그걸 읽었는지도 알 수 없고. 결국 동료의 한 줄은 꼼꼼해 보이는 형식만 남기고 확인 수단은 빠진 거야. Tan이 이 규칙을 둔 건 결과를 믿고 맡기려면 확인할 수 있어야 하기 때문인데, 바로 그 부분이 없어.</p>
+<p>(나) 원문 규칙대로 해도 적힌 ‘바뀐 선택’이 정말 그 원칙 때문에 바뀌었는지는 답변만으로 알 수 없어. 결정을 먼저 내리고 원칙을 나중에 끼워 맞췄을 수도 있으니까. 이걸 가리려면 답변 말고 실제 변경 내용이나 작업 기록을 더 봐야 해. 다만 이건 원문이 아니라 내 해석이야.</p>
+<p><small>이 답이 좋은 이유: poteto-mode 규칙의 두 문장과 하나씩 맞대어 빠진 요소를 찾았고, 각각이 빠졌을 때 무엇을 판정할 수 없게 되는지 말했습니다. (나)에서는 원문의 제동 장치로도 남는 한계를 해석이라고 밝히고, 확인하려면 무엇을 더 봐야 하는지까지 적었습니다.</small></p>
+</details>
+</section>
+
+<section id="next">
+<h2>다음에 읽을 장 고르기</h2>
+<p>이 생각이 실제 파일과 도구로 어떻게 짜여 있는지 궁금하면 <a href="0002-pstack-architecture.html">구조 개관</a>을 먼저 읽으세요. 원칙을 더 깊이 읽고 싶으면 원칙 지도의 다섯 장 가운데 끌리는 질문부터 고르면 됩니다. 순서대로 읽지 않아도 됩니다.</p>
+<ul>
+<li><a href="0003-pstack-how-much-to-build.html">1장 · 얼마나 만들 것인가</a></li>
+<li><a href="0004-pstack-when-to-redesign.html">2장 · 언제 설계를 다시 볼 것인가</a></li>
+<li><a href="0005-pstack-where-state-lives.html">3장 · 상태와 검사, 호환성을 어디에 둘 것인가</a></li>
+<li><a href="0006-pstack-what-counts-as-proof.html">4장 · 무엇을 증거로 삼을 것인가</a></li>
+<li><a href="0007-pstack-delegation-and-lessons.html">5장 · 일을 나눠 맡기고 교훈을 남기는 법</a></li>
+</ul>
+<p><b>더 읽을 1차 자료:</b> Tan이 직접 쓴 <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md">README</a>의 첫 세 문단과 ‘principles’ 절, 그리고 <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/08-principles.md">가이드 8장 “Steer with principle names”</a>입니다. 둘 다 짧으니 이 수업의 번역과 나란히 놓고 읽어 보세요.</p>
+<p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
+</section>
+
+<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0001-pstack-philosophy.html">복습 노트</a><a href="../reference/pstack-glossary.html">용어집</a><a href="../02-analysis/0001-pstack-philosophy.md">Obsidian 노트</a></nav>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 문서 버전 미표기 · pstack 플러그인 0.15.50 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 398a4386</a></p>
+<p id="ref-1"><b>1) Tan의 자기소개</b><br><q lang="en">i've worked with millions of lines of code at Meta, Netflix, and Cursor. i'm also on the react core team where i help build and maintain react compiler.</q> · Meta, Netflix, Cursor에서 수백만 줄의 코드를 다뤘고 React 핵심 팀에서 React Compiler를 만들고 유지한다.<br>3번째 줄의 둘째 문장 뒷부분과 셋째 문장. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L3">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) 품질을 희생하면서 처리량을 늘리는 게 목표는 아니다</b><br><q lang="en">throughput without quality is not a goal i aspire to. if you want to go fast, go deep first.</q> · 품질을 희생하면서까지 처리량을 늘리고 싶지는 않다. 빨리 가고 싶다면 먼저 깊이 가라.<br>5번째 줄의 넷째·다섯째 문장. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L5">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) 더 적지만 더 좋은 코드</b><br><q lang="en">the goal is not to maximize loc, in fact it's the opposite. pstack helps you write less, but higher quality code.</q> · 목표는 코드 줄 수를 늘리는 것이 아니다. 오히려 그 반대다. pstack은 더 적지만 더 좋은 코드를 쓰게 돕는다.<br>7번째 줄의 넷째·다섯째 문장. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L7">인용 위치 열기</a></p>
+<p id="ref-4"><b>4) 믿을 수 있어야 병렬로 맡길 수 있다</b><br><q lang="en">when you can go deep on one agent and trust it to write good, verifiable code, you can truly parallelize with confidence.</q> · 에이전트 하나에게 깊이 맡기고 그 에이전트가 좋고 확인할 수 있는 코드를 쓴다고 믿을 수 있을 때, 안심하고 병렬로 일할 수 있다.<br>9번째 줄의 둘째 문장. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L9">인용 위치 열기</a></p>
+<p id="ref-5"><b>5) 원칙 24개와 poteto-mode의 목록</b><br><q lang="en">twenty-four short skills, one principle each. `poteto-mode` indexes them inline and reads that index at task start. the standalone files are there so other skills can reference a principle by name, and so the index can point at the full rule for each.</q> · 원칙 하나에 짧은 스킬 하나씩, 모두 24개다. poteto-mode는 이 원칙들의 목록을 본문에 담고 작업을 시작할 때 그 목록을 읽는다. 따로 둔 파일은 다른 스킬이 원칙을 이름으로 가리킬 수 있게 하고, 목록이 각 원칙의 완결된 규칙을 가리킬 수 있게 하려는 것이다.<br>225번째 줄 전체(세 문장). <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L225">인용 위치 열기</a></p>
+<p id="ref-6"><b>6) 여러 단계짜리 작업에서, 건드리는 원칙만</b><br><q lang="en">`/poteto-mode` reads their index at the start of every multi-step task, applies the ones the task triggers, and names each applied principle in its reply along with the decision it changed.</q> · /poteto-mode는 여러 단계짜리 작업을 시작할 때마다 원칙 목록을 읽고, 그 작업이 건드리는 원칙을 적용하며, 적용한 원칙마다 그것이 바꾼 결정과 함께 답변에서 이름을 밝힌다.<br>3번째 줄의 둘째 문장. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/08-principles.md">docs/guide/08-principles.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/08-principles.md#L3">인용 위치 열기</a></p>
+<p id="ref-7"><b>7) 적용할 원칙은 끝까지 읽어라</b><br><q lang="en">Read the leaf skill in full for any principle you apply. Each entry names when it applies.</q> · 적용하는 원칙은 개별 스킬을 끝까지 읽어라. 목록의 각 항목은 언제 적용하는지를 밝힌다.<br>33번째 줄의 첫째·둘째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L33">인용 위치 열기</a></p>
+<p id="ref-8"><b>8) 원칙은 이름으로 방향을 바꾸는 데 쓴다</b><br><q lang="en">You don't invoke principles. You use their names to steer. Each name points at a complete rule the agent has already read, so one phrase redirects the work more precisely than a paragraph of instructions.</q> · 원칙은 실행하는 것이 아니다. 원칙의 이름으로 방향을 바꾼다. 이름마다 에이전트가 이미 읽은 완결된 규칙을 가리키므로, 한 구절이 지시문 한 단락보다 정확하게 작업의 방향을 바꾼다.<br>5번째 줄 전체(세 문장). <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/08-principles.md">docs/guide/08-principles.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/08-principles.md#L5">인용 위치 열기</a></p>
+<p id="ref-9"><b>9) 빌드 통과로 성공을 주장할 때</b><br><q lang="en">Say it claims success because the build passed:</q> … <q lang="en">apply prove it works. run the real import flow and show me the written records.</q> · 에이전트가 빌드가 통과했다는 이유로 성공을 주장한다면: ‘작동함을 입증하라’를 적용해. 실제 가져오기 기능을 돌려 보고 기록된 데이터를 보여 줘.<br>15번째 줄과 18번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/08-principles.md">docs/guide/08-principles.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/08-principles.md#L15-L19">인용 위치 열기</a></p>
+<p id="ref-10"><b>10) 원칙과 바뀐 선택을 함께 밝혀라</b><br><q lang="en">In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session.</q> · 답변에서, 결정에 영향을 준 원칙마다 그 이름과 그 원칙이 바꾼 구체적인 선택을 밝혀라. 이번 세션에서 개별 SKILL.md를 읽은 원칙만 인용하라.<br>15번째 줄의 둘째·셋째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L15">인용 위치 열기</a></p>
+<p id="ref-11"><b>11) 결정 없는 인용은 적용이 아니다</b><br><q lang="en">A principle citation with no decision behind it means the agent named the rule without applying it.</q> · 바뀐 결정 없이 원칙을 인용했다면, 에이전트는 규칙의 이름을 말했을 뿐 적용하지 않은 것이다.<br>27번째 줄의 마지막(셋째) 문장. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/08-principles.md">docs/guide/08-principles.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/08-principles.md#L27">인용 위치 열기</a></p>
+<p id="ref-12"><b>12) 다섯 묶음이 각각 정하는 것</b><br>핵심 <q lang="en">The core principles decide how much to build and when to rethink the design</q> · 얼마나 만들지, 언제 설계를 다시 볼지 정한다. (31번째 줄)<br>구조 <q lang="en">The architecture principles decide where state, validation, and compatibility live</q> · 상태와 검사, 호환성을 어디에 둘지 정한다. (44번째 줄)<br>검증 <q lang="en">The verification principles define what counts as proof</q> · 무엇을 증거로 칠지 정한다. (53번째 줄)<br>위임 <q lang="en">The delegation principles keep parallel work sane</q> · 병렬 작업이 엉망이 되지 않게 한다. (61번째 줄)<br>메타 <q lang="en">And one meta principle</q> · 그리고 메타 원칙 하나. (66번째 줄)<br><a href="../01-originals/cursor--pstack/files/pstack/docs/guide/08-principles.md">docs/guide/08-principles.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/08-principles.md#L29-L68">인용 위치 열기</a></p>
+<p id="ref-13"><b>13) 외우지 말고 필요할 때 찾아보라</b><br><q lang="en">Don't memorize the list. Skim it now, then come back when you catch the agent doing something a name here would have prevented. That's how the vocabulary sticks.</q> · 목록을 외우지 마라. 지금은 훑어보고, 여기 있는 이름 하나로 막을 수 있었던 일을 에이전트가 할 때 다시 와서 보라. 그래야 이 어휘가 기억에 남는다.<br>70번째 줄 전체(세 문장). <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/08-principles.md">docs/guide/08-principles.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/08-principles.md#L70">인용 위치 열기</a></p>
+<p id="ref-14"><b>14) README의 원칙 표 전체</b><br>원칙 24개의 이름, 묶음, 영어 규칙이 한 줄씩 있다. 심화 읽기의 전체 목록은 이 표와 이름·묶음을 대조했다.<br><q lang="en">Bias toward deletion and the smallest change that solves the problem.</q> · 지우는 쪽, 문제를 푸는 가장 작은 변경 쪽으로 기운다. (232번째 줄, laziness-protocol)<br>232번째 줄부터 255번째 줄까지 24줄. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L230-L255">인용 위치 열기</a></p>
+<p id="ref-15"><b>15) 계획을 믿지 않는다, 하지만 기본값이 아닐 뿐</b><br><q lang="en">but personally, i don't believe in planning. the best spec is code. if you do want to make a plan, [`/poteto-mode`](./skills/poteto-mode/SKILL.md) covers it, but it's not a default.</q> · 하지만 개인적으로 나는 계획을 믿지 않는다. 가장 좋은 명세는 코드다. 계획을 세우고 싶다면 /poteto-mode가 그것도 다루지만, 기본값은 아니다.<br>271번째 줄의 둘째·셋째·넷째 문장. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L269-L271">인용 위치 열기</a></p>
+<p id="ref-16"><b>16) 실행으로 가릴 수 있으면 시제품으로</b><br><q lang="en">A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.</q> · 무언가 실행해 보면 가릴 수 있는 갈림길이라면, 묻지 말고 playbooks/prototype.md에 따라 시제품을 만들어라.<br>21번째 줄 전체. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L21">인용 위치 열기</a></p>
+<p id="ref-17"><b>17) 계획 플레이북도 작은 변경에는 계획을 건너뛴다</b><br><q lang="en">### Multi-phase or multi-PR plan</q> · 여러 단계 또는 여러 PR에 걸친 계획. (1번째 줄 제목)<br><q lang="en">1. When the change is one or two files with an obvious approach, skip the plan. Say so and stop.</q> · 변경이 파일 한두 개이고 방법이 뻔하면 계획을 건너뛰어라. 그렇다고 말하고 멈춰라. (5번째 줄 전체)<br><a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md">skills/poteto-mode/playbooks/multi-phase-plan.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md#L1-L5">인용 위치 열기</a></p>
+<p id="ref-18"><b>18) [배경지식] Dijkstra, ‘써 버린 줄’</b><br><q lang="en">My point today is that, if we wish to count lines of code, we should not regard them as "lines produced" but as "lines spent": the current conventional wisdom is so foolish as to book that count on the wrong side of the ledger.</q> · 오늘 하고 싶은 말은, 코드 줄을 세려거든 그것을 ‘만들어 낸 줄’이 아니라 ‘써 버린 줄’로 봐야 한다는 것이다. 지금의 통념은 그 수를 장부의 엉뚱한 쪽에 적을 만큼 어리석다.<br>Edsger W. Dijkstra, “On the cruelty of really teaching computing science” (EWD 1036), 1988년 12월 2일. <a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD10xx/EWD1036.html">텍사스 대학교 Dijkstra 아카이브의 전사본</a></p>
+<p id="ref-19"><b>19) [배경지식] 애자일 선언의 원칙</b><br><q lang="en">Simplicity--the art of maximizing the amount of work not done--is essential.</q> · 단순함, 곧 하지 않아도 되는 일의 양을 최대로 늘리는 기술이 핵심이다.<br><q lang="en">Working software is the primary measure of progress.</q> · 돌아가는 소프트웨어가 진척을 재는 첫째 척도다.<br>“Principles behind the Agile Manifesto”, 2001. <a href="https://agilemanifesto.org/principles.html">agilemanifesto.org/principles.html</a></p>
+<p id="ref-20"><b>20) [배경지식] Fowler, 패턴 이름은 어휘가 된다</b><br><q lang="en">One of the valuable features of patterns work is that it develops a vocabulary with which we can talk about how to do things.</q> · 패턴 작업의 가치 있는 점 하나는 일하는 방법을 이야기할 어휘를 만든다는 것이다.<br><q lang="en">If you're successful the name should enter the vocabulary of the profession.</q> · 성공한다면 그 이름은 업계의 어휘가 되어야 한다.<br>Martin Fowler, “Writing Software Patterns”, 2006년 8월 1일, ‘An Evocative Name’ 절과 ‘What is a Pattern’ 절. <a href="https://martinfowler.com/articles/writingPatterns.html">martinfowler.com/articles/writingPatterns.html</a></p>
+<p id="ref-21"><b>21) 말을 늘리지 말고 알맞은 이름을</b><br><q lang="en">You rarely need more words. You need the right name, and [the principles page](./08-principles.md) is the vocabulary.</q> · 말이 더 필요한 경우는 드물다. 알맞은 이름이 필요하고, 원칙 페이지가 그 어휘다.<br>143번째 줄 전체(두 문장). <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/10-recipes-and-pitfalls.md">docs/guide/10-recipes-and-pitfalls.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/10-recipes-and-pitfalls.md#L143">인용 위치 열기</a></p>
+<p id="ref-22"><b>22) 내 스타일일 뿐</b><br><q lang="en">`poteto-mode` is my style. you may not want exactly that.</q> · poteto-mode는 내 스타일이다. 당신은 꼭 그대로를 원하지 않을 수도 있다.<br>275번째 줄 전체(두 문장). <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L275">인용 위치 열기</a></p>
+<p id="ref-23"><b>23) 원칙 이름으로 방향을 바꾸는 다른 두 예</b><br><q lang="en">Say the agent is about to bolt a new adapter onto three existing ones:</q> … <q lang="en">use subtract before you add. delete the obsolete adapters first, then design what's left.</q> · 에이전트가 기존 어댑터 세 개 위에 새 어댑터를 붙이려 한다면: subtract before you add를 써. 낡은 어댑터부터 지우고 남은 것을 설계해. (9번째 줄과 12번째 줄)<br><q lang="en">Say two parallel attempts are about to write to the same branch:</q> … <q lang="en">separate before serializing shared state. give each attempt its own worktree, no locks.</q> · 병렬 시도 두 개가 같은 브랜치에 쓰려 한다면: separate before serializing shared state. 시도마다 따로 워크트리를 주고 잠금은 쓰지 마. (21번째 줄과 24번째 줄)<br><a href="../01-originals/cursor--pstack/files/pstack/docs/guide/08-principles.md">docs/guide/08-principles.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/08-principles.md#L9-L25">인용 위치 열기</a></p>
+<p id="ref-24"><b>24) 주장마다 증거나 표시를</b><br><q lang="en">Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run.</q> · 주장마다 증거를 붙이거나 표시(측정함, 추론함, 추측)를 달아라. 네가 돌릴 수 있는 확인을 사람에게 넘기지 마라.<br>104번째 줄의 셋째·넷째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L104">인용 위치 열기</a></p>
+</section>
+
+</main></body></html>

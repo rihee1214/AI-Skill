@@ -1,0 +1,1444 @@
+{
+  "repository": "mattpocock/skills",
+  "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+  "collected_date": "2026-12-02",
+  "download_url": "https://github.com/mattpocock/skills.git",
+  "download_method": "Shallow clone of refs/heads/main; pinned Git tree and blobs; symlink blob stored as inert text",
+  "files": [
+    {
+      "path": ".agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md",
+      "bytes": 1154,
+      "git_blob_sha1": "56b348d9fea2d7ee2e326fe1838215d0c94c413b",
+      "sha256": "8f60cf9bf19f1ee8cc09a15c2e06e1d7a9cb51f79d9a273dd9b20b8a2a494f80",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".agents/adr/0002-ship-as-a-claude-code-plugin.md",
+      "bytes": 6562,
+      "git_blob_sha1": "177405976b3474f0833b82d7a67f272f87564600",
+      "sha256": "75216252f259880e7121b75bab2b8d9a571dcbd0bc4dafcc014232c73e295fd4",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".agents/install-block.md",
+      "bytes": 5258,
+      "git_blob_sha1": "29e5fb1370973a341793a477d18d52f276873ce7",
+      "sha256": "1cc0c600e68b745613c2d9b0b348c28da28b53e16bd99301c8e5c586ff0dfdc9",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".agents/invocation.md",
+      "bytes": 3850,
+      "git_blob_sha1": "4877b32cd55bf708be61d90b95b720003f0ffdb5",
+      "sha256": "a8ee3ff9cab8fe247c5de4312320117c001df548960970a2769856349ec09402",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".agents/writing-docs.md",
+      "bytes": 12953,
+      "git_blob_sha1": "1614ee71dccb1443a56f6c714c0204f7ffae808e",
+      "sha256": "5ab85d0351589f5d9bc3b05b3735d7cbe342b75cf2fb5dc6b489e6099566bfd0",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".changeset/README.md",
+      "bytes": 512,
+      "git_blob_sha1": "654c6d4750dca19541bd9803371735943bb3fe4e",
+      "sha256": "495bd4805f8362853bce99689c1cd75db8c475dfa38930619d2e197d7554db27",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".changeset/adr-when-a-decision-changes.md",
+      "bytes": 388,
+      "git_blob_sha1": "9f4c7c3960fbc3627969c86a88e5d3c039d19143",
+      "sha256": "44c3adec7975167452962a9a1df38c59811854d098356e81373a15cc1b33e28a",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".changeset/chief-of-staff-delegate-remember.md",
+      "bytes": 423,
+      "git_blob_sha1": "60fd06ba12af87627f046dcd9b1f1fecb16e9da3",
+      "sha256": "1f2d329b8b2649fcacd0ef3612efbdcbc96dddf920a104aef2fa7233565daba0",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".changeset/chief-of-staff-shared-wiki-procedures.md",
+      "bytes": 399,
+      "git_blob_sha1": "d585a36631cb75c0f7d4820d72915a5701dddfb9",
+      "sha256": "8d9357b55a16c2069344b662680f9d1bd8f6bdda08c0fc0fe107231e7924d48f",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".changeset/chief-of-staff-soften.md",
+      "bytes": 477,
+      "git_blob_sha1": "b5326a9fbaf7b17d5975c8a79a6e17de27e0f44b",
+      "sha256": "950bcae79519b8a06f3c8eedd80d7638f8f8d443f07969011d2ddee915ff7dc6",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".changeset/config.json",
+      "bytes": 380,
+      "git_blob_sha1": "06c7350518b33bdaedd0eae254f75fd887f16963",
+      "sha256": "61717b21675ba9d99f0fc363253ead2716895a4c043c779727d8c685d48684e8",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".changeset/glossary-bold-terms.md",
+      "bytes": 239,
+      "git_blob_sha1": "4e3a7cb902b5f5af6ef911ad3ffe6b740ef871a0",
+      "sha256": "b44b322809802282075afa7d77473002237f9e1ec0acc7c41f5134601583415d",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".changeset/implement-commit-before-review.md",
+      "bytes": 159,
+      "git_blob_sha1": "7ddfbaea33571af72a45b4a00ddd1f6eb5c8245e",
+      "sha256": "37cf6db5ade7d486e94fb20650f8d424fab5f38c76f9f32e09dcbd924605c5ce",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".changeset/implementer-fresh-per-ticket.md",
+      "bytes": 181,
+      "git_blob_sha1": "ac08d503310bbecd29caa95b8cce05bd3f160b2d",
+      "sha256": "2e9ff9079f13ec03f6ad818d3d055e6069e84365967842d3dd1626a650a55de0",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".changeset/perfect-docs-quick-start.md",
+      "bytes": 149,
+      "git_blob_sha1": "c953b344f597399077f6144c6bb6c76c4270f05d",
+      "sha256": "6de60364b5401c4ef98805558c12d0d4c622e5acc0e81ec48c8337c528a821cf",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".changeset/perfect-docs-skill.md",
+      "bytes": 449,
+      "git_blob_sha1": "82f553c6fc75286615b9da4668c80fa7f1724105",
+      "sha256": "3e6edbeef0d462d1b69b33cbca8547265c58e6b05a9a83aff9557c4281f1e0fa",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".changeset/software-factory-frontmatter.md",
+      "bytes": 212,
+      "git_blob_sha1": "f291db8f4b3fbe8883921f20f4f3b2fa1b739e57",
+      "sha256": "817266c5aff97526c48b058c65a47bfbb9aca7dfee12b586d25f3921e5126195",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".changeset/software-factory-skill.md",
+      "bytes": 451,
+      "git_blob_sha1": "0af455018c4e0a2deb28dcbc581a024bea93f853",
+      "sha256": "6ac1c31b0e5ad092b29e678daf24d03bcf75052d09f8a53bf2e7cdedd9a19fe5",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".changeset/to-tickets-optional-parent.md",
+      "bytes": 265,
+      "git_blob_sha1": "392b532b998069e45beab9dfa5274c08c3116db8",
+      "sha256": "ceed3561d5e1fa730a41e69003c81f8748e98ca6bae42f04a9506ae81b6f048b",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".changeset/to-tickets-parent-title.md",
+      "bytes": 295,
+      "git_blob_sha1": "44fadb1f4d8dfa96c284cc5517fd42fc19c067db",
+      "sha256": "d4c35fa387f888ff977c6d860400dd2aff7fb1f136ebf8104b2f77e3aa6a46da",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".changeset/wayfinder-frontier-sub-issues.md",
+      "bytes": 296,
+      "git_blob_sha1": "492f6afbacf3ff56e1dc4a319eb25aba78807ebb",
+      "sha256": "0188ee89b50d27b16ea74881141ea223ed190f1aeeb4abb71dcb060d064ddc60",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "bytes": 605,
+      "git_blob_sha1": "1f868cee17708d691ad71d963e847dad209d0c07",
+      "sha256": "83e889fed719fc92dc17a4accc69beed7d6c28bc87ec064b515a90a030f72e13",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "bytes": 1690,
+      "git_blob_sha1": "c4d506e7313e47a225263f8ea882f83b3dff1bf9",
+      "sha256": "5ac658336404c0b09a7c3f6d754a649fd7721cf1b5c604c36c6d62a96e8c81f7",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug.yml",
+      "bytes": 2219,
+      "git_blob_sha1": "4dc45eddb9232f96c3479157715cb1f23e6cf0ca",
+      "sha256": "bbf8c6e46290feab2d298e5ca13a1e1af403c8051343de39cb33529718c244c3",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "bytes": 865,
+      "git_blob_sha1": "7dd35650309c7282d1502226d6b63f90873f1875",
+      "sha256": "4372780a68fc043d0e44bed3f72595d8535d0da45c3fb69bed0145f18d294239",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/idea.yml",
+      "bytes": 1835,
+      "git_blob_sha1": "27840c9acb81f91cc6b8d394a5b9273d668cc602",
+      "sha256": "d1b0abae1798dd787499fe1b5676c0eb949a08517a4fce2514096682d4988568",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".github/workflows/check.yml",
+      "bytes": 488,
+      "git_blob_sha1": "6c19e6b9ca1de1feb13b5115bfbae7c0d9087b6a",
+      "sha256": "34d6b0fdd267aa03f427e449275aa7bc31ffbe97086ab02c172a5a64b702f6d9",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".github/workflows/needs-info.yml",
+      "bytes": 1362,
+      "git_blob_sha1": "02dc891d2e83f883838495647821cbf9924361c4",
+      "sha256": "d1f57c0e864694e66f319bf9c3d7096a019b47bcf4d59fe5e747074c429a2f67",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "bytes": 780,
+      "git_blob_sha1": "b503eff7b073afe8a08d0b25cc31efca78caea02",
+      "sha256": "73ce81a83de90d93a63272dae7e1a3ff8d57dc2f8e99424694289dc7174eec46",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".github/workflows/triage-label.yml",
+      "bytes": 547,
+      "git_blob_sha1": "3e88fae95bbac82f35704032fc8da5e875b49d89",
+      "sha256": "d17784874e9b37e7e90743f5fa019ecd3a9b31e0623a4014a2aa68782eef330e",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 21,
+      "git_blob_sha1": "98dd2d8dd55043ee7a28c5ecbf08cc6a18afacaf",
+      "sha256": "a7e7370254fc919ab78ddf61e0e3763b80ea7ade18863c6650c329da44b8ec7b",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".out-of-scope/frozen-misc-skills.md",
+      "bytes": 1384,
+      "git_blob_sha1": "18569548173d51dcad2bf9c1ebf3c614428313ff",
+      "sha256": "df55c265d366a5365437c8402bfc6376f0095b4d2d0d9772abaae4dfb731db4e",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".out-of-scope/harness-name-collisions.md",
+      "bytes": 1606,
+      "git_blob_sha1": "bf309722209b76e3c20b7cc530fc63ba3f684c57",
+      "sha256": "d4fae0db17921efb822edcad7af449c700a62beea3a4f3193d73655817580b2c",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".out-of-scope/lazy-load-writing-for-agents.md",
+      "bytes": 740,
+      "git_blob_sha1": "eb5a7fbef98febfa0497137a508e148c7ed98651",
+      "sha256": "632d9a790290c4eaec5a4d972e2a157994abd7f4bf940a81406177bb55fde811",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".out-of-scope/mainstream-issue-trackers-only.md",
+      "bytes": 1977,
+      "git_blob_sha1": "74aa31a7428fce5f4ea1647a0bf361937c6d1162",
+      "sha256": "1a0f3c328099efb3810186fb347a29170e93d4c098ec0b19a376fbc9de36f790",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".out-of-scope/native-question-tool.md",
+      "bytes": 1674,
+      "git_blob_sha1": "a6102b8a96dd67010b1d41200a9691c3df059a81",
+      "sha256": "24b3780c245e514c6fc8a015cbe701a35b8dae0b65f91518c27631cd1843b9fc",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".out-of-scope/new-skills.md",
+      "bytes": 1539,
+      "git_blob_sha1": "e0829a22ebb51264a6676323c2c0d50487313283",
+      "sha256": "4c82c95cf84ae340a09513db8764848c2e144f94d183ae0407e90eba44c8c52f",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".out-of-scope/question-limits.md",
+      "bytes": 1259,
+      "git_blob_sha1": "5a3a7f677027a48a9e2a08df7c6d601b322f38da",
+      "sha256": "a4c7ab33523e8f88b75be6549f657cf086b86d77be48b87d48276311e368cc9d",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".out-of-scope/setup-skill-verify-mode.md",
+      "bytes": 1125,
+      "git_blob_sha1": "418dba12c17b2cd77e0b3161b107c624b7b2ee97",
+      "sha256": "aba793ba7b3457fd75e7c2560ec0e98e75a051ecfc5f91f73f16fc97475919bd",
+      "git_mode": "100644"
+    },
+    {
+      "path": ".out-of-scope/subagent-recursion.md",
+      "bytes": 1137,
+      "git_blob_sha1": "7363704e50f0ca0f8bdb742bce6bad756f83433b",
+      "sha256": "27f48a714d63e1a0f5e6ed827855ba45183622429f8ece30036de15573b170cc",
+      "git_mode": "100644"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 9,
+      "git_blob_sha1": "681311eb9cf453d0faddf3aacaec7357e97ba8e9",
+      "sha256": "6ebdb617a8104a7756d0cf36578ab01103dc9f07e4dc6feb751296b9c402faf7",
+      "git_mode": "120000"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 66893,
+      "git_blob_sha1": "9b5f3e1d011ec22c7039d20ffd33422b5acc0656",
+      "sha256": "4428dd2711eb5e51ae8bca7a55a1144e3afd5805afb96c9480faa1081b77622e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 4206,
+      "git_blob_sha1": "cc3dbb34289bc045a896675bc71cca7bd8613c5b",
+      "sha256": "49be3ee6ecd6122a75cd9db494a5b8f0eda3c2b472ddef184ac09d99834ad6b2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 1552,
+      "git_blob_sha1": "5895f1e8ac654a9c477243b187cbe901cd614d72",
+      "sha256": "4d0051793d0c73d0ae5f892cad1dc32030d839c4cd31b0496985f18b44cebfcf",
+      "git_mode": "100644"
+    },
+    {
+      "path": "GLOSSARY.md",
+      "bytes": 1768,
+      "git_blob_sha1": "76ebd23dbb8266dab9491425b39f3c4857fb4a52",
+      "sha256": "4b5291aae26ee0cca5ee31c20b4652d3988a063b2348ed48a751ce9c660a5614",
+      "git_mode": "100644"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1068,
+      "git_blob_sha1": "f1dd2c09108dde1a5f56097cee8461b3ea834499",
+      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "git_mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 16461,
+      "git_blob_sha1": "f7038f139299985eea6c3e18398dbafb379a0010",
+      "sha256": "345041d56cf1411b6b3ca1cc54014d26c563890f817f4cb9e2cb193dcd771a3e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "SCOPE.md",
+      "bytes": 2348,
+      "git_blob_sha1": "2f09e43ee39df11557aea4f23e613b163ec5f628",
+      "sha256": "4d5c09ef33193d9db3dac2e6e11e5d6b1abcfe08135d20c8a6d9cd3b0d6ed866",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/agents/triage-labels.md",
+      "bytes": 1085,
+      "git_blob_sha1": "6f223d54f1e1a07056ddf09972a0704c6256d913",
+      "sha256": "a44f6ede99c2f01e969685d7b33e53d47386d74d6a365adedb8a42c3b329bcce",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/ask-matt.md",
+      "bytes": 11204,
+      "git_blob_sha1": "d5e2830bd75078dd91754a0f7f426541e7a3ced8",
+      "sha256": "ecefe252d5e91a079350d564ebd0a3c3ea8c4dc3274bebb332f3ce5223757bfa",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/code-review.md",
+      "bytes": 10996,
+      "git_blob_sha1": "12283d7f86d73f91030f6ff6ffe1c5ad6c5831e8",
+      "sha256": "2c14aa2f82064132ee3a5ab16cf3ccb0bc5679801b1e3dcdf4e33b4b738c9330",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/codebase-design.md",
+      "bytes": 12196,
+      "git_blob_sha1": "bf2fa9d0e31c63e5faf655c4b13f85f650c979d5",
+      "sha256": "06ae3f8d86a89d0a6cf98d36c36605564c6e219aebe5214aa37b476337573f3d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/diagnosing-bugs.md",
+      "bytes": 10767,
+      "git_blob_sha1": "a92bd56a0fcf7485e954958d46a5bf34573ca33d",
+      "sha256": "0d2f5ab04d9c2af36168ab43e30ac63e3156b732c0a445b5b5ddd81d3f98ead0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/domain-modeling.md",
+      "bytes": 10337,
+      "git_blob_sha1": "35fba8e211ae704c4110c3ec26d81cd8d9fcf3f1",
+      "sha256": "98016509b1ddb6b1898a38b69b9119852e97ec3ad1ff5d3ebc20daff62fa6b2e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/grill-with-docs.md",
+      "bytes": 9857,
+      "git_blob_sha1": "9ba50958efc3928cde01662701c53b7935cdbb1e",
+      "sha256": "b15edc0ac4bb4bc2b4cb6f32307d03255108ed282290b10ea83ed9170bbc2181",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/implement-spec.md",
+      "bytes": 9764,
+      "git_blob_sha1": "771a7ca285be1c474e91014d384b748b36f99709",
+      "sha256": "6778976cfef5fccf6a4b8974f32517e119dd18fe0bbd00f233f13fa1f00194b7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/implement.md",
+      "bytes": 10258,
+      "git_blob_sha1": "b08985c7fcc951ad3ec0812914073852e2449210",
+      "sha256": "8106f9328412a97f4cad3fad9ff4ccf61e609e9a3d384407c78a4ac6e02609f0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/improve-codebase-architecture.md",
+      "bytes": 11764,
+      "git_blob_sha1": "974ae0aa708f66d90a7acd1ceed181836e276a04",
+      "sha256": "abefc0f2577bbc7cdf586581993f2025b0dc8284f2c2371aa308de567cf5eea8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/pr.md",
+      "bytes": 8079,
+      "git_blob_sha1": "368394b2dbbb0930a7fdf5c4ff3a19142dd54a76",
+      "sha256": "6ddd7b93d01efc16dfb4e28106f8f75b02b61f3049c22cb39117209549acb226",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/prototype.md",
+      "bytes": 9516,
+      "git_blob_sha1": "c6e23539b47ff40f8405e3163d5e42711f99d1b6",
+      "sha256": "339d6ac4917d1c129860788d6d6aad308299996c3ee034646055d4c91e9df6b5",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/research.md",
+      "bytes": 9356,
+      "git_blob_sha1": "29ab8d3dbd2ff838d50f3c637e5c32ceee3fe6ce",
+      "sha256": "9953179696fa5d4e8ea82aaf900aaa08d84ce2a43b0a3f87213a73bb9bc60c40",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/resolving-merge-conflicts.md",
+      "bytes": 5486,
+      "git_blob_sha1": "4b277f95db47425b38a06c0f5b69c8e2a5795bfa",
+      "sha256": "4b302655469683cdfc5e130ea4d4d2341ececd91525e28ee9d3fc9cb566a46c8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/retro.md",
+      "bytes": 8828,
+      "git_blob_sha1": "442599e9c42cc5fd86ea474eb800e9664eb902fd",
+      "sha256": "fbe0893f6e95e6110a18a22246dbfb940f1a0ee9a1c804dce883546c9ef899f8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/setup-matt-pocock-skills.md",
+      "bytes": 9132,
+      "git_blob_sha1": "4b255af85948cad4caab93484a186b0ed05edf4c",
+      "sha256": "ee9a734b73a5c0cd851904fd073255248af7889ca8cb03b33f9207bf211227b6",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/tdd.md",
+      "bytes": 10363,
+      "git_blob_sha1": "6fd8a5c722c75de1207b30d66874e969b65b5a30",
+      "sha256": "63bc8fe89693efa68ca0859398155c761f031af1fdbc4419d498b78d9cc2cdc9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/to-spec.md",
+      "bytes": 8502,
+      "git_blob_sha1": "824cd18204f4a39c50ada128c27675b35bc59b7e",
+      "sha256": "f623ea0bbe94e9b314657dd0c9da4c4b7dbb71830cba78af7c2bb70ca79ffa90",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/to-tickets.md",
+      "bytes": 10896,
+      "git_blob_sha1": "8b93a6d4c56e4c398e6ab3defd6da1552c784599",
+      "sha256": "e0f2812c8e47c5951a0efd2715062ed93a4f47e2bfce47cf20960e2ffbb6e72a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/triage.md",
+      "bytes": 12893,
+      "git_blob_sha1": "0b20a8eee7f3472ef664f7f8a7569608dd5bc8e0",
+      "sha256": "88cb240a6e3d9961732d1b537b8a4fc402d938db7ce1d91425be32ee5d67fdba",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/wayfinder.md",
+      "bytes": 15582,
+      "git_blob_sha1": "607f6556d56bc1b96b86baba442cc9cda451ba93",
+      "sha256": "7b123473848da896714e3bd3dbea6fe02341c40c186cb7c9c1f0b3735a12c376",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/engineering/wizard.md",
+      "bytes": 9571,
+      "git_blob_sha1": "b4e76b686379507717f05caf41f3dfa73924bd79",
+      "sha256": "286831fa86754efd12b94899be87fe8223ed607882e0c37580dab852db8dc5a3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/productivity/grill-me.md",
+      "bytes": 6581,
+      "git_blob_sha1": "65aec2448e4c27187455965336bd3b767b8ffa47",
+      "sha256": "3ad2294740ad7de999cbaa1e99badd8b2b1461359639749dea379bfc8b6341dc",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/productivity/grilling.md",
+      "bytes": 10243,
+      "git_blob_sha1": "eff7c56a3eb64285f17dd0759aadd27ca23ae82a",
+      "sha256": "091d40afb66804d1b7f7e65745ee4b911edddc18d76faf9e9ba9f210f0570bb8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/productivity/handoff.md",
+      "bytes": 8794,
+      "git_blob_sha1": "d106b37e9fcb0ef9e7765be5a62f28451ac62fc8",
+      "sha256": "8f372c040ce1c785eb1894d5ce2468df29956ed9fb353ac3e0b79449d87bb9a7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/productivity/teach.md",
+      "bytes": 12422,
+      "git_blob_sha1": "dac7e1422c9342444e8b40e2757f81c569c69d48",
+      "sha256": "eccbc2f26a22a71f330b21701eeddd6b6fd4534fb09b5cd8ffdc30cff7e6bda7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/productivity/to-questionnaire.md",
+      "bytes": 7815,
+      "git_blob_sha1": "e4f40f4b2370d095fa6987325192eaa2cda2ac2e",
+      "sha256": "0a6de031ecf541cc0b84433ed6658f18a3de45042857841e4e0f78fd846ac23a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/productivity/wait-what.md",
+      "bytes": 3611,
+      "git_blob_sha1": "38384d7918b151f41ecf5fd731066e2f7c3c6e75",
+      "sha256": "2725483b1ba687fe31e2178e89d265a7ea34e51c88aeef9b6b6f35bfe0339fa8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "docs/productivity/writing-for-agents.md",
+      "bytes": 7699,
+      "git_blob_sha1": "b8604e71aea05be04590690e46af13c620432437",
+      "sha256": "c2f3971e2f4bc1c901c59f5dbbb9343276e601f618bee1d40b1927afe3678365",
+      "git_mode": "100644"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 49790,
+      "git_blob_sha1": "2787482775ab39d301710ce8b78ce1bb3730a98b",
+      "sha256": "c75a88398f8a65ca08a3b2e02700f40798d21df5fce8c3fe9dcba261a6b0d2ba",
+      "git_mode": "100644"
+    },
+    {
+      "path": "package.json",
+      "bytes": 682,
+      "git_blob_sha1": "56dcdcd0923218e01a0331f3bc9b630b21683cb0",
+      "sha256": "b11c6e189ce38687ebd6d0f7719d6e1d8c3350e2d8f0c935c32039ea5356d18b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/check-frontmatter.mjs",
+      "bytes": 1578,
+      "git_blob_sha1": "f06a876757031fd65c0aea4b200183171a09535b",
+      "sha256": "927bbb09063374f8a1ceca96c62543ce911ebc9fb407c03e1ac95ae75d60d0db",
+      "git_mode": "100644"
+    },
+    {
+      "path": "scripts/link-skills.sh",
+      "bytes": 2240,
+      "git_blob_sha1": "558fae823c0e296ad0eff528f827142600a18135",
+      "sha256": "ae1ce5404a1eb90c1e80f6b6ecf101ed05e4efbc5ef62d6d83f896a9377b3878",
+      "git_mode": "100755"
+    },
+    {
+      "path": "scripts/list-skills.sh",
+      "bytes": 168,
+      "git_blob_sha1": "f13da41774c8bffea798e64505a4c3adc528ee63",
+      "sha256": "9968c1b679e2a08a8e3204f6e72afeea3b51df50299faec12a4c8eed6bcf2f6a",
+      "git_mode": "100755"
+    },
+    {
+      "path": "scripts/sync-plugin-version.mjs",
+      "bytes": 1429,
+      "git_blob_sha1": "44063fc0d14a78927caf3990882ea3809157bc21",
+      "sha256": "1ef892ec79e2f41ffe4c4d051f0e29d70401219499b6a11e717e5db337d78984",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/deprecated/README.md",
+      "bytes": 160,
+      "git_blob_sha1": "aa1242c27b1f5e3f762bd5743affbd966811b5b4",
+      "sha256": "8b2009e31b7353f318a4321901b1141377e4d395f092934bacde7e9c5b070e26",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/README.md",
+      "bytes": 4287,
+      "git_blob_sha1": "381c82ac4e54427ba73d0569fdf712187ddcc724",
+      "sha256": "32d9469dda4e6103d952909cb83e657b7bec01bc582b6be4cec3b493f66920fd",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/ask-matt/PHASE-BOUNDARIES.md",
+      "bytes": 4249,
+      "git_blob_sha1": "fb58ef9febcfd558cdb4517e370f19034869ba26",
+      "sha256": "a8aa20158609ef39e2b308b6ba0660c91066838d07a867202e63a7744a88a3ed",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/ask-matt/SKILL.md",
+      "bytes": 12594,
+      "git_blob_sha1": "4bfeeb61dae548b8b7754c4fba7bd40ab3926099",
+      "sha256": "1371f5ce005de0992a44b137748bfb960a56948aa9871b405fe9d90b24332e3c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/ask-matt/agents/openai.yaml",
+      "bytes": 137,
+      "git_blob_sha1": "5c60d51b5b1248d7210bff8c6b42a5a06524b8a4",
+      "sha256": "bdffbc5a0a99ed1b6ef3253d251d755fd18162b9845972e380007f844b09b05c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/code-review/SKILL.md",
+      "bytes": 6721,
+      "git_blob_sha1": "83183e0ad36fd0eef25d37c7e483284b7e34c1f0",
+      "sha256": "9c921a8d88138a41401d8897ca1bb852088ab1b7b605cdd04edc13e3e8aab6dd",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/code-review/agents/openai.yaml",
+      "bytes": 100,
+      "git_blob_sha1": "9076774ba327f49068db9273feceda03bfe940fa",
+      "sha256": "8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/codebase-design/DEEPENING.md",
+      "bytes": 2553,
+      "git_blob_sha1": "cd94075cfd754d147555c5d747a16431ed4c7dd8",
+      "sha256": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/codebase-design/DESIGN-IT-TWICE.md",
+      "bytes": 2699,
+      "git_blob_sha1": "aebdc9f8c05b40d7832de38e2fd8380e1e5507ac",
+      "sha256": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/codebase-design/SKILL.md",
+      "bytes": 6446,
+      "git_blob_sha1": "3f63c8146dd2604b419c929e9876b90c30d410e9",
+      "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/codebase-design/agents/openai.yaml",
+      "bytes": 102,
+      "git_blob_sha1": "3180715edb37f6e96bec42f92f00169faa8886ef",
+      "sha256": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "bytes": 8664,
+      "git_blob_sha1": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12",
+      "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/diagnosing-bugs/agents/openai.yaml",
+      "bytes": 103,
+      "git_blob_sha1": "a13a755a77634ce61a649a3a0d905a66d3865b35",
+      "sha256": "3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "bytes": 1316,
+      "git_blob_sha1": "243198464a8401a7ba1d63b3708fa43c3d067665",
+      "sha256": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/domain-modeling/ADR-FORMAT.md",
+      "bytes": 2981,
+      "git_blob_sha1": "274ca5e7f62aea2d3f08be4b10f2e7ebbd2295d6",
+      "sha256": "76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/domain-modeling/GLOSSARY-FORMAT.md",
+      "bytes": 2504,
+      "git_blob_sha1": "09f5f79d9f625304e51ee93a1940167a582360c1",
+      "sha256": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/domain-modeling/SKILL.md",
+      "bytes": 3346,
+      "git_blob_sha1": "a4438c6879c517d1a08e2b5fbca049b632688dfe",
+      "sha256": "7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/domain-modeling/agents/openai.yaml",
+      "bytes": 101,
+      "git_blob_sha1": "7f1522d2f11506ee205275ab7c282aa52366ecf6",
+      "sha256": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/grill-with-docs/SKILL.md",
+      "bytes": 247,
+      "git_blob_sha1": "62b9efb6f991d1b229adee7506962f13ced0c499",
+      "sha256": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/grill-with-docs/agents/openai.yaml",
+      "bytes": 145,
+      "git_blob_sha1": "5dbe2780a51be3e9b118bd7758a73e54a9384e11",
+      "sha256": "94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/implement-spec/SKILL.md",
+      "bytes": 2835,
+      "git_blob_sha1": "73d36c23958bd04423ba3ded1c90ff0d0b858b72",
+      "sha256": "1993a473cec40ac85d081c112cdffdc63ec3267c2e412055ad09e013a2f623d1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/implement-spec/agents/openai.yaml",
+      "bytes": 168,
+      "git_blob_sha1": "f5e91af21e38eb1a167ea5aa93dfc7da3c4637b4",
+      "sha256": "fd41efb42c60c96320d6531be7e4bf15cbf5518cd652d57dff27ccffa46988e9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/implement/SKILL.md",
+      "bytes": 652,
+      "git_blob_sha1": "0ec4ea9e7a39a91043659dc7b349948e291b472f",
+      "sha256": "298fe87b7802b256604ee76339aa16bc4f3714acf7b0508d8f9de85eabfe5779",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/implement/agents/openai.yaml",
+      "bytes": 139,
+      "git_blob_sha1": "f8794dc153b409052a9167baf10858cf01b36175",
+      "sha256": "8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/improve-codebase-architecture/HTML-REPORT.md",
+      "bytes": 6641,
+      "git_blob_sha1": "e39e8255b8797cf8257d014fb6658fb533f3a399",
+      "sha256": "581e8bb5a521e46bbda8ca7e19b15948bed882187108092ebb90c62513b77528",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "bytes": 6028,
+      "git_blob_sha1": "f1eabb568464f03ae79a3346fc1918fdde6d8285",
+      "sha256": "35b03a3db61e0f5aa333ea59b54963e45a3d2ace6649b2ef4f9576603e2582a6",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/improve-codebase-architecture/agents/openai.yaml",
+      "bytes": 166,
+      "git_blob_sha1": "706fdca096da5937fe57875a9154017d50668c42",
+      "sha256": "c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/pr/CREDITS.md",
+      "bytes": 604,
+      "git_blob_sha1": "5314bda2fa6005e264c9b5c1de7c425e719dc91f",
+      "sha256": "a7a087127665d7298a72280ef6e19c41ad8404523712a788c8dc3ab414bc2497",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/pr/SKILL.md",
+      "bytes": 4169,
+      "git_blob_sha1": "84dd4fb2f068e9f6282690235d20dd505b418119",
+      "sha256": "ab63f1cf78647389edcd386c9427c5dfca27ed2836930c24773ffee834c19bcd",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/pr/agents/openai.yaml",
+      "bytes": 93,
+      "git_blob_sha1": "48286f48f53b937cc19c0e39899b5f956271a98d",
+      "sha256": "2295b586624db4ef546f3fd4695492f039d941a46d8a1593a702ce3ca511b8ad",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/prototype/LOGIC.md",
+      "bytes": 6036,
+      "git_blob_sha1": "32be86a0a5d9928db84b3988e55f9debe476ab40",
+      "sha256": "f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/prototype/SKILL.md",
+      "bytes": 2931,
+      "git_blob_sha1": "a0044501fe0d385b4d8575b610188ede9b236ccf",
+      "sha256": "714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/prototype/UI.md",
+      "bytes": 6913,
+      "git_blob_sha1": "3977951663490882c2632b40695d9f59a2fe2408",
+      "sha256": "723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/prototype/agents/openai.yaml",
+      "bytes": 100,
+      "git_blob_sha1": "1618b147965bc729b7bf3e8da5f130132067aadc",
+      "sha256": "5af65e43ab41a350436697b81e27b7f848d36782043b73c322bb2c9fa9cc55dc",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/research/SKILL.md",
+      "bytes": 832,
+      "git_blob_sha1": "ffc9eb89849cc4cf74962ce93d786ffd17c6a5dc",
+      "sha256": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/research/agents/openai.yaml",
+      "bytes": 94,
+      "git_blob_sha1": "e18b96ca0ccc1003889d5d6991386207c2454bc2",
+      "sha256": "9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/retro/SKILL.md",
+      "bytes": 4369,
+      "git_blob_sha1": "12149acf2dd23b4514dec57b04a6293eaa1352fa",
+      "sha256": "33fbc28568e3146f20fd908b12998bc0ab30aa4f4c87288199a40793efa94696",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/retro/agents/openai.yaml",
+      "bytes": 146,
+      "git_blob_sha1": "a2f0bac3f9cebf29beee2e79960cb876e0adc65d",
+      "sha256": "cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+      "bytes": 7526,
+      "git_blob_sha1": "2df0b07981718fa5d9a51526dfbcaee87e3a543d",
+      "sha256": "b01e05bfe8c323171275c6ceec78b12f1bd4c62dfd26c2cfe8be806d3883f1ed",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/setup-matt-pocock-skills/agents/openai.yaml",
+      "bytes": 152,
+      "git_blob_sha1": "65a0da8128c98051183235e490767a8065310868",
+      "sha256": "9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/setup-matt-pocock-skills/domain.md",
+      "bytes": 2042,
+      "git_blob_sha1": "4032de016c1e91119d33d477633e2b8f265f4195",
+      "sha256": "593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md",
+      "bytes": 5286,
+      "git_blob_sha1": "b23302054118ffad6000140da3980ad6c1e0c4d7",
+      "sha256": "e1e8bb49fbc9db7b4d469e5b92bc8cdac9fff16829cbbd5c2f6b59b97792de54",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md",
+      "bytes": 3979,
+      "git_blob_sha1": "1aeb5d04fadd9b7240e3f70dff20a758a1c729ea",
+      "sha256": "947602d33a80f98f939fb990995b8f95a3459b114b919c4221d08bd75d7cffe0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md",
+      "bytes": 1810,
+      "git_blob_sha1": "0209a19af92c9c485cf3acc3d9e253171517ea17",
+      "sha256": "7dcda20a2eb4bdc89b95d1143423c0691309921cadae3132e6424f371030506e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/setup-matt-pocock-skills/triage-labels.md",
+      "bytes": 1057,
+      "git_blob_sha1": "5276464244857a3cc29890ff4a978a197b21f3fc",
+      "sha256": "ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/tdd/SKILL.md",
+      "bytes": 3629,
+      "git_blob_sha1": "01eadaa34e7c9a63a67d6dc3cce1cc81b0e49985",
+      "sha256": "5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/tdd/agents/openai.yaml",
+      "bytes": 87,
+      "git_blob_sha1": "651b838a7663e027b1b8884491e867f26bb9a021",
+      "sha256": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/tdd/mocking.md",
+      "bytes": 1481,
+      "git_blob_sha1": "71cbfee674d93244ce81d1830b930ca9a69200bd",
+      "sha256": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/tdd/tests.md",
+      "bytes": 2214,
+      "git_blob_sha1": "7ab86479f925a1f9e8ba680af33cb3b12e015381",
+      "sha256": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/to-spec/SKILL.md",
+      "bytes": 3043,
+      "git_blob_sha1": "3f52599ae2a4347aee5a07432c2707518e691a7f",
+      "sha256": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/to-spec/agents/openai.yaml",
+      "bytes": 135,
+      "git_blob_sha1": "549e6f76f020a1b9ba65f52ccda336566ee6222a",
+      "sha256": "1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/to-tickets/SKILL.md",
+      "bytes": 5775,
+      "git_blob_sha1": "a31c1a46a74faf3c423578f8d5edd529f6be36d6",
+      "sha256": "d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/to-tickets/agents/openai.yaml",
+      "bytes": 146,
+      "git_blob_sha1": "24605a5db64e4fc750b999aa94aea126bee814ee",
+      "sha256": "21bc6215fffcd7614e9f772bb1760e87cc5fc7dcc707e7d282bc9414267a6090",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/triage/AGENT-BRIEF.md",
+      "bytes": 7942,
+      "git_blob_sha1": "1462fcd9e8cc21921158c296149dc05d9be39d20",
+      "sha256": "7f5f87fed3033df1b06e083c480f3e847b1fbb0647746b8a4c6a50f9f26ef44f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/triage/OUT-OF-SCOPE.md",
+      "bytes": 4667,
+      "git_blob_sha1": "c9fba2f77ee0619975ec8488c0d4861a0c7e3151",
+      "sha256": "1fbf9b432130c6380aa65813b55553cfda150309b27c595e183f8e335b8a190d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/triage/SKILL.md",
+      "bytes": 6558,
+      "git_blob_sha1": "3fd5617e906cf9b71a6b17424791adb905fc248b",
+      "sha256": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/triage/agents/openai.yaml",
+      "bytes": 135,
+      "git_blob_sha1": "acb366cf0f2527e8925ff1223b77610ac0b1be4c",
+      "sha256": "2e683717720cf456d165d0bb1a68bb600d0b6a8ccb61841c172e50d26f95351c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/wayfinder/SKILL.md",
+      "bytes": 12408,
+      "git_blob_sha1": "975d6bf9c0a49d18a651f3335e0b4dcf8650fe31",
+      "sha256": "0c9fa96791aebf3b7d654cf35c6aadde97d81f57c17b07d13b27c14d9c46561f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/wayfinder/agents/openai.yaml",
+      "bytes": 144,
+      "git_blob_sha1": "b37544751e0570f9df8de6c02aef238de8c3e1e0",
+      "sha256": "88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/wizard/SKILL.md",
+      "bytes": 4123,
+      "git_blob_sha1": "c4294ad8298b9b95fc727496b1b802b1f7363fba",
+      "sha256": "bdf31d48211ea559878f95a4f344aeabf8d85897488ba564382bab0b000daac1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/wizard/agents/openai.yaml",
+      "bytes": 96,
+      "git_blob_sha1": "b601bdf3a321e7d32d5714681540b811287d3988",
+      "sha256": "98f44d682d58e262f160dc59a8befc365e0aa65820dd0261864af26aa8e59d83",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/engineering/wizard/template.sh",
+      "bytes": 9498,
+      "git_blob_sha1": "081ed3da860729c5e6fb1e7126c86b07b0ed56f0",
+      "sha256": "6566f147299bc6f1d941e64591ed04385416d543e11f96f564c7228f5018d0ed",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/README.md",
+      "bytes": 2367,
+      "git_blob_sha1": "58652a7267e425b4d0e780e7a8692762af75be91",
+      "sha256": "7a94032bdb61ea0811b26c9830bf7367cb74509967fe3df2c0e433850a503e19",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/chief-of-staff/SKILL.md",
+      "bytes": 4470,
+      "git_blob_sha1": "d823bf86956c570f74545e93b77b25338b437671",
+      "sha256": "1f508d8ebbdbad8704bb24c5016094897a4ebbfe5804e370434b5e5fbeb59c4a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/chief-of-staff/agents/openai.yaml",
+      "bytes": 195,
+      "git_blob_sha1": "d9358ad457d46f6ee33d9bbc6897216a24b25d25",
+      "sha256": "711e33a57dfcf5fe5ea611f360e0b59a6b3aad4ef8bc5c229d566490d7303ab5",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/claude-handoff/SKILL.md",
+      "bytes": 1424,
+      "git_blob_sha1": "77f82fc59c89c3a83ed5a92521dc2869f0533724",
+      "sha256": "79357a18425d66d4c24048bedf83dceb79d3bba356f38014950f764a7fab4026",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/claude-handoff/agents/openai.yaml",
+      "bytes": 141,
+      "git_blob_sha1": "0a7aa5da50d0e73248fc17fb8fe82409ec071eaf",
+      "sha256": "2308a672978864633286fb9f0792b08657e501426b3f7883fc418d5d2eac5eb0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/loop-me/SKILL.md",
+      "bytes": 2522,
+      "git_blob_sha1": "e58a474ca80feffdeb28842bc3bdee37da6510e7",
+      "sha256": "e44d1cc3e760fb86ac42964c2a5f1fcac511715db50fb375f3f7be814de1eaa7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/loop-me/agents/openai.yaml",
+      "bytes": 140,
+      "git_blob_sha1": "1a4f4111192ff75b4771e8a248c603994d5eafdc",
+      "sha256": "b66fa10079957051be6a812f45e55b67ac394b71d5ba88349962b4c9205802c3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/perfect-docs/SKILL.md",
+      "bytes": 4892,
+      "git_blob_sha1": "bc7f1c6302bd847b8a98a7e2dc9096e3c36c9379",
+      "sha256": "77d954d095ec75db277ed4e5e90e619ec5951c4be85ab2acb063dc0406a8f2e2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/perfect-docs/agents/openai.yaml",
+      "bytes": 98,
+      "git_blob_sha1": "a6d282c293a381c3bcc7d76153775e42c784e53d",
+      "sha256": "74ca8cbf9638d07d8b88be028fb5e9435695402f24f6322d58a6fb3e7cb46221",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/perfect-docs/examples.md",
+      "bytes": 1034,
+      "git_blob_sha1": "9fe6379de61d8e1a6cc2c1a53ba1939ecdb0fea6",
+      "sha256": "97da1794bd3fec31850570c818d5500849f2597ca2ca1aa61d811176b09d2e68",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/perfect-docs/guides.md",
+      "bytes": 952,
+      "git_blob_sha1": "e1c56debd156dca309e2c34cef256fc4597c750b",
+      "sha256": "e54d633cd0ff3121b221390e6000cd77f1d80eb315756a9c090cb55189ccc58c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/perfect-docs/learn.md",
+      "bytes": 2505,
+      "git_blob_sha1": "d3a38fafeb40986f3c98579b586db42d61f4676a",
+      "sha256": "608a30158ee2fc69342f02939f277eec9cce53f6e4faf9e1dc72e06be76050c7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/perfect-docs/links.md",
+      "bytes": 1289,
+      "git_blob_sha1": "0d88c1cd246bf23f0fb8f5d919332dd783ee710e",
+      "sha256": "8832881e1bb4819351c9da37ba530c68a9b9f83649b5982cc1ac664a0bd6ea5f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/perfect-docs/reference.md",
+      "bytes": 1442,
+      "git_blob_sha1": "7a09f0f040e2aa67c85d0febe49dc56e32e37a7d",
+      "sha256": "4b9521bc1ba3d82b004b6949eb1d95ce889c3044a50a8e8b74f93db2efae20ee",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/perfect-docs/style.md",
+      "bytes": 973,
+      "git_blob_sha1": "30e3a5d54e03495b5384987bc910a46af8af43bb",
+      "sha256": "097f7f6b31f9593465f97ee313f9e602846a2e76f35db790b981c4d117fae472",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
+      "bytes": 7546,
+      "git_blob_sha1": "7e30047eaeda175de5d93886596a37baf365bb90",
+      "sha256": "29acca66ac99d4532e2a6f0370d8125d7cba1e87c9ac66573203c75189d3e6c7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/setup-ts-deep-modules/agents/openai.yaml",
+      "bytes": 149,
+      "git_blob_sha1": "5d0581bdd4f9337cfb1e13feb7e1e18f43ea9db1",
+      "sha256": "159f680217d50747702620c05fd65734a152185b3219a8ca5ee4630878a354fa",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/setup-ts-deep-modules/dependency-cruiser.config.cjs",
+      "bytes": 3712,
+      "git_blob_sha1": "54030ede7d36b7f72fc0f645fa414efa9b6f63ed",
+      "sha256": "3c4973bec69f73b2117654abf9e666a7c28665b213be20e6d39869e29842428e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/software-factory/EXAMPLE-TASKS.md",
+      "bytes": 3844,
+      "git_blob_sha1": "acb0f2b72d7075be4910b27733b788229c756d55",
+      "sha256": "31c73748cd47b040fb11737f47634bba63b32cc6680000a9b22b6bc898155e49",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/software-factory/GIT-HOSTS.md",
+      "bytes": 7706,
+      "git_blob_sha1": "2c886f0d6c0a8ed17100d1ee7f94da4a07599a18",
+      "sha256": "f6b453cd0b1601c329dcfbffcb4added077683a4b777c819530ff0a940b1147f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/software-factory/OBSERVABILITY-PLATFORMS.md",
+      "bytes": 7849,
+      "git_blob_sha1": "6eceea324a0ec64c1313020107517e3fb8af8d96",
+      "sha256": "c3bd68e1bd105ccdda407a7aa909807131a20117bbf510d1ad0cfefffa25cb4c",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/software-factory/RUNNERS.md",
+      "bytes": 8738,
+      "git_blob_sha1": "18c0be3d2397d1e9cefaf92870fbe3cf905b4a68",
+      "sha256": "85aacfb9acac67948c1659562d60b52c2a13936faddd24de26c9094b35ff70e7",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/software-factory/SKILL.md",
+      "bytes": 6110,
+      "git_blob_sha1": "ba4adc45935e8c24d6bed9b869792e4436ad5979",
+      "sha256": "567326e926d5bab0548aad11effaa6aef3d4dfa1ed385af22413628f49a48285",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/software-factory/TICKET-TRACKERS.md",
+      "bytes": 8465,
+      "git_blob_sha1": "ffae0bd22e419b89cbd2d822a7d35d1a90e14e22",
+      "sha256": "4b68a198d6c1a6d47f9ad7eb1f02cc3e60778a2b1610f8b2ac23f72230d575b2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/writing-beats/SKILL.md",
+      "bytes": 4855,
+      "git_blob_sha1": "3d3b25b605491adc5c62ae5423127717a94b9632",
+      "sha256": "a96abafa2372eede8267d770138b322d6125da8adaa7ccf0a5e08e4ee13ee71e",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/writing-beats/agents/openai.yaml",
+      "bytes": 142,
+      "git_blob_sha1": "e8eaa188d4c70b582eed2d1775fe4c4ea3562b25",
+      "sha256": "ddaef01da61d8e3c5f482c4403033c20cf5823f08a1dbf1d4c871670831d01e2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/writing-fragments/SKILL.md",
+      "bytes": 3558,
+      "git_blob_sha1": "c7c889b880cf9c8d289119dea5ff240641b615ca",
+      "sha256": "298b0edd23df229183630de592ed8aa4289233560f2040691f6eb77caeaad4ea",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/writing-fragments/agents/openai.yaml",
+      "bytes": 140,
+      "git_blob_sha1": "be3713e91e3ddc6c71e04e6b512b6ad6502d7cc8",
+      "sha256": "81167f25ee8ea1bb4b4958f12b6702ea972ad31b05e03ec91e39fa4bae0c2641",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/writing-shape/SKILL.md",
+      "bytes": 5922,
+      "git_blob_sha1": "02f2866d13e72504e010f2ad3458eb9b36b876db",
+      "sha256": "f5e6c57bdd85178ace4a260c92f46da6b64ddee18215b461d875739c68976f72",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/in-progress/writing-shape/agents/openai.yaml",
+      "bytes": 144,
+      "git_blob_sha1": "87e0c736be148002f9db275258cd2f405643ad7b",
+      "sha256": "56de45430e23104ff178415f5ecf7821d51a9cfabd8814b1607ebf39da2ef5cd",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/misc/README.md",
+      "bytes": 684,
+      "git_blob_sha1": "6b169d22be12c078f1e70763d367fe693de342e2",
+      "sha256": "95f0b467b7f3a2bb27421c6536f35392b6846f5ad26b44ab7df00380ed02edf0",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/misc/git-guardrails-claude-code/SKILL.md",
+      "bytes": 2313,
+      "git_blob_sha1": "58bcdd875b164093b95f436fa32a65c6cb5eb572",
+      "sha256": "69b291d655626a01602b998a1836fcb93c058ede68dfafddfd71e87f17074764",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/misc/git-guardrails-claude-code/agents/openai.yaml",
+      "bytes": 112,
+      "git_blob_sha1": "3f5d756f1b9b97d94cef1473fb480ccda5fdfbc1",
+      "sha256": "d53cd783fc0ac208dec9a4c267989284384785aab6422dccdaed42f9e40243ec",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+      "bytes": 507,
+      "git_blob_sha1": "c40b59cb47880fc9da8fe4179bd742f51f09d17d",
+      "sha256": "234922b83c0a1737ee7300806c21ac0f389b07aaeb65c2d71ccedafbc5e1ea4b",
+      "git_mode": "100755"
+    },
+    {
+      "path": "skills/misc/migrate-to-shoehorn/SKILL.md",
+      "bytes": 2795,
+      "git_blob_sha1": "ae4f965e204fc93cedbc4e2c306e92829d93f800",
+      "sha256": "de4da4c11d924fac79c924b2ee3d2db4a5cb98386eb490a599119463d036ae72",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/misc/migrate-to-shoehorn/agents/openai.yaml",
+      "bytes": 110,
+      "git_blob_sha1": "3bd79ee2b502075c6d1fe40e6fe98f4fe3f3c5f5",
+      "sha256": "395c2db852e66a199f1cd07f7ed92d66cb6f0787460c5475926f1a5e778b699d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/misc/scaffold-exercises/SKILL.md",
+      "bytes": 3589,
+      "git_blob_sha1": "d87df28e7d8abb4e57ecc6e47d71c274d16054c7",
+      "sha256": "75f5c9d771606fb9762f16522efc954df11c324f87148d8ff069bce166257de9",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/misc/scaffold-exercises/agents/openai.yaml",
+      "bytes": 108,
+      "git_blob_sha1": "963723a58973effa256cbfe0f23a7bcc03a374b8",
+      "sha256": "525b33913340bea7947ad2de17f2a7c5fb94be543345fe80ae753b9a44ba601d",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/misc/setup-pre-commit/SKILL.md",
+      "bytes": 2258,
+      "git_blob_sha1": "1b9708168263067adb4684d06ebb8f4ccfe9682c",
+      "sha256": "c9819d7f1e3b198064edc1faa3154224ed67395e9f07f5d3cea4b67cf0a11a98",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/misc/setup-pre-commit/agents/openai.yaml",
+      "bytes": 99,
+      "git_blob_sha1": "e5a1c63df9e0703893cdad799bd5e2a6b5e6939d",
+      "sha256": "acf41db398c5c43afe504008bb7d615a97b6498b0f1f6c5b2395254c0bfb57d1",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/README.md",
+      "bytes": 1481,
+      "git_blob_sha1": "6fd3754541f59ef90b420f51603cc061f92f9b7e",
+      "sha256": "8e39d23dc60e4b3e433ea17f0ed79510c73873a2779e9852920c9791a217efc8",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/grill-me/SKILL.md",
+      "bytes": 157,
+      "git_blob_sha1": "3947ff9c4ad980d14fc07fccbf659d47c114e81d",
+      "sha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/grill-me/agents/openai.yaml",
+      "bytes": 137,
+      "git_blob_sha1": "4d6fb0c746c5d21364dce5d0cf8c51eab9712e7b",
+      "sha256": "c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/grilling/SKILL.md",
+      "bytes": 2077,
+      "git_blob_sha1": "d2f09a18e6a6c65c55f1271ba08dfeaf06f0bed3",
+      "sha256": "a146842ed93ca43d833550fa9adf02e58cb63c83fea9d4b4522995b82242d4e2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/grilling/agents/openai.yaml",
+      "bytes": 113,
+      "git_blob_sha1": "ddbdb96139c0c1dfe6bca698f39d0465674b8a39",
+      "sha256": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/handoff/SKILL.md",
+      "bytes": 940,
+      "git_blob_sha1": "a224edc643a20ddb989f9bca1547440169159810",
+      "sha256": "4cbb043950dad2ffd3662ff1a5a0b51ae676004b5cae10e3787e8ee7a4ee69d3",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/handoff/agents/openai.yaml",
+      "bytes": 141,
+      "git_blob_sha1": "6e1d8da121beceddc2f9ec7fa8714c1d914dd11a",
+      "sha256": "5c479fd562c691851690e8b18c8501045bef0943c10743d636b2fae26add1d28",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/teach/GLOSSARY-FORMAT.md",
+      "bytes": 2122,
+      "git_blob_sha1": "fdd7e366ad9760588b28981e42b3d3b561e56aca",
+      "sha256": "9b99859ec28437668130d8f2ce5a342938970f8a1ed4fd38c3eab4f4b5fff210",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/teach/LEARNING-RECORD-FORMAT.md",
+      "bytes": 2747,
+      "git_blob_sha1": "953c61422776b47612c3c945920358ad7b5daee7",
+      "sha256": "701fa34b6748aa89e6c960ffb815257f481a7d77fb2900f9028f7edf3fdd6052",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/teach/MISSION-FORMAT.md",
+      "bytes": 1540,
+      "git_blob_sha1": "45250bb1bad70988bf381625931df64645e10246",
+      "sha256": "8cacbb3c0644d3ae0ea4965564797099401a6930a23f7cf462918576587f2418",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/teach/RESOURCES-FORMAT.md",
+      "bytes": 1924,
+      "git_blob_sha1": "18b588c8b6f96a50ae2352f264928c643d2782e4",
+      "sha256": "e9cacf34026e11a8d1c8f9de88abe5bcbf654f4ebdb25cae8c0de0d5f48f44ec",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/teach/SKILL.md",
+      "bytes": 9733,
+      "git_blob_sha1": "493fa3bae0dada971c4dfb965790e56920b1dced",
+      "sha256": "550482c2d674b085c9043b87bfdc14a8f2ec453c736119e7fcbb1e9332bffeba",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/teach/agents/openai.yaml",
+      "bytes": 139,
+      "git_blob_sha1": "3452a850e3b0c1f0a3d41b2bfd45164d2d38d7f6",
+      "sha256": "5856f3ae8aec742f1499c640aecdd5f1d6af5fa210a7c6ec794de8263a6f733f",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/to-questionnaire/SKILL.md",
+      "bytes": 2904,
+      "git_blob_sha1": "dadd0c00d6a350acaa15bb9ca1b96b20ead684ca",
+      "sha256": "b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/to-questionnaire/agents/openai.yaml",
+      "bytes": 166,
+      "git_blob_sha1": "a58d14765beb4acb4c9708b516310558e1308a22",
+      "sha256": "9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/wait-what/SKILL.md",
+      "bytes": 396,
+      "git_blob_sha1": "9b15cd1a7dda0854ca093e29e3e0de57e241b2ac",
+      "sha256": "d961bb37defd975c539427edb8f450cdbccdcdd552e213c1ece46676a7970905",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/wait-what/agents/openai.yaml",
+      "bytes": 158,
+      "git_blob_sha1": "6f7a9c33f99ec4ba70d986d6fc0de06c8b811bc3",
+      "sha256": "b41faadf741d51e4ea184148b2d1854d93f947aaf754c7844f70a00f04194999",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/writing-for-agents/SKILL-MECHANICS.md",
+      "bytes": 2629,
+      "git_blob_sha1": "9cdbdb22aadc438755392216e75ad9a14cc9832e",
+      "sha256": "c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/writing-for-agents/SKILL.md",
+      "bytes": 10886,
+      "git_blob_sha1": "a37608daf6e835e767deecfb498facecaaba82ba",
+      "sha256": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a",
+      "git_mode": "100644"
+    },
+    {
+      "path": "skills/productivity/writing-for-agents/agents/openai.yaml",
+      "bytes": 102,
+      "git_blob_sha1": "079c933b75743dec18b5d0c01006def20b6aad26",
+      "sha256": "eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b",
+      "git_mode": "100644"
+    }
+  ]
+}

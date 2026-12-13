@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3장 · 대화로 풀리지 않는 질문 · 복습</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+<header><p class="byline">Matt Pocock Skills · 이해 단계 · 3장 · 복습</p><h1>대화로 풀리지 않는 질문: 코드, 1차 자료, 다른 사람</h1><p><small>학습 기준 원본: Matt Pocock Skills · 플러그인 버전 1.3.2 · 개별 버전 미표기 · 2026-12-02 수집 · fe3b143d · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p></header>
+
+<section>
+<h2>한 문단 요약</h2>
+<p>대화로 정할 수 없는 질문은 답이 있는 곳으로 보냅니다. 직접 봐야 답이 나오면 prototype이 질문 하나에 답하는 버릴 코드를 만들고, 결정은 main에, 시제품은 병합하지 않는 <code>prototype/&lt;이름&gt;</code> 브랜치에 남깁니다. ask-matt는 이 우회로를 handoff → prototype → handoff로 주 흐름 2단계에 둡니다. 작업 폴더 밖의 사실이면 research가 백그라운드 에이전트로 1차 자료를 읽고 출처 달린 Markdown 파일 하나를 남깁니다. 다른 한 사람이 아는 일이면 to-questionnaire가 주제가 아니라 받는 사람과 돌려받을 것만 묻고 설문지 파일을 씁니다. 결정은 원래 대화로 돌아와 내립니다.</p>
+</section>
+
+<section>
+<h2>기억할 원문</h2>
+<table>
+<thead><tr><th scope="col">원문</th><th scope="col">뜻과 판단의 근거</th></tr></thead>
+<tbody>
+<tr><th scope="row"><q lang="en">If a question needs a runnable answer (state, business logic, a UI you have to see), detour through a prototype, bridged by /handoff in both directions</q> <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></th><td>prototype만 주 흐름 안의 갈림길에 둡니다. 시제품 세션의 맥락은 원래 대화에 들이지 않고 답만 handoff로 가져옵니다.</td></tr>
+<tr><th scope="row"><q lang="en">Throwaway is a constraint on how the code is written, not a promise to destroy it.</q> <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></th><td>“버린다”는 테스트·추상화 없이 빨리 쓴다는 뜻입니다. 시제품은 지우지 않고 main 밖 브랜치에 증거로 남기고, 구현 이슈가 그 브랜치를 가리킵니다.</td></tr>
+<tr><th scope="row"><q lang="en">Follow every claim back to the source that owns it.</q> <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></th><td>research가 믿는 출처는 공식 문서, 소스 코드, 명세, 제공자 API입니다. 다만 고르는 것은 모델이고 걸러 내는 장치가 없으니 링크 두세 개를 직접 따라가 봅니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></td></tr>
+<tr><th scope="row"><q lang="en">Grill the send, not the subject.</q> <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></th><td>주제를 모르니까 다른 사람에게 묻는 것입니다. 그래서 사용자가 언제나 답할 수 있는 두 가지, 받는 사람과 돌려받을 것만 묻습니다.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>세 스킬 한눈에</h2>
+<table class="inventory">
+<thead><tr><th scope="col"></th><th scope="col">prototype</th><th scope="col">research</th><th scope="col">to-questionnaire</th></tr></thead>
+<tbody>
+<tr><th scope="row">답의 출처</th><td>돌려 보는 코드</td><td>1차 자료</td><td>다른 한 사람</td></tr>
+<tr><th scope="row">부르는 쪽</th><td>사용자나 모델</td><td>사용자나 모델(백그라운드 에이전트)</td><td>사용자만</td></tr>
+<tr><th scope="row">남기는 것</th><td>main의 결정과 답 기록, main 밖 브랜치의 시제품</td><td>출처 달린 Markdown 파일 하나</td><td>현재 폴더의 <code>to-questionnaire-&lt;slug&gt;.md</code></td></tr>
+<tr><th scope="row">버리는 때</th><td>지우지 않음. main에 병합하지 않음</td><td>스킬은 정하지 않음. 문서는 끝나면 보관하거나 지우는 관행을 전함 <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></td><td>원문에 없음</td></tr>
+<tr><th scope="row">제동 장치</th><td>설계가 이미 정해졌으면 /implement. 하루 넘게 만들면 질문을 나눔</td><td>멈출 기준 없음, 중첩 버그 #530. 좁은 질문으로 범위를 정함</td><td>받는 사람 한 명, 갈래형 질문 없음, 전달은 사용자가 함</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>판단의 근거</h2>
+<ul>
+<li><span class="claim author">원문</span> 시제품을 지우지 않게 바꾼 이유는 다음 세션에서 일을 이어받는 사람이 무엇을 보고 일하느냐였습니다. 글로 쓴 요약은 시제품을 설득력 있게 만든 것을 잃습니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></li>
+<li><span class="claim author">원문</span> research의 하위 에이전트 중첩은 스킬이 아니라 하네스가 막아야 한다고 범위 밖으로 정해 두었습니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></li>
+<li><span class="claim reading">해석</span> pstack의 Prototype 플레이북에서는 에이전트가 스스로 돌려 보고 시안을 버립니다. Pocock은 개발자가 아닌 사람이 눌러 보게 하고 증거를 남깁니다.</li>
+</ul>
+</section>
+
+<nav aria-label="관련 자료"><a href="../lessons/0020-mattpocock-beyond-talk.html">수업으로 돌아가기</a><a href="mattpocock-course.html">전체 목차</a><a href="mattpocock-glossary.html">용어집</a><a href="../02-analysis/0020-mattpocock-beyond-talk.md">Obsidian 노트</a></nav>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 버전 미표기 · Matt Pocock Skills 플러그인 버전 1.3.2 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 fe3b143d</a></p>
+<p id="ref-1"><b>1) ask-matt의 2단계 갈림길</b><br>20번째 줄의 둘째 문장 앞부분(굵은 표기는 줄임). 21~23번째 줄이 handoff → prototype → handoff 세 단계. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/SKILL.md">skills/engineering/ask-matt/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/SKILL.md#L20-L23">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) 버린다의 뜻과 바꾼 이유</b><br>5번째 줄의 첫 문장, 28·30번째 줄(답과 시제품이 가는 곳), 35번째 줄(예전에는 지웠다). SKILL.md 26번째 줄이 같은 규칙. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/prototype.md">docs/engineering/prototype.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/prototype.md#L5-L35">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) research의 세 단계</b><br>10번째 줄의 마지막 문장. 6번째 줄이 백그라운드 에이전트와 새 컨텍스트 창. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/research/SKILL.md">skills/engineering/research/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/research/SKILL.md#L1-L12">인용 위치 열기</a></p>
+<p id="ref-4"><b>4) 출처는 모델이 고른다, 중첩 버그</b><br>research 문서 45번째 줄(“The model does.”), 35번째 줄(issue #530). 범위 밖 결정은 .out-of-scope/subagent-recursion.md 7번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/research.md">docs/engineering/research.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/research.md#L33-L45">인용 위치 열기</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/.out-of-scope/subagent-recursion.md#L7">범위 밖 기록 열기</a></p>
+<p id="ref-5"><b>5) to-questionnaire의 핵심 지시</b><br>9번째 줄의 첫 문장. 12·14·16번째 줄이 세 단계. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/productivity/to-questionnaire/SKILL.md">skills/productivity/to-questionnaire/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/to-questionnaire/SKILL.md#L7-L16">인용 위치 열기</a></p>
+<p id="ref-6"><b>6) research 파일의 처리</b><br><q lang="en">ADRs yes. Everything else archive or delete after done.</q> · ADR은 남긴다. 나머지는 끝나면 보관하거나 지운다. (41번째 줄, 문서가 옮긴 Discord 토론의 말) <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/research.md">docs/engineering/research.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/research.md#L39-L41">인용 위치 열기</a></p>
+</section>
+</main></body></html>
