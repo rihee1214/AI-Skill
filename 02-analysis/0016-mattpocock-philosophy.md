@@ -4,7 +4,13 @@
 
 ## 한 문단 요약
 
-Pocock은 바이브 코딩에도, 개발 과정을 통째로 맡아 통제권을 빼앗는 도구에도 반대하고, 오래된 엔지니어링 기본기를 작고 고쳐 쓰기 쉬운 스킬로 옮겼습니다. 그가 꼽은 실패는 넷입니다. 원하는 것을 서로 다르게 이해하는 문제에는 그릴링(grill-me, grill-with-docs)을, 장황함에는 GLOSSARY.md에 쌓는 공유 언어(README는 grill-with-docs를 들지만 1.3.2판에서 실제 기록은 domain-modeling이 맡음)를, 돌아가지 않는 코드에는 피드백 루프(tdd, diagnosing-bugs)를, 진흙 덩어리에는 설계 챙기기(to-spec, improve-codebase-architecture)를 내놓았습니다. 사용자 호출 스킬이 모델 호출 스킬을 불러 조합하는 구조라서 grill-with-docs처럼 한 줄짜리 스킬이 두 문제를 함께 맡고, 조합으로 만들 수 있는 동작에는 새 스킬을 만들지 않습니다. 다만 용어집은 하루짜리 작업이면 건너뛰라고 하고, 구조 개선 스킬은 조사일 뿐이라고 스스로 단서를 붙였습니다.
+Pocock은 바이브 코딩에도, 개발 과정을 통째로 맡아 통제권을 빼앗는 도구에도 반대하고, 오래된 엔지니어링 기본기를 작고 고쳐 쓰기 쉬운 스킬로 옮겼습니다. 그가 꼽은 실패는 넷입니다. 원하는 것을 서로 다르게 이해하는 문제에는 그릴링(grill-me, grill-with-docs)을, 장황함에는 GLOSSARY.md에 쌓는 공유 언어(README는 grill-with-docs를 들지만 1.3.2판에서 실제 기록은 domain-modeling이 맡음)를, 작동하지 않는 코드에는 피드백 루프(tdd, diagnosing-bugs)를, 진흙 덩어리에는 설계 챙기기(to-spec, improve-codebase-architecture)를 내놓았습니다. 사용자 호출 스킬이 모델 호출 스킬을 불러 조합하는 구조라서 grill-with-docs처럼 한 줄짜리 스킬이 두 문제를 함께 맡고, 조합으로 만들 수 있는 동작에는 새 스킬을 만들지 않습니다. 다만 용어집은 하루짜리 작업이면 건너뛰라고 하고, 구조 개선 스킬은 개선할 부분을 찾는 데까지만 책임진다고 스스로 단서를 붙였습니다.
+
+## 이 장에서 기억할 판단
+
+1. 에이전트가 요청을 다르게 알아듣고 엉뚱한 것을 만드는 일이 가장 흔해서 Pocock은 만들기 전에 그릴링을 쓰게 했고, 그 결과 에이전트는 코드를 쓰기 전에 사용자에게 자세히 묻습니다.
+2. 용어를 모르는 에이전트가 한 단어면 될 말을 길게 늘어놓아서 Pocock은 용어를 정해 문서로 남기게 했고, 에이전트는 그 문서에 정한 용어로 짧게 말하게 됩니다.
+3. 합의한 뒤에도 코드가 작동하지 않을 수 있어서 Pocock은 실패하는 테스트를 먼저 쓰는 tdd와 단계마다 확인하는 diagnosing-bugs를 내놓았고, 에이전트는 짐작하는 대신 작은 단위로 결과를 확인하며 나아갑니다.
 
 ## 기억할 원문
 
@@ -24,9 +30,9 @@ Pocock은 바이브 코딩에도, 개발 과정을 통째로 맡아 통제권을
 
 스킬 하나하나가 영구적인 관리 부담이라는 것이 이유입니다.
 
-**이것은 조사이지 구출이 아니다.** [[#참고문헌 5|5)]]
+**이 스킬은 개선할 부분을 찾는 데까지만 책임진다.** [[#참고문헌 5|5)]]
 
-improve-codebase-architecture는 후보를 찾아 주는 조사일 뿐 엉킨 코드를 대신 풀어 주지 않습니다.
+improve-codebase-architecture는 개선할 부분을 찾는 데까지만 책임지고, 엉킨 코드를 대신 풀어 주지 않습니다.
 
 ## 네 가지 실패와 처방
 
@@ -36,7 +42,7 @@ README “Why These Skills Exist”는 코딩 에이전트에서 흔히 보는 �
 | --- | --- | --- |
 | 1. 에이전트가 내가 원한 걸 안 했다 [[#참고문헌 7\|7)]] | grill-me, grill-with-docs | 사람과 에이전트가 서로 다르게 알아들으니, 만들기 전에 에이전트가 자세히 묻게 합니다. README는 변경할 때마다 매번 쓰라고 권합니다. |
 | 2. 에이전트가 너무 장황하다 [[#참고문헌 8\|8)]] | grill-with-docs(README 기준) · 실제 기록은 domain-modeling | 용어를 모르는 에이전트는 한 단어면 될 말을 스무 단어로 늘어놓습니다. 공유 언어를 GLOSSARY.md에 쌓고, 어려운 결정은 ADR로 남깁니다. README는 이 기능을 grill-with-docs에 넣어 소개하지만, 1.3.2판에서 실제로 기록하는 스킬은 domain-modeling이고 grill-with-docs는 그 스킬과 grilling을 불러올 뿐입니다([2장](../lessons/0019-mattpocock-shared-language.html#roles)). |
-| 3. 코드가 안 돌아간다 [[#참고문헌 9\|9)]] | tdd, diagnosing-bugs | 코드가 실제로 어떻게 도는지 피드백이 없으면 에이전트는 앞을 못 보고 일합니다. 정적 타입, 브라우저 접근, 자동 테스트, 그리고 red-green-refactor. |
+| 3. 코드가 작동하지 않는다 [[#참고문헌 9\|9)]] | tdd, diagnosing-bugs | 코드가 실제로 어떻게 작동하는지 확인할 수단이 없으면 에이전트는 짐작으로 일합니다. 정적 타입, 브라우저 접근, 자동 테스트가 필요하고, 자동 테스트에서는 빨강·초록·리팩터링(red-green-refactor) 순환, 곧 실패하는 테스트를 먼저 보고 통과시키는 순환이 결정적입니다. |
 | 4. 진흙 덩어리를 만들었다 [[#참고문헌 10\|10)]] | to-spec, improve-codebase-architecture | 에이전트 덕분에 코딩이 빨라지면 코드가 무질서해지는 속도도 빨라집니다. 처방은 코드 설계를 챙기는 것입니다. |
 
 - **조합 구조.** grill-me의 본문은 grilling을 부르는 한 줄, grill-with-docs의 본문은 grilling과 domain-modeling을 부르는 한 줄입니다. [[#참고문헌 11|11)]] 사용자 호출 스킬은 지휘를, 모델 호출 스킬은 다시 쓸 수 있는 규율을 맡고, 사용자 호출 스킬은 다른 사용자 호출 스킬을 부르지 않습니다. [[#참고문헌 12|12)]] 흐름과 산출물은 [구조 개관](../lessons/0017-mattpocock-architecture.html#flow)에서 다룹니다.
@@ -49,7 +55,7 @@ README “Why These Skills Exist”는 코딩 에이전트에서 흔히 보는 �
 
 ## 비용과 한계
 
-- **원문** 구조 개선 스킬은 조사일 뿐입니다. [[#참고문헌 5|5)]] 하루짜리 작업이면 용어집을 건너뛰고, 검토하지 않은 에이전트 용어집은 없느니만 못합니다. [[#참고문헌 15|15)]] grill-with-docs만 설치하면 돌아가지 않습니다. [[#참고문헌 16|16)]] 그릴링 질문 수에는 일부러 상한이 없습니다. [[#참고문헌 17|17)]]
+- **원문** 구조 개선 스킬은 개선할 부분을 찾는 데까지만 책임집니다. [[#참고문헌 5|5)]] 하루짜리 작업이면 용어집을 건너뛰고, 검토하지 않은 에이전트 용어집은 없느니만 못합니다. [[#참고문헌 15|15)]] grill-with-docs만 설치하면 작동하지 않습니다. [[#참고문헌 16|16)]] 그릴링 질문 수에는 일부러 상한이 없습니다. [[#참고문헌 17|17)]]
 - **해석** ‘매번 그릴링’과 상한 없는 질문은 작은 변경에서 시간이 변경보다 길어질 수 있습니다. 작게 나눌수록 의존 관계를 알아야 하고, 새 스킬을 받지 않으니 자기 작업 순서의 조합은 사용자가 직접 관리합니다.
 - 판단 단계에서 다룰 질문: 어떤 크기와 종류의 변경부터 그릴링 비용이 이득보다 커질까? 에이전트가 쓴 용어집을 누가, 언제 검토해야 할까?
 
@@ -64,7 +70,17 @@ README “Why These Skills Exist”는 코딩 에이전트에서 흔히 보는 �
 
 플러그인 밖: 개발 중 9개(loop-me · writing-beats · writing-fragments · writing-shape · claude-handoff · setup-ts-deep-modules · software-factory · chief-of-staff · perfect-docs) [[#참고문헌 19|19)]], 기타 4개(git-guardrails-claude-code · migrate-to-shoehorn · scaffold-exercises · setup-pre-commit) [[#참고문헌 20|20)]]
 
-[수업 질문](../lessons/0016-mattpocock-philosophy.html#recall) · [전체 목차](../reference/mattpocock-course.html) · [용어집](../reference/mattpocock-glossary.html)
+## 복습 질문
+
+동료가 이렇게 말합니다. “에이전트한테 주문 ‘부분 취소’ 기능을 만들어 달라고 했는데, 열어 보니 주문 전체를 취소하는 기능이 만들어져 있었어. 다음부터는 테스트를 더 많이 쓰게 하면 되겠지?” (가) 이 증상은 README의 네 가지 실패 가운데 어느 것이고, Pocock은 무엇을 먼저 하라고 하나요? 근거가 되는 원문 구절과 그 이유를 쓰세요. (나) 동료가 말한 “테스트를 더 쓰게 하기”가 맞는 처방이 되는 경우를 README는 어떤 조건으로 구분하나요?
+
+- **원문이 요구한 행동.** 실패 1(서로 다르게 이해함)입니다. 만들기 전에 에이전트가 자세히 묻게 하는 그릴링을 쓰고, 저장소 작업이면 grill-with-docs를 씁니다. README는 변경할 때마다 매번 쓰라고 합니다.
+- **원문의 구분.** 실패 3은 “무엇을 만들지 합의했는데도” 코드가 형편없는 경우라는 조건으로 시작합니다. 테스트를 늘리는 처방은 합의한 다음 단계입니다. 원문이 테스트를 쓰지 말라고 한 것은 아닙니다.
+- **독자의 추론.** 잘못 이해한 요구를 기준으로 쓴 테스트는 그 오해를 잡지 못할 수 있습니다. 동료가 ‘부분 취소’를 어떻게 설명했는지, 에이전트가 묻지 않고 바로 만들었는지 먼저 확인합니다.
+
+선택 복습: 하루짜리 작업에도 GLOSSARY.md부터 만들겠다는 동료에게 원문의 단서로 답하기, grill-with-docs만 설치했을 때 작동하지 않는 이유를 스킬을 나눈 방식으로 설명하기.
+
+[수업에서 답 써 보기](../lessons/0016-mattpocock-philosophy.html#recall) · [전체 목차](../reference/mattpocock-course.html) · [용어집](../reference/mattpocock-glossary.html)
 
 ## 참고문헌
 
@@ -76,7 +92,7 @@ README “Why These Skills Exist”는 코딩 에이전트에서 흔히 보는 �
 
 ### 참고문헌 2
 
-“These skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy.” · 이 스킬들은 작고, 고쳐 쓰기 쉽고, 조합할 수 있게 설계했다. 어떤 모델에서든 돌아간다. 수십 년의 엔지니어링 경험에 바탕을 두었다. 마음껏 뜯어고쳐라. 당신 것으로 만들어라. 즐겨라.  
+“These skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy.” · 이 스킬들은 작고, 고쳐 쓰기 쉽고, 조합할 수 있게 설계했다. 어떤 모델에서든 작동한다. 수십 년의 엔지니어링 경험에 바탕을 두었다. 마음껏 뜯어고쳐라. 당신 것으로 만들어라. 즐겨라.  
 19번째 줄 전체(여섯 문장). [README.md](../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/README.md) · [인용 위치 열기](https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/README.md#L19)
 
 ### 참고문헌 3
@@ -94,7 +110,7 @@ Summary 절의 207번째 줄 전체(세 문장). [README.md](../01-originals/mat
 
 “This is built in to every layer of these skills:” · 이것은 이 스킬들의 모든 층에 들어 있다. (199번째 줄)  
 “\[`/to-spec`\](./skills/engineering/to-spec/SKILL.md) quizzes you about which modules you're touching before creating a spec” · to-spec은 명세를 만들기 전에 어떤 모듈을 건드리는지 묻는다. (201번째 줄)  
-“I recommend running it on your codebase once every few days. It is a survey, not a rescue: on a genuinely old codebase it will find real candidates, but it won't untangle the mud for you.” · 며칠에 한 번 코드베이스에 돌리기를 권한다. 이것은 조사이지 구출이 아니다. 정말 오래된 코드베이스에서 진짜 후보를 찾아 주겠지만, 진흙을 대신 풀어 주지는 않는다. (203번째 줄의 둘째~넷째 문장)  
+“I recommend running it on your codebase once every few days. It is a survey, not a rescue: on a genuinely old codebase it will find real candidates, but it won't untangle the mud for you.” · 며칠에 한 번 코드베이스에 실행하기를 권한다. 이 스킬은 개선할 부분을 찾는 데까지만 책임진다. 정말 오래된 코드베이스에서도 실제 후보를 찾아 주지만, 엉킨 코드를 대신 풀어 주지는 않는다. (203번째 줄의 둘째~넷째 문장)  
 [README.md](../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/README.md) · [인용 위치 열기](https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/README.md#L199-L203)
 
 ### 참고문헌 6
@@ -120,9 +136,9 @@ Summary 절의 207번째 줄 전체(세 문장). [README.md](../01-originals/mat
 ### 참고문헌 9
 
 “"Always take small, deliberate steps. The rate of feedback is your speed limit. Never take on a task that’s too big."” · “언제나 작고 신중하게 걸어라. 피드백 속도가 곧 속도의 한계다. 너무 큰 일은 맡지 마라.” (169번째 줄, Thomas & Hunt 인용)  
-“It's time to look at your feedback loops. Without feedback on how the code it produces actually runs, the agent will be flying blind.” · 피드백 루프를 볼 때다. 자기가 만든 코드가 실제로 어떻게 도는지 피드백이 없으면 에이전트는 앞을 못 보고 비행하게 된다. (175번째 줄 전체)  
+“It's time to look at your feedback loops. Without feedback on how the code it produces actually runs, the agent will be flying blind.” · 피드백 루프를 볼 때다. 자기가 만든 코드가 실제로 어떻게 작동하는지 피드백이 없으면 에이전트는 눈을 가린 채 비행하는 것과 같다. 곧 결과를 보지 못한 채 짐작으로 일하게 된다. (175번째 줄 전체)  
 “**The Fix**: You need the usual tranche of feedback loops: static types, browser access, and automated tests.” · 해결책: 흔히 쓰는 피드백 루프들이 필요하다. 정적 타입, 브라우저 접근, 자동 테스트. (177번째 줄)  
-“For automated tests, a red-green-refactor loop is critical. This is where the agent writes a failing test first, then fixes the test.” · 자동 테스트에서는 red-green-refactor 루프가 결정적이다. 에이전트가 먼저 실패하는 테스트를 쓰고, 그다음 그 테스트를 통과시키는 방식이다. (179번째 줄의 첫째·둘째 문장)  
+“For automated tests, a red-green-refactor loop is critical. This is where the agent writes a failing test first, then fixes the test.” · 자동 테스트에서는 빨강·초록·리팩터링(red-green-refactor) 순환이 결정적이다. 에이전트가 실패하는 테스트를 먼저 쓰고, 그다음 그 테스트를 통과시키는 방식이다. (179번째 줄의 첫째·둘째 문장)  
 [README.md](../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/README.md) · [인용 위치 열기](https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/README.md#L167-L179)
 
 ### 참고문헌 10
@@ -164,7 +180,7 @@ Martin Fowler, “UbiquitousLanguage”, 2006년 10월 31일, 첫째·둘째 문
 
 ### 참고문헌 16
 
-“It also needs two other skills present, because its own `SKILL.md` is one line that delegates to them. \[grilling\](https://aihero.dev/skills-grilling) supplies the interview, and \[domain-modeling\](https://aihero.dev/skills-domain-modeling) supplies the writing. Installing `grill-with-docs` alone gets you a skill that does not work.” · 다른 두 스킬도 있어야 한다. 이 스킬의 SKILL.md는 그 둘에게 일을 넘기는 한 줄이기 때문이다. grilling이 인터뷰를, domain-modeling이 기록을 맡는다. grill-with-docs만 설치하면 돌아가지 않는 스킬을 얻게 된다.  
+“It also needs two other skills present, because its own `SKILL.md` is one line that delegates to them. \[grilling\](https://aihero.dev/skills-grilling) supplies the interview, and \[domain-modeling\](https://aihero.dev/skills-domain-modeling) supplies the writing. Installing `grill-with-docs` alone gets you a skill that does not work.” · 다른 두 스킬도 있어야 한다. 이 스킬의 SKILL.md는 그 둘에게 일을 넘기는 한 줄이기 때문이다. grilling이 인터뷰를, domain-modeling이 기록을 맡는다. grill-with-docs만 설치하면 작동하지 않는 스킬을 얻게 된다.  
 27번째 줄 전체(세 문장). [docs/engineering/grill-with-docs.md](../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/grill-with-docs.md) · [인용 위치 열기](https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/grill-with-docs.md#L27)
 
 ### 참고문헌 17

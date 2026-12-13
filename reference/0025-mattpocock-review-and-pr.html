@@ -10,11 +10,17 @@
 <script defer src="../assets/course-reader.js"></script>
 </head>
 <body><main>
-<header><p class="byline">Matt Pocock Skills · 8장 · 복습</p><h1>두 축으로 따로 보고, 본문에는 모양과 증거와 위험을 싣는다</h1><p><small>학습 기준 원본: Matt Pocock Skills · 플러그인 버전 1.3.2 · 개별 버전 미표기 · 2026-12-02 수집 · fe3b143d · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p></header>
+<header><p class="byline">Matt Pocock Skills · 8장 · 복습</p><h1>두 축으로 따로 검토하고 본문에는 그림과 증거와 병합 위험을 싣는다</h1><p><small>학습 기준 원본: Matt Pocock Skills · 플러그인 버전 1.3.2 · 개별 버전 미표기 · 2026-12-02 수집 · fe3b143d · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p></header>
+
+<aside class="takeaways"><h2>이 장에서 기억할 판단</h2><ol>
+<li>잘못된 브랜치 이름이나 빈 변경을 하위 에이전트를 띄운 뒤에야 알게 되는 일을 막으려고 Pocock은 사용자가 준 고정점으로 비교 명령을 먼저 정해 확인하라고 적었고, 그래서 에이전트는 고정점을 짐작하지 않고 물으며 커밋된 변경만 검토합니다.</li>
+<li>하나로 섞은 판정에서는 통과한 기준이 실패한 기준을 가리기 때문에 원문은 저장소 표준(Standards)과 원래 명세(Spec)를 서로 다른 하위 에이전트가 따로 보고 결과를 합치지 말라고 했고, 그래서 에이전트는 보고를 두 덩어리로 내며 전체 1등을 뽑지 않습니다.</li>
+<li>긴 산문 PR 본문으로는 무엇이 바뀌었고 얼마나 위험한지 알기 어려워서 pr은 본문을 그림, 전후 증거, 병합 위험의 세 칸으로 정했고, 그래서 에이전트는 “테스트 통과”라는 주장 대신 전과 후를 보이고 병합 위험을 반박할 수 있는 진술로 적습니다.</li>
+</ol></aside>
 
 <section>
 <h2>한 문단 요약</h2>
-<p>code-review(모델 호출 스킬)는 사용자가 정한 고정점에서 <code>git diff &lt;고정점&gt;...HEAD</code>로 merge-base 이후 커밋된 변경만 잘라 봅니다. 고정점이 없으면 묻고 잘못된 이름이나 빈 변경이면 하위 에이전트를 띄우기 전에 멈춥니다. 변경은 두 축으로 봅니다. Standards는 저장소의 표준 문서와 Fowler 냄새 열두 가지에, Spec은 원래 명세에 비춥니다. 두 축은 새 컨텍스트의 하위 에이전트가 동시에 따로 보고 보고는 합치거나 순위를 다시 매기지 않습니다. pr(모델 호출 스킬)은 어느 스킬도 부르지 않으며 에이전트가 PR 본문을 쓸 때 Summary(가장 작은 그림), Evidence(전후 비교), Merge Danger(되돌릴 수 있는지와 영향 범위)의 세 칸을 쓰게 합니다.</p>
+<p>code-review(모델 호출 스킬)는 사용자가 정한 고정점에서 <code>git diff &lt;고정점&gt;...HEAD</code>로 merge-base 이후 커밋된 변경만 잘라 봅니다. 고정점이 없으면 묻고 잘못된 이름이나 빈 변경이면 하위 에이전트를 띄우기 전에 멈춥니다. 변경은 두 축으로 봅니다. Standards는 저장소의 표준 문서와 공통 점검 항목(Fowler의 코드 냄새 열두 가지)에, Spec은 원래 명세에 비춥니다. 두 축은 새 컨텍스트의 하위 에이전트가 동시에 따로 보고 보고는 합치거나 순위를 다시 매기지 않습니다. pr(모델 호출 스킬)은 부르는 스킬이 없고 에이전트가 PR 본문을 쓸 때 스스로 꺼냅니다. 본문은 Summary(가장 작은 그림), Evidence(전후 비교), Merge Danger(되돌릴 수 있는지와 영향 범위)의 세 칸으로 씁니다.</p>
 </section>
 
 <section>
@@ -22,11 +28,11 @@
 <table>
 <thead><tr><th scope="col">원문</th><th scope="col">뜻과 판단의 근거</th></tr></thead>
 <tbody>
-<tr><th scope="row"><q lang="en">A bad ref or empty diff should fail here, not inside two parallel sub-agents.</q> <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></th><td>범위를 먼저 못 박고 확인합니다. 실패는 비싼 병렬 작업을 띄우기 전에 드러나야 합니다.</td></tr>
+<tr><th scope="row"><q lang="en">A bad ref or empty diff should fail here, not inside two parallel sub-agents.</q> <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></th><td>검토할 범위를 먼저 정해 확인합니다. 잘못된 이름이나 빈 변경은 병렬 작업을 띄우기 전에 드러나야 합니다.</td></tr>
 <tr><th scope="row"><q lang="en">Reporting them separately stops one axis from masking the other.</q> <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></th><td>표준은 지켰는데 엉뚱한 것을 만든 코드, 요청대로 했는데 관례를 깬 코드가 있으니 두 판정을 섞지 않습니다. 마지막 요약도 축마다 가장 심각한 문제만 댑니다.</td></tr>
-<tr><th scope="row"><q lang="en"><b>The repo overrides.</b></q> <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></th><td>문서화된 저장소 표준이 냄새 기준선보다 우선합니다. 냄새는 언제나 “~일 수 있음”으로 보고하는 판단 사항입니다.</td></tr>
-<tr><th scope="row"><q lang="en">It's model-invoked, so the agent reaches for it whenever it writes a PR.</q> <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></th><td>pr을 부르는 스킬은 없습니다. 주 흐름 밖에서 생기는 PR 본문까지 잡으려고 에이전트 판단에 맡긴 것으로 읽힙니다(해석).</td></tr>
-<tr><th scope="row"><q lang="en">You can walk back through two-way doors, but not one-way doors.</q> <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></th><td>값싸게 되돌릴 수 있는 PR이 위험이 낮습니다. 이 판단이 검토자가 어디서 천천히 읽을지 정합니다.</td></tr>
+<tr><th scope="row"><q lang="en"><b>The repo overrides.</b></q> <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></th><td>문서화된 저장소 표준이 공통 점검 항목(코드 냄새 목록)보다 우선합니다. 냄새는 언제나 “~일 수 있음”으로 보고하는 판단 사항입니다.</td></tr>
+<tr><th scope="row"><q lang="en">It's model-invoked, so the agent reaches for it whenever it writes a PR.</q> <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></th><td>pr을 부르는 스킬은 없습니다. <span class="claim reading">해석</span> 주 흐름 밖에서 생기는 PR 본문까지 잡으려고 에이전트 판단에 맡긴 것으로 읽힙니다.</td></tr>
+<tr><th scope="row"><q lang="en">You can walk back through two-way doors, but not one-way doors.</q> <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></th><td>값싸게 되돌릴 수 있는 PR이 위험이 낮습니다. 문서는 이 판단이 검토자가 어디서 천천히 읽을지 알려 준다고 봅니다.</td></tr>
 </tbody>
 </table>
 </section>
@@ -37,9 +43,9 @@
 <li><b>고정점과 점 세 개 비교</b>: <code>git diff A...B</code>는 <code>git diff $(git merge-base A B) B</code>와 같습니다. 스테이징했거나 작업 폴더에만 있는 변경은 보지 않으니 먼저 커밋합니다. 그래서 implement는 커밋한 뒤 리뷰합니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></li>
 <li><b>명세를 찾는 순서</b>: 커밋 메시지의 이슈 참조 → 인자로 받은 경로 → <code>docs/</code>·<code>specs/</code>·<code>.scratch/</code>의 명세 파일 → 사용자에게 묻기. 없으면 Spec 축은 “no spec available”. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></li>
 <li><b>하위 에이전트 지시</b>: Standards는 위반마다 파일과 규칙, 냄새는 이름과 인용(냄새는 판단 사항, 도구가 잡는 것은 건너뜀). Spec은 빠진 요구, 범위 넘침, 잘못 구현한 요구를 명세 줄과 함께. 둘 다 400단어 이내. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></li>
-<li><b>냄새 기준선 열두 가지</b>: Mysterious Name, Duplicated Code, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains, Middle Man, Refused Bequest. 냄새마다 무엇인지와 고치는 방향이 붙어 있습니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></li>
-<li><b>리팩터링의 이사</b>: 1.1.0판(PR #464)에서 tdd의 리팩터링 단계와 <code>refactoring.md</code>를 빼고 code-review에 냄새 기준선을 넣었습니다. code-review 폴더에는 <code>SKILL.md</code>와 <code>agents/openai.yaml</code>뿐입니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></li>
-<li><b>pr의 세 칸</b>: Summary는 의사코드, 호출 트리, 컴포넌트 트리, 파일 트리, Mermaid, 모양을 맞춘 diff 가운데 가장 작은 그림. Evidence는 스크린숏(S-tier), 실행 증거(A-tier). Merge Danger는 되돌릴 수 있는지와 영향 범위 한 낱말. 그림 메뉴는 Dex Horthy의 show-me에서 복사해 왔습니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></li>
+<li><b>공통 점검 항목 열두 가지</b>(코드의 설계 문제를 의심해 볼 코드 냄새, 원문은 smell baseline): Mysterious Name, Duplicated Code, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains, Middle Man, Refused Bequest. 냄새마다 무엇인지와 고치는 방향이 붙어 있습니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></li>
+<li><b>리팩터링이 옮겨 온 자리</b>: 1.1.0판(PR #464)에서 tdd의 리팩터링 단계와 <code>refactoring.md</code>를 빼고 code-review에 냄새 목록을 넣었습니다. code-review 폴더에는 <code>SKILL.md</code>와 <code>agents/openai.yaml</code>뿐입니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></li>
+<li><b>pr의 세 칸</b>: Summary는 의사코드, 호출 트리, 컴포넌트 트리, 파일 트리, Mermaid, 모양을 맞춘 diff 가운데 가장 작은 그림. Evidence는 화면이 바뀌고 환경이 갖춰져 있으면 스크린숏(S-tier), 그다음 테스트 결과나 콘솔 출력 같은 실행 증거(A-tier). Merge Danger는 되돌릴 수 있는지와 영향 범위 한 낱말. 그림 메뉴는 Dex Horthy의 show-me에서 복사해 왔습니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></li>
 </ul>
 </section>
 
@@ -53,9 +59,15 @@
 <ul>
 <li><span class="claim author">원문</span> 하위 에이전트의 보고는 가설이지 증거가 아닙니다. 실행마다 새 지적이 나와 수렴 보장이 없으니 규칙이 붙은 지적만 고치고 멈춥니다. 리뷰는 코드를 쓴 세션이 아닌 새 세션에서 합니다. 에이전트가 자기 변경을 “되돌릴 수 있음”이라 할 때 가장 의심합니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></li>
 <li><span class="claim author">원문</span> 하위 에이전트가 <code>/code-review</code>를 다시 불러 50개 넘게 불어난 보고가 있지만 방지 문장은 하네스의 몫이라며 범위 밖으로 정했습니다. 내장 <code>/code-review</code>와 겹치는 이름은 플러그인 이름을 붙여 부릅니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></li>
-<li><span class="claim reading">해석</span> 두 축을 합치지 않으니 최종 판단은 사람 몫입니다. 명세가 흐리면 Spec 축도 흐리고 표준 문서가 없으면 Standards 축에는 냄새 판단만 남습니다.</li>
+<li><span class="claim reading">해석</span> 두 축을 합치지 않으니 무엇부터 고칠지는 사람이 정해야 합니다. 명세가 흐리면 Spec 축도 흐립니다.</li>
 <li>판단 단계에서 다룰 질문: 수렴하지 않는 리뷰는 무엇을 기준으로 멈출까? 바꾼 에이전트가 내린 병합 위험 판단은 어떤 장치가 있어야 믿을 만할까?</li>
 </ul>
+</section>
+
+<section>
+<h2>복습 질문</h2>
+<p>에이전트가 code-review를 마친 뒤 “가장 심각한 문제는 <code>parseRow</code>의 Feature Envy일 수 있음, 나머지는 사소함”이라고 보고했는데, 명세에 있던 요구(내보낸 CSV 첫 줄에 열 이름)가 빠졌다는 이야기는 없습니다. 이 보고 방식이 원문의 어느 구절에 비춰 무엇을 어겼고 원문은 왜 그렇게 하지 말라고 하는지, 원문대로라면 보고는 어떤 모양이어야 하고 빠진 요구가 정말 검토됐는지 알려면 무엇을 확인해야 하는지 설명해 보세요. <a href="../lessons/0025-mattpocock-review-and-pr.html#recall">수업의 질문과 예시 답</a></p>
+<p>예시 답에서는 원문이 요구한 행동(두 보고를 <code>## Standards</code>와 <code>## Spec</code> 아래 따로 두고 합치거나 순위를 다시 매기지 않음, 축마다 가장 심각한 문제만 적고 전체 1등은 뽑지 않음)과 원문이 댄 이유(한 축이 다른 축을 가림)를 짚습니다. 빠진 요구가 냄새보다 심각하다는 판단은 원문이 아니라 독자의 몫으로 나눕니다. 확인할 것은 Spec 덩어리가 있는지, 명세를 찾지 못해 “no spec available”이라고 적혀 있는지입니다.</p>
 </section>
 
 <nav aria-label="관련 자료"><a href="../lessons/0025-mattpocock-review-and-pr.html">수업으로 돌아가기</a><a href="mattpocock-course.html">전체 목차</a><a href="mattpocock-glossary.html">용어집</a><a href="../02-analysis/0025-mattpocock-review-and-pr.md">Obsidian 노트</a></nav>
@@ -63,11 +75,11 @@
 <section class="citations">
 <h2>참고문헌</h2>
 <p>개별 버전 미표기 · Matt Pocock Skills 플러그인 버전 1.3.2 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 fe3b143d</a></p>
-<p id="ref-1"><b>1) code-review/SKILL.md</b><br>두 축과 병렬 하위 에이전트 6번째 줄부터 11번째 줄까지, 고정점 17번째 줄부터 23번째 줄까지(빈 변경 23번째 줄 둘째 문장), 명세 출처 27번째 줄부터 32번째 줄까지, 표준 출처와 냄새 기준선 36번째 줄부터 56번째 줄까지(저장소 우선 40번째 줄), 하위 에이전트 지시 58번째 줄부터 74번째 줄까지, 모으기 78번째 줄부터 80번째 줄까지, 두 축인 이유 84번째 줄부터 89번째 줄까지. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/code-review/SKILL.md">skills/engineering/code-review/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/code-review/SKILL.md#L1-L89">인용 위치 열기</a></p>
+<p id="ref-1"><b>1) code-review/SKILL.md</b><br>두 축과 병렬 하위 에이전트 6번째 줄부터 11번째 줄까지, 고정점 17번째 줄부터 23번째 줄까지(빈 변경 23번째 줄 둘째 문장), 명세 출처 27번째 줄부터 32번째 줄까지, 표준 출처와 공통 점검 항목 36번째 줄부터 56번째 줄까지(저장소 우선 40번째 줄), 하위 에이전트 지시 58번째 줄부터 74번째 줄까지, 모으기 78번째 줄부터 80번째 줄까지, 두 축인 이유 84번째 줄부터 89번째 줄까지. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/code-review/SKILL.md">skills/engineering/code-review/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/code-review/SKILL.md#L1-L89">인용 위치 열기</a></p>
 <p id="ref-2"><b>2) code-review 문서 페이지와 implement의 커밋 순서</b><br>문서: 커밋하지 않은 작업 81번째 줄, 새 세션 65번째 줄, 가설이지 증거가 아님 73번째 줄, 수렴 보장 없음 77번째 줄. 변경 기록 <code>.changeset/implement-commit-before-review.md</code> 5번째 줄, implement/SKILL.md 15번째 줄과 17번째 줄. 점 세 개 비교는 git 공식 문서 git-diff(2026-12-13 확인). <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/code-review.md">docs/engineering/code-review.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/code-review.md#L65-L81">인용 위치 열기</a> · <a href="https://git-scm.com/docs/git-diff">git-scm.com/docs/git-diff</a></p>
 <p id="ref-3"><b>3) pr/SKILL.md, CREDITS.md, 문서 페이지</b><br>SKILL.md: 머리말 1번째 줄부터 10번째 줄까지, 템플릿 12번째 줄부터 33번째 줄까지, 그림 메뉴 41번째 줄부터 156번째 줄까지, Evidence 160번째 줄부터 164번째 줄까지, Merge Danger 168번째 줄부터 170번째 줄까지(본문 인용 168번째 줄 둘째 문장). CREDITS.md 3번째 줄. 문서 페이지: 자기 판단을 믿지 말 것 31번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/pr/SKILL.md">skills/engineering/pr/SKILL.md</a> · <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/pr/CREDITS.md">CREDITS.md</a> · <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/pr.md">docs/engineering/pr.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/pr/SKILL.md#L1-L170">인용 위치 열기</a></p>
 <p id="ref-4"><b>4) ask-matt가 pr을 안내하는 문장</b><br>32번째 줄의 마지막 문장. 모델 호출로 남길지 가르는 질문은 <code>.agents/invocation.md</code> 6번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/SKILL.md">skills/engineering/ask-matt/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/SKILL.md#L32">인용 위치 열기</a></p>
-<p id="ref-5"><b>5) 리팩터링이 옮겨 온 기록</b><br>CHANGELOG.md 267번째 줄과 269번째 줄(code-review 승격과 냄새 기준선), 313번째 줄(tdd에서 리팩터링 단계와 refactoring.md를 뺌). docs/engineering/tdd.md 31번째 줄, tdd/SKILL.md 38번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/CHANGELOG.md">CHANGELOG.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/CHANGELOG.md#L267-L313">인용 위치 열기</a></p>
+<p id="ref-5"><b>5) 리팩터링이 옮겨 온 기록</b><br>CHANGELOG.md 267번째 줄과 269번째 줄(code-review 승격과 냄새 목록), 313번째 줄(tdd에서 리팩터링 단계와 refactoring.md를 뺌). docs/engineering/tdd.md 31번째 줄, tdd/SKILL.md 38번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/CHANGELOG.md">CHANGELOG.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/CHANGELOG.md#L267-L313">인용 위치 열기</a></p>
 <p id="ref-6"><b>6) 배경지식: 코드 냄새</b><br>Martin Fowler, “CodeSmell”, 2006-02-09. 2026-12-13 확인. <a href="https://martinfowler.com/bliki/CodeSmell.html">martinfowler.com/bliki/CodeSmell.html</a></p>
 <p id="ref-7"><b>7) 배경지식: Google의 코드 리뷰 기준</b><br>Google Engineering Practices, “The Standard of Code Review”. 2026-12-13 확인. <a href="https://google.github.io/eng-practices/review/reviewer/standard.html">google.github.io/eng-practices/review/reviewer/standard.html</a></p>
 <p id="ref-8"><b>8) 재귀 호출과 이름 충돌</b><br>docs/engineering/code-review.md 61번째 줄(50개 넘는 에이전트), <code>.out-of-scope/subagent-recursion.md</code> 35번째 줄(하네스의 책임), <code>.out-of-scope/harness-name-collisions.md</code> 11번째 줄(이름공간을 붙여 부르기). <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/.out-of-scope/subagent-recursion.md">.out-of-scope/subagent-recursion.md</a> · <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/.out-of-scope/harness-name-collisions.md">.out-of-scope/harness-name-collisions.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/.out-of-scope/subagent-recursion.md#L35">인용 위치 열기</a></p>

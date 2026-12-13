@@ -41,7 +41,7 @@
 <tr><th scope="row">prove-it-works</th><td>일을 마친 뒤 완료를 선언하기 전</td><td>기능을 실행한 결과, 실제로 읽은 값, 살펴본 diff</td><td>파일 수정 시각, 자기 보고, 캐시된 출력, “컴파일된다”</td></tr>
 <tr><th scope="row">fix-root-causes</th><td>디버깅할 때</td><td>재현, 계측해서 읽은 실제 상태, 처음 잘못된 곳</td><td>정당하지 않은 상태를 덮은 검증 코드·재시도·삼킨 오류 덕분에 사라진 증상</td></tr>
 <tr><th scope="row">sequence-verifiable-units</th><td>여러 단계로 된 일(스윕, 마이그레이션, 비슷한 수정의 연속), 커밋·PR을 쌓는 순서</td><td>단위마다 돌린 확인, 실패 다음에 수정이 오는 기록</td><td>도구가 고쳤다는 사실만으로 건너뛴 단위 확인</td></tr>
-<tr><th scope="row">test-behavior-not-implementation</th><td>테스트를 쓰거나 고치거나 남길지 정할 때</td><td>동작을 깨면 실패하고 내부만 바꾸면 통과하는 테스트</td><td>동작이 깨져도 통과하는 테스트, 내부 보조 함수 호출을 단언하는 테스트</td></tr>
+<tr><th scope="row">test-behavior-not-implementation</th><td>테스트를 쓰거나 고치거나 남길지 정할 때</td><td>동작을 깨면 실패하고 내부만 바꾸면 통과하는 테스트</td><td>동작이 깨져도 통과하는 테스트, 내부 보조 함수 호출 여부를 검사하는 테스트</td></tr>
 <tr><th scope="row">explain-the-number</th><td>측정하기 전, 잰 숫자를 믿거나 보고하거나 근거로 삼기 전</td><td>실행 중 프로파일·카운터로 밝힌 병목, 실행 횟수와 편차를 함께 적은 숫자</td><td>코드를 읽고 짐작한 병목, 편차보다 작은 차이</td></tr>
 </tbody>
 </table>

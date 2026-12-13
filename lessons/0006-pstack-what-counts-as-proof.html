@@ -171,7 +171,7 @@
 <tr><td><q lang="en">Drive the code through its public interface with a concrete input, and derive the expected value from the requirement.</q></td><td>구체적인 입력으로 공개 인터페이스를 통해 코드를 움직이고 기댓값은 요구 사항에서 끌어낸다.</td></tr>
 <tr><td><q lang="en">What an external service receives is behavior. A call to an internal helper is not.</q></td><td>외부 서비스가 받는 것은 동작이다. 내부 보조 함수를 부른 것은 동작이 아니다.</td></tr>
 <tr><td><q lang="en">Pair "this never happens" with a case where it does happen.</q></td><td>“이런 일은 일어나지 않는다”는 테스트에는 그 일이 실제로 일어나는 경우를 짝지어 둔다.</td></tr>
-<tr><td><q lang="en">Assert the error type that callers branch on, not the message.</q></td><td>오류 메시지가 아니라 호출하는 쪽이 분기에 쓰는 오류 종류를 단언한다.</td></tr>
+<tr><td><q lang="en">Assert the error type that callers branch on, not the message.</q></td><td>오류 메시지가 아니라 호출하는 쪽이 분기에 쓰는 오류 종류를 검사한다.</td></tr>
 </tbody>
 </table>
 <p>tdd 스킬도 같은 기준을 씁니다. 실패하는 테스트는 지금 구현을 옮기지 말고 의도한 동작을 담으라고 하며 나쁜 테스트보다는 테스트가 없는 편이 낫다고 봅니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> 자세한 절차는 <a href="0011-pstack-build-and-clean.html#tdd">9장의 tdd 절</a>에서 읽습니다.</p>
@@ -241,7 +241,7 @@
 <tr><th scope="row">prove-it-works</th><td>기능을 실행한 결과, 실제로 읽은 값, 살펴본 diff</td><td>파일 수정 시각, 자기 보고, 캐시된 출력, “컴파일된다”</td></tr>
 <tr><th scope="row">fix-root-causes</th><td>재현, 계측해서 읽은 실제 상태, 처음 잘못된 곳</td><td>정당하지 않은 상태를 덮은 검증 코드·재시도·삼킨 오류 덕분에 사라진 증상</td></tr>
 <tr><th scope="row">sequence-verifiable-units</th><td>단위마다 돌린 확인, 실패 다음에 수정이 오는 기록</td><td>도구가 고쳤다는 사실만으로 건너뛴 단위 확인</td></tr>
-<tr><th scope="row">test-behavior-not-implementation</th><td>동작을 깨면 실패하고 내부만 바꾸면 통과하는 테스트</td><td>동작이 깨져도 통과하는 테스트, 내부 보조 함수 호출을 단언하는 테스트</td></tr>
+<tr><th scope="row">test-behavior-not-implementation</th><td>동작을 깨면 실패하고 내부만 바꾸면 통과하는 테스트</td><td>동작이 깨져도 통과하는 테스트, 내부 보조 함수 호출 여부를 검사하는 테스트</td></tr>
 <tr><th scope="row">explain-the-number</th><td>실행 중 프로파일·카운터로 밝힌 병목, 실행 횟수와 편차를 함께 적은 숫자</td><td>코드를 읽고 짐작한 병목, 편차보다 작은 차이</td></tr>
 </tbody>
 </table>

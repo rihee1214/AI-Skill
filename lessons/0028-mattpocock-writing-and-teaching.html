@@ -19,43 +19,26 @@
 <p><small>학습 기준 원본: Matt Pocock Skills · 플러그인 버전 1.3.2 · 개별 버전 미표기 · 2026-12-02 수집 · fe3b143d · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p>
 <p class="read-guide"><b>핵심 읽기 약 11분 · 심화까지 약 28분.</b> 접힌 “심화 읽기” 상자는 건너뛰어도 복습 질문에 답할 수 있습니다.</p>
 <aside class="takeaways"><h2>이 장에서 기억할 판단</h2><ol>
-<li>꼭 읽혀야 할 문서가 실행마다 열리기도 하고 안 열리기도 하자 writing-for-agents는 포인터의 문구가 여는 시점을 정한다며 문구부터 다듬으라고 했고, 그 덕에 에이전트는 요청이 문구에 적힌 경우와 맞을 때 그 문서를 더 꾸준히 엽니다.</li>
-<li>에이전트용 문서가 길어지고 모델이 원래 하던 일을 시키는 문장까지 쌓이는 문제에 writing-for-agents는 모든 경우에 필요한 것만 본문에 두고 지워도 행동이 그대로인 문장은 통째로 지우라는 지시로 답했고, 그래서 에이전트는 짧은 본문만 읽다가 일부 경우에만 쓰는 자료를 그때 엽니다.</li>
+<li>꼭 읽혀야 할 문서가 실행마다 열리기도 하고 안 열리기도 하자 writing-for-agents는 포인터의 문구부터 다듬으라고 했고, 그 덕에 에이전트는 요청이 문구에 적힌 경우와 맞을 때 그 문서를 더 꾸준히 엽니다.</li>
+<li>문서가 길어지고 모델이 원래 하던 일을 시키는 문장까지 쌓이자 writing-for-agents는 모든 경우에 필요한 것만 본문에 두고 지워도 행동이 그대로인 문장은 지우라고 했고, 그래서 에이전트는 짧은 본문을 읽다가 일부 경우에만 쓰는 자료를 그때 엽니다.</li>
 <li>세션이 끝나면 대화가 사라져 수업이 끊기는 문제를 막으려고 teach는 미션·학습 기록·수업을 폴더의 파일로 남기게 했으므로, 새 세션의 에이전트는 지난 대화 대신 그 파일을 읽고 다음 수업을 고릅니다.</li>
 </ol></aside>
-<nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#place">두 스킬이 막으려는 문제</a><a href="#pointer">문구가 여는 시점을 정한다</a><a href="#ladder">남길 것, 뺄 것, 지울 것</a><a href="#retro">retro가 먼저 불러오는 이유</a><a href="#teach-state">teach: 상태를 파일로</a><a href="#teach-learning">teach: 오래 남는 배움</a><a href="#background">배경지식</a><a href="#workspace">이 작업공간이라는 사례</a><a href="#tradeoff">비용과 한계</a><a href="#summary">정리</a></nav>
+<nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#place">두 스킬이 막으려는 문제</a><a href="#pointer">문구가 여는 시점을 정한다</a><a href="#ladder">남길 것, 뺄 것, 지울 것</a><a href="#retro">retro가 먼저 불러오는 이유</a><a href="#teach-state">teach: 상태를 파일로</a><a href="#teach-learning">teach: 오래 남는 배움</a><a href="#background">배경지식</a><a href="#workspace">이 작업공간이라는 사례</a><a href="#tradeoff">비용과 한계</a><a href="#summary">정리</a></nav>
 </header>
-
-<section id="terms">
-<h2>먼저 알아 둘 말 <span class="level core">핵심</span></h2>
-<p>다른 말은 <a href="../reference/mattpocock-glossary.html">용어집</a>과 <a href="../reference/pstack-glossary.html">pstack 용어집</a>에 있습니다.</p>
-<table>
-<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
-<tbody>
-<tr><th scope="row" id="term-pointer">컨텍스트 포인터</th><td>컨텍스트 창에 늘 들어 있으면서 창 밖 자료의 이름과 열 조건을 적은 줄(스킬 description, AGENTS.md의 한 줄).</td></tr>
-<tr><th scope="row" id="term-loads">컨텍스트 부담 · 인지 부담</th><td>늘 창에 들어 있는 글이 매 턴 차지하는 자리와 주의(컨텍스트 부담), 어떤 문서를 언제 꺼낼지 사람이 기억하는 수고(인지 부담).</td></tr>
-<tr><th scope="row" id="term-disclosure">점진적 공개(progressive disclosure)</th><td>일부 경우에만 필요한 내용을 별도 파일로 빼고 포인터로 가리키는 방식.</td></tr>
-<tr><th scope="row" id="term-noop">효과 없는 지시(no-op)</th><td>시키지 않아도 모델이 이미 하는 일을 시키는 문장.</td></tr>
-<tr><th scope="row" id="term-storage">저장 강도 · 유창성</th><td>오래 남는 기억의 힘과, 지금 쉽게 떠오르는 정도.</td></tr>
-<tr><th scope="row" id="term-zpd">근접 발달 영역</th><td>혼자서는 못 하지만 도움을 받으면 해낼 수 있는 범위.</td></tr>
-<tr><th scope="row" id="term-record">학습 기록(learning record)</th><td>학습자가 확실히 알게 된 것을 남기는 짧은 문서. ADR처럼 다음 결정을 바꾸는 것만 적는다.</td></tr>
-</tbody>
-</table>
-</section>
 
 <section id="place">
 <h2>두 스킬이 막으려는 문제 <span class="level core">핵심</span></h2>
-<p>AGENTS.md에 규칙을 적어 두었는데 에이전트가 어떤 세션에서는 읽고 어떤 세션에서는 건너뛰었다면, writing-for-agents가 다루는 문제를 겪은 것입니다. 이 스킬은 retro가 부르는 모델 호출 스킬이자 파일을 만들지 않는 참고서입니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></p>
+<p>AGENTS.md에 규칙을 적어 두었는데 에이전트가 어떤 세션에서는 읽고 어떤 세션에서는 건너뛰었다면, writing-for-agents가 다루는 문제를 겪은 것입니다. 이 스킬은 retro가 부르는 모델 호출 스킬이자 파일을 만들지 않는 참고서입니다. 새 용어는 처음 나올 때 풀고 <a href="../reference/mattpocock-glossary.html">용어집</a>에도 모았습니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></p>
 <p>teach가 막으려는 문제는 다릅니다. 대화는 세션이 끝나면 사라지는데 배움은 몇 주씩 이어집니다. teach는 사용자 호출 스킬이라 사용자가 <code>/teach</code>로 불러야 실행되고 에이전트가 스스로 꺼내 쓰지 않습니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup> <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></p>
 </section>
 
 <section id="pointer">
 <h2>writing-for-agents ①: 문서를 여는 시점은 문구가 정한다 <span class="level core">핵심</span></h2>
-<p>writing-for-agents는 스킬의 description과, AGENTS.md에서 어떤 문서를 가리키는 한 줄을 같은 종류로 봅니다. 둘 다 컨텍스트 포인터입니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></p>
+<p>스킬의 description과 AGENTS.md에서 문서를 가리키는 한 줄은 같은 종류입니다. 둘 다 창에 늘 들어 있으면서 창 밖 자료의 이름과 열 조건을 적은 <dfn id="term-pointer">컨텍스트 포인터</dfn>입니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></p>
 <blockquote lang="en">The pointer's <i>wording</i>, not its target, decides when the agent reaches the material, and how reliably. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></blockquote>
 <p class="opening"><strong>에이전트가 그 자료를 언제, 얼마나 꾸준히 열어 보는지는 포인터가 가리키는 대상이 아니라 포인터의 문구가 정한다.</strong></p>
-<p>원문은 꼭 필요한 자료가 흐릿한 문구 뒤에 있는 상태를, 실행할 때마다 결과가 달라지는 버그로 봅니다. 먼저 문구를 다듬고 그래도 안 되면 그때 내용을 본문에 옮기라고 합니다. 문구를 쓰는 규칙은 셋입니다. 열 조건이 되는 핵심 낱말을 앞에 둔다. 문서가 다루는 서로 다른 경우(갈래)마다 조건을 하나씩만 쓴다. 본문이 이미 하는 자기소개는 뺀다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></p>
-<p>포인터를 아껴 써야 하는 이유는 두 부담에 있습니다. 늘 창에 들어 있는 글은 쓰이든 안 쓰이든 매 턴 컨텍스트 부담을 늘립니다. 포인터가 없어 사람이 “그 문서 봐”라고 해야 열리는 자료는 인지 부담이 됩니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
+<p>원문은 꼭 필요한 자료가 흐릿한 문구 뒤에 있으면 실행마다 결과가 달라지는 버그로 봅니다. 먼저 문구를 다듬고 그래도 안 되면 그때 내용을 본문에 옮기라고 합니다. 문구를 쓰는 규칙은 셋입니다. 열 조건이 되는 핵심 낱말을 앞에 둔다. 서로 다른 경우(갈래)마다 조건을 하나씩만 쓴다. 본문이 이미 하는 자기소개는 뺀다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></p>
+<p id="term-loads">포인터를 아껴 써야 하는 이유는 두 부담에 있습니다. 늘 창에 들어 있는 글은 쓰이든 안 쓰이든 매 턴 자리와 주의를 차지합니다(<dfn>컨텍스트 부담</dfn>). 포인터 없는 자료는 사람이 기억했다가 “그 문서 봐”라고 해야 열립니다(<dfn>인지 부담</dfn>). <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
 <details class="deep">
 <summary>인지 부담과 호출 방식, SKILL-MECHANICS.md 전체, Codex에서 생긴 일</summary>
 <p><b>인지 부담은 사람이 주도권을 쥐는 대가.</b> 원문은 인지 부담을 무조건 줄일 대상으로 보지 않습니다. <q lang="en">The human is the index.</q> 어떤 문서가 있는지 기억하는 일은 사람이 맡고, 그 수고는 사람이 주도권을 쥐는 대가라는 말입니다. 사람의 판단이 중요한 곳에는 이 부담을 쓰고, 아닌 곳에서는 덜어 내라고 합니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
@@ -73,14 +56,14 @@
 
 <section id="ladder">
 <h2>writing-for-agents ②: 본문에 둘 것, 밖으로 뺄 것, 지울 것 <span class="level core">핵심</span></h2>
-<p>포인터로 문서를 열었다면 다음은 문서 안입니다. 어떤 내용을 본문에 두고 어떤 내용을 별도 파일로 뺄지는 이 문장으로 가릅니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
+<p>문서 안에서 무엇을 본문에 두고 무엇을 별도 파일로 뺄지는 이 문장으로 가릅니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
 <blockquote lang="en">inline what every branch needs, and push behind a pointer what only some branches reach. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></blockquote>
 <p class="opening"><strong>모든 갈래에 필요한 것은 본문에 두고, 일부 갈래에서만 쓰는 것은 별도 파일로 빼서 포인터로 가리켜라.</strong></p>
-<p>너무 많이 빼면 에이전트에게 꼭 필요한 것이 숨고, 너무 적게 빼면 본문이 길어져 주의가 흩어집니다. 원문은 줄마다 쓸모가 있어도 문서 전체가 너무 길어진 상태를 늘어짐(sprawl)이라 부르며 실패 양상으로 꼽습니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
-<p>무엇을 지울지에도 시험이 있습니다.</p>
+<p>너무 많이 빼면 에이전트에게 꼭 필요한 것이 숨고, 너무 적게 빼면 본문이 길어져 주의가 흩어집니다. 원문은 뒤의 실패를 늘어짐(sprawl)이라 부르고, 내용을 별도 파일로 빼서 포인터로 가리키는 <dfn id="term-disclosure">점진적 공개</dfn>로 고치라고 합니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
+<p>모델이 시키지 않아도 하는 일을 시키는 <dfn id="term-noop">효과 없는 지시</dfn>(no-op)는 지웁니다.</p>
 <blockquote lang="en">an instruction the model already obeys by default pays load to say nothing. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></blockquote>
 <p class="opening"><strong>모델이 이미 기본으로 따르는 지시는 아무 말도 하지 않으면서 부담만 늘린다.</strong></p>
-<p>그 문장을 지웠을 때 에이전트의 행동이 달라지는지 묻고 달라지지 않으면 낱말을 다듬지 말고 문장을 통째로 지웁니다. 답은 읽는 사람이 아니라 모델에 따라 갈리니, 판단이 다르면 말로 다투지 말고 문서를 에이전트에게 실제로 실행시켜 확인하라고 합니다. 지우지 않으면 낡은 문장이 층층이 쌓입니다(sediment). 더하기는 안전해 보이고 빼기는 위험해 보여서입니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></p>
+<p>그 문장을 지웠을 때 에이전트의 행동이 달라지는지 묻고 달라지지 않으면 낱말을 다듬지 말고 문장을 통째로 지웁니다. 답은 모델에 따라 갈리니, 판단이 다르면 말로 다투지 말고 문서를 에이전트에게 실제로 실행시켜 확인하라고 합니다. 지우지 않으면 낡은 문장이 층층이 쌓입니다(sediment). <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></p>
 <details class="deep">
 <summary>SKILL.md의 나머지 규칙: 완료 기준, 나누기, 이끄는 낱말, 금지문, 가지치기 네 가지</summary>
 <p><b>스스로 보여 준 예.</b> writing-for-agents도 스킬을 쓸 때만 필요한 호출 방식을 SKILL-MECHANICS.md로 빼 두었습니다. 문서가 스킬일 때만 그 파일을 읽으라는 한 문장이 포인터입니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
@@ -119,11 +102,10 @@
 
 <section id="teach-state">
 <h2>teach ①: 수업 상태는 대화가 아니라 폴더에 남긴다 <span class="level core">핵심</span></h2>
-<p>teach 원문의 첫 문단이 요청의 성격을 정합니다.</p>
 <blockquote lang="en">This is a stateful request - they intend to learn the topic over multiple sessions. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup></blockquote>
 <p class="opening"><strong>이것은 상태를 지니는 요청이다. 사용자는 이 주제를 여러 세션에 걸쳐 배우려 한다.</strong></p>
-<p>그래서 teach는 실행한 폴더를 학습 작업공간으로 삼고 수업 상태를 일곱 곳에 나눠 둡니다. 왜 배우는지(MISSION.md), 믿을 만한 자료(RESOURCES.md), 확실히 알게 된 것(learning-records/), 수업(lessons/), 요약표와 용어집(reference/), 공용 부품(assets/), 사용자의 수업 취향(NOTES.md)입니다. 다음 수업은 MISSION.md를 근거로 삼고 학습 기록으로 근접 발달 영역을 따져 고릅니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
-<p>문서 페이지는 세션을 새로 열어도 수업이 이어진다고 합니다. 과정의 상태가 대화가 아니라 폴더에 있어서입니다. 흔히 쓰는 방식은 새 세션을 열고 <code>/teach next lesson for &lt;topic&gt;</code>라고 입력하는 것입니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup> <span class="claim reading">해석</span> 그러니 무엇을 파일에 남기느냐가 다음 세션의 에이전트가 무엇을 아느냐를 정합니다. 그래서 학습 기록의 기준도 엄격합니다. <q lang="en">Coverage is not learning. Wait for evidence.</q> 다뤘다고 배운 것은 아니니, 학습자가 해냈다는 증거가 나올 때까지 기록하지 말라는 뜻입니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
+<p>그래서 teach는 실행한 폴더를 학습 작업공간으로 삼고 수업 상태를 일곱 곳에 나눠 둡니다. 미션(MISSION.md), 자료(RESOURCES.md), 확실히 알게 된 것을 적는 <dfn id="term-record">학습 기록</dfn>(learning-records/), 수업(lessons/), 요약표와 용어집(reference/), 공용 부품(assets/), 수업 취향(NOTES.md)입니다. 다음 수업은 MISSION.md를 근거로 삼고 학습 기록으로 <dfn id="term-zpd">근접 발달 영역</dfn>(혼자서는 못 하지만 도움을 받으면 해낼 수 있는 범위)을 따져 고릅니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
+<p>과정의 상태가 폴더에 있으니 세션을 새로 열어도 수업이 이어진다고 문서 페이지는 말합니다. 흔히 쓰는 방식은 새 세션을 열고 <code>/teach next lesson for &lt;topic&gt;</code>라고 입력하는 것입니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup> <span class="claim reading">해석</span> 그러니 무엇을 파일에 남기느냐가 다음 세션의 에이전트가 무엇을 아느냐를 정합니다. 학습 기록의 기준이 엄격한 것도 그래서입니다. <q lang="en">Coverage is not learning. Wait for evidence.</q> 다뤘다고 배운 것은 아니니, 학습자가 해냈다는 증거가 나올 때까지 기록하지 말라는 뜻입니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
 <details class="deep">
 <summary>일곱 파일의 쓰임과 딸린 형식 파일 네 개의 규칙 전부</summary>
 <table>
@@ -149,7 +131,7 @@
 
 <section id="teach-learning">
 <h2>teach ②: 지금 술술 떠오르는 것과 오래 남는 것 <span class="level core">핵심</span></h2>
-<p>수업 하나하나는 무엇을 노릴까요. teach는 두 힘을 나눕니다.</p>
+<p id="term-storage">수업 하나하나는 무엇을 노릴까요. teach는 지금 쉽게 떠오르는 정도(<dfn>유창성</dfn>)와 오래 남는 기억의 힘(<dfn>저장 강도</dfn>)을 나눕니다.</p>
 <blockquote lang="en">Fluency can give the user an illusory sense of mastery, but storage strength is the real goal. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></blockquote>
 <p class="opening"><strong>유창성은 다 익혔다는 착각을 줄 수 있다. 진짜 목표는 저장 강도다.</strong></p>
 <p>그래서 teach는 일부러 조금 어렵게 만들어(바람직한 어려움) 오래 남기라며 세 방법을 듭니다. 기억에서 떠올리기, 시간 간격 두기, 관련된 다른 주제 섞기(기술 연습에만)입니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></p>
@@ -171,16 +153,16 @@
 
 <aside class="background" id="background">
 <h3>배경지식: 바람직한 어려움과 시험 효과</h3>
-<p><b>바람직한 어려움.</b> Elizabeth Bjork와 Robert Bjork는 공부 조건 바꾸기, 주제 섞기, 간격 두기, 다시 보여 주는 대신 시험 보기를 학습을 일부러 어렵게 하는 방법으로 듭니다. 감당할 배경지식이 없으면 바람직하지 않은 어려움이 된다고 덧붙이며 기억의 힘을 저장 강도와 인출 강도(지금 얼마나 쉽게 꺼내나)로 나눕니다. <sup><a href="#ref-28" aria-label="참고문헌 28">28)</a></sup> <span class="claim reading">해석</span> teach의 유창성은 이 인출 강도에 가까워 보입니다.</p>
-<p><b>시험 효과.</b> Roediger와 Karpicke의 실험에서 글을 다시 읽은 학생은 5분 뒤 시험에서 앞섰지만, 2일·1주 뒤에는 떠올려 쓰는 시험을 본 학생이 훨씬 많이 기억했습니다. <sup><a href="#ref-29" aria-label="참고문헌 29">29)</a></sup></p>
-<p class="disclaimer">teach 원문은 desirable difficulty, retrieval practice라는 말만 쓰고 자료를 인용하지 않습니다. Pocock이 이 자료를 참고했다는 뜻이 아니라, 원칙을 이해하는 데 도움이 되는 연관 개념입니다.</p>
+<p><b>바람직한 어려움.</b> Bjork 부부는 공부 조건 바꾸기, 주제 섞기, 간격 두기, 다시 보여 주는 대신 시험 보기를 학습을 일부러 어렵게 하는 방법으로 듭니다. 감당할 배경지식이 없으면 바람직하지 않은 어려움이 된다고 덧붙이고, 기억의 힘을 저장 강도와 인출 강도(지금 얼마나 쉽게 꺼내나)로 나눕니다. <sup><a href="#ref-28" aria-label="참고문헌 28">28)</a></sup> <span class="claim reading">해석</span> teach의 유창성은 이 인출 강도에 가까워 보입니다.</p>
+<p><b>시험 효과.</b> Roediger와 Karpicke의 실험에서 5분 뒤 시험에서는 글을 다시 읽은 학생이 앞섰지만 2일·1주 뒤에는 떠올려 쓰는 시험을 본 학생이 훨씬 많이 기억했습니다. <sup><a href="#ref-29" aria-label="참고문헌 29">29)</a></sup></p>
+<p class="disclaimer">teach 원문은 이 자료를 인용하지 않습니다. Pocock이 참고했다는 뜻이 아니라 원칙을 이해하는 데 도움이 되는 연관 개념입니다.</p>
 </aside>
 
 <section id="workspace">
 <h2>이 작업공간이라는 사례: teach의 지시와 사용자의 조정 <span class="level core">핵심</span></h2>
-<p>지금 읽는 이 수업도 teach로 만들었고 <code>.agents/skills/teach/</code>의 파일은 학습 기준 원본과 같습니다. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup> 여기서는 teach에 없던 장치 하나와 사용자가 바꾼 규칙만 봅니다.</p>
+<p>지금 읽는 이 수업도 teach로 만들었고 <code>.agents/skills/teach/</code>의 파일은 학습 기준 원본과 같습니다. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup></p>
 <p>teach에 없던 장치는 루트의 <a href="../AGENTS.md">AGENTS.md</a>입니다. 첫 문장은 <code>$teach</code>를 실행할 때, 스킬 읽기 수업을 이어 갈 때, 기존 자료를 고칠 때라는 세 경우를 들고, 시작 전에 NOTES.md를 읽으라고 가리킵니다. 둘째 문장은 수업의 목표로 MISSION.md를, 수업 파일과 학습 기록의 형식으로 teach 지침을 가리킵니다. CLAUDE.md는 <code>@AGENTS.md</code> 한 줄로 이 파일을 불러옵니다. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup></p>
-<p><span class="claim reading">해석</span> writing-for-agents가 말하는 컨텍스트 포인터 그대로입니다. teach SKILL.md도 수업을 설계할 때 NOTES.md를 다시 보라고 적지만, 그 문장은 사용자가 teach를 불렀을 때만 창에 들어옵니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup> CLAUDE.md는 모든 세션에 조건 없이 들어갑니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> 사용자는 한 줄만큼 컨텍스트 부담을 더 지는 대신 teach를 부르지 않은 세션에도 NOTES.md를 열 길을 만들었습니다. 긴 규칙은 포인터 뒤에 두었습니다.</p>
+<p><span class="claim reading">해석</span> 이것이 컨텍스트 포인터입니다. teach SKILL.md도 수업을 설계할 때 NOTES.md를 다시 보라고 적지만, 그 문장은 사용자가 teach를 불렀을 때만 창에 들어옵니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup> CLAUDE.md는 모든 세션에 조건 없이 들어갑니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> 사용자는 한 줄만큼 컨텍스트 부담을 더 지는 대신 teach를 부르지 않은 세션에도 NOTES.md를 열 길을 만들었습니다.</p>
 <p>사용자는 NOTES.md에서 teach의 지시도 바꿨습니다. 수업을 핵심과 심화로 나누었고 퀴즈 대신 자기 말로 쓰는 복습 질문을 두었으며 한국어 문장 규칙도 더했습니다. <sup><a href="#ref-26" aria-label="참고문헌 26">26)</a></sup> </p>
 <details class="deep">
 <summary>사용자의 조정 표와 이 작업공간의 폴더 구조</summary>
@@ -210,14 +192,14 @@
 
 <aside class="tradeoff" id="tradeoff">
 <h3>비용과 한계: 문서는 실행해 봐야 알고, 수업은 확인해야 믿는다</h3>
-<p><span class="claim author">원문</span> writing-for-agents에는 자동 평가가 없습니다. 사람이 문서를 직접 실행해 보며 고치다가 중복·쌓인 문장·효과 없는 지시를 더 찾지 못하면 멈춥니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> teach 문서 페이지는 수준을 재는 단계와 복습 일정이 없고 퀴즈 정답이 첫 보기에 몰리는 문제도 지시문으로 못 고쳤다고 밝힙니다. 지어낸 내용을 가르친 사례가 있으니 1차 자료로 확인하라고 합니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></p>
-<p><span class="claim reading">해석</span> NOTES.md는 피드백이 올 때마다 규칙이 늘었습니다. 더하기가 빼기보다 안전해 보이니 늘어짐과 낡은 문장이 생기기 쉬운 자리입니다. 퀴즈를 자유 서술 질문으로 바꾼 조정(심화의 조정 표)은 teach가 바란 즉각 피드백을 약하게 했을 수 있습니다.</p>
+<p><span class="claim author">원문</span> writing-for-agents에는 자동 평가가 없습니다. 사람이 문서를 직접 실행해 보며 확인해야 합니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> teach 문서 페이지는 수준을 재는 단계와 복습 일정이 없고 퀴즈 정답이 첫 보기에 몰리는 문제도 못 고쳤다고 밝히고, 지어낸 내용을 가르친 사례가 있으니 1차 자료로 확인하라고 합니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></p>
+<p><span class="claim reading">해석</span> NOTES.md는 피드백이 올 때마다 규칙이 늘어서 늘어짐과 낡은 문장이 생기기 쉽습니다. 퀴즈를 자유 서술 질문으로 바꾼 조정은 teach가 바란 즉각 피드백을 약하게 했을 수 있습니다.</p>
 <p><b>판단 단계에서 다룰 질문.</b> NOTES.md의 규칙 가운데 효과 없는 지시는 어떻게 가려낼까요? 보기형 퀴즈를 자유 서술 질문으로 바꾼 조정은 무엇을 얻고 무엇을 잃었을까요?</p>
 </aside>
 
 <section id="summary">
-<h2>한 문단으로 정리</h2>
-<p>이 장의 판단은 머리말의 세 가지입니다. 포인터의 문구가 문서를 여는 시점을 정합니다. 본문에는 모든 경우에 필요한 것만 남기고 수업 상태는 폴더에 둡니다. 이해 단계는 이 장에서 끝납니다. <a href="../reference/mattpocock-course.html">전체 목차</a>의 과정 수료 기준에 따라, 스킬마다 Pocock이 겪은 문제, 그래서 쓴 지시, 달라지는 에이전트 행동, 그 비용과 한계를 자기 말로 설명할 수 있는지 점검해 보세요.</p>
+<h2>정리</h2>
+<p>이해 단계는 이 장에서 끝납니다. <a href="../reference/mattpocock-course.html#completion">전체 목차의 과정 수료 기준</a>에 따라, 스킬마다 Pocock이 겪은 문제, 그래서 쓴 지시, 달라지는 에이전트 행동, 그 비용과 한계를 자기 말로 설명할 수 있는지 점검해 보세요. 이 장이라면 머리말의 기억할 판단 세 가지에 비용과 한계 상자를 더하면 됩니다.</p>
 </section>
 
 <section class="recall" id="recall">
@@ -232,15 +214,15 @@
 <label for="reader-answer">내 답</label>
 <textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
 <details><summary>쓴 뒤에 예시 답과 대조하기</summary>
-<p>(가) 길은 루트의 AGENTS.md야. CLAUDE.md가 <code>@AGENTS.md</code>로 불러오니까 teach를 안 불러도 매 세션 창에 들어가 있어. 그 문장에 “스킬 읽기 수업을 이어 가거나”라는 경우가 적혀 있고 시작 전에 NOTES.md를 읽으라고, 목표는 MISSION.md, 형식은 teach 지침을 따르라고 가리켜. writing-for-agents는 스킬 description과 AGENTS.md의 한 줄을 같은 컨텍스트 포인터로 보고 에이전트가 자료를 언제 얼마나 꾸준히 여는지는 포인터의 문구가 정한다고 해. 그러니 “다음 수업”이라는 요청이 “수업을 이어 갈 때”라는 문구와 맞아떨어지면 NOTES.md로 가는 길이 열려. 그다음은 teach 문서 페이지 말대로 상태가 폴더에 있으니까, 학습 기록과 MISSION.md를 읽으면 지난 대화 없이도 이어 갈 수 있어.</p>
+<p>(가) 길은 루트의 AGENTS.md야. CLAUDE.md가 <code>@AGENTS.md</code>로 불러오니까 teach를 안 불러도 매 세션 창에 들어가 있어. 그 문장에 “스킬 읽기 수업을 이어 가거나”라는 경우가 적혀 있고 시작 전에 NOTES.md를 읽으라고, 목표는 MISSION.md, 형식은 teach 지침을 따르라고 가리켜. writing-for-agents는 스킬 description과 AGENTS.md의 한 줄을 같은 컨텍스트 포인터로 보고 에이전트가 자료를 언제 얼마나 꾸준히 여는지는 포인터의 문구가 정한다고 해. 그러니 “다음 수업”이라는 요청이 “수업을 이어 갈 때”라는 문구와 맞아떨어지면 에이전트가 NOTES.md를 열 근거가 생겨. 이건 원문의 원리를 이 작업공간에 적용한 내 해석이야. 그다음은 teach 문서 페이지 말대로 상태가 폴더에 있으니까, 학습 기록과 MISSION.md를 읽으면 지난 대화가 없어도 이어 갈 재료는 있어.</p>
 <p>(나) 원문은 꼭 필요한 자료가 흐릿한 문구 뒤에 있으면 실행마다 결과가 달라진다고만 했지, 문구를 써 두면 늘 열린다고 하지는 않았어. 그래서 작동했다고 말하려면, 이번 세션에서 에이전트가 실제로 NOTES.md와 학습 기록을 열었는지 도구 호출 기록에서 확인해야 해. 어디를 볼지는 내 판단이고, 원문은 판단이 갈리면 문서를 실행해 보고 정하라고만 해. 안 열었다면 원문이 요구한 순서는 먼저 포인터 문구를 다듬고 그래도 안 될 때만 내용을 본문에 옮기는 거야. 문구를 어떻게 다듬을지는 내 추론인데, 내가 실제로 입력하는 “다음 수업” 같은 말을 핵심 낱말로 앞에 두는 방법을 먼저 시험해 보겠어. 가장 확실한 건 문서 페이지가 흔한 방식으로 든 대로 <code>/teach</code>로 직접 부르는 거고.</p>
 <p><small>이 답이 좋은 이유: (가)는 실제 AGENTS.md의 문구와 “문구가 여는 시점을 정한다”는 구절을 이어, 사용자 호출 스킬인 teach를 거치지 않고도 NOTES.md를 여는 길을 설명했습니다. (나)는 포인터가 있다고 반드시 열린다고 말하지 않고 확인할 것(도구 호출 기록)과 원문이 정한 수리 순서(문구 먼저, 본문 옮기기는 나중)를 짚었습니다. 문구를 어떻게 바꿀지는 원문이 정하지 않았으니 내 추론이라고 밝혔습니다.</small></p>
 </details>
 <details><summary>선택 복습</summary>
 <ul>
 <li><b>NOTES.md의 규칙이 계속 늘 때.</b> writing-for-agents의 어떤 실패 양상을 걱정해야 하고 원문은 어떤 시험으로 지울 문장을 고르라고 하나요? <a href="#ladder">writing-for-agents ②</a>를 근거로 답해 보세요. <small>실마리: 늘어짐과 쌓인 낡은 문장. 지웠을 때 행동이 달라지는지 묻고 판단이 갈리면 실행해 본다. 지울 때는 문장을 통째로 지운다. 답은 모델에 따라 갈린다.</small></li>
-<li><b>retro를 고치기 직전에만 writing-for-agents를 불러오면.</b> 무엇이 빠지나요? <a href="#retro">retro 절</a>의 범위 밖 기록을 근거로 답해 보세요. <small>실마리: 보고만 하는 날에도 효과 없는 지시와 스킬 후보를 잴 잣대가 필요하다.</small></li>
-<li><b>이 수업의 자유 서술 복습은.</b> 유창성과 저장 강도 가운데 어느 쪽을 노리고 teach 원문의 어느 방법에 기대나요? <a href="#teach-learning">teach ②</a>를 근거로 답해 보세요. <small>실마리: 기억에서 떠올리기. 다만 즉각 피드백이 약해질 수 있다는 점은 판단 단계에서 다룬다.</small></li>
+<li><b>retro가 무언가를 고치기 직전에만 writing-for-agents를 불러오면.</b> 무엇이 빠지나요? <a href="#retro">retro 절</a>의 범위 밖 기록을 근거로 답해 보세요. <small>실마리: 보고만 하는 날에도 효과 없는 지시와 스킬 후보를 잴 잣대가 필요하다.</small></li>
+<li><b>이 수업의 자유 서술 복습.</b> 유창성과 저장 강도 가운데 어느 쪽을 노리고 teach 원문의 어느 방법에 기대나요? <a href="#teach-learning">teach ②</a>를 근거로 답해 보세요. <small>실마리: 기억에서 떠올리기. 다만 즉각 피드백이 약해질 수 있다는 점은 판단 단계에서 다룬다.</small></li>
 </ul>
 </details>
 </section>

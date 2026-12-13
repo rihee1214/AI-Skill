@@ -4,7 +4,13 @@
 
 ## 한 문단 요약
 
-설치한 뒤 저장소마다 setup을 한 번 돌리면 이슈 트래커, triage 라벨, 도메인 문서 위치가 `docs/agents/` 파일과 CLAUDE.md(또는 AGENTS.md)의 안내 블록으로 남습니다. 스킬 파일은 어디서나 같습니다. 플러그인의 27개 스킬은 사람이 입력해야 불리는 16개와 모델도 부를 수 있는 11개로 나뉩니다. 사용자 호출 스킬은 Skill 도구로 모델 호출 스킬만 부르므로 grill-with-docs, to-spec, to-tickets, implement로 이어지는 주 흐름은 사람이 다음 스킬을 입력해서 잇습니다. to-spec은 대화를 합성하므로 질문부터 티켓까지는 한 컨텍스트 창에서 이어 갑니다.
+저장소마다 setup을 한 번 실행하면 이슈 트래커, triage 라벨, 도메인 문서 위치가 `docs/agents/` 파일과 CLAUDE.md(또는 AGENTS.md)의 안내 블록으로 남고, 스킬 파일은 어디서나 같습니다. 플러그인의 27개 스킬은 사람이 입력해야 실행되는 사용자 호출 스킬 16개와 모델도 부를 수 있는 모델 호출 스킬 11개로 나뉩니다. 사용자 호출 스킬은 Skill 도구로 모델 호출 스킬만 부르므로, 이 과정이 따라가는 대표 흐름(질문 → 명세·티켓 → 구현 → 리뷰·PR → 돌아보기)은 저절로 이어지지 않고 사람이 단계마다 다음 스킬을 입력해 잇습니다. 모든 일이 이 흐름을 다 거치지도 않습니다. to-spec은 다시 묻지 않고 지금까지 합의한 내용과 코드를 바탕으로 명세를 작성하므로, 질문부터 티켓까지는 한 컨텍스트 창에서 이어 갑니다.
+
+## 이 장에서 기억할 판단
+
+1. 저장소마다 이슈 트래커·라벨·문서 위치가 달라서 Pocock은 저장소마다 setup을 한 번 실행해 그 차이를 docs/agents/ 파일에 모으게 했고, 스킬은 어디서나 같은 내용으로 그 파일을 읽다가 설정이 없으면 사람에게 setup을 실행하라고 말합니다.
+2. Pocock은 과정을 통째로 맡는 도구가 사용자의 통제권을 빼앗는다고 보고 사용자 호출 스킬끼리는 서로 부르지 못하게 했고, 에이전트는 다음 단계로 저절로 넘어가지 않으며 사람이 단계마다 다음 스킬을 입력합니다. (두 판단을 잇는 것은 우리의 해석입니다.)
+3. 질문·명세·티켓이 같은 생각 위에 쌓여야 해서 ask-matt는 질문부터 티켓까지 한 컨텍스트 창에서 이어 가게 했고, to-spec은 다시 묻지 않고 그 대화로 명세를 쓰며 구현은 티켓마다 새로 시작합니다.
 
 ## 기억할 원문
 
@@ -16,9 +22,9 @@
 
 주 흐름의 단계들은 모두 사용자 호출 스킬이라 서로 부르지 못합니다. 다음 단계는 사람이 입력합니다.
 
-**사용자를 인터뷰하지 마라. 이미 아는 것을 합성만 하라.** [[#참고문헌 3|3)]]
+**사용자를 인터뷰하지 마라. 이미 아는 것을 모아 정리하기만 하라.** [[#참고문헌 3|3)]]
 
-to-spec의 입력은 파일이 아니라 같은 창의 대화입니다. 그래서 to-tickets가 끝날 때까지 창을 비우지 않습니다. [[#참고문헌 4|4)]]
+to-spec은 다시 묻지 않고 같은 창의 대화와 코드를 바탕으로 명세를 작성합니다. 그래서 to-tickets가 끝날 때까지 창을 비우지 않습니다. [[#참고문헌 4|4)]]
 
 **설정은 이미 주어졌어야 한다. 아니라면 사용자에게 setup을 실행하라고 말하라.** [[#참고문헌 5|5)]]
 
@@ -30,7 +36,7 @@ setup도 사용자 호출 스킬이라 다른 스킬이 대신 부르지 못하�
 - 사용자 호출 16개: ask-matt, grill-me, grill-with-docs, to-spec, to-tickets, implement, implement-spec, triage, wayfinder, improve-codebase-architecture, retro, handoff, teach, to-questionnaire, wait-what, setup-matt-pocock-skills.
 - 모델 호출 11개: grilling, domain-modeling, codebase-design, tdd, code-review, research, prototype, diagnosing-bugs, pr, wizard, writing-for-agents. [[#참고문헌 7|7)]]
 - 공유 기록: 이슈 트래커, GLOSSARY.md와 `docs/adr/`(domain-modeling이 필요할 때 만들고 여러 스킬이 읽음), 브랜치와 커밋. [[#참고문헌 8|8)]]
-- 주 흐름: /grill-with-docs → (여러 세션이면) /to-spec → /to-tickets → 티켓마다 /implement 또는 /implement-spec 한 번 → (PR이면 pr) → /retro. 한 세션 일이면 grill-with-docs 다음 바로 /implement. [[#참고문헌 9|9)]]
+- 대표 흐름: 이 과정은 ask-matt의 주 흐름에 맞춰 장을 배치했습니다. grilling → domain-modeling(1·2장) → prototype·research(3장) → to-spec·to-tickets(4장) → implement·tdd(6장) → code-review·pr(8장) → retro·handoff(10장). 모든 일이 이 순서를 다 거치지는 않습니다. 한 세션 일이면 질문 뒤 바로 /implement로 가고, 들어온 버그 보고는 triage에서, 너무 큰 일은 wayfinder에서 시작해 중간에 합류합니다. 단계는 저절로 이어지지 않고 다음 스킬은 사람이 입력합니다. 사람이 정하는 것: 질문이 끝났는지 확인, 테스트 경계 확인, 티켓 승인, implement와 implement-spec 중 선택, PR 여부, 단계 경계에서 계속·창 비우기·넘기기. 단계별 근거는 [수업의 대표 흐름 표](../lessons/0017-mattpocock-architecture.html#flow)에 있습니다. [[#참고문헌 9|9)]] [[#참고문헌 14|14)]] [[#참고문헌 15|15)]]
 
 ## 호출 관계 전수 조사 요약
 
@@ -45,10 +51,20 @@ Pocock이 참고했다는 뜻이 아니라 이해를 돕는 연관 개념입니�
 ## 비용과 한계
 
 - **원문** 단계 사이의 판단을 “가장 흐릿한 결정”이라 부르고 객관적이지 않다고 인정합니다. [[#참고문헌 13|13)]]
-- **해석** 사람이 다음 스킬과 창을 비울 시점을 기억해야 합니다. 질문 뒤 창을 비우면 to-spec이 입력을 잃습니다. ADR 0001과 실제 원문의 setup 의존 목록이 어긋난 것은 손으로 관리하는 연결이 문서와 어긋나기 쉽다는 신호입니다.
-- 판단 단계에서 다룰 질문: 다음 스킬을 사람이 입력하게 한 설계는 어떤 일에서 통제력이 되고 어떤 일에서 빠뜨림의 원인이 되나? 대화를 중간에 압축해야 할 때도 “to-spec은 묻지 않고 합성한다”는 전제가 성립하나?
+- **해석** 사람이 다음 스킬과 창을 비울 시점을 기억해야 합니다. 질문 뒤 창을 비우면 to-spec이 명세를 쓸 재료를 잃습니다. ADR 0001과 실제 원문의 setup 의존 목록이 어긋난 것은 손으로 관리하는 연결이 문서와 어긋나기 쉽다는 신호입니다.
+- 판단 단계에서 다룰 질문: 다음 스킬을 사람이 입력하게 한 설계는 어떤 일에서 통제력이 되고 어떤 일에서 단계를 빠뜨리는 원인이 되나? 대화가 길어져 to-tickets 전에 압축해야 할 때도 “to-spec은 다시 묻지 않고 지금까지의 대화로 명세를 쓴다”는 전제가 성립하나?
 
-[수업 질문](../lessons/0017-mattpocock-architecture.html#recall) · [수업](../lessons/0017-mattpocock-architecture.html) · [전체 목차](../reference/mattpocock-course.html) · [용어집](../reference/mattpocock-glossary.html) · [복습 노트](../reference/0017-mattpocock-architecture.html)
+## 복습 질문
+
+동료가 /to-tickets로 티켓 다섯 개를 이슈 트래커에 올린 뒤 이렇게 말합니다. “이제 에이전트가 알아서 /implement를 이어 부르겠지. 기다리면 되겠다.” (가) 이 기대가 왜 맞지 않는지 원문의 어느 구절을 근거로 설명하세요. (나) 그렇다면 동료가 다음에 직접 정해야 할 것은 무엇인가요?
+
+- **원문이 정한 것.** to-tickets와 implement는 둘 다 사용자 호출 스킬이고, 사용자 호출 스킬은 모델 호출 스킬은 불러도 다른 사용자 호출 스킬은 절대 부르지 않습니다. 기다려도 implement는 시작되지 않습니다.
+- **원문이 사람에게 맡긴 선택.** 티켓마다 /implement를 부르며 그 사이 /clear로 창을 비우거나, /implement-spec으로 명세 전체를 한 번에 처리합니다. 그 안의 tdd와 code-review는 구현 스킬이 불러 줍니다.
+- **답하는 사람이 덧붙이는 확인.** 티켓에 적힌 막는 관계를 보고 어느 티켓부터 시작할 수 있는지 살펴봅니다. 구현 스킬이 이 순서를 어떻게 다루는지는 6장에서 확인합니다.
+
+선택 복습: /grill-with-docs 뒤 /clear하고 /to-spec을 부르면 왜 문제인지 to-spec이 무엇을 바탕으로 명세를 쓰는지로 설명하기, setup을 실행하지 않은 저장소에서 to-spec이 하는 일 설명하기.
+
+[수업에서 답 써 보기](../lessons/0017-mattpocock-architecture.html#recall) · [수업](../lessons/0017-mattpocock-architecture.html) · [전체 목차](../reference/mattpocock-course.html) · [용어집](../reference/mattpocock-glossary.html) · [복습 노트](../reference/0017-mattpocock-architecture.html)
 
 
 ## 참고문헌
@@ -67,7 +83,7 @@ Pocock이 참고했다는 뜻이 아니라 이해를 돕는 연관 개념입니�
 
 ### 참고문헌 3
 
-**to-spec은 묻지 않고 합성한다** · “This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.” · 이 스킬은 지금 대화의 맥락과 코드 이해를 받아 명세를 만든다. 사용자를 인터뷰하지 마라. 이미 아는 것을 합성만 하라. (7번째 줄)  
+**to-spec은 다시 묻지 않고 명세를 작성한다** · “This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.” · 이 스킬은 지금 대화의 맥락과 코드 이해를 받아 명세를 만든다. 사용자를 인터뷰하지 마라. 이미 아는 것을 모아 정리하기만 하라. (7번째 줄)  
 15번째 줄부터 17번째 줄까지는 테스트할 경계(seam)를 그려 사용자와 맞는지 확인하라고 하고, 19번째 줄은 명세를 이슈 트래커에 게시하고 ready-for-agent 라벨을 붙이라고 한다. [skills/engineering/to-spec/SKILL.md](../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/to-spec/SKILL.md) · [인용 위치 열기](https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/to-spec/SKILL.md#L7-L19)
 
 ### 참고문헌 4
@@ -102,7 +118,7 @@ Pocock이 참고했다는 뜻이 아니라 이해를 돕는 연관 개념입니�
 ### 참고문헌 10
 
 **setup 안내는 꼭 필요한 스킬에만** · “**Hard dependency** (`to-tickets`, `to-spec`, `triage`): include an explicit one-liner” · 강한 의존(to-tickets, to-spec, triage)에는 한 줄 안내를 명시한다. (7번째 줄 앞부분)  
-“**Soft dependency** (`diagnose`, `tdd`, `improve-codebase-architecture`): reference "the project's domain glossary" and "ADRs in the area you're touching" in vague prose only. If the docs aren't there, the skill still works; output is just less sharp.” · 약한 의존(diagnose, tdd, improve-codebase-architecture)은 “프로젝트의 도메인 용어집”과 “건드리는 영역의 ADR”을 느슨한 문장으로만 언급한다. 문서가 없어도 스킬은 돌아가고 결과가 덜 날카로울 뿐이다. (8번째 줄)  
+“**Soft dependency** (`diagnose`, `tdd`, `improve-codebase-architecture`): reference "the project's domain glossary" and "ADRs in the area you're touching" in vague prose only. If the docs aren't there, the skill still works; output is just less sharp.” · 약한 의존(diagnose, tdd, improve-codebase-architecture)은 “프로젝트의 도메인 용어집”과 “건드리는 영역의 ADR”을 느슨한 문장으로만 언급한다. 문서가 없어도 스킬은 작동하고 결과가 덜 날카로울 뿐이다. (8번째 줄)  
 저장소 관리용 결정 기록이다. `diagnose`는 지금의 diagnosing-bugs를 옛 이름으로 부른 것으로 보인다. [.agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md](../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/.agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md) · [인용 위치 열기](https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/.agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md#L5-L8)
 
 ### 참고문헌 11
@@ -121,3 +137,14 @@ Michael Nygard, “Documenting Architecture Decisions”, 2011년 11월 15일. 2
 
 **단계 경계의 판단** · “picking between them is the fuzziest decision in this whole map” · 그중에서 고르는 일이 이 지도 전체에서 가장 흐릿한 결정이다. (ask-matt 71번째 줄 둘째 문장 끝부분) [skills/engineering/ask-matt/SKILL.md](../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/SKILL.md) · [인용 위치 열기](https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/SKILL.md#L71)  
 “The questions are not objective: each has taste in it, and the same boundary can go two ways on two days.” · 이 질문들은 객관적이지 않다. 저마다 취향이 들어 있고, 같은 경계라도 날에 따라 다르게 갈 수 있다. (PHASE-BOUNDARIES 55번째 줄 첫 문장) [skills/engineering/ask-matt/PHASE-BOUNDARIES.md](../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/PHASE-BOUNDARIES.md) · [인용 위치 열기](https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/PHASE-BOUNDARIES.md#L55)
+
+### 참고문헌 14
+
+**진입로 두 가지의 규칙** · “Tickets that `/to-tickets` produced are already agent-ready, so **don't triage them**.” · to-tickets가 만든 티켓은 이미 에이전트가 맡을 수 있는 상태이므로 triage하지 마라. (48번째 줄의 둘째 문장)  
+“When the map clears, **it hands off, it doesn't build**: merge onto the main flow at **`/to-spec`**” · 지도가 걷히면 직접 만들지 않고 넘긴다. /to-spec에서 주 흐름에 합류하라. (54번째 줄 첫 문장 앞부분) [skills/engineering/ask-matt/SKILL.md](../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/SKILL.md) · [인용 위치 열기](https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/SKILL.md#L46-L54)
+
+### 참고문헌 15
+
+**주 흐름 밖에서 합류하는 research, 단계 경계의 handoff** · “The file it produces is something to take *into* the main flow at `/grill-with-docs`, since research feeds the thinking rather than replacing it.” · 이 스킬이 만든 파일은 /grill-with-docs에서 주 흐름으로 가져갈 재료다. research는 생각을 대신하지 않고 생각에 재료를 대기 때문이다. (88번째 줄의 마지막 문장)  
+“**`/handoff`** writes a portable markdown file. Narrow: only for a **new harness**, a **new directory**, a **colleague**, or forking a side task **mid-phase**. What it buys is portability.” · /handoff는 어디로든 가져갈 수 있는 마크다운 파일을 쓴다. 쓰임은 좁다. 새 하네스, 새 디렉터리, 동료에게 넘길 때, 또는 단계 중간에 곁가지 일을 떼어 낼 때만 쓴다. 얻는 것은 들고 다닐 수 있다는 점이다. (75번째 줄 전체)  
+[skills/engineering/ask-matt/SKILL.md](../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/ask-matt/SKILL.md) · [인용 위치 열기](https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt/SKILL.md#L75-L88)
