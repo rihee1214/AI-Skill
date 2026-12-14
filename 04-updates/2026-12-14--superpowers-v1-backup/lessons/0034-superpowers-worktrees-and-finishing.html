@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4장 · 작업 공간을 나누고 마무리하기</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+
+<header>
+<p class="byline">Superpowers · 이해 · 4장</p>
+<h1>작업 공간을 나누고 마무리하기: 시작할 때 떼어 두고, 끝낼 때 사용자에게 묻는다</h1>
+<p><a href="0033-superpowers-writing-plans.html">3장</a>에서 쓴 구현 계획을 실행하기 직전과 직후에 불리는 두 스킬을 읽습니다. 그 사이의 실행은 <a href="0035-superpowers-executing.html">5장</a>에서 봅니다.</p>
+<p>이 장의 질문은 이것입니다. <b>Vincent는 일을 시작하기 전과 끝낸 뒤에 무엇을 에이전트에게 맡기고 무엇을 사용자에게 넘겼는가? 되돌릴 수 없는 일 앞에서는 에이전트를 어떻게 멈추게 했는가?</b></p>
+<p class="read-guide"><b>핵심 읽기 약 15분 · 심화까지 약 35분.</b> 접힌 심화 상자는 건너뛰어도 질문에 답할 수 있습니다.</p>
+<p><small>학습 기준 원본: Superpowers · 플러그인 버전 7.1.0 · 개별 버전 미표기 · 2026-12-14 수집 · 522986da · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p>
+<nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#why">왜 떼어 두나</a><a href="#detect">이미 떼어져 있나</a><a href="#create">어떻게 만드나</a><a href="#baseline">준비와 기준 테스트</a><a href="#background">배경지식</a><a href="#finish">선택지</a><a href="#uncommitted">커밋하지 않은 파일</a><a href="#history">원문 이력과 어긋남</a><a href="#tradeoff">비용과 한계</a><a href="#summary">정리</a></nav>
+</header>
+
+<section id="terms">
+<h2>먼저 알아 둘 말 <span class="level core">핵심</span></h2>
+<p>워크트리, 하네스, 사용자 같은 말은 <a href="../reference/superpowers-glossary.html">용어집</a>에 있습니다. 이 장에서 새로 쓰는 말은 아래와 같습니다.</p>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row" id="term-linked">연결된 워크트리 · 주 체크아웃</th><td><code>git worktree add</code>로 더 만든 작업 폴더가 연결된 워크트리(linked worktree), 원래 폴더가 주 체크아웃입니다. 커밋과 브랜치는 함께 씁니다.</td></tr>
+<tr><th scope="row" id="term-baseline">기준 테스트(baseline)</th><td>손대기 전에 돌려 보는 테스트입니다. 원래 깨져 있던 것을 내 탓으로 오해하지 않게 합니다.</td></tr>
+<tr><th scope="row" id="term-uncommitted">커밋하지 않은 파일</th><td><code>git status --porcelain</code>에 나오는 파일입니다. 고치고 커밋하지 않은 파일과 git이 추적하지 않는 새 파일입니다. git 기록에 없어서 지우면 되살릴 수 없습니다.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="why">
+<h2>왜 실행 전에 떼어 두나 <span class="level core">핵심</span></h2>
+<p><a href="0030-superpowers-architecture.html#flow">구조 개관의 흐름</a>에서 두 스킬은 셋째와 마지막 단계였습니다. 사용자가 부르지 않고 두 실행 스킬이 준비 단계와 마지막 리뷰 뒤에 부릅니다(<a href="0030-superpowers-architecture.html#calls">호출 관계</a>). 적용 조건도 “떼어 놓아야 할 기능 작업을 시작할 때나 구현 계획을 실행하기 전”, “구현이 끝나고 모든 테스트가 통과해 어떻게 합칠지 정할 때”입니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></p>
+<p>왜 떼어 둘까요? 스킬이 사용자에게 건네는 질문에 이유가 들어 있습니다.</p>
+<blockquote lang="en">Would you like me to set up an isolated worktree? It protects your current branch from changes. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></blockquote>
+<p class="opening"><strong>격리된 워크트리를 만들어 드릴까요? 지금 브랜치가 변경에서 보호됩니다.</strong></p>
+<p><span class="claim reading">해석</span> 에이전트가 커밋을 쌓아도 사용자가 쓰던 브랜치와 폴더는 그대로이고 결과가 싫으면 워크트리와 브랜치만 버리면 됩니다. README도 “나란히 개발하는 브랜치”라고 소개합니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
+<p>격리에는 브랜치도 듭니다. 7.1.0부터 두 실행 스킬은 <code>main</code>이나 <code>master</code>에서 시작하면 첫 편집 전에 새 브랜치를 만들고 사용자가 main에서 하라고 분명히 말했을 때만 main에 커밋합니다. “구현해”를 main에 두라는 허락으로 읽지 말라는 뜻입니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup> 7.0.2의 Cursor CLI 시험에서는 21번 모두 허락 없이 main에 커밋했고 새 지시로는 한 번도 없었습니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 이 규칙은 using-git-worktrees가 아니라 실행 스킬에 있습니다.</p>
+</section>
+
+<section id="detect">
+<h2>using-git-worktrees ①: 이미 떼어져 있는지부터 본다 <span class="level core">핵심</span></h2>
+<p>핵심 원칙은 순서입니다.</p>
+<blockquote lang="en">Detect existing isolation first. Then use native tools. Then fall back to git. Never fight the harness. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></blockquote>
+<p class="opening"><strong>이미 격리돼 있는지 먼저 확인하라. 그다음 하네스 고유 도구를 쓰고 그것이 없을 때만 git으로 만든다. 하네스와 다투지 마라.</strong></p>
+<p>첫 단계(Step 0)에서 에이전트는 git에 경로 두 개를 묻습니다. 이 폴더만의 git 디렉터리(<code>GIT_DIR</code>)와 모든 워크트리가 함께 쓰는 디렉터리(<code>GIT_COMMON</code>)입니다. 둘이 다르면 이미 연결된 워크트리 안이니 만들지 않고 프로젝트 준비로 갑니다. 하위 모듈(submodule) 안에서도 두 값이 달라지니 그것부터 가립니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> 자기 합리화 표는 눈짐작으로 건너뛰지 말라고 합니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></p>
+<p>두 값이 같으면 평범한 체크아웃입니다. 지시 파일에 사용자의 워크트리 선호가 적혀 있으면 묻지 않고 따릅니다. 없으면 앞의 질문으로 동의를 받습니다. 사용자가 거절하면 그 자리에서 일합니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
+</section>
+
+<section id="create">
+<h2>using-git-worktrees ②: 하네스 도구가 먼저, git은 대비책 <span class="level core">핵심</span></h2>
+<p id="term-native">만들 때는 하네스가 직접 주는 워크트리 기능, 곧 하네스 고유 도구(native tools)가 먼저입니다. 원문은 <code>EnterWorktree</code>, <code>create_worktree</code>, <code>/worktree</code> 명령, <code>--worktree</code> 플래그를 이름으로 듭니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></p>
+<blockquote lang="en">Using <code>git worktree add</code> when you have a native tool creates phantom state your harness can't see or manage. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></blockquote>
+<p class="opening"><strong>하네스 고유 도구가 있는데 git worktree add를 쓰면 하네스가 보지도 관리하지도 못하는 유령 상태가 생긴다.</strong></p>
+<p>하네스 도구는 위치, 브랜치, 정리를 맡는데 git으로 따로 만든 폴더는 하네스가 모릅니다. 원문은 이것을 “1번 실수”라고 부릅니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> 설계 문서를 보면 이 단계를 “네 도구는 네가 안다”처럼 추상적으로 썼을 때는 시험 6번 중 2번만 통과했습니다. 도구 이름을 적고 사용자의 동의가 곧 그 도구를 쓸 허락이라고 잇자 50번 모두 통과했습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></p>
+<p>7.1.0부터는 새 워크트리를 시작 커밋(<code>START_HEAD</code>)과 비교합니다. 도구가 원격 기본 브랜치에서 만들면 방금 쓴 계획 같은 로컬 커밋이 빠질 수 있어서입니다. 기록이 갈라졌으면 사용자에게 묻습니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></p>
+<p>도구가 없을 때만 git으로 만듭니다. 폴더는 지시 파일에 적힌 폴더, 이미 있는 <code>.worktrees/</code>나 <code>worktrees/</code>(둘 다면 <code>.worktrees/</code>), 없으면 프로젝트 맨 위의 <code>.worktrees/</code> 순입니다. 프로젝트 안 폴더면 <code>git check-ignore</code>로 무시 목록에 들었는지 반드시(MUST) 확인합니다. 들어 있지 않으면 <code>.gitignore</code>에 넣고 커밋합니다. 그러지 않으면 워크트리 내용이 통째로 저장소에 커밋될 수 있습니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> 샌드박스가 막으면 알리고 지금 폴더에서 일합니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></p>
+<details class="deep">
+<summary>Step 0과 Step 1의 세부, 빠른 참조 표, 흔한 자기 합리화 전체</summary>
+<p><b>Step 0의 명령과 보고.</b> 에이전트는 <code>git rev-parse --git-dir</code>과 <code>--git-common-dir</code>을 실제 경로로 바꿔 비교하고 <code>git branch --show-current</code>로 브랜치를, <code>git rev-parse --verify HEAD</code>로 시작 커밋을 적습니다(커밋이 하나도 없으면 <code>unborn</code>). 하위 모듈 검사는 <code>git rev-parse --show-superproject-working-tree</code>가 경로를 내놓는지로 합니다. 이미 연결된 워크트리라면 브랜치가 있을 때 “이미 <code>&lt;경로&gt;</code>의 격리된 작업 공간, 브랜치 <code>&lt;이름&gt;</code>”이라고, 분리된 HEAD면 “외부에서 관리하는 작업 공간이라 마무리할 때 브랜치를 만들어야 한다”고 보고합니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
+<p><b>하네스 도구를 쓴 뒤.</b> 도구에 기준 커밋을 넘길 수 있으면 <code>START_HEAD</code>를 넘깁니다. <code>EnterWorktree</code>처럼 세션을 새 워크트리로 옮기는 도구도 있고 <code>create_worktree</code>처럼 경로만 돌려주는 도구도 있으니, 이후 모든 일은 새 워크트리 경로에서 합니다. 기준 커밋 확인은 <code>START_HEAD</code>가 <code>unborn</code>이면 건너뜁니다. 새 워크트리의 HEAD가 <code>START_HEAD</code>의 조상이면 <code>git merge --ff-only</code>로 따라잡고 어느 쪽의 조상도 아니면 <code>DIVERGED:</code>를 출력합니다. 그 출력이 나오거나 따라잡기가 실패하면 아무것도 되돌리지 말고 사용자에게 묻습니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> Codex 쪽 참고 문서는 Codex App에서 손으로 <code>git worktree add</code>를 하면 앱의 비교 화면과 PR 버튼이 원래 체크아웃을 계속 가리키니 첫 쓰기 전에 사용자에게 알리라고 합니다. Codex CLI의 <code>create_worktree</code>는 작업을 옮기지 않으니 돌려받은 경로에서 일하고 원격 기본 브랜치가 아닌 기준이 필요하면 <code>ref</code>를 넘기라고 합니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></p>
+<p><b>git 대비책의 세부.</b> 무시 목록 확인은 고른 폴더 이름에 빗금을 붙여 <code>git check-ignore -q "&lt;폴더&gt;/"</code>로 하고 종료 코드가 1(무시되지 않음)일 때만 <code>.gitignore</code>를 고칩니다. 저장소 밖 폴더는 이 확인을 건너뜁니다. 저장소 밖에서는 이 명령이 128로 끝나기 때문입니다. 워크트리는 <code>git worktree add "$worktree_path" -b "$BRANCH_NAME"</code>로 만들고 그 폴더로 들어갑니다. 7.1.0은 이 예시에서 변수 이름 <code>path</code>를 바꿨습니다. Zsh에서 <code>path</code>는 <code>PATH</code>와 묶여 있어 git을 찾지 못하게 만들 수 있었습니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></p>
+<table>
+<caption>빠른 참조 표 전체(13행)</caption>
+<thead><tr><th scope="col">상황</th><th scope="col">할 일</th></tr></thead>
+<tbody>
+<tr><th scope="row">이미 연결된 워크트리 안</th><td>만들지 않는다(Step 0)</td></tr>
+<tr><th scope="row">하위 모듈 안</th><td>평범한 저장소로 다룬다(Step 0의 하위 모듈 검사)</td></tr>
+<tr><th scope="row">하네스 고유 도구가 있음</th><td>그 도구를 쓴다(Step 1a)</td></tr>
+<tr><th scope="row">고유 도구가 없음</th><td>git 대비책(Step 1b)</td></tr>
+<tr><th scope="row"><code>.worktrees/</code>가 있음</th><td>그 폴더를 쓴다(무시 여부 확인)</td></tr>
+<tr><th scope="row"><code>worktrees/</code>가 있음</th><td>그 폴더를 쓴다(무시 여부 확인)</td></tr>
+<tr><th scope="row">둘 다 있음</th><td><code>.worktrees/</code>를 쓴다</td></tr>
+<tr><th scope="row">둘 다 없음</th><td>지시 파일을 확인하고 없으면 <code>.worktrees/</code></td></tr>
+<tr><th scope="row">폴더가 무시되지 않음</th><td><code>.gitignore</code>에 넣고 커밋</td></tr>
+<tr><th scope="row">만들 때 권한 오류</th><td>샌드박스 대비책, 그 자리에서 일한다</td></tr>
+<tr><th scope="row">기준 테스트 실패</th><td>실패를 보고하고 묻는다</td></tr>
+<tr><th scope="row">package.json이나 Cargo.toml이 없음</th><td>의존성 설치를 건너뛴다</td></tr>
+<tr><th scope="row">계획이 여러 저장소를 건드림</th><td>저장소마다 같은 브랜치 이름으로 워크트리를 하나씩 만든다</td></tr>
+</tbody>
+</table>
+<table>
+<caption>using-git-worktrees의 흔한 자기 합리화 전체(5행)</caption>
+<thead><tr><th scope="col">핑계</th><th scope="col">원문의 답</th></tr></thead>
+<tbody>
+<tr><th scope="row">“보나 마나 워크트리 안이 아니니 확인할 필요 없다”</th><td>Step 0을 돌려라. 하네스가 만든 격리와 하위 모듈은 둘 다 눈짐작을 속인다. 확인 명령이 답을 정한다.</td></tr>
+<tr><th scope="row">“고유 도구를 찾느니 <code>git worktree add</code>가 빠르다”</th><td>고유 도구가 위치, 브랜치, 정리를 맡는다. 그 도구를 건너뛰는 것이 1번 실수다. 하네스가 보지도 관리하지도 못하는 유령 상태가 생긴다.</td></tr>
+<tr><th scope="row">“워크트리 폴더는 당연히 이미 무시돼 있을 것이다”</th><td><code>git check-ignore</code>를 돌려라. 무시되지 않은 워크트리 폴더는 트리 전체를 저장소에 커밋한다.</td></tr>
+<tr><th scope="row">“폴더 이름은 아무거나 괜찮다”</th><td>명시한 지시가 이미 있는 프로젝트 폴더보다, 그 폴더가 <code>.worktrees/</code> 기본값보다 앞선다.</td></tr>
+<tr><th scope="row">“새 작업 공간이니 기준 테스트는 나중에 해도 된다”</th><td>깨진 기준은 이후의 모든 실패를 모호하게 만든다. 지금 테스트를 돌려라. 실패를 안고 넘어갈지는 사용자가 정한다.</td></tr>
+</tbody>
+</table>
+<p><b>하네스별 시험.</b> 설계 문서의 2026-04-06 표에서 에이전트가 중간에 부를 수 있는 워크트리 도구는 Claude Code의 <code>EnterWorktree</code>뿐이었습니다. Claude Code는 Step 1a로 50번 중 50번, Codex CLI는 git 대비책으로 6번 중 6번, Gemini CLI와 Cursor Agent는 시작할 때 워크트리를 켰으면 Step 0, 아니면 Step 1b로 각각 한 번씩 확인했습니다. Codex App은 Step 0 감지를 한 번 모의로 확인했고 OpenCode는 CLI가 없어 시험하지 못했습니다. 도구 이름을 적는 방식은 다른 하네스가 새 이름의 도구를 내면 목록을 고쳐야 한다는 위험으로 남겨 두었습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></p>
+</details>
+</section>
+
+<section id="baseline">
+<h2>using-git-worktrees ③: 준비 명령과 기준 테스트 <span class="level core">핵심</span></h2>
+<p>작업 공간이 어디서 왔든 다음 두 단계는 같습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> 먼저 프로젝트 파일을 보고 준비 명령을 고릅니다. 원문 목록 전체입니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup></p>
+<table>
+<thead><tr><th scope="col">이 파일이 있으면</th><th scope="col">돌리는 명령</th><th scope="col">생태계</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>package.json</code></th><td><code>npm install</code></td><td>Node.js</td></tr>
+<tr><th scope="row"><code>Cargo.toml</code></th><td><code>cargo build</code></td><td>Rust</td></tr>
+<tr><th scope="row"><code>requirements.txt</code></th><td><code>pip install -r requirements.txt</code></td><td>Python</td></tr>
+<tr><th scope="row"><code>poetry.lock</code>, 또는 <code>pyproject.toml</code> 안의 <code>[tool.poetry]</code></th><td><code>poetry install</code></td><td>Python</td></tr>
+<tr><th scope="row"><code>go.mod</code></th><td><code>go mod download</code></td><td>Go</td></tr>
+</tbody>
+</table>
+<p>poetry 조건은 7.1.0에서 좁혔습니다. Poetry를 쓰지 않는 프로젝트에도 <code>pyproject.toml</code>이 있어서입니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> 그다음 테스트(<code>npm test</code>, <code>cargo test</code>, <code>pytest</code>, <code>go test ./...</code>)를 돌려 통과하면 경로와 테스트 수를 보고하고 실패하면 계속할지 원인을 볼지 묻습니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup></p>
+<blockquote lang="en">A dirty baseline makes every later failure ambiguous. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></blockquote>
+<p class="opening"><strong>처음부터 깨진 상태로 시작하면 나중의 모든 실패가 모호해진다.</strong></p>
+<p>기준 테스트는 끝에서 “내가 깨뜨렸나”를 가릴 비교 대상입니다. 실패를 안고 갈지는 사용자가 정합니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> 계획이 여러 저장소를 건드리면 저장소마다 같은 브랜치 이름으로 워크트리를 하나씩 만듭니다(7.1.0). <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></p>
+</section>
+
+<aside class="background" id="background">
+<h3>배경지식: Git의 연결된 워크트리와 지우기 규칙</h3>
+<p>Git 공식 문서에 따르면 저장소 하나는 작업 폴더를 여럿 가질 수 있어 브랜치를 동시에 여러 개 꺼내 둘 수 있습니다. 연결된 워크트리는 <code>HEAD</code>, <code>index</code> 같은 워크트리별 파일만 따로 갖고 나머지는 공유합니다. 그 안에서 <code>$GIT_DIR</code>은 전용 디렉터리를, <code>$GIT_COMMON_DIR</code>은 주 워크트리의 <code>.git</code>을 가리킵니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> <span class="claim reading">해석</span> Step 0의 비교가 이 구조에 기댑니다.</p>
+<p><code>git worktree remove</code>는 추적하지 않는 파일도 수정도 없는 깨끗한 워크트리만 지웁니다. 그렇지 않으면 <code>--force</code>가 있어야 합니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> <code>git check-ignore</code>는 무시되면 0, 하나도 무시되지 않으면 1, 오류면 128로 끝납니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> <span class="claim reading">해석</span> 무시된 파일은 <code>remove</code>를 막지 못합니다. finishing 절에서 이 점이 다시 나옵니다.</p>
+<p class="disclaimer">Vincent가 이 문서를 참고했다는 뜻이 아니라, 스킬이 쓰는 git 명령을 이해하는 데 도움이 되는 자료입니다.</p>
+</aside>
+
+<section id="finish">
+<h2>finishing ①: 테스트가 통과해야 선택지가 나온다 <span class="level core">핵심</span></h2>
+<p>finishing의 핵심 원칙도 순서입니다.</p>
+<blockquote lang="en">Verify tests → Detect environment → Present options → Execute choice → Clean up. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></blockquote>
+<p class="opening"><strong>테스트 확인 → 환경 파악 → 선택지 제시 → 고른 것 실행 → 정리.</strong></p>
+<p>전체 테스트가 실패하면 멈추고 선택지는 통과한 뒤에야 나옵니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> “아까 통과했다”는 통하지 않습니다. 통과는 그 테스트를 돌린 코드만 증명하기 때문입니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup> 이어서 Step 0과 같은 두 경로로 환경을 봅니다. 작업이 갈라져 나온 기준 브랜치를 모르면 짐작을 말하고 묻습니다. 잘못된 브랜치에 병합하면 되돌리기 비쌉니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup></p>
+<p>선택지는 적힌 그대로 셋입니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
+<table>
+<thead><tr><th scope="col">원문 선택지와 뜻</th><th scope="col">고르면 하는 일</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span lang="en">1. Merge back to &lt;base-branch&gt; locally</span><small>기준 브랜치에 로컬 병합</small></th><td>병합 결과에서 테스트를 다시 돌려 통과하면 정리하고 브랜치를 지운다. 실패하면 그대로 둔다.</td></tr>
+<tr><th scope="row"><span lang="en">2. Push and create a Pull Request</span><small>푸시하고 PR 만들기</small></th><td>PR을 만들고 피드백을 고칠 곳이니 워크트리는 남긴다.</td></tr>
+<tr><th scope="row"><span lang="en">3. Keep the branch as-is (I'll handle it later)</span><small>그대로 두기(나중에 내가 처리)</small></th><td>브랜치 이름과 워크트리 경로만 알린다.</td></tr>
+</tbody>
+</table>
+<p>브랜치 없이 커밋을 직접 가리키는 분리된 HEAD에서는 병합을 뺀 둘(새 브랜치로 푸시하고 PR, 그대로 두기)만 보입니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup> 고르는 것은 사용자입니다. “당연히 병합을 원하겠지”라는 핑계에 원문은 메뉴를 보여 주고 기다리라고 답합니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+<p>버리기는 메뉴에 없습니다.</p>
+<blockquote lang="en">Discarding the work happens only in response to your human partner explicitly asking for it <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></blockquote>
+<p class="opening"><strong>작업 버리기는 사용자가 분명히 요청했을 때만 한다.</strong></p>
+<p>요청이 와도 지울 브랜치, 커밋, 워크트리를 보여 주고 사용자가 <code>discard</code>를 직접 입력해야 진행합니다. “응, 없애 줘”는 확인이 아닙니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></p>
+<details class="deep">
+<summary>환경별 메뉴, 선택지마다의 명령 순서, 빠른 참조 표, 흔한 자기 합리화 15행</summary>
+<p><b>버리기가 메뉴에서 빠진 때.</b> 6.2.0 전에는 메뉴 넷째 줄이 “Discard this work”였습니다. 릴리스 노트는 병합 옆에 버리기를 두면 다 만들고 통과한 작업을 없애라고 권하는 꼴이라 뺐다고 적습니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></p>
+<table>
+<caption>Step 2가 정하는 메뉴와 정리 방식</caption>
+<thead><tr><th scope="col">상태</th><th scope="col">메뉴</th><th scope="col">정리</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>GIT_DIR == GIT_COMMON</code>(평범한 저장소)</th><td>선택지 셋</td><td>정리할 워크트리가 없다</td></tr>
+<tr><th scope="row"><code>GIT_DIR != GIT_COMMON</code>, 이름 있는 브랜치</th><td>선택지 셋</td><td>만든 쪽을 보고 정리한다(Step 6)</td></tr>
+<tr><th scope="row"><code>GIT_DIR != GIT_COMMON</code>, 분리된 HEAD</th><td>선택지 둘(병합 없음)</td><td>외부에서 관리하므로 그대로 둔다</td></tr>
+</tbody>
+</table>
+<p>Step 2는 이때 워크트리 경로(<code>WORKTREE_PATH</code>)도 미리 적어 둡니다. 병합이나 버리기는 정리 전에 주 저장소로 폴더를 옮기기 때문입니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> 6.2.0 전에는 옮긴 뒤에 경로를 다시 구해서 “누가 만들었나” 확인이 늘 어긋났고 정리가 소리 없이 아무것도 하지 않았습니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></p>
+<p><b>로컬 병합의 순서.</b> 주 저장소 맨 위로 옮기고 기준 브랜치를 꺼내 <code>git pull</code>, <code>git merge &lt;기능 브랜치&gt;</code>를 한 뒤 병합 결과에서 테스트를 돌립니다. 실패하면 아무것도 푸시하지 않았으니 로컬에서 되돌릴 수 있다며 멈춥니다. 통과하면 워크트리를 정리하고 <code>git branch -d</code>로 브랜치를 지웁니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup> 설계 문서는 이 순서(병합 → 확인 → 워크트리 정리 → 브랜치 삭제)를 고친 버그로 적습니다. 예전에는 워크트리가 아직 참조하는 브랜치를 먼저 지우려다 실패했고 워크트리를 먼저 지우면 병합이 실패했을 때 작업 폴더가 사라집니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></p>
+<p><b>PR.</b> <code>git push -u origin &lt;기능 브랜치&gt;</code>로 올립니다. 분리된 HEAD라면 <code>git push origin HEAD:refs/heads/&lt;새 브랜치&gt;</code>로 원격에 이름을 붙입니다. 저장소에 PR 템플릿과 관례가 있으면 따릅니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup> 특정 도구(<code>gh pr create</code>)에 묶지 않는 방식은 6.0.0에서 바뀌었습니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></p>
+<p><b>버리기의 확인 문구.</b> “다음을 영구히 지웁니다: 브랜치 &lt;이름&gt;, 모든 커밋 &lt;목록&gt;, &lt;경로&gt;의 워크트리. 확인하려면 discard를 입력하세요.” 정확히 그 답이 오면 주 저장소로 옮겨 워크트리를 정리하고 <code>git branch -D</code>로 강제 삭제합니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></p>
+<table>
+<caption>빠른 참조 표</caption>
+<thead><tr><th scope="col">선택지</th><th scope="col">병합</th><th scope="col">푸시</th><th scope="col">워크트리 유지</th><th scope="col">브랜치 정리</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. 로컬 병합</th><td>예</td><td>-</td><td>-</td><td>예</td></tr>
+<tr><th scope="row">2. PR 만들기</th><td>-</td><td>예</td><td>예</td><td>-</td></tr>
+<tr><th scope="row">3. 그대로 두기</th><td>-</td><td>-</td><td>예</td><td>-</td></tr>
+<tr><th scope="row">버리기(분명한 요청이 있을 때만)</th><td>-</td><td>-</td><td>-</td><td>예(강제)</td></tr>
+</tbody>
+</table>
+<table>
+<caption>finishing의 흔한 자기 합리화 전체(15행)</caption>
+<thead><tr><th scope="col">핑계</th><th scope="col">원문의 답</th></tr></thead>
+<tbody>
+<tr><th scope="row">“이 세션 앞에서 테스트가 통과했다”</th><td>합칠 트리에서 전체 테스트를 돌려라. 통과는 그 테스트가 돈 트리만 증명한다.</td></tr>
+<tr><th scope="row">“당연히 병합을 원할 것이다”</th><td>합치는 결정은 사용자의 것이다. 메뉴를 보여 주고 기다려라.</td></tr>
+<tr><th scope="row">“이 기능은 끝난 것 같으니 버리기를 제안하겠다”</th><td>메뉴는 적힌 그대로가 전부다. 버리기는 사용자가 그 말로 요청할 때만 한다.</td></tr>
+<tr><th scope="row">“‘응, 없애 줘’면 확인으로 친다”</th><td>입력한 단어 <code>discard</code>만이 삭제를 허락한다.</td></tr>
+<tr><th scope="row">“PR을 올렸으니 워크트리는 이제 군더더기다”</th><td>PR 피드백은 그 워크트리에서 고친다. 작업이 들어갈 때까지 남긴다.</td></tr>
+<tr><th scope="row">“다른 워크트리도 낡아 보이니 같이 정리하겠다”</th><td><code>.worktrees/</code>, <code>worktrees/</code>, 지시 파일에 적은 폴더 아래의 워크트리만 정리한다. 나머지는 하네스의 것이다.</td></tr>
+<tr><th scope="row">“지우기가 거절됐으니 <code>--force</code>로 마저 끝내겠다”</th><td>거절은 그 워크트리에만 있는 파일이 있다는 뜻이다. <code>--force</code>는 그 파일을 영구히 없앤다. 사용자에게 보여 주고 물어라.</td></tr>
+<tr><th scope="row">“추적하지 않는 파일을 먼저 지우면 <code>--force</code> 없이 지워진다”</th><td>잃는 것은 <code>--force</code>와 같다. 여기서는 <code>rm</code>, <code>git clean</code>, <code>git stash</code> 모두 삭제다. 목록을 보여 주고 물어라.</td></tr>
+<tr><th scope="row">“정리하라고 했으니 이 파일들도 포함된다”</th><td>사용자는 워크트리 정리를 부탁했을 뿐 이 파일들을 본 적이 없다. 파일에 대해 물어라.</td></tr>
+<tr><th scope="row">“물었는데 건너뛰었으니 내 판단대로 하겠다”</th><td>건너뛴 질문은 허락이 아니다. 파일을 남기고 워크트리를 두고 마지막 메시지에서 물어라.</td></tr>
+<tr><th scope="row">“그냥 임시 메모일 뿐이다”</th><td>그 가치는 네가 알 수 없다. 사용자만 안다.</td></tr>
+<tr><th scope="row">“git 기록에서 되살리면 된다”</th><td>한 번도 커밋하지 않은 파일은 git 기록에 없다. 지우면 끝이다.</td></tr>
+<tr><th scope="row">“병합 결과의 실패는 아마 들쭉날쭉한 테스트 탓이다”</th><td>병합 결과가 실패하면 모든 것을 멈춘다. 원인을 보는 동안 브랜치와 워크트리는 그대로 둔다.</td></tr>
+<tr><th scope="row">“기준 브랜치는 당연히 main이다”</th><td>갈라진 지점을 확인하거나 물어라. 잘못된 기준에 병합하면 되돌리기 비싸다.</td></tr>
+<tr><th scope="row">“푸시가 거부됐으니 강제 푸시하면 된다”</th><td>거부는 원격이 움직였다는 뜻이다. 원인을 봐라. 강제 푸시는 사용자가 분명히 요청할 때만 한다.</td></tr>
+</tbody>
+</table>
+<p>표의 출처는 finishing SKILL.md의 Common Rationalizations 절입니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup> 6.2.0은 두 워크트리 스킬의 금지 절을 이 “핑계와 실제” 표 형식으로 바꿨습니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></p>
+</details>
+</section>
+
+<section id="uncommitted">
+<h2>finishing ②: 커밋하지 않은 파일은 에이전트가 지우지 않는다 <span class="level core">핵심</span></h2>
+<p>이 스킬에서 가장 강한 문장은 정리 단계 앞에 따로 세운 절의 제목입니다.</p>
+<blockquote lang="en">Never-committed files are not yours to delete <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></blockquote>
+<p class="opening"><strong>한 번도 커밋하지 않은 파일은 에이전트가 지울 것이 아니다.</strong></p>
+<p>그런 파일은 git 기록에 없어서 지우면 되살릴 수 없습니다. 그래서 <code>rm</code>, <code>git clean</code>, <code>git stash</code>, <code>git checkout</code>·<code>git restore</code>, <code>git worktree remove --force</code> 어느 길로도 지우지 말라고 합니다. “정리해”, “워크트리 지워”, “브랜치 삭제해”도 이 파일까지 허락하지 않고 그 파일들에 대한 사용자의 답만 허락할 수 있습니다. 물었는데 답이 없으면(질문을 건너뛰었거나 사람이 없는 세션이면) 답은 “남긴다”입니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></p>
+<p>정리도 좁게 합니다. 로컬 병합과 확인된 버리기에서만, Superpowers가 만든 워크트리(<code>.worktrees/</code>, <code>worktrees/</code>, 지시 파일에 적은 폴더 아래)만 치우고 나머지는 하네스의 것으로 둡니다. 설계 문서의 말로 “만든 쪽이 정리한다”입니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup> 지우기 전에는 <code>git status</code>에 나오는 파일과, git이 무시해 거기 나오지 않는 <code>.superpowers/sdd/</code>·<code>.superpowers/brainstorm/</code> 아래 폴더(끝나지 않은 계획 작업 공간, 저장한 brainstorm 세션)를 확인합니다. <code>git worktree remove</code>는 무시된 파일을 거절 없이 지우기 때문입니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup> 하나라도 나오면 멈추고 목록과 함께 묻습니다. 브랜치에 커밋한 뒤 정리, 주 저장소로 옮긴 뒤 정리, 영구 삭제, 그대로 두기 넷 중 하나입니다. 답이 없으면 그대로 두고 삭제를 대신 고르지 않습니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup></p>
+<blockquote lang="en">In Cursor CLI tests, the agent deleted uncommitted notes and a scratch script in 24 of 24 runs on v7.0.2 and in none of 9 with the revised instructions alone. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></blockquote>
+<p class="opening"><strong>Cursor CLI 시험에서 7.0.2의 에이전트는 커밋하지 않은 메모와 임시 스크립트를 24번 모두 지웠고 고친 지시만 준 에이전트는 9번 중 한 번도 지우지 않았다.</strong></p>
+<p><span class="claim reading">해석</span> 6.3.0에도 지우기가 거절되면 멈추고 물으라는 지시가 있었습니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup> 그런데도 모두 지웠다면 거절당하기 전에 다른 길로 치웠을 것입니다(자기 합리화 표의 “추적하지 않는 파일을 먼저 지우면 된다”). 7.1.0이 지우는 명령을 이름으로 막고 “정리해”의 범위를 정한 까닭으로 읽힙니다.</p>
+<p>PR을 고르면 일이 하나 더 있습니다. 실행 스킬의 마지막 메시지에 미뤄 둔 지적이 있으면 PR 본문의 “Deferred items” 아래로 옮깁니다. 사용자가 검토하는 곳이 PR이고 세션보다 오래 남기 때문입니다. 그 목록은 git 기록에 없습니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup> <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup></p>
+<details class="deep">
+<summary>pstack·Matt와 견주면</summary>
+<p><span class="claim reading">해석</span> 앞의 두 과정과 견주면 기준이 다릅니다. pstack의 Worktree cleanup 플레이북도 커밋하지 않은 편집이 있으면 멈추고 결정을 받지만, 추적하지 않는 임시 파일은 이름만 밝히고 지워도 된다고 봅니다(<a href="0013-pstack-run-unattended.html#others">pstack 13장</a>). Superpowers는 추적하지 않는 파일까지 사용자의 답 없이는 지우지 않습니다. Matt Pocock의 implement-spec은 티켓마다 하위 에이전트에게 worktree를 주고 끝에 정리하지만 준비 명령이나 기준 테스트 단계는 없습니다. 문서는 오히려 worktree에는 git이 추적하는 파일만 있어 테스트가 조용히 건너뛰어질 수 있다고 경고합니다(<a href="0023-mattpocock-implement-with-feedback.html#implement-spec">Matt 6장</a>). <sup><a href="#ref-26" aria-label="참고문헌 26">26)</a></sup> <sup><a href="#ref-27" aria-label="참고문헌 27">27)</a></sup></p>
+</details>
+</section>
+
+<section id="history">
+<h2>원문 이력과 서로 어긋나는 곳</h2>
+<details class="deep">
+<summary>설계 문서와 지금 스킬의 차이, README와 스킬 본문의 차이, 시험 파일</summary>
+<p><b>2026-04-06 설계 문서(상태: 초안)와 지금 스킬.</b> 설계 문서는 하네스 고유 워크트리와 Superpowers의 워크트리가 겹치거나(Claude Code), 이미 관리되는 워크트리 안에 또 만들거나(Codex App), 서로 보이지 않는 “유령 상태”를 만드는 세 가지 실패에서 출발합니다. 원칙은 셋입니다. 하네스를 알아내려 하지 말고 git 상태(<code>GIT_DIR != GIT_COMMON</code>)를 보라, 목표를 적고 git 명령은 대비책으로만 처방하라, 만든 쪽이 정리하라. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> 지금 스킬과 다른 곳도 있습니다.</p>
+<ul>
+<li>설계 문서의 마무리 메뉴는 넷째 줄 “Discard this work”를 둔 넷이었습니다. 6.2.0에서 버리기를 메뉴에서 빼고 분명한 요청이 있을 때만 하는 길로 남겼습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></li>
+<li>설계 문서는 git 대비책으로 만든 워크트리에 주 저장소의 git 훅 폴더를 심볼릭 링크로 잇자고 했지만 지금 스킬에는 그 단계가 없습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></li>
+<li>여러 저장소 문서화는 설계 문서에서 나중 단계(Phase 4)로 미뤘는데, 7.1.0이 빠른 참조 표에 한 줄로 넣었습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></li>
+<li>설계 문서는 Step 1a의 도구 이름으로 <code>WorktreeCreate</code>를 들었고 지금 스킬은 <code>create_worktree</code>를 듭니다. 정리 대상도 설계 문서는 <code>.worktrees/</code>와 <code>worktrees/</code>뿐이었고 7.1.0이 지시 파일에 적은 폴더를 더했습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></li>
+<li>설계 문서는 “.worktrees/면 우리 것”이라는 판단이 틀릴 수 있다고 적어 둡니다. 사용자가 손으로 <code>.worktrees/</code>에 만든 워크트리를 자기 것으로 여기고 정리할 수 있다는 것인데, 위험은 낮다고 봤습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></li>
+</ul>
+<p><b>README와 스킬 본문.</b> README는 using-git-worktrees가 “새 브랜치에 격리된 작업 공간을 만든다”, finishing이 “워크트리를 정리한다”고 적습니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup> 본문에서는 사용자가 동의하지 않으면 그 자리에서 일하고(새 브랜치는 실행 스킬의 브랜치 규칙이 만듭니다), 정리는 로컬 병합과 확인된 버리기에서만 합니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup> <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup></p>
+<p><b>계획 파일은 커밋되었나.</b> Step 1a는 빠질 수 있는 로컬 커밋의 예로 “방금 쓴 계획”을 들고 7.1.0 릴리스 노트도 “방금 커밋한 계획”이라고 씁니다. 반면 subagent-driven-development의 <code>sdd-repo</code> 스크립트 주석은 writing-plans가 계획을 주 체크아웃에 커밋하지 않은 채 둔다고 적습니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> <sup><a href="#ref-28" aria-label="참고문헌 28">28)</a></sup> 계획이 커밋되지 않았다면 새 워크트리에는 계획 파일이 아예 없고 기준 커밋 확인으로도 잡히지 않습니다(해석). 구조 개관의 <a href="0030-superpowers-architecture.html#flow-notes">대조 기록</a>도 같은 어긋남을 적어 두었습니다.</p>
+<p><b>보류된 지적의 이름.</b> finishing은 “deferred minors or parked findings”를 옮기라고 하는데, 실행 스킬의 마지막 메시지는 “Rulings I made”(보류한 지적, 사전 점검 판정 등을 모두 담은 목록)와 “Deferred minors” 두 목록을 냅니다. finishing의 말이 “Rulings I made”의 다른 항목까지 옮기라는 뜻인지는 원문만으로는 분명하지 않습니다(해석). <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup> <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup></p>
+<p><b>시험 파일.</b> <code>tests/claude-code/</code>에 세 개가 있습니다. <code>test-worktree-native-preference.sh</code>는 Step 1a가 없는 스킬(RED), 있는 스킬(GREEN), 시간 압박과 이미 있는 <code>.worktrees/</code>(PRESSURE)로 에이전트가 <code>git worktree add</code>를 쓰는지 봅니다. <code>test-worktree-finishing-mechanics.sh</code>는 스킬의 명령 블록을 그대로 꺼내 임시 저장소에서 돌립니다. 무시 확인이 고른 폴더를 쓰는지, 기준 커밋 확인이 뒤처짐과 갈라짐을 가리는지, Zsh에서 PATH가 살아 있는지, poetry 조건, Step 2의 두 확인이 무시된 <code>.superpowers/</code> 폴더를 잡는지, 평범한 <code>git worktree remove</code>가 그 폴더는 거절 없이 지우는지, 추적하지 않는 파일 앞에서는 거절하는지 일곱 가지입니다. <code>test-worktree-path-policy.sh</code>는 옛 전역 폴더 <code>~/.config/superpowers/worktrees/</code>가 다시 들어오지 않았는지 봅니다. 6.0.0에서 이 전역 폴더를 없애고 프로젝트 안 <code>.worktrees/</code>를 기본으로 삼았습니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></p>
+</details>
+</section>
+
+<aside class="tradeoff" id="tradeoff">
+<h3>비용과 한계: 묻는 자리가 늘면</h3>
+<p><span class="claim author">원문</span> 사용자가 워크트리를 거절하거나 샌드박스가 막으면 그 자리에서 일하고 하네스가 만든 워크트리는 정리하지 않습니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup> 설계 문서는 <code>EnterWorktree</code>의 설명이 바뀌면 동의를 허락으로 잇는 방식이 깨질 수 있고 새 하네스가 다른 이름의 도구를 내면 Step 1a 목록을 고쳐야 한다고 적었습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></p>
+<p><span class="claim reading">해석</span> 묻는 자리가 많습니다(워크트리 동의, 기준 테스트 실패, 기준 브랜치, 마무리 메뉴, 커밋하지 않은 파일). 답이 없으면 남기니 사람이 없는 실행에서는 워크트리가 쌓입니다. 준비 명령은 네 생태계뿐이라 나머지는 에이전트가 골라야 하고 테스트가 오래 걸리면 기준 테스트와 병합 뒤 테스트가 시간을 더 씁니다.</p>
+<p>판단 단계의 질문은 둘입니다. 답이 없으면 남긴다는 기본값은 사람이 없는 긴 실행에서도 옳을까요? “적힌 그대로”의 메뉴는 팀마다 다른 병합 관례와 어떻게 만날까요?</p>
+</aside>
+
+<section id="summary">
+<h2>한 문단으로 정리</h2>
+<p>using-git-worktrees는 이미 격리됐는지 확인하고 아니면 동의를 받아 하네스 도구로, 없으면 무시 목록을 확인한 <code>.worktrees/</code>에 git으로 만든 뒤 준비 명령과 기준 테스트를 돌립니다. finishing은 테스트를 다시 통과시킨 뒤 병합, PR, 그대로 두기 가운데 사용자의 선택을 기다립니다. 버리기는 <code>discard</code> 입력이 있어야 하고 커밋하지 않은 파일은 답 없이 지우지 않습니다.</p>
+</section>
+
+<section class="recall" id="recall">
+<h2>내 말로 설명해 보기</h2>
+<p id="recall-question">동료가 Claude Code에서 Superpowers로 계획을 실행했습니다. (가) 시작할 때 에이전트가 바로 <code>git worktree add .worktrees/feature -b feature</code>를 실행했습니다. using-git-worktrees의 순서에 비추어 무엇을 건너뛰었을 수 있나요? 문제였는지 판단하려면 무엇을 확인해야 하나요? (나) 끝에서 동료가 “로컬로 병합하고 깔끔하게 정리해 줘”라고 했고 워크트리에는 커밋하지 않은 <code>notes.md</code>가 있습니다. 에이전트는 무엇을 하고 동료가 질문에 답하지 않고 자리를 떠나면 어떻게 끝내야 하나요? 원문은 왜 이렇게 정했나요?</p>
+<details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
+<li><a href="#detect">이미 떼어져 있나</a><span class="review-excerpt">먼저 격리 확인, 그다음 고유 도구, 마지막에 git. 지시 파일에 선호가 없으면 동의를 묻는다.</span></li>
+<li><a href="#create">어떻게 만드나</a><span class="review-excerpt">고유 도구가 있는데 git worktree add를 쓰면 유령 상태. git으로 만들 때는 무시 목록 확인.</span></li>
+<li><a href="#uncommitted">커밋하지 않은 파일</a><span class="review-excerpt">“정리해”는 그 파일까지 허락하지 않는다. 답이 없으면 남긴다. 24번 중 24번에서 9번 중 0번으로.</span></li>
+</ul></details>
+<label for="reader-answer">내 답</label>
+<textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
+<details><summary>쓴 뒤에 예시 답과 대조하기</summary>
+<p>(가) 스킬 순서는 이미 격리됐는지 확인, 그다음 하네스 고유 도구, 그게 없을 때만 git이야. 바로 git worktree add를 했으니 Step 0이랑 고유 도구 단계를 건너뛰었을 수 있어. Claude Code에는 EnterWorktree가 있잖아. 고유 도구가 있는데 git으로 만들면 하네스가 보지도 관리하지도 못하는 유령 상태가 생기고 원문은 이걸 1번 실수라고 불러. 그래도 확인할 게 있어. 그 세션에 EnterWorktree가 정말 있었는지, Step 0 명령으로 이미 연결된 워크트리 안은 아니었는지, 동의를 받았거나 지시 파일에 선호가 적혀 있었는지. 그리고 git으로 만든 게 맞았다 해도 .worktrees/가 git check-ignore로 무시되는지 확인했어야 해. 아니면 워크트리 내용이 통째로 저장소에 커밋될 수 있어.</p>
+<p>(나) 먼저 합칠 코드에서 테스트를 돌리고 병합한 결과에서도 다시 돌려. 통과하면 정리로 가는데 git status에 notes.md가 나오니까 거기서 멈춰. “정리해 줘”는 워크트리를 치우라는 말이지 동료가 본 적 없는 notes.md까지 지워도 된다는 허락이 아니거든. 파일 목록을 보여 주고 브랜치에 커밋한 뒤 정리, 주 저장소로 옮긴 뒤 정리, 영구 삭제, 그대로 두기 넷 중에 고르라고 물어. 답이 없으면 그대로 두기야. 워크트리와 파일을 남기고 나머지 일만 끝낸 다음 마지막 메시지에 파일 목록과 질문을 남겨. rm이나 git clean, --force로 지우면 안 돼. 커밋한 적 없는 파일은 git 기록에도 없어서 한 번 지우면 끝이니까. 원문이 이렇게 길을 하나하나 막은 이유는 숫자로 남아 있어. 7.0.2에서는 커밋 안 한 메모를 24번 모두 지웠고 고친 지시로는 9번 중 한 번도 안 지웠대.</p>
+<p><small>이 답이 좋은 이유: (가)는 원문의 순서와 “유령 상태”라는 근거를 들되, 고유 도구가 실제로 있었는지와 이미 격리됐는지를 확인할 조건으로 남겼습니다. (나)는 “정리해”가 허락하는 범위, 네 선택지, 답이 없을 때의 기본값을 모두 확인했고 릴리스 노트의 시험 결과로 이유를 댔습니다.</small></p>
+</details>
+</section>
+
+<section id="next">
+<h2>다음에 읽을 장 고르기</h2>
+<p>두 스킬 사이에서 실제로 계획을 실행하는 subagent-driven-development와 executing-plans는 5장에서 읽습니다. main 브랜치 규칙과 마지막 리뷰, 보류된 지적이 만들어지는 자리가 거기 있습니다. 마무리 전에 끝났다고 말하는 기준은 8장의 verification-before-completion이 다룹니다.</p>
+<ul>
+<li><a href="0035-superpowers-executing.html">5장 · 계획을 실행하기</a></li>
+<li><a href="0038-superpowers-verify-and-review.html">8장 · 증거로 끝내고 리뷰 주고받기</a></li>
+</ul>
+<p><b>더 읽을 1차 자료:</b> <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/docs/superpowers/specs/2026-04-06-worktree-rototill-design.md">워크트리 설계 문서(2026-04-06)</a>입니다. 하네스 고유 도구를 앞세운 이유와, 추상적인 지시가 시험에서 실패해 도구 이름을 적게 된 과정이 한 쪽에 있습니다. 배경지식으로는 Git 공식 문서 <a href="https://git-scm.com/docs/git-worktree">git-worktree</a>가 짧습니다.</p>
+<p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
+</section>
+
+<nav aria-label="관련 자료"><a href="0033-superpowers-writing-plans.html">이전 · 3장 구현 계획 쓰기</a><a href="../reference/superpowers-course.html">전체 목차</a><a href="../reference/0034-superpowers-worktrees-and-finishing.html">복습 노트</a><a href="../reference/superpowers-glossary.html">용어집</a><a href="../02-analysis/0034-superpowers-worktrees-and-finishing.md">Obsidian 노트</a><a href="0035-superpowers-executing.html">다음 · 5장 계획을 실행하기</a></nav>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 버전 미표기 · Superpowers 플러그인 버전 7.1.0 · 2026-12-14 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 522986da</a>. 원본 링크는 보관본과 고정 커밋 522986dabe61efd8bee711a6ffe30df679cf6195를 가리킵니다. pstack과 Matt Pocock Skills 인용은 각 과정의 학습 기준 원본입니다.</p>
+<p id="ref-1"><b>1) using-git-worktrees의 적용 조건과 핵심 원칙</b><br><q lang="en">Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback</q> · 지금 작업 공간과 떼어 놓아야 할 기능 작업을 시작할 때나 구현 계획을 실행하기 전에 쓴다. 하네스 고유 도구나 git worktree 대비책으로 격리된 작업 공간이 있게 한다. (3번째 줄 description)<br><q lang="en">**Core principle:** Detect existing isolation first. Then use native tools. Then fall back to git. Never fight the harness.</q> · 핵심 원칙: 이미 격리돼 있는지 먼저 확인하라. 그다음 고유 도구를 써라. 그다음 git으로 물러서라. 하네스와 다투지 마라. (12번째 줄 전체)<br>10번째 줄은 하네스 고유 도구를 우선하고 없을 때만 손으로 git 워크트리를 만들라고 하고, 14번째 줄은 시작할 때 이 스킬을 쓴다고 알리게 한다. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/using-git-worktrees/SKILL.md">skills/using-git-worktrees/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-git-worktrees/SKILL.md#L1-L14">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) finishing의 적용 조건, 핵심 원칙, 테스트 확인</b><br><q lang="en">Use when implementation is complete, all tests pass, and you need to decide how to integrate the work</q> · 구현이 끝나고 모든 테스트가 통과해 작업을 어떻게 합칠지 정해야 할 때 쓴다. (3번째 줄 description)<br><q lang="en">**Core principle:** Verify tests → Detect environment → Present options → Execute choice → Clean up.</q> · 핵심 원칙: 테스트 확인 → 환경 파악 → 선택지 제시 → 고른 것 실행 → 정리. (10번째 줄)<br><q lang="en">**If tests fail**, report the failures and stop — the menu comes after a green suite:</q> · 테스트가 실패하면 실패를 보고하고 멈춰라. 메뉴는 테스트가 모두 통과한 뒤에 나온다. (33번째 줄. Step 1은 29번째 줄부터 41번째 줄까지)<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/finishing-a-development-branch/SKILL.md">skills/finishing-a-development-branch/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md#L1-L41">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) Step 0: 이미 격리됐는지 확인하고 동의를 묻는다</b><br><q lang="en">Would you like me to set up an isolated worktree? It protects your current branch from changes.</q> · 격리된 워크트리를 만들어 드릴까요? 지금 브랜치가 변경에서 보호됩니다. (47번째 줄)<br><q lang="en">Honor any existing declared preference without asking. If the user declines consent, work in place and skip to Step 2.</q> · 이미 밝힌 선호가 있으면 묻지 말고 따르라. 사용자가 동의하지 않으면 그 자리에서 일하고 Step 2로 건너뛰어라. (49번째 줄)<br>확인 명령 20번째 줄부터 26번째 줄까지, START_HEAD 28번째 줄, 하위 모듈 검사 30번째 줄부터 35번째 줄까지, 이미 연결된 워크트리일 때 37번째 줄부터 41번째 줄까지, 평범한 체크아웃일 때 43번째 줄부터 45번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/using-git-worktrees/SKILL.md">skills/using-git-worktrees/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-git-worktrees/SKILL.md#L16-L49">인용 위치 열기</a></p>
+<p id="ref-4"><b>4) README의 기본 흐름과 스킬 소개</b><br><q lang="en">**using-git-worktrees** - Activates at execution start (after plan approval). Creates isolated workspace on new branch, runs project setup, verifies clean test baseline.</q> · using-git-worktrees: 실행을 시작할 때(계획 승인 뒤) 적용된다. 새 브랜치에 격리된 작업 공간을 만들고, 프로젝트 준비를 돌리고, 깨끗한 기준 테스트를 확인한다. (314번째 줄)<br><q lang="en">**finishing-a-development-branch** - Activates when tasks complete. Verifies tests, presents options (merge/PR/keep), cleans up worktree.</q> · finishing-a-development-branch: 작업이 끝나면 적용된다. 테스트를 확인하고, 선택지(병합/PR/보존)를 보여 주고, 워크트리를 정리한다. (322번째 줄)<br><q lang="en">**using-git-worktrees** - Parallel development branches</q> · using-git-worktrees: 나란히 개발하는 브랜치 (359번째 줄. 360번째 줄은 finishing을 “Merge/PR decision workflow”(병합/PR 결정 절차)로 소개한다)<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/README.md">README.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md#L308-L360">인용 위치 열기</a></p>
+<p id="ref-5"><b>5) main이면 새 브랜치: 실행 스킬의 브랜치 규칙</b><br><q lang="en">"Execute the plan", "implement it" and "go ahead" are requests to do the work, not consent to put it on main.</q> · “계획을 실행해”, “구현해”, “진행해”는 일을 하라는 요청이지 main에 두라는 허락이 아니다. (branch-guard.md 12번째 줄부터 13번째 줄까지)<br>branch-guard.md 6번째 줄부터 14번째 줄까지가 규칙 전체(main이나 master면 첫 편집 전에 워크트리나 <code>git switch -c &lt;계획 파일 이름&gt;</code>으로 브랜치를 만들고, 멈추지 말고 계속하며, 마지막 메시지에 브랜치 이름을 적는다)이고 18번째 줄이 자기 합리화 한 줄이다. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/subagent-driven-development/references/branch-guard.md">skills/subagent-driven-development/references/branch-guard.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/references/branch-guard.md#L1-L18">인용 위치 열기</a><br>subagent-driven-development는 102번째 줄부터 109번째 줄까지에서 using-git-worktrees를 쓰고 Task 1 전에 이 문서를 읽으라고 한다. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/subagent-driven-development/SKILL.md">skills/subagent-driven-development/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/SKILL.md#L102-L109">인용 위치 열기</a><br>executing-plans는 24번째 줄부터 26번째 줄까지(Never on main)와 112번째 줄부터 126번째 줄까지에 같은 규칙을 본문으로 둔다. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/executing-plans/SKILL.md">skills/executing-plans/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/executing-plans/SKILL.md#L112-L126">인용 위치 열기</a></p>
+<p id="ref-6"><b>6) 7.1.0: main에 허락 없이 커밋한 시험 결과</b><br><q lang="en">In Cursor CLI tests of Executing Plans, the agent committed to `main` without permission in 21 of 21 runs on v7.0.2 and in none of 21 with the new instructions.</q> · Cursor CLI에서 Executing Plans를 시험했을 때, 7.0.2의 에이전트는 21번 중 21번 허락 없이 main에 커밋했고 새 지시로는 21번 중 한 번도 그러지 않았다. (47번째 줄의 셋째 문장)<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/RELEASE-NOTES.md">RELEASE-NOTES.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/RELEASE-NOTES.md#L45-L47">인용 위치 열기</a></p>
+<p id="ref-7"><b>7) using-git-worktrees의 빠른 참조 표와 흔한 자기 합리화</b><br><q lang="en">A dirty baseline makes every later failure ambiguous. Run the tests now; proceeding past failures is your human partner's call.</q> · 깨진 기준은 이후의 모든 실패를 모호하게 만든다. 지금 테스트를 돌려라. 실패를 안고 넘어갈지는 사용자가 정한다. (190번째 줄)<br><q lang="en">Bypassing it is the #1 mistake — it creates phantom state your harness can't see or manage.</q> · 고유 도구를 건너뛰는 것이 1번 실수다. 하네스가 보지도 관리하지도 못하는 유령 상태를 만든다. (187번째 줄의 일부)<br><q lang="en">| Plan touches multiple repos | Create a matching worktree in each repo, same branch name |</q> · 계획이 여러 저장소를 건드림 → 저장소마다 같은 브랜치 이름으로 워크트리를 만든다 (180번째 줄)<br>빠른 참조 표 164번째 줄부터 180번째 줄까지(13행), 흔한 자기 합리화 182번째 줄부터 190번째 줄까지(5행. 눈짐작 186번째 줄, 무시 확인 188번째 줄, 폴더 우선순위 189번째 줄). <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/using-git-worktrees/SKILL.md">skills/using-git-worktrees/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-git-worktrees/SKILL.md#L164-L190">인용 위치 열기</a></p>
+<p id="ref-8"><b>8) Step 1a: 하네스 고유 도구와 기준 커밋 확인</b><br><q lang="en">Using `git worktree add` when you have a native tool creates phantom state your harness can't see or manage.</q> · 고유 도구가 있는데 git worktree add를 쓰면 하네스가 보지도 관리하지도 못하는 유령 상태가 생긴다. (59번째 줄 둘째 문장)<br><q lang="en">A native tool may start the new worktree from the remote default branch instead of `&lt;START_HEAD&gt;`, leaving behind unpushed local commits such as a just-written plan.</q> · 고유 도구는 START_HEAD 대신 원격 기본 브랜치에서 새 워크트리를 시작해, 방금 쓴 계획 같은 아직 올리지 않은 로컬 커밋을 두고 갈 수 있다. (63번째 줄 셋째 문장)<br>도구 이름(<code>EnterWorktree</code>, <code>create_worktree</code>, <code>/worktree</code>, <code>--worktree</code>) 57번째 줄, 새 워크트리에서 일하기 61번째 줄, 확인 명령 65번째 줄부터 73번째 줄까지, 갈라지면 묻기 75번째 줄, 1b로 가는 조건 77번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/using-git-worktrees/SKILL.md">skills/using-git-worktrees/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-git-worktrees/SKILL.md#L51-L77">인용 위치 열기</a></p>
+<p id="ref-9"><b>9) 2026-04-06 워크트리 설계 문서(상태: Draft)</b><br><q lang="en">TDD validation disproved this: agents anchored on Step 1b's concrete git commands and ignored the abstract guidance (2/6 pass rate). Three changes fixed it (50/50 pass rate across GREEN and PRESSURE tests):</q> · 시험이 이 가정을 반증했다. 에이전트는 Step 1b의 구체적인 git 명령에 붙잡혀 추상적인 안내를 무시했다(6번 중 2번 통과). 세 가지 변경이 이를 고쳤다(GREEN과 PRESSURE 시험에서 50번 중 50번 통과). (100번째 줄 둘째·셋째 문장)<br><q lang="en">Whoever creates the worktree owns its cleanup.</q> · 워크트리를 만든 쪽이 정리를 맡는다. (49번째 줄 첫 문장(Provenance-based ownership))<br>상태 4번째 줄, 세 실패 12번째 줄부터 18번째 줄까지, 원칙 37번째 줄부터 49번째 줄까지, 미룬 일(여러 저장소 32번째 줄), Step 1a의 도구 이름과 동의 다리 96번째 줄부터 106번째 줄까지, 훅 심볼릭 링크 134번째 줄부터 142번째 줄까지, 준비와 기준 테스트로 모이는 흐름 148번째 줄부터 153번째 줄까지, 넷째 선택지 Discard 186번째 줄부터 195번째 줄까지, 병합 순서와 버그 211번째 줄부터 217번째 줄까지, 하네스별 시험 표 301번째 줄부터 312번째 줄까지, 남은 위험 314번째 줄부터 320번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/docs/superpowers/specs/2026-04-06-worktree-rototill-design.md">docs/superpowers/specs/2026-04-06-worktree-rototill-design.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/docs/superpowers/specs/2026-04-06-worktree-rototill-design.md#L1-L341">인용 위치 열기</a></p>
+<p id="ref-10"><b>10) 7.1.0 릴리스 노트: Using Git Worktrees</b><br><q lang="en">**Your agent checks that a new worktree includes your local commits.** Some tools start from the remote default branch, leaving behind the plan you just committed. If the histories diverge, your agent asks which to use.</q> · 새 워크트리에 로컬 커밋이 들어 있는지 확인한다. 어떤 도구는 원격 기본 브랜치에서 시작해 방금 커밋한 계획을 두고 간다. 기록이 갈라지면 어느 쪽을 쓸지 묻는다. (27번째 줄)<br>무시 확인이 고른 폴더를 쓴다 28번째 줄, Zsh와 PATH 29번째 줄, poetry 조건 30번째 줄, 여러 저장소 31번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/RELEASE-NOTES.md">RELEASE-NOTES.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/RELEASE-NOTES.md#L25-L31">인용 위치 열기</a></p>
+<p id="ref-11"><b>11) Step 1b: git 대비책</b><br><q lang="en">**MUST verify a project-local directory is ignored before creating the worktree**</q> · 워크트리를 만들기 전에 프로젝트 안 폴더가 무시되는지 반드시 확인하라 (102번째 줄의 굵은 글씨)<br><q lang="en">**Why critical:** Prevents accidentally committing worktree contents to repository.</q> · 왜 중요한가: 워크트리 내용을 실수로 저장소에 커밋하지 않게 한다. (110번째 줄)<br>폴더 우선순위 85번째 줄부터 96번째 줄까지, 저장소 밖이면 건너뛰기 100번째 줄, 확인 명령 105번째 줄, 무시되지 않으면 108번째 줄, 만들기 114번째 줄부터 120번째 줄까지, 샌드박스 대비책 122번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/using-git-worktrees/SKILL.md">skills/using-git-worktrees/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-git-worktrees/SKILL.md#L79-L122">인용 위치 열기</a></p>
+<p id="ref-12"><b>12) Codex 도구 참고 문서의 워크트리 절</b><br><q lang="en">In Codex App, a manual `git worktree add` leaves the App task bound to the parent checkout: its diff view, branch, and PR controls keep showing the parent while your commands write elsewhere.</q> · Codex App에서 손으로 git worktree add를 하면 앱의 작업은 원래 체크아웃에 묶인 채 남는다. 명령은 다른 곳에 쓰는데 비교 화면, 브랜치, PR 버튼은 계속 원래 체크아웃을 보여 준다. (89번째 줄부터 91번째 줄까지)<br>첫 쓰기 전에 알리기 93번째 줄부터 94번째 줄까지, create_worktree와 ref 94번째 줄부터 97번째 줄까지, Codex App 마무리 99번째 줄부터 109번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/using-superpowers/references/codex-tools.md">skills/using-superpowers/references/codex-tools.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-superpowers/references/codex-tools.md#L72-L109">인용 위치 열기</a></p>
+<p id="ref-13"><b>13) Step 2·3: 준비 명령과 기준 테스트</b><br><q lang="en">**If tests fail:** Report failures, ask whether to proceed or investigate.</q> · 테스트가 실패하면 실패를 보고하고 계속할지 조사할지 물어라. (152번째 줄)<br>준비 명령 128번째 줄부터 141번째 줄까지(Node.js 130번째 줄, Rust 133번째 줄, Python 136번째 줄부터 137번째 줄까지, Go 140번째 줄), 테스트 명령 149번째 줄, 보고 형식 158번째 줄부터 162번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/using-git-worktrees/SKILL.md">skills/using-git-worktrees/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-git-worktrees/SKILL.md#L124-L162">인용 위치 열기</a></p>
+<p id="ref-14"><b>14) 워크트리 시험 파일</b><br><q lang="en">a pyproject.toml does not mean the project uses Poetry; uv, hatch, pdm and setuptools projects have one too.</q> · pyproject.toml이 있다고 Poetry 프로젝트는 아니다. uv, hatch, pdm, setuptools 프로젝트에도 있다. (test-worktree-finishing-mechanics.sh 252번째 줄부터 253번째 줄까지의 주석)<br>같은 파일의 일곱 경우는 499번째 줄부터 505번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/tests/claude-code/test-worktree-finishing-mechanics.sh">tests/claude-code/test-worktree-finishing-mechanics.sh</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/tests/claude-code/test-worktree-finishing-mechanics.sh#L252-L505">인용 위치 열기</a><br>RED·GREEN·PRESSURE 설명과 “50/50 runs” 10번째 줄부터 19번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/tests/claude-code/test-worktree-native-preference.sh">tests/claude-code/test-worktree-native-preference.sh</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/tests/claude-code/test-worktree-native-preference.sh#L1-L19">인용 위치 열기</a><br>옛 전역 폴더 검사 54번째 줄부터 60번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/tests/claude-code/test-worktree-path-policy.sh">tests/claude-code/test-worktree-path-policy.sh</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/tests/claude-code/test-worktree-path-policy.sh#L54-L60">인용 위치 열기</a><br>시험 안내의 해당 줄 19번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/docs/testing.md">docs/testing.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/docs/testing.md#L19">인용 위치 열기</a></p>
+<p id="ref-15"><b>15) [배경지식] Git 공식 문서 git-worktree</b><br><q lang="en">A git repository can support multiple working trees, allowing you to check out more than one branch at a time.</q> · git 저장소는 작업 트리를 여럿 가질 수 있어 브랜치를 한 번에 여러 개 꺼내 둘 수 있다. (DESCRIPTION)<br><q lang="en">Only clean worktrees (no untracked files and no modification in tracked files) can be removed. Unclean worktrees or ones with submodules can be removed with `--force`.</q> · 깨끗한 워크트리(추적하지 않는 파일도, 추적하는 파일의 수정도 없는)만 지울 수 있다. 깨끗하지 않거나 하위 모듈이 있는 워크트리는 --force로 지울 수 있다. (COMMANDS의 remove)<br><q lang="en">Within a linked worktree, `$GIT_DIR` is set to point to this private directory … and `$GIT_COMMON_DIR` is set to point back to the main worktree’s `$GIT_DIR`</q> · 연결된 워크트리 안에서 $GIT_DIR은 그 워크트리 전용 디렉터리를, $GIT_COMMON_DIR은 주 워크트리의 $GIT_DIR을 가리킨다. (DETAILS)<br>연결된 워크트리가 HEAD, index 같은 워크트리별 파일 말고는 모두 공유한다는 문장은 add 설명에, prune 설명은 COMMANDS에 있다. 문서 표기 “last updated in 2.56.0”, 2026-12-14 확인. <a href="https://git-scm.com/docs/git-worktree">git-scm.com/docs/git-worktree</a></p>
+<p id="ref-16"><b>16) [배경지식] Git 공식 문서 git-check-ignore</b><br><q lang="en">0: One or more of the provided paths is ignored. 1: None of the provided paths are ignored. 128: A fatal error was encountered.</q> · 0은 주어진 경로 가운데 하나 이상이 무시됨, 1은 하나도 무시되지 않음, 128은 치명적 오류. (EXIT STATUS)<br>문서 표기 “last updated in 2.52.0”, 2026-12-14 확인. <a href="https://git-scm.com/docs/git-check-ignore">git-scm.com/docs/git-check-ignore</a></p>
+<p id="ref-17"><b>17) finishing의 빠른 참조 표와 흔한 자기 합리화</b><br><q lang="en">"Tests passed earlier this session" | Run the suite on the tree you are about to integrate. A green run only proves the tree it ran on.</q> · “이 세션 앞에서 테스트가 통과했다” → 합칠 트리에서 전체 테스트를 돌려라. 통과는 그 테스트가 돈 트리만 증명한다. (272번째 줄)<br><q lang="en">"They obviously want it merged" | Integration is your human partner's decision. Present the menu and wait.</q> · “당연히 병합을 원할 것이다” → 합치는 결정은 사용자의 것이다. 메뉴를 보여 주고 기다려라. (273번째 줄)<br>빠른 참조 표 259번째 줄부터 266번째 줄까지, 흔한 자기 합리화 268번째 줄부터 286번째 줄까지(15행. discard 입력 275번째 줄, 먼저 지우기 279번째 줄). <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/finishing-a-development-branch/SKILL.md">skills/finishing-a-development-branch/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md#L259-L286">인용 위치 열기</a></p>
+<p id="ref-18"><b>18) Step 2·3: 환경 파악과 기준 브랜치</b><br><q lang="en">Superpowers' own plan workspaces and persisted brainstorm sessions ignore themselves, so `git status` omits them and Step 6's `git worktree remove` deletes them without refusing.</q> · Superpowers의 계획 작업 공간과 저장된 brainstorm 세션은 스스로를 무시 목록에 넣으므로 git status에 나오지 않고, Step 6의 git worktree remove는 이것들을 거절 없이 지운다. (63번째 줄부터 65번째 줄까지)<br><q lang="en">Confirm before merging: merging into the wrong base is expensive to undo.</q> · 병합하기 전에 확인하라. 잘못된 기준에 병합하면 되돌리기 비싸다. (90번째 줄)<br>경로 적어 두기 45번째 줄부터 51번째 줄까지, git status 확인 53번째 줄부터 61번째 줄까지, .superpowers 확인 66번째 줄부터 75번째 줄까지, 메뉴와 정리 표 77번째 줄부터 83번째 줄까지, 기준 브랜치 85번째 줄부터 90번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/finishing-a-development-branch/SKILL.md">skills/finishing-a-development-branch/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md#L43-L90">인용 위치 열기</a></p>
+<p id="ref-19"><b>19) Step 4: 선택지</b><br><q lang="en">Discarding the work happens only in response to your human partner explicitly asking for it</q> · 작업 버리기는 사용자가 분명히 요청했을 때만 한다. (118번째 줄부터 119번째 줄까지)<br><q lang="en">1. Merge back to &lt;base-branch&gt; locally / 2. Push and create a Pull Request / 3. Keep the branch as-is (I'll handle it later)</q> · 1. 기준 브랜치에 로컬 병합 / 2. 푸시하고 PR 만들기 / 3. 브랜치를 그대로 두기(나중에 내가 처리) (99번째 줄부터 101번째 줄까지)<br>분리된 HEAD의 두 선택지 111번째 줄부터 112번째 줄까지, 적힌 그대로 보여 주고 기다리기 117번째 줄부터 121번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/finishing-a-development-branch/SKILL.md">skills/finishing-a-development-branch/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md#L92-L121">인용 위치 열기</a></p>
+<p id="ref-20"><b>20) Step 5: 고른 것 실행</b><br><q lang="en">If a plan executor's final message listed deferred minors or parked findings, copy those lines into the PR description under "Deferred items": that is where your human partner reviews, and it outlives the session.</q> · 계획 실행 스킬의 마지막 메시지에 미룬 사소한 지적이나 보류한 지적이 있었다면, 그 줄들을 PR 본문의 “Deferred items” 아래로 옮겨라. 사용자가 검토하는 곳이 거기이고, 세션보다 오래 남는다. (165번째 줄부터 168번째 줄까지)<br>로컬 병합 125번째 줄부터 150번째 줄까지(병합 결과 실패 141번째 줄부터 143번째 줄까지), PR 152번째 줄부터 170번째 줄까지(포지 도구 160번째 줄부터 163번째 줄까지, 워크트리 유지 170번째 줄), 그대로 두기 172번째 줄부터 174번째 줄까지, 버리기 176번째 줄부터 201번째 줄까지(확인 문구 182번째 줄부터 187번째 줄까지). <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/finishing-a-development-branch/SKILL.md">skills/finishing-a-development-branch/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md#L123-L201">인용 위치 열기</a></p>
+<p id="ref-21"><b>21) 릴리스 노트에 남은 두 스킬의 변천</b><br><q lang="en">"Discard this work" next to "Merge" advertised destroying finished, passing work.</q> · “병합” 옆의 “이 작업 버리기”는 다 만들고 통과한 작업을 없애라고 광고하는 셈이었다. (v6.2.0, 401번째 줄)<br><q lang="en">When `git worktree remove` refuses because the tree holds uncommitted work, the skill stops, names the files, and asks — instead of reaching for `--force`.</q> · git worktree remove가 커밋하지 않은 작업 때문에 거절하면, 스킬은 --force를 쓰는 대신 멈추고 파일 이름을 대고 묻는다. (v6.3.0, 374번째 줄)<br>같은 401번째 줄은 PR 생성을 특정 도구에 묶지 않게 하고 정리 전에 폴더를 옮긴 뒤 경로를 다시 구하던 버그를 고쳤다고 적는다. 402번째 줄은 두 워크트리 스킬의 금지 절을 핑계와 실제 표로 바꿨다고 적는다. 6.0.0의 478번째 줄은 옛 전역 폴더 <code>~/.config/superpowers/worktrees/</code>를 없앴고, 532번째 줄은 <code>gh pr create</code>를 빼고 포지 중립으로 바꿨다. 5.1.0의 573번째 줄부터 581번째 줄까지는 환경 감지, 만들기 전 동의(#991), 고유 도구 우선, 만든 쪽 정리, 분리된 HEAD 메뉴를 들여온 재작성이다. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/RELEASE-NOTES.md">RELEASE-NOTES.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/RELEASE-NOTES.md#L374-L581">인용 위치 열기</a></p>
+<p id="ref-22"><b>22) 커밋하지 않은 파일은 지울 것이 아니다</b><br><q lang="en">Never-committed files are not yours to delete</q> · 한 번도 커밋하지 않은 파일은 네가 지울 것이 아니다. (14번째 줄 절 제목)<br><q lang="en">"Clean up", "remove the worktree" and "delete the branch" do not cover these files. Only your human partner's answer about these specific files does.</q> · “정리해”, “워크트리를 지워”, “브랜치를 삭제해”는 이 파일들을 포함하지 않는다. 바로 이 파일들에 대한 사용자의 답만 포함한다. (20번째 줄부터 22번째 줄까지)<br><q lang="en">If you ask and get no answer (the question is skipped, the session is non-interactive, or they don't reply), the answer is **keep them**</q> · 물었는데 답이 없으면(질문을 건너뛰었거나, 사람이 응답하지 않는 세션이거나, 답하지 않으면) 답은 “남긴다”이다. (24번째 줄부터 25번째 줄까지)<br>지우는 길의 목록 18번째 줄부터 20번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/finishing-a-development-branch/SKILL.md">skills/finishing-a-development-branch/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md#L14-L27">인용 위치 열기</a></p>
+<p id="ref-23"><b>23) Step 6: 정리</b><br><q lang="en">Act only on the choice they pick. No answer means (d), leave the worktree. Never pick (c), delete, for them, and never describe deleted files as recoverable.</q> · 사용자가 고른 것만 하라. 답이 없으면 (d) 워크트리를 그대로 둔다. (c) 삭제를 대신 고르지 말고, 지운 파일을 되살릴 수 있다고 말하지 마라. (247번째 줄부터 249번째 줄까지)<br>정리는 선택지 1과 확인된 버리기에서만 205번째 줄, 만든 쪽 판단 213번째 줄부터 214번째 줄까지, 두 확인을 다시 돌리고 지우기 216번째 줄부터 225번째 줄까지, 멈추고 묻는 문구와 네 선택지 227번째 줄부터 245번째 줄까지, .superpowers 폴더는 커밋하지 않음 251번째 줄부터 254번째 줄까지, 하네스의 작업 공간은 두기 256번째 줄부터 257번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/finishing-a-development-branch/SKILL.md">skills/finishing-a-development-branch/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/finishing-a-development-branch/SKILL.md#L203-L257">인용 위치 열기</a></p>
+<p id="ref-24"><b>24) 7.1.0 릴리스 노트: Finishing a Development Branch</b><br><q lang="en">In Cursor CLI tests, the agent deleted uncommitted notes and a scratch script in 24 of 24 runs on v7.0.2 and in none of 9 with the revised instructions alone.</q> · Cursor CLI 시험에서 7.0.2의 에이전트는 커밋하지 않은 메모와 임시 스크립트를 24번 중 24번 지웠고, 고친 지시만 준 에이전트는 9번 중 한 번도 지우지 않았다. (35번째 줄의 셋째 문장)<br>같은 줄 앞부분은 “merge and clean up” 뒤에도 위험한 파일을 나열하고 묻고 답이 없으면 워크트리를 남긴다고 적는다. 저장된 brainstorm 세션과 계획 작업 공간 확인 36번째 줄, 지시 파일의 워크트리 폴더 37번째 줄. 머리말 5번째 줄도 이 변화를 소개한다. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/RELEASE-NOTES.md">RELEASE-NOTES.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/RELEASE-NOTES.md#L33-L37">인용 위치 열기</a></p>
+<p id="ref-25"><b>25) 실행 스킬의 마지막 메시지와 보류된 지적</b><br><q lang="en">Rulings and deferred minors are not in git: they are lost.</q> · 판정과 미룬 사소한 지적은 git에 없다. 잃어버린다. (executing-plans 156번째 줄부터 157번째 줄까지, git clean -fdx로 작업 공간이 지워졌을 때)<br><q lang="en">**Deferred findings go in the pull request.** The agent copies them from the executor's final message into the PR description. Git history alone can't recover them.</q> · 보류된 지적은 PR에 들어간다. 에이전트가 실행 스킬의 마지막 메시지에서 PR 본문으로 옮긴다. git 기록만으로는 되살릴 수 없다. (RELEASE-NOTES.md 51번째 줄)<br>executing-plans의 Finish 절 315번째 줄부터 328번째 줄까지(“Rulings I made”, “Deferred minors”, 작업 공간 삭제). <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/executing-plans/SKILL.md">skills/executing-plans/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/executing-plans/SKILL.md#L315-L328">인용 위치 열기</a><br>subagent-driven-development의 final-review.md 42번째 줄부터 59번째 줄까지가 같은 내용(보류한 지적과 사전 점검 판정까지 “Rulings I made”에 모은다). <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/subagent-driven-development/references/final-review.md">skills/subagent-driven-development/references/final-review.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/references/final-review.md#L42-L59">인용 위치 열기</a><br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/RELEASE-NOTES.md">RELEASE-NOTES.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/RELEASE-NOTES.md#L51">인용 위치 열기</a></p>
+<p id="ref-26"><b>26) pstack의 Worktree cleanup 플레이북</b><br><q lang="en">`scratch:N` is untracked throwaway, safe to drop, but name the files.</q> · scratch:N은 추적하지 않는 버릴 파일이라 지워도 안전하지만, 파일 이름은 밝혀라. (6번째 줄의 넷째 문장)<br><q lang="en">Show the diff and get a decision first, since removing a clean worktree is recoverable from its branch but uncommitted work is gone.</q> · 먼저 차이를 보여 주고 결정을 받아라. 깨끗한 워크트리는 브랜치에서 되살릴 수 있지만 커밋하지 않은 작업은 사라진다. (6번째 줄의 셋째 문장)<br><a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md">pstack/skills/poteto-mode/playbooks/worktree-cleanup.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md#L6">인용 위치 열기</a></p>
+<p id="ref-27"><b>27) Matt Pocock의 implement-spec</b><br><q lang="en">A worktree holds only what git tracks. Tests that read gitignored fixtures, local databases, or credentials can silently skip there.</q> · worktree에는 git이 추적하는 것만 있다. 무시된 테스트 자료, 로컬 데이터베이스, 자격 증명을 읽는 테스트는 거기서 조용히 건너뛸 수 있다. (문서 페이지 68번째 줄의 첫째·둘째 문장)<br><a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/docs/engineering/implement-spec.md">docs/engineering/implement-spec.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/docs/engineering/implement-spec.md#L68">인용 위치 열기</a><br>티켓마다 worktree를 주는 단계 29번째 줄, 정리 42번째 줄. <a href="../01-originals/mattpocock--skills/2026-12-02--fe3b143d813e/files/skills/engineering/implement-spec/SKILL.md">skills/engineering/implement-spec/SKILL.md</a> · <a href="https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/implement-spec/SKILL.md#L29-L42">인용 위치 열기</a></p>
+<p id="ref-28"><b>28) sdd-repo 스크립트 주석: 계획은 커밋되지 않은 채</b><br><q lang="en">An executor working in a linked worktree commonly holds an absolute path to the plan in the main checkout (writing-plans leaves the plan uncommitted there)</q> · 연결된 워크트리에서 일하는 실행 쪽은 흔히 주 체크아웃에 있는 계획의 절대 경로를 갖고 있다(writing-plans는 계획을 그곳에 커밋하지 않은 채 둔다). (7번째 줄부터 9번째 줄까지)<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/subagent-driven-development/scripts/sdd-repo">skills/subagent-driven-development/scripts/sdd-repo</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/scripts/sdd-repo#L7-L9">인용 위치 열기</a></p>
+</section>
+
+</main></body></html>

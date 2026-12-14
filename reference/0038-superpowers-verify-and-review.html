@@ -13,9 +13,15 @@
 
 <header><p class="byline">Superpowers · 이해 · 8장 · 복습</p><h1>증거로 끝내고 리뷰 주고받기</h1><p><small>학습 기준 원본: Superpowers · 플러그인 버전 7.1.0 · 개별 버전 미표기 · 2026-12-14 수집 · 522986da · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p></header>
 
+<aside class="takeaways"><h2>이 장에서 기억할 판단</h2><ol>
+<li>에이전트가 확인하지 않고 “다 됐습니다”라고 보고하면 사용자가 그 말을 믿고 넘어가기 때문에 Vincent는 이번 메시지에서 확인 명령을 돌리지 않았으면 통과한다고 말할 수 없다고 적었고 에이전트는 완료를 말하기 전에 명령을 새로 돌리고 그 출력을 증거로 함께 보여 줍니다.</li>
+<li>작업한 에이전트가 자기 변경을 다시 읽으면 처음 놓친 곳을 또 놓치기 쉬워 원문은 리뷰를 새 리뷰어 보조 에이전트에게 맡기되 세션 기록 대신 평가에 필요한 맥락만 골라 주라고 했고 에이전트는 대화를 통째로 넘기지 않고 무엇을 만들었는지, 무엇을 해야 하는지, 시작 커밋과 끝 커밋만 적어 보냅니다.</li>
+<li>리뷰 지적에 “맞습니다!”부터 말하고 바로 고치면 틀린 지적까지 코드에 들어가기 때문에 원문은 구현하기 전에 확인하고 사회적 편안함보다 기술적 정확성을 앞세우라고 했고 에이전트는 지적을 코드베이스와 대조한 뒤 맞으면 고치고 틀리면 기술적 근거를 들어 반박합니다.</li>
+</ol></aside>
+
 <section>
 <h2>한 문단 요약</h2>
-<p>verification-before-completion은 이번 메시지에서 돌린 확인 명령의 출력만 증거로 칩니다. 주장마다 필요한 증거가 정해져 있고 “should”, 확인 전의 만족 표현, 에이전트의 성공 보고를 믿는 것은 위험 신호입니다. requesting-code-review는 새 리뷰어 보조 에이전트에게 세션 기록 대신 골라 만든 맥락(무엇을 만들었나, 무엇을 해야 하나, 시작·끝 커밋)을 줍니다. Critical은 바로, Important는 다음으로 넘어가기 전에 고치고 Minor는 적어 둡니다. receiving-code-review는 시늉뿐인 동의와 감사 표현을 막고 읽기·이해·확인·평가·응답·구현 순서로 지적을 다룹니다. 사용자의 지적은 이해한 뒤 구현하고 외부 리뷰어의 지적은 다섯 가지를 확인하고 YAGNI를 따집니다.</p>
+<p>세 스킬은 확인하지 않은 채 “됐다”, “맞다”고 말하는 습관을 세 자리에서 막습니다. verification-before-completion은 이번 메시지에서 돌린 확인 명령의 출력만 증거로 치고 그 출력을 보인 뒤에야 완료를 말하게 합니다. requesting-code-review는 새 리뷰어 보조 에이전트에게 세션 기록 대신 골라 만든 맥락(무엇을 만들었나, 무엇을 해야 하나, 시작·끝 커밋)을 줍니다. receiving-code-review는 시늉뿐인 동의를 막고 지적을 코드베이스와 대조한 뒤 맞으면 고쳐서 바꾼 것만 말하고 틀리면 기술적 근거를 들어 반박하게 합니다.</p>
 </section>
 
 <section>
@@ -23,23 +29,22 @@
 <table>
 <thead><tr><th scope="col">원문</th><th scope="col">뜻과 판단의 근거</th></tr></thead>
 <tbody>
-<tr><th scope="row"><q lang="en">If you haven't run the verification command in this message, you cannot claim it passes.</q> <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></th><td>증거에 시점이 붙습니다. 앞에서 통과한 테스트도 그 뒤 코드를 고쳤으면 증거가 아닙니다.</td></tr>
-<tr><th scope="row"><q lang="en">Skip any step = lying, not verifying</q> <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></th><td>명령 정하기 → 전체를 새로 실행 → 출력·종료 코드·실패 수 읽기 → 주장과 대조 → 그때 말하기. 하나라도 빼면 거짓말이라고 부릅니다.</td></tr>
-<tr><th scope="row"><q lang="en">The reviewer gets precisely crafted context for evaluation — never your session's history.</q> <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></th><td>diff를 직접 읽으면 주 대화의 컨텍스트 창을 태웁니다. 세션 기록을 넘기면 리뷰어가 작업물 대신 작성자의 사고 과정을 봅니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></td></tr>
-<tr><th scope="row"><q lang="en">"You're absolutely right!" (explicit instruction-file violation)</q> <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></th><td>많은 사용자가 지시 파일에 금지해 둔 말이라는 표시입니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 맞는 지적에도 감사 대신 “Fixed. …”나 코드로 답합니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></td></tr>
-<tr><th scope="row"><q lang="en">You and reviewer both report to me. If we don't need this feature, don't add it.</q> <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></th><td>“제대로 구현하라”는 지적에는 grep으로 쓰임부터 확인하는 YAGNI 검사를 합니다.</td></tr>
+<tr><th scope="row"><q lang="en">If you haven't run the verification command in this message, you cannot claim it passes.</q> <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></th><td>증거에 시점이 붙습니다. 앞에서 통과한 테스트도 그 뒤 코드를 고쳤으면 증거가 아닙니다. 에이전트는 “통과할 거예요” 대신 방금 돌린 명령의 출력을 보이며 말합니다.</td></tr>
+<tr><th scope="row"><q lang="en">The reviewer gets precisely crafted context for evaluation — never your session's history.</q> <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></th><td>세션 기록을 넘기면 리뷰어가 작업물 대신 작성자의 사고 과정을 따라갑니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup> 에이전트는 템플릿의 네 자리만 채워 맡깁니다.</td></tr>
+<tr><th scope="row"><q lang="en">Verify before implementing. Ask before assuming. Technical correctness over social comfort.</q> <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></th><td>“You're absolutely right!”는 지시 파일을 대놓고 어기는 말로 금지됩니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup> <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 확인한 뒤 맞으면 감사 대신 “Fixed. …”나 코드로 답하고 틀리면 기술적 근거로 반박합니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></td></tr>
 </tbody>
 </table>
 </section>
 
 <section>
-<h2>한눈에</h2>
+<h2>심화에서 다룬 세부</h2>
 <ul>
+<li><b>다섯 단계</b>: 명령 정하기 → 전체를 새로 실행 → 출력·종료 코드·실패 수 읽기 → 주장과 대조 → 그때 말하기. 원문은 하나라도 빼면 “검증이 아니라 거짓말”이라고 합니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></li>
 <li><b>주장마다 필요한 증거</b>: 테스트 통과 → 실패 0인 출력 / 린터 → 오류 0 / 빌드 → 종료 코드 0 / 버그 수정 → 원래 증상 재시험 / 회귀 테스트 → 레드·그린 순환 / 에이전트 완료 → diff / 요구사항 → 한 줄씩 체크리스트. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></li>
-<li><b>위험 신호</b>: “should”·“probably”·“seems to”, 확인 전 만족 표현, 확인 없는 커밋·푸시·PR, 에이전트 성공 보고 믿기, 일부 확인, “이번 한 번만”, 지침, 성공을 뜻하는 모든 표현. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></li>
-<li><b>리뷰 시점</b>: 필수는 큰 기능 완료 뒤와 main 병합 전, 선택은 막혔을 때·리팩터링 전·복잡한 버그 수정 뒤. 계획 실행 중이면 실행 스킬의 마지막 전체 리뷰를 따르고 작업마다 리뷰를 덧붙이지 않습니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></li>
+<li><b>위험 신호</b>: “should”·“probably”·“seems to”, 확인 전 만족 표현, 확인 없는 커밋·푸시·PR, 에이전트 성공 보고 믿기, 일부 확인, “이번 한 번만”, 지침, 성공을 뜻하는 모든 표현. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> 자기 합리화 표의 “Just this once”에는 “No exceptions”로 답합니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></li>
+<li><b>리뷰 시점과 심각도</b>: 필수는 큰 기능 완료 뒤와 main 병합 전, 선택은 막혔을 때·리팩터링 전·복잡한 버그 수정 뒤. 계획 실행 중이면 실행 스킬의 리뷰를 따르고 작업마다 리뷰를 덧붙이지 않습니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> Critical은 바로, Important는 다음으로 넘어가기 전에 고치고 Minor는 적어 둡니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></li>
 <li><b>code-reviewer.md</b>: 계획 일치·코드 품질·아키텍처·테스트·운영 준비 다섯 묶음, 명세의 침묵은 허락이 아님, 제쳐 둔 동작 목록, 읽기만 하는 리뷰, 보조 에이전트 금지, 강점→Critical/Important/Minor→권고→병합 판정. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></li>
-<li><b>외부 리뷰어의 다섯 확인</b>: 이 코드베이스에서 맞나, 기존 기능을 깨나, 지금 구현의 이유, 모든 플랫폼·버전, 리뷰어의 맥락. 확인 못 하면 말하고 묻기, 사용자의 결정과 부딪치면 먼저 논의. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></li>
+<li><b>외부 리뷰어의 다섯 확인</b>: 이 코드베이스에서 맞나, 기존 기능을 깨나, 지금 구현의 이유, 모든 플랫폼·버전, 리뷰어의 맥락. 확인 못 하면 말하고 묻기, 사용자의 결정과 부딪치면 먼저 논의. 사용자의 지적은 이해한 뒤 구현하되 범위가 불분명하면 묻습니다. “제대로 구현하라”는 지적에는 grep으로 쓰임부터 보는 YAGNI 검사를 합니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></li>
 <li><b>반박할 여섯 경우</b>: 기존 기능을 깸, 리뷰어의 맥락 부족, YAGNI 위반, 이 스택에서 틀림, 레거시·호환성 이유, 사용자의 아키텍처 결정과 충돌. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></li>
 </ul>
 </section>
@@ -58,7 +63,7 @@
 <h2>배경지식과 비용</h2>
 <p><b>배경지식</b> (Vincent가 참고했다는 뜻이 아니라 이해를 돕는 1차 자료입니다. 원문은 이 문서를 인용하지 않습니다)</p>
 <ul>
-<li>Google “How to handle reviewer comments”: 리뷰어가 무엇을 요청하는지 이해했는지부터 묻고 답글보다 코드를 분명히 고치는 것이 먼저입니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> “The Standard of Code Review”: 기술적 사실과 데이터가 의견과 취향을 이깁니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></li>
+<li>Google “How to handle reviewer comments”: 리뷰어가 무엇을 요청하는지 이해했는지부터 묻고 동의하지 않을 때는 이유를 대며 말합니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> “The Standard of Code Review”: 기술적 사실과 데이터가 의견과 취향보다 앞섭니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></li>
 </ul>
 <p><b>비용과 한계</b></p>
 <ul>
@@ -66,6 +71,12 @@
 <li><span class="claim reading">해석</span> 주장마다 전체 명령을 새로 돌리는 비용, 사람 리뷰어에게 감사 표현을 막는 규칙의 어색함.</li>
 <li>판단 단계에서 다룰 질문: 전체 테스트가 30분 걸리는 저장소에서 ‘이번 메시지에서 전체 명령’은 어떻게 지킬까? 감사 금지가 팀의 리뷰 문화와 부딪치면 무엇이 앞설까?</li>
 </ul>
+</section>
+
+<section>
+<h2>복습 질문</h2>
+<p>외부 리뷰어가 PR에 “<code>parseDate</code>의 null 검사는 필요 없어 보입니다. 지우세요”라고 남기자 에이전트가 곧바로 “You're absolutely right! 지금 지울게요”라고 답했습니다. 이 답이 receiving-code-review의 어느 구절에 비춰 무엇을 건너뛰었는지, 확인해 보니 null을 넘기는 곳이 있을 때와 없을 때 각각 어떻게 답해야 하는지 설명해 보세요. <a href="../lessons/0038-superpowers-verify-and-review.html#recall">수업의 질문과 예시 답</a></p>
+<p>예시 답에서는 원문이 요구한 행동(금지 표현을 쓰지 않음, 구현하기 전에 코드베이스와 대조, 외부 리뷰어의 지적은 기존 기능을 깨는지부터 확인, 맞으면 고치고 바꾼 것만 말함, 틀리면 기술적 근거로 반박)과 독자가 추론한 대응(확인하기 어려운 경로가 남으면 바로 지우지 않고 물음)을 나눕니다. 완료 보고와 리뷰 맡기기는 수업의 선택 복습에서 따로 묻습니다.</p>
 </section>
 
 <nav aria-label="관련 자료"><a href="../lessons/0038-superpowers-verify-and-review.html#recall">수업 질문</a><a href="../lessons/0038-superpowers-verify-and-review.html">수업</a><a href="../reference/superpowers-course.html">전체 목차</a><a href="../reference/superpowers-glossary.html">용어집</a><a href="../02-analysis/0038-superpowers-verify-and-review.md">Obsidian 노트</a></nav>
@@ -93,6 +104,7 @@
 <p id="ref-18"><b>18) 배경지식: How to handle reviewer comments</b><br><q lang="en">Your first question to yourself should always be, "Do I understand what the reviewer is asking for?"</q> · 스스로에게 던질 첫 질문은 언제나 “리뷰어가 무엇을 요청하는지 내가 이해했나?”여야 한다.<br>“Think Collaboratively” 절. “Fix the Code” 절의 “your first response should be to clarify the code itself.”와 “Writing a response in the code review tool doesn't help future code readers”, 동의하지 않을 때의 나쁜 예 “No, I'm not going to do that.”과 좋은 예 “My understanding is that using Y would be worse because of [these reasons].”, “courtesy and respect should always be a first priority”. Google Engineering Practices Documentation. 2026-12-14 확인. <a href="https://google.github.io/eng-practices/review/developer/handling-comments.html">google.github.io/eng-practices/review/developer/handling-comments.html</a></p>
 <p id="ref-19"><b>19) 배경지식: The Standard of Code Review</b><br><q lang="en">Technical facts and data overrule opinions and personal preferences.</q> · 기술적 사실과 데이터가 의견과 개인 취향을 이긴다.<br>“Principles” 절. 중요하지 않은 지적에는 “Nit:”을 붙여 다듬기 의견일 뿐임을 알리라는 문장(“prefix it with something like “Nit: “ to let the author know that it’s just a point of polish”)은 문서 첫머리에, 같은 뜻의 문장이 “Mentoring” 절에도 있습니다. Google Engineering Practices Documentation. 2026-12-14 확인. <a href="https://google.github.io/eng-practices/review/reviewer/standard.html">google.github.io/eng-practices/review/reviewer/standard.html</a></p>
 <p id="ref-20"><b>20) 자기 합리화 표, 모범 패턴, 적용 시점</b><br><q lang="en">| "Different words so rule doesn't apply" | Spirit over letter |</q> · “말이 다르니 규칙이 적용되지 않는다” | 문구보다 취지.<br>72번째 줄. 자기 합리화 표는 61번째 줄부터 72번째 줄까지(“Just this once” → “No exceptions”는 67번째 줄), 모범 패턴 다섯(Tests, Regression tests, Build, Requirements, Agent delegation)은 74번째 줄부터 104번째 줄까지(회귀 테스트의 “Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)”는 84번째 줄), 적용 시점과 대상(“Exact phrases”, “Paraphrases and synonyms”, “Implications of success”)은 106번째 줄부터 120번째 줄까지.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/verification-before-completion/SKILL.md">skills/verification-before-completion/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md#L61-L120">인용 위치 열기</a></p>
+<p id="ref-21"><b>21) receiving-code-review의 적용 조건, 핵심 원칙, 응답 순서</b><br><q lang="en">**Core principle:** Verify before implementing. Ask before assuming. Technical correctness over social comfort.</q> · 핵심 원칙: 구현하기 전에 확인하라. 짐작하기 전에 물어라. 사회적 편안함보다 기술적 정확성.<br>12번째 줄 전체. description은 3번째 줄(“requires technical rigor and verification, not performative agreement or blind implementation”), “Code review requires technical evaluation, not emotional performance.”는 10번째 줄, 여섯 단계 READ·UNDERSTAND·VERIFY·EVALUATE·RESPOND·IMPLEMENT는 16번째 줄부터 25번째 줄까지.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/receiving-code-review/SKILL.md">skills/receiving-code-review/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md#L1-L25">인용 위치 열기</a></p>
 </section>
 
 </main></body></html>

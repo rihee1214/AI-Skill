@@ -2,27 +2,29 @@
 
 학습 기준 원본: Superpowers · 플러그인 버전 `7.1.0` · 개별 버전 미표기 · 2026-12-14 수집 · `522986da` · [원본 이력](수업별-원본-이력.md)
 
+## 이 장에서 기억할 판단
+
+1. 스킬 파일을 설치해 두기만 해서는 에이전트가 그 스킬을 불러오지 않기 때문에 Vincent는 세션 시작 훅이 새 세션과 /clear, 대화 압축 때마다 using-superpowers 전체를 대화 맨 앞에 넣게 했고 그래서 에이전트는 사용자가 스킬 이름을 말하지 않아도 첫 응답 전에 적용할 스킬부터 확인합니다. [[#참고문헌 1|1)]] [[#참고문헌 15|15)]]
+2. 만들기 요청을 받은 에이전트가 무엇을 만들지 정하기 전에 코드부터 쓰지 않도록 README는 일곱 단계를 권고가 아닌 반드시 따르는 흐름으로 정했고 그래서 에이전트는 메시지 하나로 보여 줄 수 없는 변경이면 설계 문서와 구현 계획을 파일로 남기고 사용자의 승인과 선택을 받은 뒤 다음 단계로 넘어갑니다. [[#참고문헌 4|4)]] [[#참고문헌 5|5)]]
+3. 다른 스킬 파일을 통째로 끌어오는 표기는 컨텍스트를 차지하므로 writing-skills는 다음 스킬을 이름과 필수 표시(REQUIRED SUB-SKILL)로만 적게 했고 그래서 에이전트는 한 스킬을 마치면 본문에 적힌 다음 스킬을 그때 불러와 사용자가 스킬 이름을 입력하지 않아도 흐름을 잇습니다. [[#참고문헌 17|17)]]
+
 ## 한 문단 요약
 
-Superpowers는 모든 하네스가 같이 쓰는 스킬 15개와 그 스킬을 쓰게 만드는 시작 안내로 이루어집니다. Claude Code에서는 SessionStart 훅(matcher `startup|clear|compact`)이 run-hook.cmd와 session-start를 거쳐 using-superpowers 전체를 `<EXTREMELY_IMPORTANT>`로 감싸 대화 맨 앞에 넣습니다. 훅이 없는 하네스는 코드 플러그인(OpenCode, pi)이나 문맥 파일(Gemini CLI)로 같은 일을 합니다. Antigravity의 스킬 설명 방식에는 구조적 보장이 없습니다. 만들기 요청은 brainstorming, writing-plans, 사용자가 고른 실행 스킬, finishing 순서로 갑니다. 흐름은 스킬 본문이 다음 스킬 이름에 필수 표시를 붙여 잇고 사람은 설계 승인, 실행 방식 선택, 마무리 선택지에서 끼어듭니다.
+세션 시작 훅이 새 세션, /clear, 압축 때마다 using-superpowers 전체를 대화 맨 앞에 넣으므로 만들기 요청은 스킬 이름을 말하지 않아도 brainstorming부터 거칩니다. Claude Code에서는 `hooks/hooks.json`(matcher `startup|clear|compact`)이 run-hook.cmd와 session-start를 거쳐 이 일을 합니다. 그 뒤 설계 문서, 구현 계획, 작업마다의 커밋이 차례로 남고 각 스킬 본문이 다음 스킬 이름을 적어 두어 흐름이 이어집니다. 사람은 설계 승인, 실행 방식 선택, 마무리 선택지에서 끼어듭니다.
 
 ## 기억할 원문
 
-**시작 안내를 넣는 일이 연동의 전부다.** [[#참고문헌 1|1)]]
+**시작 안내를 넣는 일이 연동의 전부다. 그것이 없으면 스킬 파일은 디스크에 있어도 불리지 않는다.** [[#참고문헌 1|1)]]
 
-스킬 파일은 어디서나 같습니다. 하네스마다 다른 것은 시작 안내를 넣는 방식뿐입니다. 스킬이 불리지 않으면 먼저 시작 안내가 들어갔는지 봅니다.
-
-**이 방식이 실제로 스킬을 불러온다는 구조적 보장은 없다.** [[#참고문헌 2|2)]]
-
-훅이 없는 하네스에서는 using-superpowers가 불리는지가 모델의 판단에 달립니다. Hermes도 첫 턴까지 압축되면 안내를 잃습니다. [[#참고문헌 3|3)]]
+스킬 파일은 어디서나 같고 하네스마다 다른 것은 시작 안내를 넣는 방식뿐입니다. 스킬이 불리지 않으면 먼저 시작 안내가 들어갔는지 봅니다. Claude Code에서는 run-hook.cmd가 bash를 찾지 못하면 조용히 끝나 안내가 빠집니다.
 
 **에이전트는 어떤 일이든 하기 전에 관련 스킬을 확인한다. 권고가 아니라 반드시 따르는 흐름이다.** [[#참고문헌 4|4)]]
 
-다만 7.1.0의 brainstorming은 바뀔 줄 전체가 메시지 하나에 들어가면 설계 문서와 계획을 건너뜁니다. [[#참고문헌 5|5)]]
+다만 7.1.0의 brainstorming은 바뀔 줄 전체를 메시지 하나로 보여 줄 수 있으면 설계 문서와 계획을 건너뜁니다. [[#참고문헌 5|5)]]
 
-**모든 줄이 세션마다 자리 값을 낸다.** [[#참고문헌 6|6)]]
+**스킬 이름만 쓰고 꼭 불러야 하는지를 드러내는 표시를 붙여라.** [[#참고문헌 17|17)]]
 
-시작 안내는 새 세션, /clear, 압축 때마다 들어갑니다. using-superpowers는 492단어입니다.
+다음 스킬은 이름과 REQUIRED SUB-SKILL 같은 필수 표시로만 적습니다. `@`로 파일을 강제로 불러오는 표기는 컨텍스트를 차지한다며 나쁜 예로 듭니다.
 
 ## 흐름 한눈에
 
@@ -55,11 +57,16 @@ Vincent가 참고했다는 뜻이 아니라 이해를 돕는 1차 자료입니�
 
 - Claude Code의 SessionStart 훅은 matcher로 startup, resume, clear, compact, fork를 고릅니다. `additionalContext`는 화면에 보이지 않은 채 첫 요청 전 대화 맨 앞에 들어갑니다. [[#참고문헌 21|21)]]
 
+## 하네스별 차이(수업의 심화)
+
+- 훅이 없는 하네스는 코드 플러그인(OpenCode, pi)이나 문맥 파일(Gemini CLI)로 같은 글을 넣습니다. Antigravity의 스킬 설명 방식에는 이식 안내서 스스로 구조적 보장이 없다고 적습니다. [[#참고문헌 2|2)]]
+- Hermes는 압축 뒤에 실행되는 훅이 없어 아주 긴 세션이 첫 턴까지 압축하면 안내를 잃습니다. 그때 스킬이 불리지 않으면 새 세션을 열라고 합니다. [[#참고문헌 3|3)]]
+
 ## 비용과 한계
 
-- **원문** 매 세션 들어가는 스킬은 500단어 아래로, 스킬 문구를 바꾸려면 전후 평가를 내라고 합니다. [[#참고문헌 6|6)]] [[#참고문헌 22|22)]]
-- **해석** 짧은 세션도 시작 안내 값을 냅니다. 다음 스킬을 사람이 고르지 않으니 무엇이 왜 불렸는지 따라가기 어렵습니다.
-- 판단 단계에서 다룰 질문: 매 세션 안내를 넣는 비용은 어떤 작업 길이와 빈도에서 이득보다 커지나? 7.1.0이 늘린 지름길은 “반드시 따르는 흐름”이라는 말과 부딪치지 않나?
+- **원문** 세션마다 들어가는 스킬은 모든 줄이 세션마다 입력 분량과 비용을 차지하므로 500단어 아래로 쓰라고 합니다. using-superpowers는 492단어입니다. 스킬 문구를 바꾸려면 바꾸기 전과 후의 평가 결과를 내라고도 합니다. [[#참고문헌 6|6)]] [[#참고문헌 22|22)]]
+- **해석** 짧은 질문 하나만 하는 세션도 같은 분량의 시작 안내를 씁니다. 다음 스킬을 사람이 고르지 않으니 무엇이 왜 불렸는지 따라가기 어렵습니다.
+- 판단 단계에서 다룰 질문: 세션마다 시작 안내를 넣는 비용은 어떤 작업 길이와 빈도에서 이득보다 커질까요? 7.1.0이 늘린 지름길은 “반드시 따르는 흐름”이라는 말과 부딪치지 않을까요?
 
 [수업 질문](../lessons/0030-superpowers-architecture.html#recall) · [수업](../lessons/0030-superpowers-architecture.html) · [전체 목차](../reference/superpowers-course.html) · [용어집](../reference/superpowers-glossary.html) · [복습 노트](../reference/0030-superpowers-architecture.html)
 
@@ -102,7 +109,7 @@ Vincent가 참고했다는 뜻이 아니라 이해를 돕는 1차 자료입니�
 
 ### 참고문헌 6
 
-**매 세션 들어가는 스킬의 크기** · “**Every-session / bootstrap skills:** Aim for `<500 words` (`wc -w path/to/skill/SKILL.md`) — they load into every conversation, so every line pays rent on every session.” · 매 세션 들어가는 시작 안내 스킬은 500단어 아래를 목표로 하라. 모든 대화에 들어가므로 모든 줄이 세션마다 자리 값을 낸다. (130번째 줄 전체)  
+**세션마다 들어가는 스킬의 크기** · “**Every-session / bootstrap skills:** Aim for `<500 words` (`wc -w path/to/skill/SKILL.md`) — they load into every conversation, so every line pays rent on every session.” · 세션마다 들어가는 시작 안내 스킬은 500단어 아래를 목표로 하라. 모든 대화에 들어가므로 모든 줄이 세션마다 입력 분량과 비용을 차지한다. (130번째 줄 전체)  
 2026-12-14 보관본의 using-superpowers/SKILL.md는 `wc -w` 기준 492단어, 3,192바이트다.  
 [skills/writing-skills/references/discovery.md](../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/writing-skills/references/discovery.md) · [인용 위치 열기](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills/references/discovery.md#L130)
 

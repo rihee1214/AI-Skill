@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superpowers 학습 과정</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body class="course-index"><main>
+<header>
+<p class="byline">Superpowers · Jesse Vincent</p>
+<h1>Superpowers 학습 과정: 좋은 개발 습관을 권고가 아니라 규칙으로</h1>
+<p>이 과정은 Vincent가 코딩 에이전트의 어떤 버릇을 문제로 보았고, 테스트 먼저 쓰기와 증거로 확인하기 같은 습관을 에이전트가 건너뛰지 못하게 하려고 스킬에 무엇을 적었는지 읽습니다. 개관에서 그가 무엇을 막으려 했는지 보고, 구조와 흐름에서 세션 시작 훅과 일곱 단계가 어떻게 이어지는지 봅니다. 그다음 장부터는 스킬 묶음 하나씩 원문을 읽습니다.</p>
+<nav><a class="start-reading" href="../lessons/0029-superpowers-philosophy.html">개관부터 읽기</a><a href="superpowers-glossary.html">용어집</a><a href="pstack-course.html">pstack 과정</a><a href="mattpocock-course.html">Matt Pocock 과정</a></nav>
+</header>
+
+<p class="index-guide">pstack, Matt Pocock 과정과 같은 방식으로 씁니다. 각 장은 핵심 읽기와 접힌 심화 읽기로 나뉩니다. 파란 상자에는 관련 소프트웨어 공학 개념을, 주황 상자에는 그 설계가 비용이 되는 조건을 적습니다. 원문이 직접 말한 것과 우리가 해석한 것은 표시로 구분합니다.</p>
+
+<section>
+<h2>개관</h2>
+<ul class="stage-list">
+<li><a href="../lessons/0029-superpowers-philosophy.html">알면서도 건너뛰는 에이전트: Vincent가 Superpowers로 막으려 한 것</a><p>에이전트는 바로 코드부터 쓰고, 규칙을 알면서도 압박을 받으면 건너뛴다. Vincent가 철학 네 줄을 권고가 아니라 의무로 만든 세 장치(시작 안내와 1% 규칙, 철칙과 자기 합리화 표, 전후 시험)와 스킬 15개 지도</p></li>
+<li><a href="../lessons/0030-superpowers-architecture.html">구조와 흐름: 세션 시작 훅, 일곱 단계, 스킬이 부르는 다음 스킬</a><p>세션 시작 훅이 using-superpowers를 넣는 길, 기본 흐름 일곱 단계가 받고 남기는 것, 스킬이 다음 스킬을 적어 잇는 호출 관계</p></li>
+</ul>
+</section>
+
+<section>
+<h2>1단계 이해</h2>
+<p>각 스킬은 어떤 조건에서 에이전트에게 무엇을 하라고 지시하며, Vincent는 그 이유를 어디서 밝히는가? 플러그인의 스킬 15개를 아홉 장에 모두 배치했습니다. 기본 흐름 순서로 읽어도 되고, 궁금한 장부터 골라 읽어도 됩니다.</p>
+<ul class="stage-list">
+<li><a href="../lessons/0031-superpowers-using-superpowers.html">1장 · 스킬부터 확인하기</a><p>using-superpowers<br>using-superpowers의 1% 규칙과 “응답이나 행동보다 먼저”, 보조 에이전트 예외, 사용자 지시 > 스킬 > 기본 동작의 순서, 위험 신호 열두 행, 하네스별 도구 대응표 일곱 개</p></li>
+<li><a href="../lessons/0032-superpowers-brainstorming.html">2장 · 만들기 전에 의도 끌어내기</a><p>brainstorming<br>무엇을 왜 원하는지 먼저 따지고, 답이 만들 것을 바꿀 때만 열린 질문을 하나씩 하며, 크기에 맞는 설계를 승인받기 전에는 만들지 않는 brainstorming과 시각 보조 도구</p></li>
+<li><a href="../lessons/0033-superpowers-writing-plans.html">3장 · 구현 계획 쓰기</a><p>writing-plans<br>유능한 구현자가 혼자 정할 수 없는 결정(경로·시그니처·값·테스트)만 적는 계획, 머리말과 자체 점검, 실행 방식 묻기</p></li>
+<li><a href="../lessons/0034-superpowers-worktrees-and-finishing.html">4장 · 작업 공간을 나누고 마무리하기</a><p>using-git-worktrees · finishing-a-development-branch<br>실행 전에 이미 격리됐는지 확인하고 하네스 도구를 먼저 쓰며, 끝낼 때는 테스트 통과 뒤 세 선택지를 사용자에게 묻고 커밋하지 않은 파일은 지우지 않는다</p></li>
+<li><a href="../lessons/0035-superpowers-executing.html">5장 · 계획을 실행하기</a><p>subagent-driven-development · executing-plans · dispatching-parallel-agents<br>작업마다 새 보조 에이전트와 작업 리뷰로 도는 SDD, 같은 순환을 현재 세션에서 혼자 도는 executing-plans, 독립 문제가 둘 이상일 때의 병렬 보조 에이전트</p></li>
+<li><a href="../lessons/0036-superpowers-tdd.html">6장 · 테스트 먼저 쓰기</a><p>test-driven-development<br>실패하는 테스트 없이는 제품 코드를 쓰지 않는다. 먼저 쓴 코드는 지우는 이유, 실패를 직접 보는 순환, 압박 시험에서 모은 자기 합리화 표, 좋은 테스트와 목의 기준, 사용자만 정하는 예외 셋</p></li>
+<li><a href="../lessons/0037-superpowers-debugging.html">7장 · 원인부터 찾는 디버깅</a><p>systematic-debugging<br>버그 앞에서 바로 고치지 않게 하는 systematic-debugging: 철칙, 네 단계, 세 번 실패하면 구조를 의심하는 제동 장치, 보조 기법 셋과 find-polluter.sh</p></li>
+<li><a href="../lessons/0038-superpowers-verify-and-review.html">8장 · 증거로 끝내고 리뷰 주고받기</a><p>verification-before-completion · requesting-code-review · receiving-code-review<br>“됐다”고 말하기 전에 이번 메시지에서 돌린 명령으로 증거를 보이고, 리뷰는 세션 기록 대신 골라 만든 맥락으로 맡기고, 지적은 시늉으로 동의하지 않고 확인한 뒤 반박하거나 고친다</p></li>
+<li><a href="../lessons/0039-superpowers-skills-and-diagnosis.html">9장 · 스킬을 만들고 세션을 진단하기</a><p>writing-skills · diagnosing-superpowers<br>스킬 문구는 스킬 없이 실패를 먼저 보는 시험으로 다듬고 실패의 종류에 지시의 형식을 맞춘다. 세션이 어긋나면 결함을 진단하지 않고 path:line 증거로만 보고한다</p></li>
+</ul>
+</section>
+
+<section>
+<h2>2단계 판단 · 3단계 응용</h2>
+<p>pstack 과정과 같이 이해 단계를 마친 뒤 이어 갑니다. 판단 단계에서는 각 장의 비용 상자에 남긴 질문으로 같은 설계가 이득이 되는 조건과 짐이 되는 조건을 비교하고, 응용 단계에서는 내 개발 환경에 가져올 설계를 고릅니다.</p>
+</section>
+
+<p>학습 기준 원본 · Superpowers 플러그인 7.1.0 · 2026-12-14 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 522986da</a></p>
+</main></body></html>

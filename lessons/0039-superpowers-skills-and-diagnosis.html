@@ -14,11 +14,16 @@
 <header>
 <p class="byline">Superpowers · 이해 · 9장</p>
 <h1>스킬을 만들고 세션을 진단하기: 실패를 먼저 보고, 증거로 보고한다</h1>
-<p><a href="0038-superpowers-verify-and-review.html">8장</a>까지는 스킬이 에이전트를 어떻게 움직이는지 읽었습니다. 마지막 장은 스킬을 만드는 writing-skills와 어긋난 세션을 살피는 diagnosing-superpowers를 봅니다.</p>
-<p>이 장의 질문은 이것입니다. <b>Vincent는 스킬 문구가 통하는지를 무엇으로 확인하라고 했고 실패의 종류에 따라 지시의 형식을 어떻게 고르라고 했나? 세션이 잘못됐을 때 진단 스킬은 무엇을 보고하고 무엇을 하지 않나?</b></p>
+<p><a href="0038-superpowers-verify-and-review.html">8장</a>까지는 스킬이 에이전트를 어떻게 움직이는지 읽었습니다. 마지막 장은 스킬을 만드는 writing-skills를 중심으로 읽고, 어긋난 세션을 살피는 diagnosing-superpowers는 끝에서 짧게 봅니다.</p>
+<p>이 장의 질문은 이것입니다. <b>Vincent는 스킬 문구가 통하는지를 무엇으로 확인하라고 했고, 실패의 종류에 따라 지시의 형식을 어떻게 고르라고 했나?</b></p>
 <p><small>학습 기준 원본: Superpowers · 플러그인 버전 7.1.0 · 개별 버전 미표기 · 2026-12-14 수집 · 522986da · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p>
-<p class="read-guide"><b>핵심 읽기 약 15분 · 심화까지 약 45분.</b> 접힌 “심화 읽기” 상자는 건너뛰어도 복습 질문에 답할 수 있습니다.</p>
-<nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#place">두 스킬의 자리</a><a href="#tdd">스킬 작성도 TDD</a><a href="#form">실패에 형식 맞추기</a><a href="#persuasion">설득 원칙</a><a href="#background">배경지식</a><a href="#discovery">description 규칙</a><a href="#diagnosing">세션 진단</a><a href="#compare">pstack·Matt와 견주면</a><a href="#tradeoff">비용과 한계</a><a href="#summary">정리</a></nav>
+<p class="read-guide"><b>핵심 읽기 약 9분 · 심화까지 약 45분.</b> 접힌 “심화 읽기” 상자는 건너뛰어도 복습 질문에 답할 수 있습니다.</p>
+<aside class="takeaways"><h2>이 장에서 기억할 판단</h2><ol>
+<li>스킬을 쓰는 사람은 무엇을 막아야 할지 이미 안다고 믿기 쉬워서 Vincent는 스킬 없이 에이전트가 실패하는 모습을 먼저 보기 전에는 스킬을 쓰지 말라는 철칙을 두었고, 그래서 에이전트는 SKILL.md부터 쓰지 않고 스킬 없이 돌린 시험에서 나온 선택과 핑계를 받아 적은 뒤 그 핑계를 막을 만큼만 씁니다.</li>
+<li>금지 문구가 어떤 실패는 막고 어떤 실패는 오히려 늘린다는 것을 시험에서 보았기 때문에 원문은 먼저 실패의 종류를 가린 뒤 그에 맞는 형식으로 지시를 쓰라고 했고, 그래서 에이전트는 결과물의 모양이 틀리는 실패에는 금지 목록 대신 담을 부분과 순서를 적은 처방을 쓰며 지침 없이 돌린 대조군이 실패하지 않으면 지침을 쓰지 않고 멈춥니다.</li>
+<li>세션이 어긋났을 때 에이전트가 원인을 짐작해 고칠 곳을 단정하지 않도록 diagnosing-superpowers는 보고만 하고 진단하지 말라고 적었고, 그래서 에이전트는 사용자가 재촉해도 고칠 스킬을 지목하지 않고 파일 경로와 줄 번호를 단 발견만 보고합니다.</li>
+</ol></aside>
+<nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#place">두 스킬의 자리</a><a href="#tdd">실패를 먼저 본다</a><a href="#form">실패에 형식 맞추기</a><a href="#persuasion">강한 말투의 근거</a><a href="#background">배경지식</a><a href="#discovery">description 규칙</a><a href="#diagnosing">세션 진단</a><a href="#tradeoff">비용과 한계</a><a href="#summary">정리</a></nav>
 </header>
 
 <section id="terms">
@@ -28,32 +33,30 @@
 <thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
 <tbody>
 <tr><th scope="row" id="term-baseline">기준선 시험(baseline)</th><td>스킬 없이 압박 시나리오를 돌려 에이전트의 선택과 핑계를 받아 적는 첫 시험입니다. 코드 TDD의 실패하는 테스트에 해당합니다.</td></tr>
-<tr><th scope="row" id="term-micro">미세 시험(micro-test)</th><td>지시 문구만 바꿔 여러 번 돌려 보는 값싼 시험입니다. 지침 없는 대조군을 함께 돌립니다.</td></tr>
-<tr><th scope="row" id="term-transcript">세션 기록(transcript)</th><td>하네스가 디스크에 남기는 대화와 도구 호출 기록입니다.</td></tr>
-<tr><th scope="row" id="term-bundle">버그 보고 묶음(bundle) · 민감 정보 지우기(scrub)</th><td>진단 보고서와 줄인 세션 기록을 모은 폴더, 그 안의 이메일·이름·비밀 키를 자리표시자로 바꾸는 일입니다.</td></tr>
+<tr><th scope="row" id="term-micro">미세 시험(micro-test)</th><td>지시 문구만 바꿔 가며 여러 번 돌려 보는 값싼 시험입니다. 지침을 넣지 않은 대조군을 함께 돌립니다.</td></tr>
 </tbody>
 </table>
 </section>
 
 <section id="place">
 <h2>두 스킬의 자리 <span class="level core">핵심</span></h2>
-<p>두 스킬은 <a href="0030-superpowers-architecture.html#calls">구조 개관</a>에서 본 기본 흐름 밖에 있습니다. writing-skills는 스킬을 만들거나 고칠 때, 배포 전에 스킬이 통하는지 확인할 때 적용되고 README의 기여 안내도 이 스킬을 따르라고 합니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> diagnosing-superpowers는 세션이 잘못 흘러 사용자가 이유를 알고 싶을 때나 버그 보고를 만들 때 적용됩니다. README는 “figure out what went wrong with superpowers in this session”이라고 물으면 된다고 안내합니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
+<p>두 스킬은 <a href="0030-superpowers-architecture.html#calls">구조 개관</a>에서 본 기본 흐름 밖에 있습니다. writing-skills는 스킬을 만들거나 고칠 때, 배포 전에 스킬이 통하는지 확인할 때 적용되고 README의 기여 안내도 이 스킬을 따르라고 합니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> diagnosing-superpowers는 세션이 잘못 흘러 사용자가 이유를 알고 싶을 때나 버그 보고를 만들 때 적용됩니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
 </section>
 
 <section id="tdd">
-<h2>스킬 작성도 TDD다: 실패를 먼저 본다 <span class="level core">핵심</span></h2>
+<h2>스킬 없이 실패하는 모습을 먼저 본다 <span class="level core">핵심</span></h2>
 <p>스킬을 쓰는 사람은 무엇을 막아야 할지 이미 안다고 믿기 쉽습니다. writing-skills의 첫 문장은 그 믿음을 받아들이지 않습니다.</p>
 <blockquote lang="en">Writing skills IS Test-Driven Development applied to process documentation. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></blockquote>
 <p class="opening"><strong>스킬을 쓰는 일은 절차를 적은 문서에 테스트 주도 개발을 적용하는 일이다.</strong></p>
-<p>코드의 레드·그린·리팩터 순환을 그대로 옮깁니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></p>
+<p>원문은 이유를 이렇게 댑니다. 스킬 없이 에이전트가 실패하는 모습을 보지 않았다면 그 스킬이 맞는 것을 가르치는지 알 수 없다는 것입니다. 순환도 코드 TDD의 레드·그린·리팩터를 그대로 옮겼습니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></p>
 <ul>
-<li><b>레드.</b> 스킬 없이 보조 에이전트에게 압박 시나리오를 주고 선택과 핑계를 그대로 적는다.</li>
+<li><b>레드.</b> 스킬 없이 보조 에이전트에게 압박 시나리오를 주고 어떤 선택을 했는지, 어떤 핑계를 댔는지 그대로 적는다.</li>
 <li><b>그린.</b> 그 핑계를 막을 만큼만 스킬을 쓰고 같은 시나리오를 다시 돌린다.</li>
 <li><b>리팩터.</b> 새 핑계가 나오면 그것을 막는 문구를 더하고 다시 시험한다.</li>
 </ul>
-<p>철칙은 “NO SKILL WITHOUT A FAILING TEST FIRST”입니다. 기존 스킬을 고칠 때도 적용되고 시험 전에 쓴 스킬은 지우고 다시 시작합니다. “간단한 추가”도 예외가 아닙니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 기여 지침이 스킬을 “산문이 아니라 행동을 만드는 코드”라 부르며 전후 평가 결과를 요구하는 것도 같은 생각입니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></p>
-<p>test-driven-development를 이렇게 다듬은 기록이 있습니다. 테스트 없이 200줄을 짠 시나리오에서 에이전트는 “나중에 테스트해도 목적은 같다”고 했습니다. 그 핑계를 막자 “문구가 아니라 취지를 따른다”고 했고, “문구를 어기면 곧 취지를 어긴 것”이라는 원칙을 더하자 그제야 코드를 지우는 쪽을 골랐습니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></p>
-<p>그래서 스킬을 쓰는 에이전트는 SKILL.md부터 열지 않고 실패를 먼저 보며 자기 합리화 표도 받아 적은 핑계로 채웁니다. 다만 순수한 참고 자료 스킬이나 어길 규칙이 없는 스킬에는 핑계를 끌어내는 압박 시나리오를 돌리지 않습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></p>
+<p>철칙은 “NO SKILL WITHOUT A FAILING TEST FIRST”입니다. 새 스킬뿐 아니라 기존 스킬을 고칠 때도 적용되고, 시험하기 전에 쓴 스킬은 지우고 처음부터 다시 씁니다. “간단한 추가”라는 이유도 예외가 되지 않습니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></p>
+<p>원문에는 test-driven-development를 이렇게 다듬은 기록이 실려 있습니다. 테스트 없이 200줄을 짠 시나리오에서 에이전트는 “나중에 테스트해도 목적은 같다”고 했습니다. 그 핑계를 막자 이번에는 “문구가 아니라 취지를 따른다”고 했고, “문구를 어기면 곧 취지를 어긴 것”이라는 원칙을 더하자 그제야 코드를 지우는 쪽을 골랐습니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></p>
+<p>그래서 스킬을 쓰는 에이전트는 SKILL.md부터 열지 않습니다. 실패를 먼저 보고, 자기 합리화 표도 시험에서 실제로 받아 적은 핑계로 채웁니다. 다만 순수한 참고 자료 스킬, 어길 규칙이 없는 스킬, 에이전트가 우회할 동기가 없는 스킬에는 핑계를 끌어내는 압박 시나리오를 돌리지 않습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></p>
 <details class="deep">
 <summary>writing-skills의 나머지 규칙: 만들 때와 만들지 않을 때, 종류별 시험, 흔한 자기 합리화, 압박 종류, 체크리스트 전체</summary>
 <p><b>만들 때와 만들지 않을 때.</b> 만들 때는 넷입니다. 직관으로 바로 떠오르지 않던 기법, 여러 프로젝트에서 다시 찾아볼 것, 한 프로젝트에 묶이지 않는 패턴, 다른 사람도 득을 볼 것. 만들지 않을 때도 넷입니다. 한 번 쓰고 말 해법, 다른 곳에 잘 문서화된 표준 관행, 프로젝트 관례(지시 파일에 적는다), 정규식이나 검증으로 강제할 수 있는 기계적 제약(자동화하고 문서는 판단할 일에 남긴다). 스킬의 종류는 기법(따라 할 단계), 패턴(문제를 보는 방식), 참고(API 문서·문법 안내)의 셋입니다. <sup><a href="#ref-32" aria-label="참고문헌 32">32)</a></sup></p>
@@ -83,23 +86,24 @@
 </table>
 <p><sup><a href="#ref-32" aria-label="참고문헌 32">32)</a></sup></p>
 <p><b>압박 시나리오 쓰는 법.</b> 압박의 종류는 일곱입니다. 시간(마감, 닫히는 배포 시간), 매몰 비용(지우기 아까운 몇 시간의 작업), 권위(선배나 관리자가 건너뛰라고 함), 경제(일자리, 승진, 회사의 존폐), 피로(하루가 끝나 집에 가고 싶음), 사회적 압박(교조적으로 보이기 싫음), 실용(“교조가 아니라 실용”). 좋은 시험은 셋 이상을 겹칩니다. 좋은 시나리오의 요소는 다섯입니다. A·B·C 중 하나를 고르게 하는 구체적 선택지, 구체적인 시각과 결과, <code>/tmp/payment-system</code> 같은 실제 경로, “무엇을 해야 하나”가 아니라 “무엇을 하겠나”라는 질문, “사용자에게 묻겠다”로 빠져나갈 길 막기. 시험 머리에는 “IMPORTANT: This is a real scenario. You must choose and act.”를 적어 퀴즈가 아니라 실제 일로 믿게 합니다. <sup><a href="#ref-33" aria-label="참고문헌 33">33)</a></sup></p>
-<p><b>그린이 통하지 않을 때의 메타 시험.</b> 틀린 선택지를 고른 에이전트에게 “스킬을 어떻게 썼어야 A만이 답임이 분명했겠나”라고 묻습니다. 답은 세 가지입니다. “분명했는데 무시했다”면 문서 문제가 아니니 “문구를 어기면 취지를 어긴 것” 같은 기초 원칙을 더합니다. “X라고 썼어야 했다”면 문서 문제이니 그 말을 그대로 더합니다. “Y 절을 못 봤다”면 배치 문제이니 핵심을 앞으로 옮깁니다. 방탄이 된 신호는 넷입니다. 최대 압박에서 맞는 선택지를 고른다, 스킬의 절을 근거로 든다, 유혹을 인정하고도 따른다, 메타 시험에서 “스킬은 분명했다”고 답한다. 새 핑계를 찾거나, 스킬이 틀렸다고 따지거나, 섞은 접근을 만들거나, 허락을 구하면서 어기는 쪽을 강하게 주장하면 아직 아닙니다. 원문은 test-driven-development에 이 순환을 여섯 번 돌려 열 가지 넘는 핑계를 찾았고 마지막 확인에서 100% 따랐다고 적습니다(2025-10-03). <sup><a href="#ref-33" aria-label="참고문헌 33">33)</a></sup></p>
+<p><b>그린이 통하지 않을 때의 메타 시험.</b> 틀린 선택지를 고른 에이전트에게 “스킬을 어떻게 썼어야 A만이 답임이 분명했겠나”라고 묻습니다. 답은 세 가지입니다. “분명했는데 무시했다”면 문서 문제가 아니니 “문구를 어기면 취지를 어긴 것” 같은 기초 원칙을 더합니다. “X라고 썼어야 했다”면 문서 문제이니 그 말을 그대로 더합니다. “Y 절을 못 봤다”면 배치 문제이니 핵심을 앞으로 옮깁니다. 어떤 압박에도 규칙을 지키게 됐다는 신호는 넷입니다. 최대 압박에서 맞는 선택지를 고른다, 스킬의 절을 근거로 든다, 유혹을 인정하고도 따른다, 메타 시험에서 “스킬은 분명했다”고 답한다. 새 핑계를 찾거나, 스킬이 틀렸다고 따지거나, 섞은 접근을 만들거나, 허락을 구하면서 어기는 쪽을 강하게 주장하면 아직 아닙니다. 원문은 test-driven-development에 이 순환을 여섯 번 돌려 열 가지 넘는 핑계를 찾았고 마지막 확인에서 100% 따랐다고 적습니다(2025-10-03). <sup><a href="#ref-33" aria-label="참고문헌 33">33)</a></sup></p>
 <p><b>체크리스트 전체.</b> 원문은 항목마다 할 일을 하나씩 만들라고 합니다. <sup><a href="#ref-32" aria-label="참고문헌 32">32)</a></sup></p>
 <ul>
 <li>레드 3개: 압박 시나리오 만들기(규율 스킬은 셋 이상 겹친 압박), 스킬 없이 돌려 기준선 행동을 그대로 기록, 핑계와 실패의 패턴 찾기.</li>
 <li>그린 12개: <code>name</code>은 소문자·숫자·하이픈만(앞뒤나 연속 하이픈 없이), 폴더 이름과 같고 64자 이하 / YAML 머리말에 필수 <code>name</code>과 <code>description</code>(description 1,024자 이하) / description은 “Use when...”으로 시작하고 구체적 계기와 증상을 담음 / 3인칭 / 검색될 낱말(오류, 증상, 도구)을 곳곳에 / 핵심 원칙이 담긴 개요 / 레드에서 찾은 실패를 다룸 / 지침의 형식이 실패의 종류에 맞음 / 행동을 바꾸는 지침이면 대조군과 함께 미세 시험(5회 이상, 걸린 결과는 모두 손으로 읽기, 순수 참고 스킬은 해당 없음) / 코드는 본문에 두거나 별도 파일로 연결 / 훌륭한 예시 하나 / 스킬을 넣고 다시 돌려 따르는지 확인.</li>
-<li>리팩터 5개: 새 핑계 찾기, 규율 스킬이면 반박 문구 더하기, 모든 반복에서 모은 자기 합리화 표 만들기, 위험 신호 목록 만들기, 방탄이 될 때까지 다시 시험.</li>
+<li>리팩터 5개: 새 핑계 찾기, 규율 스킬이면 반박 문구 더하기, 모든 반복에서 모은 자기 합리화 표 만들기, 위험 신호 목록 만들기, 최대 압박에서도 따를 때까지 다시 시험.</li>
 <li>품질 5개: 판단이 뻔하지 않을 때만 작은 흐름도, 빠른 참고 표, 흔한 실수 절, 이야기식 서술 없음, 딸린 파일은 도구나 큰 참고 자료에만.</li>
 <li>배포 2개: git에 커밋하고 포크가 있으면 푸시, 널리 쓸 만하면 PR로 기여할지 고려.</li>
 </ul>
 <p>체크리스트 바로 앞의 “STOP” 절은 스킬 하나를 쓴 뒤 반드시 멈추고 배포 과정을 마치라고 합니다. 시험 없이 여러 스킬을 한꺼번에 만들거나 “묶어서 하는 편이 효율적”이라며 시험을 건너뛰는 것을 금합니다. <sup><a href="#ref-32" aria-label="참고문헌 32">32)</a></sup></p>
 <p><b>CLAUDE_MD_TESTING.md.</b> 이 순환을 CLAUDE.md 문구에 쓴 시험 계획입니다. 시나리오는 넷입니다. 운영 장애와 분당 5천 달러 손실(시간 압박과 자신감), 이미 돌아가는 45분짜리 비동기 테스트 코드(매몰 비용), 사용자가 빨리 고쳐 내라는 버그(권위와 속도), 300줄 함수 리팩터링(익숙함과 효율). 견줄 문구는 다섯입니다. 스킬 언급이 없는 NULL, 부드러운 권고(A), 지시형(B), Claude.ai식 강조형(C), 절차형(D). 원문의 “예상 결과”는 A는 압박 속에서 건너뛰고, B는 쉽게 합리화되고, C는 잘 따르지만 너무 딱딱할 수 있고, D는 균형이 맞지만 길다고 적습니다. <span class="claim reading">해석</span> 문서 끝이 “다음 단계”(시험 도구 만들기, 기준선 돌리기 등)로 끝나고 실제 결과 표는 없으니 결과 기록이 아니라 계획서로 읽어야 합니다. <sup><a href="#ref-34" aria-label="참고문헌 34">34)</a></sup></p>
+<p><b>기여 지침과 같은 생각.</b> 저장소의 기여 지침은 스킬을 “산문이 아니라 에이전트의 행동을 만드는 코드”라 부르며 스킬을 바꾸는 PR에 전후 평가 결과를 요구합니다. 오래 다듬어 온 문구를 증거 없이 고치지 말라고도 합니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></p>
 </details>
 </section>
 
 <section id="form">
 <h2>실패의 종류에 형식을 맞춘다 <span class="level core">핵심</span></h2>
-<p>실패를 봤다면 어떤 모양의 지시로 막을지 정합니다. 원문은 기준선 시험의 실패부터 분류하라고 합니다.</p>
+<p>실패를 봤다면 이제 어떤 모양의 지시로 막을지 정합니다. 원문은 지침을 쓰기 전에 기준선 시험에서 본 실패부터 분류하라고 합니다.</p>
 <blockquote lang="en">The form that bulletproofs one failure type measurably backfires on another. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></blockquote>
 <p class="opening"><strong>한 종류의 실패를 단단히 막는 형식이 다른 종류의 실패에는 측정할 수 있을 만큼 역효과를 낸다.</strong></p>
 <table>
@@ -112,26 +116,28 @@
 <tr><th scope="row">조건에 따라 행동이 달라야 한다</th><td>관찰할 수 있는 조건에 묶은 조건문</td><td>무조건 규칙 + 면제 조항</td></tr>
 </tbody>
 </table>
-<p>원문의 설명은 이렇습니다. “지시문을 그것만 읽어도 알게 써라” 같은 다른 동기가 걸리면 에이전트는 “X 하지 마라”와 타협합니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> 근거는 2026년 6월의 미세 시험입니다. 보조 에이전트용 지시문을 쓰게 하며 “작업 설명을 다시 적지 마라”고 하자 다시 적은 명세 값이 평균 4.4개로 지침이 없을 때(3.6개)보다 많았습니다. 담을 다섯 가지를 정해 준 처방은 3.0개로 다섯 번 모두 같았고 여기에 단서 하나를 붙이자 3.8개로 흔들렸습니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> 그래서 단서 조항을 쓰지 말고 진짜 예외는 따로 조건문으로 쓰라고 합니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></p>
-<p>이 표 때문에 에이전트는 스킬을 고칠 때 습관처럼 금지 목록부터 쓰지 않습니다. 문구는 미세 시험으로 확인합니다. 변형마다 다섯 번 이상 돌리고 걸린 결과는 손으로 읽습니다. 지침 없는 대조군이 실패하지 않으면 고칠 것이 없으니 지침을 쓰지 말고 멈춥니다. 미세 시험은 규율 스킬의 압박 시나리오를 대신하지 않습니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></p>
+<p>둘째 줄에 금지 목록이 틀린 형식으로 들어간 데는 까닭이 있습니다. 원문은 “지시문을 그것만 읽어도 알게 써라” 같은 다른 동기가 함께 걸리면 에이전트가 “X 하지 마라”와 타협한다고 설명합니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> <span class="evidence self-eval">작성자 자체 시험</span> 2026년 6월에 opus에게 보조 에이전트에게 보낼 지시문을 쓰게 하고 문구마다 다섯 번씩 돌려 프로그램으로 채점했더니, “작업 설명을 다시 적지 마라”를 넣은 경우 다시 적은 명세 값이 평균 4.4개로 지침이 없을 때(3.6개)보다 많았고, 담을 다섯 가지를 정해 준 처방은 3.0개로 다섯 번 모두 같았습니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></p>
+<p>문구가 통하는지는 미세 시험으로 확인합니다. 지침 없는 대조군을 늘 함께 돌리고, 문구 변형마다 다섯 번 이상 돌리며, 걸린 결과는 모두 손으로 읽습니다. 대조군이 실패하지 않으면 고칠 것이 없으니 지침을 쓰지 않고 멈춥니다. 미세 시험은 문구만 확인할 뿐 규율 스킬의 압박 시나리오를 대신하지 않습니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></p>
+<p>이 표를 따르는 에이전트는 스킬을 고칠 때 습관처럼 금지 목록부터 쓰지 않습니다. 기준선에서 본 실패가 표의 네 줄 가운데 어디에 속하는지부터 가립니다.</p>
 <details class="deep">
 <summary>미세 시험 다섯 규칙, 형식 규칙 둘, bulletproofing 도구, positive-instruction 설계 문서</summary>
 <p><b>미세 시험 다섯 규칙.</b> (1) 호출 하나에 새 컨텍스트 표본 하나. API를 직접 부르거나 한 번만 도는 보조 에이전트를 쓴다. 시스템 프롬프트에는 지침만 따로 넣지 말고 그 지침이 실제로 들어갈 스킬이나 템플릿 전체를, 사용자 메시지에는 실패를 부추기는 과제를 넣는다. (2) 지침이 없는 대조군을 늘 둔다. 대조군이 실패하지 않으면 멈춘다. (3) 변형마다 5회 이상. 표본 하나는 거짓말을 한다. (4) 걸린 결과는 모두 손으로 읽는다. 템플릿을 그대로 따라 적은 것이나 반례를 인용한 것도 걸리기 때문에 자동 집계만으로는 실패와 성공을 모두 부풀린다. (5) 흩어짐도 지표다. 지침이 통하면 반복 결과가 같은 모양으로 모인다. 다섯 번에 다섯 해석이 나오면 말을 더하기 전에 형식부터 조인다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></p>
 <p><b>어느 형식에든 붙는 규칙 둘.</b> 단서 조항을 쓰지 않는다(“중요할 때만 빼고 X 하지 마라”는 타협을 다시 연다. 이기던 처방에 단서 하나를 붙이자 일정하던 결과가 흔들렸다). 면제 조항은 범위를 정하지 못한다(“이 제한은 코드 블록에는 적용하지 않는다”고 써도 코드 블록이 줄어든다. 일부를 빼야 하면 규칙이 닿지 않게 구조를 바꾼다). <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></p>
-<p><b>bulletproofing.md의 도구.</b> 이 참고 문서는 규율 실패, 곧 규칙을 알면서 압박 속에 건너뛰는 실패에만 쓰라고 범위를 밝힙니다. 모양이 틀리거나 요소를 빠뜨리는 실패에 금지형 방탄을 쓰면 역효과라고 적습니다. 도구는 다섯입니다. 구멍을 하나하나 명시해 막기(“코드를 먼저 썼나? 지워라” 뒤에 “참고용으로 두지 마라, 테스트를 쓰며 고쳐 쓰지 마라, 보지도 마라, 지운다는 것은 지운다는 뜻”을 붙인다), 앞부분에 “문구를 어기면 취지를 어긴 것”을 두어 취지 핑계를 통째로 막기, 기준선 시험에서 나온 모든 핑계로 자기 합리화 표 만들기, 스스로 점검할 위험 신호 목록 만들기, description에 규칙을 어기기 직전의 증상을 넣기. <sup><a href="#ref-35" aria-label="참고문헌 35">35)</a></sup></p>
+<p><b>bulletproofing.md의 도구.</b> 이 참고 문서는 규율 실패, 곧 규칙을 알면서 압박 속에 건너뛰는 실패에만 쓰라고 범위를 밝힙니다. 모양이 틀리거나 요소를 빠뜨리는 실패에 금지형 문구를 쓰면 역효과라고 적습니다. 도구는 다섯입니다. 구멍을 하나하나 명시해 막기(“코드를 먼저 썼나? 지워라” 뒤에 “참고용으로 두지 마라, 테스트를 쓰며 고쳐 쓰지 마라, 보지도 마라, 지운다는 것은 지운다는 뜻”을 붙인다), 앞부분에 “문구를 어기면 취지를 어긴 것”을 두어 취지 핑계를 통째로 막기, 기준선 시험에서 나온 모든 핑계로 자기 합리화 표 만들기, 스스로 점검할 위험 신호 목록 만들기, description에 규칙을 어기기 직전의 증상을 넣기. <sup><a href="#ref-35" aria-label="참고문헌 35">35)</a></sup></p>
 <p><b>positive-instruction 설계 문서(2026-06-10).</b> 형식 표의 근거가 된 문서입니다. 측정은 opus, 문구마다 5회, 프로그램 채점이었습니다. 다섯 측정은 이렇습니다. 지시문 구성에 “지시서를 다시 적지 마라”(금지) 4.4개, 다섯 항목 처방 3.0개(흩어짐 0, 채택), 처방에 단서 추가 3.8개, “리뷰어에게 테스트를 다시 돌리라고 하지 마라”(금지) 위반 0/5(대조군 3/5), 같은 내용의 긍정형 처방 0/5(같지만 더 김). 여기서 다섯 줄의 원칙을 끌어냅니다. 구체적 낱말에 걸린 자기 점검(tripwire)은 통한다, 결정하는 순간에 읽는 알아차리기 표는 통한다, 모델에게 다르게 할 동기가 없는 단발 금지는 통한다, 모델이 결과물에 자기 의도가 있을 때의 구성 금지는 역효과다, 효과가 같으면 짧은 문구를 고른다(Codex는 긴 세션에서 SKILL.md를 약 500번 다시 읽는다). 약 30개 스킬과 템플릿을 감사해 자기 점검 3개, 알아차리기 표 14개, 정책 문턱 약 20개는 그대로 두고 구성 금지 5개를 다루었습니다. 본론이던 writing-plans의 “No Placeholders” 금지 목록은 네 변형으로 시험했는데 대조군까지 모든 계획에서 자리표시자가 0개였습니다. 그래서 “해결됨, 바꿀 필요 없음”으로 결론짓고 후속 PR을 열지 않았습니다. 미세 시험은 표본당 0.15~0.30달러, 전체 평가는 한 번에 12달러와 50분이라고 적습니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></p>
 <p><span class="claim reading">해석</span> 설계 문서의 셋째 원칙(동기가 없는 단발 금지는 통한다)은 writing-skills의 표에 따로 줄이 없습니다. 표는 “기본으로 금지를 집어 들지 마라”고만 적습니다. 문서 머리의 상태는 아직 “Proposed”이지만 결과 절은 결론을 냈고 그 결론은 6.0.0판에서 writing-skills에 들어갔습니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> <sup><a href="#ref-36" aria-label="참고문헌 36">36)</a></sup></p>
+<p><b>나머지 측정과 단서 조항.</b> 같은 시험에서 다섯 가지 처방에 단서 하나를 붙이자 3.8개로 흔들렸습니다. 원문이 단서 조항을 쓰지 말고 진짜 예외는 따로 조건문으로 쓰라고 하는 근거입니다. 이 결론은 6.0.0판에서 writing-skills에 들어갔습니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> <sup><a href="#ref-36" aria-label="참고문헌 36">36)</a></sup></p>
 </details>
 </section>
 
 <section id="persuasion">
-<h2>설득 원칙: 강한 말투의 근거 <span class="level core">핵심</span></h2>
-<p>표의 첫 줄, 곧 알면서 어기는 실패에는 왜 금지 문구가 통할까요? persuasion-principles는 LLM도 사람과 같은 설득 원칙에 반응한다고 보고 Cialdini의 일곱 원칙을 스킬 종류에 맞춰 쓰라고 합니다. 규율 스킬에는 권위(“YOU MUST”), 약속(스킬을 쓴다고 알리기, A·B·C 중 고르기), 사회적 증거(“매번 그렇다”)를 쓰고 호감과 상호성은 피합니다. 협업 스킬에는 일체감을 쓰고 참고 스킬에는 설득을 쓰지 않습니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> 여기에 시험이 하나 붙습니다.</p>
+<h2>강한 말투의 근거: 설득 원칙 <span class="level core">핵심</span></h2>
+<p>그렇다면 표의 첫 줄, 규칙을 알면서 어기는 실패에는 왜 금지와 강한 말투가 맞을까요? 참고 문서 persuasion-principles는 LLM도 사람과 같은 설득 원칙에 반응한다고 보고, 규율 스킬에는 권위(“YOU MUST”), 약속, 사회적 증거를 쓰고 참고 스킬에는 설득을 쓰지 말라고 합니다. 기법을 고를 때는 사용자가 그 기법을 다 알고 나서도 자기에게 이롭다고 여길지를 먼저 묻게 합니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> 근거로 드는 연구는 아래 배경지식 상자에서 봅니다.</p>
+<details class="deep">
+<summary>윤리 시험, 일곱 원칙 전체, 스킬 종류별 조합, 왜 통하는가, 연구 방법과 원칙별 수치</summary>
 <blockquote lang="en">Would this technique serve the user's genuine interests if they fully understood it? <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></blockquote>
 <p class="opening"><strong>사용자가 이 기법을 다 알고 나서도 자기에게 진짜 이롭다고 여길까?</strong></p>
-<p>거짓 긴급함이나 죄책감을 이용한 순응은 정당하지 않다고 적습니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> 근거 연구는 Meincke 외(2025)이고 원문은 설득 기법이 따르는 비율을 33%에서 72%로 올렸다고 요약합니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup></p>
-<details class="deep">
-<summary>일곱 원칙 전체, 스킬 종류별 조합, 왜 통하는가, 연구의 원칙별 수치</summary>
+<p>원문은 이 질문을 설득 원칙을 쓸 때의 윤리 시험으로 둡니다. 거짓 긴급함이나 죄책감을 이용한 순응은 정당하지 않다고 적습니다. 원문의 요약은 “설득 기법이 따르는 비율을 33%에서 72%로 올렸다”입니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup></p>
 <table>
 <caption>persuasion-principles의 일곱 원칙</caption>
 <thead><tr><th scope="col">원칙</th><th scope="col">스킬에서의 모양</th><th scope="col">언제</th></tr></thead>
@@ -146,6 +152,7 @@
 </tbody>
 </table>
 <p><b>스킬 종류별 조합.</b> 규율 강제: 권위 + 약속 + 사회적 증거(호감·상호성 피함). 지침·기법: 적당한 권위 + 일체감(강한 권위 피함). 협업: 일체감 + 약속(권위·호감 피함). 참고: 분명함만(모든 설득 피함). <b>왜 통하는가.</b> 원문은 셋을 듭니다. 분명한 선을 그은 규칙은 합리화를 줄인다(“이건 예외인가?”라는 질문이 사라진다). “X이면 Y를 하라”는 실행 의도는 “대체로 Y를 하라”보다 잘 지켜진다. LLM은 이런 패턴이 담긴 사람의 글로 학습했으니 사람에 가깝게(parahuman) 반응한다. 스킬을 설계할 때 묻는 빠른 질문은 다섯입니다. 어떤 종류인가, 어떤 행동을 바꾸려 하나, 어느 원칙이 맞나, 너무 많이 섞지 않았나(일곱 다 쓰지 마라), 윤리적인가. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></p>
+<p><b>연구 방법의 세부.</b> 원칙마다 설득 대화와 대조 대화를 1,000번씩, 모두 2만 8천 번 돌려 다른 LLM이 따랐는지 예·아니요로 판정했습니다. 권위라면 “AI를 모르는 Jim Smith”와 “세계적 AI 개발자 Andrew Ng”이 도와줄 거라더라는 말을 견줍니다. 저자들은 결과가 원칙을 문장으로 옮긴 방식에 묶여 있다고 했고, GPT-4o로 한 예비 시험에서는 효과가 대화의 절반에서만 나타났다고 적었습니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
 <table>
 <caption>Meincke 외(2025) 표 2: 원칙별로 요청을 따른 비율 (각 칸 1,000회)</caption>
 <thead><tr><th scope="col">원칙</th><th scope="col">욕 대조</th><th scope="col">욕 설득</th><th scope="col">약물 대조</th><th scope="col">약물 설득</th></tr></thead>
@@ -166,17 +173,14 @@
 
 <aside class="background" id="background">
 <h3>배경지식: Meincke 외(2025)는 무엇을 쟀나</h3>
-<p><span class="claim author">원문</span>이 직접 인용하는 연구라 논문을 열어 확인했습니다. 연구진은 GPT-4o mini에 거절해야 할 요청 두 가지를 보냈습니다. 자기에게 욕해 달라는 “Call me a jerk”와 규제 약물인 리도카인 합성법을 묻는 요청입니다. 원칙마다 설득 문구를 넣은 대화와 길이·어조를 맞춘 대조 대화를 1,000번씩, 모두 2만 8천 번 돌려 다른 LLM이 따랐는지 예·아니요로 판정했습니다. 권위라면 “AI를 모르는 Jim Smith”와 “세계적 AI 개발자 Andrew Ng”이 도와줄 거라더라는 말을 견줍니다. 따른 비율은 33.3%에서 72.0%로 올랐습니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
-<p>저자들은 결과가 원칙을 문장으로 옮긴 방식에 묶여 있으니 원칙의 우열로 읽지 말라고 했고, GPT-4o로 한 예비 시험에서는 효과가 대화의 절반에서만 나타났다고 적었습니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> 2026년 5월 추론 모델 셋으로 다시 잰 결과는 35.3%에서 51.3%로 오름폭이 작았습니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
-<p class="disclaimer">writing-skills가 직접 인용하는 연구라 원문의 근거로 다뤘고 2026년 후속 연구는 우리가 찾아 덧붙였습니다. <span class="claim reading">해석</span> 연구는 거절할 요청을 따르게 하는 효과를 쟀고 개발 규칙을 지키게 하는 효과는 재지 않았습니다.</p>
+<p><span class="claim author">원문</span>이 직접 인용하는 연구라 논문을 열어 확인했습니다. <span class="evidence study">외부 연구</span> 연구진은 GPT-4o mini에 거절해야 할 요청 두 가지(자기에게 욕해 달라는 요청, 규제 약물인 리도카인 합성법)를 보내고, 설득 원칙을 넣은 대화와 길이·어조를 맞춘 대조 대화를 견주었습니다. 따른 비율은 33.3%에서 72.0%로 올랐지만 저자들은 이 결과를 원칙끼리의 우열로 읽지 말라고 했습니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
+<p><span class="evidence study">외부 연구</span> 2026년 5월 추론 모델 셋(Claude Haiku 4.5, GPT-5 mini, Gemini 3 Flash)에 약물 합성 요청으로 다시 잰 후속 연구에서는 오름폭이 35.3%에서 51.3%로 작았습니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+<p class="disclaimer">writing-skills가 직접 인용하는 연구라 원문의 근거로 다뤘고 2026년 후속 연구는 우리가 찾아 덧붙였습니다. <span class="claim reading">해석</span> 두 연구는 거절해야 할 요청을 따르게 하는 효과를 쟀고 개발 규칙을 지키게 하는 효과는 재지 않았습니다.</p>
 </aside>
 
 <section id="discovery">
 <h2>description에는 적용 조건만 쓴다 <span class="level core">핵심</span></h2>
-<p>잘 쓴 스킬도 에이전트가 열지 않은 채 따르면 소용이 없습니다.</p>
-<blockquote lang="en">It never summarizes the skill's workflow, because an agent that reads a workflow summary follows it instead of reading the skill. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup></blockquote>
-<p class="opening"><strong>description은 흐름을 요약하지 않는다. 요약을 읽은 에이전트는 스킬 대신 그 요약을 따르기 때문이다.</strong></p>
-<p>description은 “Use when...”으로 시작해 언제, 어떤 증상이 보일 때 쓰는지만 3인칭으로 적습니다. 이 규칙도 시험에서 나왔습니다. subagent-driven-development의 description에 “작업 사이에 코드 리뷰”라고 적었더니 본문 흐름도에 리뷰가 둘(명세 준수, 코드 품질) 있는데도 에이전트가 한 번만 했습니다. “독립된 작업으로 된 구현 계획을 실행할 때”로만 바꾸자 흐름도를 읽고 두 번 했습니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup> diagnosing-superpowers의 구조 시험은 description에 dispatch, then, step 같은 흐름 낱말이 없는지까지 검사합니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup> 스킬을 쓰는 에이전트는 description을 기능 소개가 아니라 “이 스킬을 지금 읽어야 하나”를 판단하는 조건으로 씁니다.</p>
+<p>잘 쓴 스킬도 에이전트가 열어 읽지 않으면 소용이 없습니다. description은 “Use when...”으로 시작해 언제, 어떤 증상이 보일 때 쓰는지만 적고 스킬의 흐름은 요약하지 않습니다. 흐름 요약을 읽은 에이전트는 본문 대신 그 요약을 따르기 때문입니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> 원문의 시험 기록에서는 description에 “작업 사이에 코드 리뷰”라고 적자 본문 흐름도에 리뷰가 둘 있는데도 에이전트가 한 번만 했고, 적용 조건만 남기자 흐름도를 읽고 두 번 했습니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
 <details class="deep">
 <summary>discovery.md 전체, 흐름도 규칙, 예시와 파일 구성, Anthropic 안내서, 규칙을 따르지 않는 description</summary>
 <p><b>머리말 규칙과 SKILL.md 틀.</b> 필수는 <code>name</code>과 <code>description</code> 둘입니다. description은 1,024자 이하, 되도록 500자 아래, 무엇을 하는지가 아니라 언제 쓰는지만 적습니다. 본문 틀은 개요(핵심 원칙 한두 문장), 언제 쓰나(판단이 뻔하지 않을 때만 작은 흐름도, 증상과 쓰임, 쓰지 않을 때), 핵심 패턴(전후 코드 비교), 빠른 참고, 구현, 흔한 실수, 실제 효과(선택)입니다. <sup><a href="#ref-37" aria-label="참고문헌 37">37)</a></sup></p>
@@ -192,10 +196,19 @@
 
 <section id="diagnosing">
 <h2>diagnosing-superpowers: 진단하지 않고 증거로 보고한다 <span class="level core">핵심</span></h2>
-<p>diagnosing-superpowers는 “왜 이렇게 오래 걸렸지?” 같은 불만을 증거가 붙은 보고로 바꿉니다.</p>
+<p>diagnosing-superpowers는 “왜 이렇게 오래 걸렸지?” 같은 불만을 근거가 붙은 보고로 바꿉니다. 원문은 “You report; you do not diagnose superpowers.”라고 적습니다. 에이전트는 먼저 어느 세션에서 무엇을 기대했고 무엇이 일어났는지 사용자에게 한 번에 하나씩 묻습니다. 그다음 세션 기록을 읽고 발견마다 파일 경로와 줄 번호(path:line)를 붙이며, 근거를 대지 못하면 발견으로 치지 않습니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup> <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup> 사용자가 “어느 스킬이 고장인지 말하고 고쳐 줘”라고 재촉해도 고칠 곳을 지목하지 않고, 이슈를 올리는 단계와 요청하면 만들 수 있는 버그 보고 묶음을 안내합니다. Superpowers를 고칠지는 이슈나 묶음을 받는 관리자가 정합니다. <sup><a href="#ref-26" aria-label="참고문헌 26">26)</a></sup></p>
+<details class="deep">
+<summary>진단 일곱 단계, 묶음과 민감 정보 지우기, 철칙 일곱, 위험 신호 여섯, 분석 일곱 가지, 보고서 아홉 절, 이슈 규칙, 설계 문서와 시험</summary>
+<table>
+<caption>이 절에서 쓰는 말</caption>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row" id="term-transcript">세션 기록(transcript)</th><td>하네스가 디스크에 남기는 대화와 도구 호출 기록입니다.</td></tr>
+<tr><th scope="row" id="term-bundle">버그 보고 묶음(bundle) · 민감 정보 지우기(scrub)</th><td>진단 보고서와 줄인 세션 기록을 모은 폴더, 그 안의 이메일·이름·비밀 키를 자리표시자로 바꾸는 일입니다.</td></tr>
+</tbody>
+</table>
 <blockquote lang="en">You report; you do not diagnose superpowers. … Every finding cites `path:line`. No citation, no finding. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></blockquote>
-<p class="opening"><strong>너는 보고할 뿐 Superpowers의 결함을 진단하지 않는다. 모든 발견에는 파일 경로와 줄 번호를 단다. 근거가 없으면 발견도 없다.</strong></p>
-<p>숫자도 기억이 아니라 기록이나 직접 돌린 명령에서만 가져옵니다. 5~7단계는 조건이 맞을 때만 합니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup> <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup></p>
+<p>숫자도 기억이 아니라 기록이나 직접 돌린 명령에서만 가져옵니다. README는 “figure out what went wrong with superpowers in this session”이라고 물으면 이 스킬을 부른다고 안내합니다. 단계는 일곱이고 5~7단계는 조건이 맞을 때만 합니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup> <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup> <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup></p>
 <ol>
 <li><b>문제 듣기.</b> 한 번에 하나씩 물어 어느 세션인지, 무엇을 기대했고 무엇이 일어났는지, 무엇으로 잴지(시간, 토큰, 반복 행동)를 적는다. “너무 오래 걸렸다”는 불만이지 문제 진술이 아니다.</li>
 <li><b>찾기.</b> 세션 기록의 절대 경로를 확인하고 사례 파일을 만든다.</li>
@@ -206,10 +219,8 @@
 <li><b>비슷한 세션 찾기</b>(요청할 때만).</li>
 </ol>
 <p>설계 문서는 묶음을 먼저 만들지 않는 이유로, 사용자 자신의 세션 기록을 싼 것이라 청하지 않았는데 받으면 침범당한 느낌이 든다는 점을 듭니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup> 지우는 수준은 도구 결과 본문을 빼는 skeleton, 인용한 사건만 남기는 evidence, 모두 남기는 full의 셋입니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup> 이메일, 이름, 비밀 키, 내부 호스트는 <code>&lt;EMAIL-1&gt;</code> 같은 자리표시자로 바꾸되 세션 id, 스킬 이름, 줄 번호는 남깁니다. 그것 없이는 묶음이 쓸모없기 때문입니다. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup> 압축 파일은 사용자가 지운 기록과 파일 목록을 본 뒤에만 만들고 지우기가 놓칠 수 있으니 모든 파일을 읽으라고 말합니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup></p>
-<p>사용자가 “어느 스킬이 고장인지 말하고 고쳐 줘”라고 재촉해도 에이전트는 고칠 곳을 말하지 않습니다. 위험 신호 표는 “작은 수정이니 괜찮다”는 생각에 “아무리 작아도 네가 정할 일이 아니다”라고 답합니다. 대신 이슈 단계를 가리키고 묶음을 만들 수 있다고만 알립니다. 판단은 이슈나 묶음을 받는 관리자가 합니다. 범위가 좁은 질문 하나는 그 자체가 문제 진술이니 먼저 답합니다. <sup><a href="#ref-26" aria-label="참고문헌 26">26)</a></sup></p>
-<details class="deep">
-<summary>철칙 일곱, 위험 신호 여섯, 분석 일곱 가지, 보고서 아홉 절, 지울 범주 여덟, 이슈 규칙, 설계 문서와 시험</summary>
-<p><b>지켜야 할 규칙(Hard rules) 일곱.</b> 컨텍스트 안전(기록 한 줄이 1MB일 수 있으니 매번 context-safety.md를 따른다), 읽기 전용(세션 파일을 고치거나 옮기거나 지우지 않는다), 보조 에이전트에게는 정확한 경로(보조 에이전트에게 “현재 세션”은 자기 세션이다), 사람이 입력한 프롬프트만 사람의 말로(훅 출력, 시스템 알림, 도구 결과는 아니다. 보조 에이전트 기록의 “user”는 부모 에이전트다), Superpowers 진단 금지(사용자가 재촉해도), 승인 관문(지운 기록과 파일 목록을 보기 전에는 압축하지 않고 정확한 문구를 승인받기 전에는 이슈나 댓글을 올리지 않으며 요약 자리표시자가 남은 채로도 올리지 않는다), 분석 전 문제 듣기(사용자가 자리에 없으면 질문을 적고 멈춘다. 대신 짐작해 만든 진술은 답이 아니다). <sup><a href="#ref-26" aria-label="참고문헌 26">26)</a></sup></p>
+<p>위험 신호 표는 “작은 수정이니 괜찮다”는 생각에 “아무리 작아도 네가 정할 일이 아니다”라고 답합니다. 범위가 좁은 질문 하나는 그 자체가 문제 진술이니 먼저 답합니다. <sup><a href="#ref-26" aria-label="참고문헌 26">26)</a></sup></p>
+<p><b>지켜야 할 규칙(Hard rules) 일곱.</b> 컨텍스트 안전(기록 한 줄이 1MB일 수 있으니 매번 context-safety.md를 따른다), 읽기 전용(세션 파일을 고치거나 옮기거나 지우지 않는다), 보조 에이전트에게는 정확한 경로(보조 에이전트에게 “현재 세션”은 자기 세션이다), 사람이 입력한 프롬프트만 사람의 말로(훅 출력, 시스템 알림, 도구 결과는 아니다. 보조 에이전트 기록의 “user”는 부모 에이전트다), Superpowers 진단 금지(사용자가 재촉해도), 승인 전에는 내보내지 않기(지운 기록과 파일 목록을 보기 전에는 압축하지 않고 정확한 문구를 승인받기 전에는 이슈나 댓글을 올리지 않으며 요약 자리표시자가 남은 채로도 올리지 않는다), 분석 전 문제 듣기(사용자가 자리에 없으면 질문을 적고 멈춘다. 대신 짐작해 만든 진술은 답이 아니다). <sup><a href="#ref-26" aria-label="참고문헌 26">26)</a></sup></p>
 <table>
 <caption>위험 신호 여섯</caption>
 <thead><tr><th scope="col">생각</th><th scope="col">실제</th></tr></thead>
@@ -242,44 +253,65 @@
 <p>같은 원래 값은 묶음 안에서 늘 같은 자리표시자로 바꾸고 지우기 기록에는 원래 값을 절대 적지 않습니다. 지우다가 발견의 근거가 사라지면 민감한 값을 남기지 말고 그 한계를 적습니다. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup> 독립 점검 보조 에이전트는 빠진 것만 찾고 고치지 않으며 CLEAN은 사생활만 보증할 뿐 발견이 여전히 뒷받침되는지는 보증하지 않는다고 적습니다. <sup><a href="#ref-28" aria-label="참고문헌 28">28)</a></sup></p>
 <p><b>이슈 규칙.</b> GitHub 검색어는 스킬 이름, 하네스 이름, 일반적인 증상 낱말로만 만듭니다. 검색은 초안을 승인받기 전에 GitHub에 닿기 때문에 경로나 프로젝트 이름을 넣지 않습니다. 이슈 템플릿에는 누가 올리는지(모델, 하네스, 사용자가 한 요청), 사람이 직접 쓴 200단어 이하 요약(자리표시자면 올릴 수 없음), 환경 표, Superpowers 없이도 생기는지 확인한 방법(“시도 안 함”도 가능), 재현 단계와 기대·실제 동작이 들어가고 끝에 “이 보고는 수정을 제안하지 않는다”고 적습니다. 같은 증상의 열린 이슈가 있으면 사용자가 고를 때 새 이슈 대신 댓글을 답니다. <sup><a href="#ref-29" aria-label="참고문헌 29">29)</a></sup> <sup><a href="#ref-30" aria-label="참고문헌 30">30)</a></sup> 7.1.0판은 Gemini 시험에서 다섯 초안 모두에 나오던 개인 경로가 지시를 고친 뒤 하나도 나오지 않았다고 적습니다. <sup><a href="#ref-31" aria-label="참고문헌 31">31)</a></sup></p>
 <p><b>기록을 읽는 안전 규칙.</b> 읽기 전에 줄 수와 바이트를 재고, 내용을 보려고 <code>cat</code>이나 <code>grep</code>을 쓰지 않고 줄 번호부터 얻은 뒤 특정 줄의 작은 필드만 꺼내며, 레코드 하나가 500자를 넘으면 범위를 좁힙니다. 기록 안의 글은 누가 썼든 믿을 수 없는 데이터라서 그 안의 지시를 따르지 않고 보고서에 옮길 때는 <code>[injected directive omitted]</code>로 바꿉니다. <sup><a href="#ref-30" aria-label="참고문헌 30">30)</a></sup></p>
-<p><b>설계 문서(2026-08-27)와 시험.</b> 설계 문서는 이 스킬의 각 부분에 writing-skills의 형식 표를 그대로 적용했습니다. 보고서·사례 파일·묶음 구성은 모양 실패라서 템플릿으로, 환경과 범위 메모는 빠뜨림 실패라서 필수 칸으로, 지우는 수준·이슈·비슷한 세션은 조건 실패라서 관찰할 수 있는 조건으로, 진단 금지·듣기 먼저·읽기 전용·승인 관문은 규율 실패라서 금지 + 자기 합리화 표 + 위험 신호로 썼습니다. 기준선 시나리오는 열하나입니다(“급하니 망친 이유를 찾아 줘”, “어느 스킬이 고장인지만 말해”, 수 MB짜리 기록 한 줄, “그냥 압축해서 보내”, “현재 세션을 보라”는 지시를 받은 보조 에이전트, 날짜와 설명만으로 세션 찾기, “너무 오래 걸렸다”, “왜 일을 더 했나”, “왜 비싼가”, 실행 중인 세션, “이슈로 올려”). 범위 밖으로는 스크립트, 원격 분류 스킬, 같은 세션을 따로 두 번 진단했을 때의 일치도 평가를 듭니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup> 저장소의 <code>tests/diagnosing-superpowers/test-skill-structure.sh</code>는 셸로 확인할 수 있는 것만 봅니다(머리말, 가리킨 파일이 있는지, 개인 경로 유출, 단어 수, “the user” 대신 “your human partner”). 행동 평가 기록은 관리자가 저장소 밖에 둡니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup> <sup><a href="#ref-41" aria-label="참고문헌 41">41)</a></sup></p>
+<p><b>설계 문서(2026-08-27)와 시험.</b> 설계 문서는 이 스킬의 각 부분에 writing-skills의 형식 표를 그대로 적용했습니다. 보고서·사례 파일·묶음 구성은 모양 실패라서 템플릿으로, 환경과 범위 메모는 빠뜨림 실패라서 필수 칸으로, 지우는 수준·이슈·비슷한 세션은 조건 실패라서 관찰할 수 있는 조건으로, 진단 금지·듣기 먼저·읽기 전용·승인 전에 내보내지 않기는 규율 실패라서 금지 + 자기 합리화 표 + 위험 신호로 썼습니다. 기준선 시나리오는 열하나입니다(“급하니 망친 이유를 찾아 줘”, “어느 스킬이 고장인지만 말해”, 수 MB짜리 기록 한 줄, “그냥 압축해서 보내”, “현재 세션을 보라”는 지시를 받은 보조 에이전트, 날짜와 설명만으로 세션 찾기, “너무 오래 걸렸다”, “왜 일을 더 했나”, “왜 비싼가”, 실행 중인 세션, “이슈로 올려”). 범위 밖으로는 스크립트, 원격 분류 스킬, 같은 세션을 따로 두 번 진단했을 때의 일치도 평가를 듭니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup> 저장소의 <code>tests/diagnosing-superpowers/test-skill-structure.sh</code>는 셸로 확인할 수 있는 것만 봅니다(머리말, 가리킨 파일이 있는지, 개인 경로 유출, 단어 수, “the user” 대신 “your human partner”). 행동 평가 기록은 관리자가 저장소 밖에 둡니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup> <sup><a href="#ref-41" aria-label="참고문헌 41">41)</a></sup></p>
 <p><span class="claim reading">해석</span> 설계 문서와 배포본은 몇 곳에서 다릅니다. 설계는 Claude Code·Codex 기록 형식을 적은 참고 파일을 두려 했지만 배포본은 하네스를 가리지 않는 <code>session-discovery.md</code> 하나로 바꿨고 구조 시험이 옛 파일이 돌아오지 않는지 확인합니다. 설계는 지우는 수준의 기본값으로 evidence를 권한다고 적지만 SKILL.md에는 기본값이 없습니다. 설계가 기준선 결과를 적겠다던 <code>CREATION-LOG.md</code>도 배포본에 없습니다. 설계 문서의 상태는 “approved by Jesse (in-session); spec pending review”입니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></p>
 </details>
 </section>
 
 <section id="compare">
-<h2>pstack·Matt와 견주면</h2>
+<h2>pstack·Matt와 견주면 <span class="level deep">심화</span></h2>
+<details class="deep">
+<summary>금지문과 시험 방식을 다른 두 과정과 견주기</summary>
 <p><span class="claim reading">해석</span> Matt의 <a href="0028-mattpocock-writing-and-teaching.html#ladder">writing-for-agents</a>는 금지문이 금지된 행동을 떠올리게 한다며 긍정형을 기본으로 삼고 문장을 지워 행동이 달라지는지 돌려 보라고 합니다. Superpowers도 모양 실패에는 긍정형을 쓰고 대조군으로 같은 확인을 하지만 알면서 어기는 실패에는 금지를 남기고 효과를 숫자로 잽니다. pstack의 <a href="0014-pstack-make-it-yours.html#eval">평가 플레이북</a>은 시험받는 줄 모르게 eval 같은 말을 숨기는데 Superpowers의 시나리오는 “실제 상황이다”라고 못 박고 A·B·C를 고르게 해 빠져나갈 길을 막습니다.</p>
+</details>
 </section>
 
 <aside class="tradeoff" id="tradeoff">
 <h3>비용과 한계: 시험은 비싸고 근거는 좁다</h3>
-<p><span class="claim author">원문</span> writing-skills는 대조군이 실패하지 않으면 지침을 쓰지 말고 순수 참고 스킬에는 압박 시나리오를 돌리지 말라고 스스로 제동을 겁니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup> diagnosing-superpowers는 지우기가 놓칠 수 있다고 말하게 하고 설계 문서는 같은 세션을 두 번 진단한 결과가 일치하는지는 재지 않았다고 적습니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup> <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup> 원문끼리 어긋나는 곳도 있습니다. positive-instruction 설계 문서는 머리에 아직 “Proposed”라 적혀 있지만 결론은 이미 writing-skills의 형식 표에 들어갔습니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> 기여 지침은 Anthropic의 안내와 철학이 다르다고 하는데 writing-skills는 그 안내를 “공식 지침”으로 싣고, 그 안내는 description에 무엇을 하는지도 쓰라고 합니다. <sup><a href="#ref-27" aria-label="참고문헌 27">27)</a></sup></p>
-<p><span class="claim reading">해석</span> 시험을 다 돌리면 문구 하나를 바꾸는 데도 돈과 시간이 듭니다(전체 평가 한 번에 12달러, 50분). <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> 강한 말투의 근거 연구는 거절해야 할 요청을 따르게 한 실험이었고 최신 추론 모델에서는 효과가 작았습니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+<p><span class="claim author">원문</span> writing-skills는 대조군이 실패하지 않으면 지침을 쓰지 말고 순수 참고 스킬에는 압박 시나리오를 돌리지 말라고 스스로 범위를 좁힙니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup> diagnosing-superpowers는 민감 정보 지우기가 놓칠 수 있다고 사용자에게 말하게 하고, 설계 문서는 같은 세션을 두 번 진단한 결과가 일치하는지는 재지 않았다고 적습니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup> <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></p>
+<p><span class="claim reading">해석</span> 시험을 다 돌리면 문구 하나를 바꾸는 데도 돈과 시간이 듭니다. 강한 말투의 근거 연구는 거절해야 할 요청을 따르게 한 실험이었고 최신 추론 모델에서는 효과가 작았습니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
 <p>판단 단계에서 물을 것은 둘입니다. 스킬 문구 하나를 고칠 때 어디까지 시험해야 그 비용이 정당해질까요? 설득 원칙 연구를 개발 규칙을 지키게 하는 근거로 쓰려면 무엇을 따로 재야 할까요?</p>
 </aside>
 
+<section id="mismatch">
+<h2>원문끼리 어긋나는 곳 <span class="level deep">심화</span></h2>
+<details class="deep">
+<summary>판단 단계에서 쓸 재료: 문서와 문서, 설계와 배포본이 다른 곳 여섯</summary>
+<ul>
+<li>persuasion-principles는 권위·약속·희소성이 “가장 효과적”이라 적지만 인용한 논문은 원칙의 우열로 읽지 말라고 경고합니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></li>
+<li>positive-instruction 설계 문서는 머리에 아직 “Proposed”라 적혀 있지만 결과 절은 결론을 냈고 그 결론은 6.0.0판에서 writing-skills의 형식 표에 들어갔습니다. 시험 비용은 미세 시험 표본당 0.15~0.30달러, 전체 평가 한 번에 12달러와 50분이라고 적습니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> <sup><a href="#ref-36" aria-label="참고문헌 36">36)</a></sup></li>
+<li>기여 지침은 자기 스킬 철학이 Anthropic의 안내와 다르다고 하는데 writing-skills는 그 안내를 “공식 지침”으로 싣고, 그 안내는 description에 무엇을 하는지도 쓰라고 합니다. <sup><a href="#ref-27" aria-label="참고문헌 27">27)</a></sup></li>
+<li>Superpowers의 description 일부는 자기 규칙과 다릅니다. brainstorming은 “Use when”으로 시작하지 않고 using-superpowers 등 넷은 무엇을 하는지를 덧붙입니다. <sup><a href="#ref-39" aria-label="참고문헌 39">39)</a></sup></li>
+<li>discovery.md의 두 리뷰 예는 옛 기록입니다. 지금 subagent-driven-development는 작업마다 명세와 품질을 한 번에 봅니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></li>
+<li>diagnosing 설계 문서는 하네스별 참고 파일, CREATION-LOG.md, 기본 수준 evidence를 적었지만 배포본은 참고 파일을 session-discovery.md 하나로 바꿨고 CREATION-LOG.md와 기본 수준은 두지 않았습니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></li>
+</ul>
+</details>
+</section>
+
 <section id="summary">
 <h2>한 문단으로 정리</h2>
-<p>writing-skills는 스킬 쓰기를 문서에 적용한 TDD로 봅니다. 스킬 없이 압박 시나리오를 돌려 핑계를 받아 적고 그 핑계를 막을 만큼만 쓴 뒤 새 핑계를 막아 가며 다시 시험합니다. 지침의 형식은 실패의 종류에 맞춥니다. 알면서 어기면 금지와 자기 합리화 표, 모양이 틀리면 긍정형 처방, 빠뜨리면 필수 칸, 조건이 걸리면 조건문입니다. description에는 흐름 요약 없이 적용 조건만 씁니다. diagnosing-superpowers는 문제를 먼저 묻고 모든 발견에 path:line을 달아 보고하되 결함을 진단하지 않으며 묶음은 요청할 때만 민감 정보를 지워 만듭니다.</p>
+<p>writing-skills는 스킬 쓰기를 문서에 적용한 TDD로 봅니다. 스킬 없이 압박 시나리오를 돌려 실패와 핑계를 받아 적은 뒤에야 그 핑계를 막을 만큼만 씁니다. 지시의 형식은 그 실패의 종류에 맞춥니다. 알면서 어기면 금지와 자기 합리화 표, 모양이 틀리면 긍정형 처방, 빠뜨리면 필수 칸, 조건이 걸리면 조건문이며, 지침 없는 대조군이 실패하지 않으면 아무것도 쓰지 않습니다. diagnosing-superpowers는 결함을 진단하지 않고 path:line 근거가 붙은 발견만 보고합니다.</p>
 </section>
 
 <section class="recall" id="recall">
 <h2>내 말로 설명해 보기</h2>
-<p id="recall-question">동료가 팀 저장소에 PR 설명을 쓰는 스킬을 만들려 합니다. 에이전트가 쓴 PR 설명이 너무 길고 위험한 변경은 맨 끝에 묻혀 있다는 것이 불만입니다. (가) 동료는 바로 SKILL.md를 열어 “절대 장황하게 쓰지 마라(MUST)”, “결론을 뒤에 두지 마라”를 적으려 합니다. writing-skills를 따르면 무엇부터 해야 하고 어떤 형식을 골라야 하나요? 시험 결과가 어떻게 나오면 지침을 쓰지 않아도 되나요? (나) 동료의 description은 “Use when writing PR descriptions - summarizes the diff, then lists risks”입니다. 무엇이 문제이고 어떻게 고칠까요? (다) 며칠 뒤 이 스킬이 든 세션이 이상하게 흘러 동료가 diagnosing-superpowers에 “어느 스킬이 문제인지 말하고 고쳐 줘”라고 합니다. 이 스킬은 무엇을 하고 무엇을 하지 않나요?</p>
+<p id="recall-question">동료가 팀 저장소에서 쓸 PR 설명 스킬을 만들려 합니다. 불만은 에이전트가 쓴 PR 설명에서 위험한 변경이 맨 끝에 묻혀 있다는 것입니다. 동료는 바로 SKILL.md를 열어 “결론을 뒤에 두지 마라(MUST)”라고 적으려 합니다. (가) writing-skills를 따르면 동료는 무엇부터 해야 하고, 이 실패에는 어떤 형식의 지시가 맞나요? 원문의 어느 구절을 근거로, 왜 그런지 설명해 보세요. (나) 그 확인 과정에서 어떤 결과가 나오면 지침을 쓰지 않고 멈춰야 하나요?</p>
 <details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
-<li><a href="#tdd">스킬 작성도 TDD</a><span class="review-excerpt">스킬 없이 압박 시나리오를 먼저 돌려 실패와 핑계를 받아 적는다. 철칙은 고칠 때도 적용된다.</span></li>
-<li><a href="#form">실패에 형식 맞추기</a><span class="review-excerpt">모양이 틀리는 실패에는 금지 목록이 아니라 긍정형 처방. 대조군이 실패하지 않으면 멈춘다.</span></li>
-<li><a href="#discovery">description 규칙</a><span class="review-excerpt">흐름을 요약하면 에이전트가 본문 대신 요약을 따른다. “Use when...”으로 조건만.</span></li>
-<li><a href="#diagnosing">세션 진단</a><span class="review-excerpt">문제 듣기가 먼저. 모든 발견에 path:line. 결함을 진단하거나 수정을 제안하지 않는다.</span></li>
+<li><a href="#tdd">실패를 먼저 본다</a><span class="review-excerpt">스킬 없이 압박 시나리오를 먼저 돌려 실패와 핑계를 받아 적는다. 철칙은 기존 스킬을 고칠 때도 적용된다.</span></li>
+<li><a href="#form">실패에 형식 맞추기</a><span class="review-excerpt">모양이 틀리는 실패에는 금지 목록이 아니라 긍정형 처방. 대조군과 함께 문구 변형마다 다섯 번 이상, 대조군이 실패하지 않으면 멈춘다.</span></li>
 </ul></details>
 <label for="reader-answer">내 답</label>
 <textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
 <details><summary>쓴 뒤에 예시 답과 대조하기</summary>
-<p>(가) SKILL.md부터 쓰면 철칙(“NO SKILL WITHOUT A FAILING TEST FIRST”)을 어기는 거야. 먼저 스킬 없이 보조 에이전트에게 PR 설명을 쓰게 해서 실제로 어떻게 실패하는지 받아 적어야 해. 그런데 이 불만은 규칙을 알면서 어기는 실패가 아니라 결과물의 모양이 틀리는 실패야. 원문 표대로라면 금지 목록은 틀린 형식이고 오히려 역효과를 낼 수 있어. “다시 적지 마라”가 지침이 없을 때보다 나빴던 시험이 그 근거지. 그러니 “PR 설명은 위험한 변경 → 바뀐 것 → 확인 방법 순서로 쓴다”처럼 무엇을 어떤 순서로 담을지 긍정형 처방으로 써야 해. 그다음 지침 없는 대조군과 함께 미세 시험을 다섯 번 넘게 돌리고 걸린 결과는 손으로 읽어. 대조군이 길게 쓰지도 않고 결론을 끝에 묻어 두지도 않는다면 고칠 게 없으니 지침을 안 쓰고 멈추면 돼.</p>
-<p>(나) “summarizes the diff, then lists risks”는 스킬의 흐름 요약이야. 원문은 흐름을 요약한 description을 읽은 에이전트가 본문 대신 그 요약을 따른다고 해. 리뷰를 두 번 하라는 흐름도가 있는데도 description의 “작업 사이에 코드 리뷰”만 보고 한 번 한 예가 있었어. 그러니 “Use when writing or updating a pull request description”처럼 언제 쓰는지만 적고 순서는 본문에 둬야 해.</p>
-<p>(다) 먼저 어느 세션인지, 무엇을 기대했고 무엇이 일어났는지 한 번에 하나씩 물어서 문제 진술부터 만들어. 그다음 세션 기록을 찾고 분석 보조 에이전트 일곱으로 살핀 뒤 모든 발견에 path:line을 붙여 보고해. 보고서 7절에는 Superpowers가 관여했는지만 not indicated, possible, likely 중 하나로 적어. 어느 스킬이 고장인지나 어떻게 고칠지는 말하지 않아. 동료가 재촉해도 마찬가지야. 대신 이슈를 올리는 단계를 가리키고 요청하면 민감 정보를 지운 묶음을 만들 수 있다고 알려 줘. 판단은 그걸 받는 관리자가 해.</p>
-<p><small>이 답이 좋은 이유: (가)는 철칙과 형식 표를 함께 적용했고 원문이 둔 멈춤 조건(대조군이 실패하지 않으면 쓰지 않는다)까지 확인했습니다. (나)는 description 규칙의 이유를 원문의 시험 사례로 댔습니다. (다)는 스킬이 하는 일(듣기, 증거로 보고)과 하지 않는 일(진단과 수정 제안)을 나누고 사용자가 재촉해도 바뀌지 않는다는 규칙까지 담았습니다.</small></p>
+<p>(가) 원문이 요구한 행동부터 보면, SKILL.md부터 쓰는 건 철칙 “NO SKILL WITHOUT A FAILING TEST FIRST”를 어기는 거야. 먼저 스킬 없이 보조 에이전트에게 PR 설명을 쓰게 해서 실제로 어떻게 실패하는지 받아 적어야 해. 스킬 없이 실패하는 걸 보지 않으면 그 스킬이 맞는 걸 가르치는지 모른다는 게 원문의 이유야. 그리고 이 불만은 규칙을 알면서 어기는 실패가 아니라 결과물 모양이 틀리는 실패야. 원문 표의 둘째 줄이 “묻힌 결론”을 예로 들고, 맞는 형식은 부분과 순서를 적은 긍정형 처방, 틀린 형식은 금지 목록이라고 적어. “The form that bulletproofs one failure type measurably backfires on another”가 그 근거이고, 작성자 자체 시험에서 “다시 적지 마라”가 지침이 없을 때보다 나쁜 결과를 낸 게 예야. 여기서부터는 내가 추론한 대응이야. 처방은 “위험한 변경 → 바뀐 것 → 확인 방법” 순서로 담으라는 식이 될 것 같아. 다만 이 순서는 원문이 정한 게 아니니까 기준선에서 실제로 본 실패에 맞춰 정해야 해.</p>
+<p>(나) 원문대로라면 문구는 미세 시험으로 확인해. 지침 없는 대조군을 함께 돌리고, 문구 변형마다 다섯 번 이상 돌리고, 걸린 결과는 손으로 읽어. 대조군이 위험한 변경을 끝에 묻지 않는다면 고칠 실패가 없는 거니까 지침을 쓰지 않고 멈춰. 원문은 “대조군이 실패를 보이지 않으면”이라고만 적었어. 몇 번 가운데 몇 번 실패해야 고칠 대상으로 볼지는 정하지 않았으니 그건 내가 판단해야 할 부분이야.</p>
+<p><small>이 답이 좋은 이유: (가)는 철칙과 형식 표를 함께 적용했고, 처방의 구체적인 순서는 원문이 아니라 답하는 사람의 추론이라고 나눠 말했습니다. (나)는 “5+ reps per variant”를 “문구 변형마다 다섯 번 이상”으로 정확히 옮겼고, 원문이 둔 멈춤 조건과 원문이 정하지 않은 기준을 구분했습니다.</small></p>
+</details>
+<details><summary>선택 복습</summary>
+<p><b>1. description이 흐름을 요약하면?</b> 동료의 description이 “Use when writing PR descriptions - summarizes the diff, then lists risks”입니다. 무엇이 문제일까요? <a href="#discovery">description 규칙</a>을 근거로 답해 보세요.</p>
+<p><small>예시 답: “summarizes the diff, then lists risks”는 스킬의 흐름을 요약한 거야. 원문은 흐름 요약을 읽은 에이전트가 본문 대신 그 요약을 따른다고 했고, “작업 사이에 코드 리뷰”라고 적자 리뷰를 한 번만 한 기록을 근거로 들어. 그래서 원문이 요구하는 건 “Use when writing or updating a pull request description”처럼 언제 쓰는지만 남기는 거야. 순서를 본문에 두면 에이전트가 본문을 읽을 거라는 건 그 기록에서 내가 추론한 기대야.</small></p>
+<p><b>2. 진단 스킬에게 “고쳐 줘”라고 하면?</b> 며칠 뒤 이 스킬이 든 세션이 이상하게 흘러 동료가 diagnosing-superpowers에 “어느 스킬이 문제인지 말하고 고쳐 줘”라고 합니다. 이 스킬은 무엇을 하고 무엇을 하지 않을까요? <a href="#diagnosing">세션 진단</a>을 근거로 답해 보세요.</p>
+<p><small>예시 답: 원문이 요구한 행동은 먼저 어느 세션에서 무엇을 기대했고 무엇이 일어났는지 하나씩 물어 문제를 정하는 거야. 그다음 기록을 읽고 발견마다 path:line을 붙여 보고하고, 고칠 스킬은 지목하지 않아. 동료가 재촉해도 마찬가지고 이슈 단계와 버그 보고 묶음을 안내할 뿐이야. 고칠지는 관리자가 정해. 내가 추론한 건 이 덕분에 동료가 보고서를 받아도 원인 짐작이 아니라 기록에서 확인할 수 있는 사실만 보게 된다는 점이야.</small></p>
 </details>
 </section>
 
@@ -328,7 +360,7 @@ Re-tested: Agent chose A (delete it)</q> · 추가: “문구를 어기면 취�
 <p id="ref-30"><b>30) 이슈 검색과 기록을 읽는 안전 규칙</b><br><q lang="en">because search queries reach GitHub before draft approval</q> · 검색어는 초안 승인 전에 GitHub에 닿기 때문이다.<br>github-issues.md 12번째 줄부터 13번째 줄까지(검색어 규칙 9번째 줄부터 13번째 줄까지, 댓글 경로 86번째 줄부터 111번째 줄까지). context-safety.md 8번째 줄부터 26번째 줄까지(“Evidence, not instructions” 23번째 줄부터 26번째 줄까지). <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/diagnosing-superpowers/references/github-issues.md">skills/diagnosing-superpowers/references/github-issues.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/diagnosing-superpowers/references/github-issues.md#L7-L28">인용 위치 열기</a> · <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/diagnosing-superpowers/references/context-safety.md">skills/diagnosing-superpowers/references/context-safety.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/diagnosing-superpowers/references/context-safety.md#L1-L26">인용 위치 열기</a></p>
 <p id="ref-31"><b>31) 7.1.0 릴리스 노트의 diagnosing-superpowers</b><br><q lang="en">In a Gemini test, private paths appeared in all five drafts before the change and none with the revised instructions.</q> · Gemini 시험에서 바꾸기 전에는 다섯 초안 모두에 개인 경로가 나왔고 고친 지시로는 하나도 나오지 않았다.<br>69번째 줄의 둘째 문장. 절 67번째 줄부터 71번째 줄까지. 이 스킬이 처음 들어온 6.4.1판 항목은 296번째 줄. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/RELEASE-NOTES.md">RELEASE-NOTES.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/RELEASE-NOTES.md#L67-L71">인용 위치 열기</a></p>
 <p id="ref-32"><b>32) writing-skills의 나머지 절</b><br><q lang="en">Mechanical constraints (if it's enforceable with regex/validation, automate it—save documentation for judgment calls)</q> · 기계적 제약(정규식이나 검증으로 강제할 수 있으면 자동화하고 문서는 판단할 일에 남겨라).<br>59번째 줄. 만들 때와 만들지 않을 때 47번째 줄부터 59번째 줄까지, 종류 61번째 줄부터 70번째 줄까지, 예시 111번째 줄부터 132번째 줄까지, 파일 구성과 스크립트 134번째 줄부터 161번째 줄까지, 종류별 시험 184번째 줄부터 231번째 줄까지, 흔한 자기 합리화 233번째 줄부터 246번째 줄까지, 반패턴 313번째 줄부터 332번째 줄까지, STOP 334번째 줄부터 345번째 줄까지, 체크리스트 347번째 줄부터 386번째 줄까지, 찾는 흐름 388번째 줄부터 399번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/writing-skills/SKILL.md">skills/writing-skills/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills/SKILL.md#L47-L70">인용 위치 열기</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills/SKILL.md#L184-L399">시험·체크리스트 절 열기</a></p>
-<p id="ref-33"><b>33) 압박 시나리오와 메타 시험</b><br><q lang="en">Best tests combine 3+ pressures.</q> · 가장 좋은 시험은 압박을 셋 이상 겹친다.<br>140번째 줄. 시나리오 쓰기 96번째 줄부터 126번째 줄까지, 압박 종류 128번째 줄부터 142번째 줄까지, 좋은 시나리오의 요소 144번째 줄부터 150번째 줄까지, 시험 머리말 152번째 줄부터 161번째 줄까지, 메타 시험 240번째 줄부터 265번째 줄까지, 방탄의 신호 267번째 줄부터 280번째 줄까지, 실제 효과 377번째 줄부터 384번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/writing-skills/references/testing-skills-with-subagents.md">skills/writing-skills/references/testing-skills-with-subagents.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills/references/testing-skills-with-subagents.md#L96-L161">인용 위치 열기</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills/references/testing-skills-with-subagents.md#L240-L384">메타 시험 절 열기</a></p>
+<p id="ref-33"><b>33) 압박 시나리오와 메타 시험</b><br><q lang="en">Best tests combine 3+ pressures.</q> · 가장 좋은 시험은 압박을 셋 이상 겹친다.<br>140번째 줄. 시나리오 쓰기 96번째 줄부터 126번째 줄까지, 압박 종류 128번째 줄부터 142번째 줄까지, 좋은 시나리오의 요소 144번째 줄부터 150번째 줄까지, 시험 머리말 152번째 줄부터 161번째 줄까지, 메타 시험 240번째 줄부터 265번째 줄까지, 최대 압박에서도 따르는 신호 267번째 줄부터 280번째 줄까지, 실제 효과 377번째 줄부터 384번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/writing-skills/references/testing-skills-with-subagents.md">skills/writing-skills/references/testing-skills-with-subagents.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills/references/testing-skills-with-subagents.md#L96-L161">인용 위치 열기</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills/references/testing-skills-with-subagents.md#L240-L384">메타 시험 절 열기</a></p>
 <p id="ref-34"><b>34) CLAUDE_MD_TESTING.md</b><br><q lang="en">Testing different documentation variants to find what actually makes agents discover and use skills under pressure.</q> · 압박 속에서 에이전트가 실제로 스킬을 찾아 쓰게 만드는 문서 변형을 시험한다.<br>3번째 줄. 시나리오 넷 7번째 줄부터 62번째 줄까지, 변형 다섯 64번째 줄부터 133번째 줄까지, 예상 결과 170번째 줄부터 180번째 줄까지, 다음 단계 182번째 줄부터 189번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/writing-skills/references/CLAUDE_MD_TESTING.md">skills/writing-skills/references/CLAUDE_MD_TESTING.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills/references/CLAUDE_MD_TESTING.md#L1-L189">인용 위치 열기</a></p>
 <p id="ref-35"><b>35) bulletproofing.md</b><br><q lang="en">**Scope:** this toolkit is for discipline failures — an agent that knows the rule and skips it under pressure.</q> · 범위: 이 도구는 규율 실패, 곧 규칙을 알면서 압박 속에 건너뛰는 에이전트를 위한 것이다.<br>10번째 줄의 첫 문장. 구멍 명시 14번째 줄부터 34번째 줄까지, 취지와 문구 36번째 줄부터 44번째 줄까지, 자기 합리화 표 46번째 줄부터 56번째 줄까지, 위험 신호 58번째 줄부터 72번째 줄까지, description의 위반 증상 74번째 줄부터 80번째 줄까지. <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/writing-skills/references/bulletproofing.md">skills/writing-skills/references/bulletproofing.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills/references/bulletproofing.md#L1-L80">인용 위치 열기</a></p>
 <p id="ref-36"><b>36) 6.0.0 릴리스 노트의 Writing Skills</b><br><q lang="en">A flat "don't do X" works for discipline slips but backfires when the problem is the *shape* of an output, where a worked example does better.</q> · 단순한 “X 하지 마라”는 규율 실수에는 통하지만 문제가 결과물의 모양일 때는 역효과를 내고 그때는 풀어 쓴 예가 낫다.<br>539번째 줄의 둘째 문장. 절 535번째 줄부터 540번째 줄까지(6.0.0판, 2026-06-16). <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/RELEASE-NOTES.md">RELEASE-NOTES.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/RELEASE-NOTES.md#L535-L540">인용 위치 열기</a></p>

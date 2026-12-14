@@ -1,45 +1,46 @@
-# 1장 · 스킬부터 확인하기: 1% 규칙, 우선순위, 위험 신호, 도구 대응표
+# 1장 · 스킬부터 확인하기: 1% 규칙, 맞지 않으면 버리기, 위험 신호
 
 학습 기준 원본: Superpowers · 플러그인 버전 `7.1.0` · 개별 버전 미표기 · 2026-12-14 수집 · `522986da` · [원본 이력](수업별-원본-이력.md)
 
-## 한 문단 요약
+## 이 장에서 기억할 판단
 
-using-superpowers는 세션 시작 훅이 대화 맨 앞에 넣는 65줄, 492단어의 스킬입니다. [[#참고문헌 1|1)]] 맨 앞의 SUBAGENT-STOP으로 특정 작업을 맡은 보조 에이전트를 빼낸 뒤, 적용될 가능성이 1%라도 있으면 확인 질문·코드 탐색·파일 확인을 포함한 어떤 응답이나 행동보다 먼저 스킬을 불러오게 합니다. 불러온 스킬이 맞지 않으면 쓰지 않아도 됩니다. 여러 스킬이 맞으면 과정 스킬(brainstorming, systematic-debugging)이 먼저입니다. 건너뛰려는 생각은 위험 신호 표 열두 행으로 막습니다. 하네스마다 다른 도구 이름은 `references/`의 대응표 일곱 개로 옮깁니다. 사용자 지시가 스킬보다 앞서지만 사용자가 분명히 말했을 때만 스킬을 건너뜁니다.
+1. 사용자가 스킬 이름을 대도 에이전트가 “무슨 뜻인지 안다”며 스킬 없이 일을 시작하거나 대답 없이 먼저 움직이는 일이 있어서, 작성자는 적용될 가능성이 1%라도 있으면 확인 질문·코드 탐색·파일 확인을 포함한 어떤 응답이나 행동보다 먼저 스킬을 불러오라고 썼고, 에이전트는 파일을 열기 전에 스킬부터 불러옵니다. [[#참고문헌 4|4)]] [[#참고문헌 5|5)]] [[#참고문헌 6|6)]]
+2. 기준을 이만큼 낮추면 맞지 않는 스킬까지 불러오게 되므로 작성자는 상황에 맞지 않는 것으로 드러나면 쓰지 않아도 된다는 단서를 같은 문단에 붙였고, 에이전트는 먼저 확인하되 맞지 않는 스킬은 내려놓고 일을 계속합니다. [[#참고문헌 5|5)]]
+3. 지시가 분명해도 에이전트가 핑계를 만들어 스킬을 피해 가는 것을 보고 작성자는 그런 생각 열두 가지와 반박을 위험 신호 표로 미리 적어 두었고, 에이전트는 “간단하다”, “파일만 빨리 보자” 같은 생각이 들면 그것을 스킬을 확인하라는 신호로 읽습니다. [[#참고문헌 10|10)]] [[#참고문헌 11|11)]]
+
+using-superpowers는 세션 시작 훅이 대화 맨 앞에 넣는 65줄, 492단어의 스킬로, 다른 스킬을 언제 불러올지 정합니다. [[#참고문헌 1|1)]] 사용자가 분명히 지시하거나 작업을 맡은 보조 에이전트일 때는 이 규칙이 물러섭니다.
 
 ## 기억할 원문
 
-**특정 작업을 실행하라고 보내진 보조 에이전트라면 이 스킬을 무시하라.** [[#참고문헌 2|2)]]
-
-보조 에이전트가 1% 규칙대로 brainstorming부터 다시 하면 이미 받은 승인을 또 구하게 됩니다. 다만 이 한 줄은 모델이 따라 주기에 달려 있어서 OpenCode와 Hermes는 코드로 보조 에이전트 세션에 안내를 넣지 않습니다. [[#참고문헌 3|3)]]
-
 **지금 하는 일에 스킬이 적용될 가능성이 1%라도 있다고 생각되면 반드시 그 스킬을 불러와야 한다.** [[#참고문헌 4|4)]]
 
-불러올지 정하는 문턱을 거의 0으로 낮춥니다. “맞을지 모르겠다”는 망설임이 불러올 이유가 됩니다.
+“이 스킬이 맞을지 모르겠다”는 망설임이 들면 오히려 그 스킬을 불러오게 합니다.
 
 **관련 있거나 요청받은 스킬은 어떤 응답이나 행동보다 먼저 불러오라.** [[#참고문헌 5|5)]]
 
-4.0.3에서 이름을 불러도 “안다”며 스킬 없이 일하던 실패를 보고 “확인”을 “불러오기”로, “응답”을 “응답이나 행동”으로 고쳤습니다. 같은 절은 상황에 맞지 않는 스킬은 쓰지 않아도 된다고 덧붙여 1% 규칙의 부담을 덜어 줍니다. [[#참고문헌 6|6)]]
+확인 질문, 코드베이스 탐색, 파일 확인도 여기에 듭니다. 4.0.3에서 이름을 대도 “안다”며 스킬 없이 일하던 실패를 보고 “확인”을 “불러오기”로, “응답”을 “응답이나 행동”으로 고쳤습니다. [[#참고문헌 6|6)]]
 
-**스킬의 절차나 지시는 사용자가 분명히 말했을 때만 건너뛴다.** [[#참고문헌 8|8)]]
+**상황에 맞지 않는 것으로 드러나면 쓰지 않아도 된다.** [[#참고문헌 5|5)]]
 
-사용자 지시가 스킬보다 앞서지만 조건이 붙습니다. 서두르는 것 같다는 에이전트의 짐작은 건너뛸 이유가 되지 않습니다.
+잘못 불러와도 괜찮다는 안심 문구로 4.0.3에 넣었습니다. 확인은 언제나 먼저 하고 맞지 않으면 내려놓게 합니다.
 
-**스킬은 바뀐다. 지금 판을 읽어라.** [[#참고문헌 10|10)]]
+**파일에는 대화의 맥락이 없다. 스킬을 확인하라.** [[#참고문헌 10|10)]]
 
-스킬을 읽는 법입니다. 기억이 아니라 지금 설치된 판을 불러옵니다.
+“I can check git/files quickly”(파일만 빨리 보자)라는 생각에 미리 답해 둔 위험 신호입니다.
 
 ## 배운 개념
 
-- **우선순위 두 가지**: 사용자 지시(CLAUDE.md, AGENTS.md, GEMINI.md, 직접 요청) > 스킬 > 기본 동작. 스킬끼리는 과정 스킬이 먼저이고 구현 스킬(예: frontend-design)은 그다음입니다. 만들기는 brainstorming, 버그는 systematic-debugging부터입니다. [[#참고문헌 7|7)]] [[#참고문헌 8|8)]] [[#참고문헌 18|18)]]
-- **The Rule의 나머지**: 계획 모드에 들어가기 전에 brainstorming을 먼저 부릅니다. “Using [스킬] to [목적]”이라고 알린 뒤 그대로 따르고 점검 목록은 항목마다 할 일로 만듭니다. [[#참고문헌 5|5)]]
-- **위험 신호 열두 행**: 일을 낮춰 보는 생각(“This is just a simple question”, “This doesn't need a formal skill”, “This doesn't count as a task”, “The skill is overkill”), 먼저 움직이려는 생각(“I need more context first”, “Let me explore the codebase first”, “I can check git/files quickly”, “Let me gather information first”, “I'll just do this one thing first”, “This feels productive”), 이미 안다는 생각(“I remember this skill”, “I know what that means”). 3.2.2, 4.0.0, 4.0.3에 걸쳐 관찰한 실패에서 모았습니다. [[#참고문헌 10|10)]] [[#참고문헌 11|11)]]
-- **도구 대응표 일곱 개**: claude-code(기준 하네스, 지휘 세션을 한 층 내리기), codex(보조 에이전트 띄우기와 기다리기, 모델 지정, 워크트리 감지), gemini(행동별 도구 이름, GEMINI.md가 직접 끌어옴), antigravity(할 일을 작업 문서로), hermes, muse, pi. 스킬은 행동으로 쓰고 도구 이름은 이 표가 옮깁니다. [[#참고문헌 12|12)]]
+- **위험 신호 열두 행**: 일을 낮춰 보는 생각(“This is just a simple question”, “This doesn't need a formal skill”, “This doesn't count as a task”, “The skill is overkill”), 먼저 움직이려는 생각(“I need more context first”, “Let me explore the codebase first”, “I can check git/files quickly”, “Let me gather information first”, “I'll just do this one thing first”, “This feels productive”), 이미 안다는 생각(“I remember this skill”, “I know what that means”). 3.2.2, 4.0.0, 4.0.3에 걸쳐 관찰한 실패에서 모았습니다. [[#참고문헌 10|10)]] [[#참고문헌 11|11)]] [[#참고문헌 18|18)]]
+- **The Rule의 나머지**: 계획 모드에 들어가기 전에 brainstorming을 먼저 부릅니다. “Using [스킬] to [목적]”이라고 알린 뒤 그대로 따르고 점검 목록은 항목마다 할 일로 만듭니다. [[#참고문헌 5|5)]] [[#참고문헌 17|17)]]
+- **규칙이 물러서는 때(선택 복습)**: 사용자 지시(CLAUDE.md, AGENTS.md, GEMINI.md, 직접 요청) > 스킬 > 기본 동작. 다만 스킬 절차는 사용자가 분명히 말했을 때만 건너뜁니다. [[#참고문헌 8|8)]] [[#참고문헌 9|9)]] 특정 작업을 맡은 보조 에이전트는 SUBAGENT-STOP에 따라 이 스킬을 무시합니다. 이 한 줄은 모델이 따라 주기에 달려 있어서 OpenCode와 Hermes는 코드로 보조 에이전트 세션에 안내를 넣지 않습니다. [[#참고문헌 2|2)]] [[#참고문헌 3|3)]]
+- **스킬끼리의 순서(심화)**: 과정 스킬이 먼저이고 구현 스킬(예: frontend-design)은 그다음입니다. 만들기는 brainstorming, 버그는 systematic-debugging부터입니다. [[#참고문헌 7|7)]]
+- **도구 대응표 일곱 개(심화)**: claude-code(기준 하네스, 지휘 세션을 한 층 내리기), codex(보조 에이전트 띄우기와 기다리기, 모델 지정, 워크트리 감지), gemini(행동별 도구 이름, GEMINI.md가 직접 끌어옴), antigravity(할 일을 작업 문서로), hermes, muse, pi. 스킬은 행동으로 쓰고 도구 이름은 이 표가 옮깁니다. [[#참고문헌 12|12)]]
 
 ## 판단의 근거와 비용
 
 - **원문** 문장마다 실패를 보고 넣은 이력이 릴리스 노트에 있습니다. 3.2.2의 핑계 여덟 개, 4.0.0의 과정 스킬 순서, 4.0.3의 “응답이나 행동”, 4.3.0의 계획 모드, 5.0.0의 우선순위와 SUBAGENT-STOP입니다. [[#참고문헌 6|6)]] [[#참고문헌 9|9)]] [[#참고문헌 11|11)]] [[#참고문헌 17|17)]] [[#참고문헌 18|18)]]
 - **원문** 6.1.0은 모든 세션에 들어가는 크기를 줄이면서도 위험 신호 표 전체와 사용자 지시 우선 규칙은 남겼습니다. 매 세션 스킬은 500단어 아래가 목표입니다. [[#참고문헌 13|13)]] [[#참고문헌 14|14)]]
-- **해석** 짧은 사실 확인에도 스킬을 불러오는 단계가 낍니다. “분명히 말했을 때”가 무엇인지는 다시 에이전트가 판단합니다.
+- **해석** 세션마다 시작 안내가 입력 분량과 비용을 차지하고, 짧은 사실 확인에도 스킬을 불러오는 단계가 낍니다. 맞지 않으면 버려도 되지만 맞는지 판단하는 일은 다시 에이전트가 합니다.
 - **배경지식**: Anthropic의 Agent Skills 문서에 따르면 시작할 때는 이름과 description만 컨텍스트에 있고 본문은 적용될 때 들어옵니다. Vincent가 참고했다는 뜻은 아닙니다. [[#참고문헌 15|15)]]
 - **다른 과정과**: Matt의 ask-matt도 스킬을 말하기 전에 SKILL.md를 읽으라 하지만 사람이 부르는 스킬입니다. [[#참고문헌 16|16)]]
 - **원문끼리 어긋나는 곳**: 이식 안내서는 SKILL.md가 스킬 파일을 직접 읽지 말라고 한다고 적지만 7.1.0 본문에는 그 문장이 없습니다. 이식 안내서는 스킬이 도구 이름을 쓰지 않는다고 하지만 claude-code-tools.md는 스킬이 Claude Code의 말로 쓰였다고 합니다. [[#참고문헌 12|12)]]
@@ -106,7 +107,7 @@ v5.0.0(2026-03-09) Improvements 절의 917번째 줄부터 929번째 줄까지. 
 ### 참고문헌 10
 
 **Red Flags** · “These thoughts mean STOP—you're rationalizing:” · 이런 생각이 들면 멈춰라. 너는 자기 합리화를 하고 있다. (35번째 줄)  
-표 머리 37번째 줄부터 38번째 줄까지, 열두 행 39번째 줄부터 50번째 줄까지. 예: “| "I remember this skill" | Skills evolve. Read current version. |” · “이 스킬은 기억한다” → 스킬은 바뀐다. 지금 판을 읽어라. (45번째 줄) 열두 행 전체는 본문 표에 원문 순서대로 옮겼습니다. [skills/using-superpowers/SKILL.md](../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/using-superpowers/SKILL.md) · [인용 위치 열기](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-superpowers/SKILL.md#L33-L50)
+표 머리 37번째 줄부터 38번째 줄까지, 열두 행 39번째 줄부터 50번째 줄까지. 예: “| "I remember this skill" | Skills evolve. Read current version. |” · “이 스킬은 기억한다” → 스킬은 바뀐다. 지금 설치된 버전을 읽어라. (45번째 줄) “| "I can check git/files quickly" | Files lack conversation context. Check for skills. |” · “git이나 파일은 빨리 확인할 수 있다” → 파일에는 대화의 맥락이 없다. 스킬을 확인하라. (42번째 줄) 열두 행 전체는 본문 표에 원문 순서대로 옮겼습니다. [skills/using-superpowers/SKILL.md](../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/using-superpowers/SKILL.md) · [인용 위치 열기](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-superpowers/SKILL.md#L33-L50)
 
 ### 참고문헌 11
 
@@ -130,7 +131,7 @@ v6.1.0(2026-06-30). [RELEASE-NOTES.md](../01-originals/obra--superpowers/2026-12
 
 ### 참고문헌 14
 
-**매 세션 스킬은 500단어 아래로** · “**Every-session / bootstrap skills:** Aim for `<500 words` (`wc -w path/to/skill/SKILL.md`) — they load into every conversation, so every line pays rent on every session.” · 매 세션 들어가는 시작 안내 스킬은 500단어 아래를 목표로 하라. 모든 대화에 들어가므로 모든 줄이 세션마다 자리 값을 낸다. (130번째 줄)  
+**매 세션 스킬은 500단어 아래로** · “**Every-session / bootstrap skills:** Aim for `<500 words` (`wc -w path/to/skill/SKILL.md`) — they load into every conversation, so every line pays rent on every session.” · 매 세션 들어가는 시작 안내 스킬은 500단어 아래를 목표로 하라. 모든 대화에 들어가므로 모든 줄이 세션마다 입력 분량과 비용을 차지한다. (130번째 줄)  
 [skills/writing-skills/references/discovery.md](../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/writing-skills/references/discovery.md) · [인용 위치 열기](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills/references/discovery.md#L130)
 
 ### 참고문헌 15

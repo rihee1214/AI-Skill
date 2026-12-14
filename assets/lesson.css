@@ -125,3 +125,8 @@ aside.takeaways { margin: 1rem 0 1.2rem; padding: .75rem 1.15rem; border: 1px so
 aside.takeaways > h2, aside.takeaways > h3 { margin: 0 0 .35rem; font-size: 1rem; color: #1d4a36; }
 aside.takeaways ol { margin: .2rem 0; padding-left: 1.3rem; }
 aside.takeaways li { margin: .3rem 0; max-width: 49rem; }
+/* 근거 종류 표시 (2026-12-14 Superpowers 2차 개정) */
+.evidence { display: inline-block; font-size: .72rem; font-weight: 700; padding: .05rem .4rem; border-radius: .2rem; margin-right: .3rem; vertical-align: .1em; background: #e6e9ee; color: #34404d; }
+.evidence.study { background: #dbe7f0; color: #1f4560; }
+.evidence.self-eval { background: #e6e0ef; color: #45306a; }
+.evidence.anecdote { background: #f0e4da; color: #6b3f1d; }

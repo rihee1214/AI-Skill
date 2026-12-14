@@ -1,48 +1,63 @@
-# 5장 계획을 실행하기 · 작업마다 새 보조 에이전트와 리뷰, 또는 혼자 돌리는 같은 순환
+# 5장 계획을 실행하기 · 실행 방식은 사용자가 고르고 고치지 못하면 담당자를 바꾸고 독립 문제만 동시에
 
 학습 기준 원본: Superpowers · 플러그인 버전 `7.1.0` · 개별 버전 미표기 · 2026-12-14 수집 · `522986da` · [원본 이력](수업별-원본-이력.md)
 
+## 이 장에서 기억할 판단
+
+1. 작업마다 새 보조 에이전트와 리뷰어를 쓰면 가장 꼼꼼한 대신 작업마다 새 컨텍스트 비용이 들기 때문에, 원문은 사용자가 작업마다 리뷰를 원하거나 계획이 길면 subagent-driven-development를 권하고 사용자가 비용을 줄이려고 직접 실행을 골랐거나 보조 에이전트 도구가 없으면 executing-plans를 쓰게 했으며 직접 실행하는 에이전트는 테스트를 통과해야 다음 작업으로 넘어가고 마지막에 별도의 리뷰어가 전체 변경을 다시 확인하게 합니다.
+2. 같은 구현자에게 계속 고치게 하면 자기 문제를 보지 못해 수정이 끝나지 않기 때문에, 원문은 한 작업의 수정을 다섯 라운드로 묶고, 4라운드부터는 더 높은 성능의 모델을 쓰는 새 구현 보조 에이전트에게 넘기게 했으며 지휘 에이전트는 루프를 일찍 끝내려고 판정하지 않고 다섯째 라운드 뒤에도 남은 지적만 하나씩 판정해 기록합니다.
+3. 서로 무관한 실패를 하나씩 조사하면 시간이 낭비되지만 같은 파일이나 자원을 건드리는 에이전트는 서로 방해하기 때문에, 원문은 독립된 문제 영역마다 에이전트를 하나씩 동시에 보내되 공유 상태가 있으면 쓰지 말라고 했고, SDD는 구현 보조 에이전트를 동시에 보내지 말라고 했으므로, 에이전트는 원인이 다른 실패의 조사만 동시에 맡기고 같은 작업 공간에서 구현할 작업은 하나씩 보냅니다.
+
 ## 한 문단 요약
 
-writing-plans가 묻고 사용자가 고른 쪽이 계획을 실행합니다. subagent-driven-development(SDD)는 작업마다 지시서 파일 하나만 든 새 구현 보조 에이전트를 보내고 새 리뷰어가 명세 준수와 코드 품질을 한 번에 판정하며 지적은 다섯 라운드 상한의 수정 루프(1~3 같은 구현자, 4~5 더 강한 새 구현자, 범위 재리뷰)로 처리하고 상한에서만 판정합니다. executing-plans는 사용자가 직접 실행을 골랐거나 보조 에이전트 도구가 없을 때 같은 순환을 혼자 돌며 TDD를 필수로 불러오고 `task-done`의 종료 코드로 작업을 닫습니다. 둘 다 계획별 `progress.md`에 진행과 판정을 남기고 네 경우 말고는 멈추지 않으며 끝에 가장 성능 좋은 모델로 브랜치 전체를 한 번 리뷰합니다. dispatching-parallel-agents는 공유 상태 없는 독립 문제가 둘 이상일 때만 에이전트를 동시에 보냅니다.
+writing-plans가 두 실행 방식 가운데 하나를 권하고 사용자가 고릅니다. subagent-driven-development(SDD)는 작업마다 지시서 파일 하나만 든 새 구현 보조 에이전트를 보내고 새 리뷰어가 명세 준수와 코드 품질을 한 번에 판정합니다. 지적은 다섯 라운드까지의 수정 루프로 처리합니다. 1~3라운드는 처음 구현자를 이어서 부르고, 4~5라운드는 더 높은 성능의 모델을 쓰는 새 구현 보조 에이전트에게 넘기며 판정은 다섯째 라운드 뒤에만 합니다. executing-plans는 사용자가 직접 실행을 골랐거나 보조 에이전트 도구가 없을 때 씁니다. 작업 요구사항은 지시서에서, 이전 진행 상황은 진행 기록에서 확인하고 테스트를 통과해야 다음 작업으로 넘어가며 마지막에 별도의 리뷰어가 전체 변경을 다시 확인합니다. dispatching-parallel-agents는 공유 상태 없는 독립 문제가 둘 이상일 때만 에이전트를 동시에 보내고, SDD의 구현 작업은 하나씩 보냅니다.
 
 ## 기억할 원문
 
-**They should never inherit your session's context or history — you construct exactly what they need.** [[#참고문헌 1|1)]]
+**Either dispatches a fresh subagent per task with a review after each (most thorough), or implements every task inline in the current session with one fresh review of the whole branch at the end (cheapest).** [[#참고문헌 5|5)]]
 
-작업마다 새 보조 에이전트를 쓰는 이유는 컨텍스트 오염을 막는 것입니다. 지시문은 다섯 가지(작업의 자리, 지시서 경로, 앞 작업의 인터페이스, 모호한 곳의 해석, 보고 파일 경로)만 담습니다.
-
-**Adjudicate only at the cap.** [[#참고문헌 2|2)]]
-
-수정 루프를 일찍 끝내려는 판정은 이름만 바꾼 예단입니다. 다섯 라운드 뒤에만 보류하거나 가장 작은 변경을 판정합니다.
-
-**A wrong ruling costs rework your human partner can see and undo; a session parked on a question costs their whole day** [[#참고문헌 1|1)]]
-
-실행 중에는 묻지 않고 판정을 기록합니다. 멈출 때는 되돌릴 수 없는 작업, 보안, 워크트리 밖 영향, 모든 길이 짐작인 계획, 이렇게 넷뿐입니다.
+판단 ①. 꼼꼼함과 비용 가운데 무엇을 살지는 사용자가 고릅니다. 작업마다 리뷰를 원하거나 계획이 길면 SDD, 직접 실행을 골랐거나 도구가 없으면 executing-plans입니다. 둘 다 작업이 대체로 독립이어야 합니다.
 
 **the brief is the spec, the ledger is your memory, TDD is the per-task gate, and the final reviewer is the second pair of eyes.** [[#참고문헌 3|3)]]
 
-직접 실행이 작업마다의 리뷰어 없이 품질을 지키는 네 수단입니다.
+직접 실행이 작업마다의 리뷰어 없이 품질을 지키는 네 수단입니다. 작업 요구사항은 지시서에서, 이전 진행 상황은 진행 기록에서 확인하고 테스트를 통과해야 다음 작업으로 넘어가며 마지막에 별도의 리뷰어가 전체 변경을 다시 확인합니다.
+
+**Adjudicate only at the cap.** [[#참고문헌 2|2)]]
+
+판단 ②. 루프를 일찍 끝내려는 판정은 이름만 바꾼 예단입니다. 다섯 라운드 뒤에만 보류하거나 가장 작은 변경을 판정합니다. 계획 본문과 부딪치는 지적만 명세를 기준으로 바로 판정합니다.
 
 **Dispatch one agent per independent problem domain.** [[#참고문헌 4|4)]]
 
-병렬은 독립된 문제 영역에만. 관련된 실패, 전체를 봐야 하는 문제, 탐색형 디버깅, 같은 파일·자원을 건드릴 때는 쓰지 않습니다.
+판단 ③. 병렬은 독립된 문제 영역에만 씁니다. 관련된 실패, 전체를 봐야 하는 문제, 탐색형 디버깅, 같은 파일·자원을 건드릴 때는 쓰지 않습니다.
+
+**A wrong ruling costs rework your human partner can see and undo; a session parked on a question costs their whole day** [[#참고문헌 1|1)]]
+
+실행 중에는 묻지 않고 판정을 기록합니다. 원문은 네 가지 상황에서만 멈추고 묻기를 허용합니다. 되돌릴 수 없는 작업, 보안, 워크트리 밖 영향, 모든 길이 짐작인 계획입니다.
 
 ## 배운 개념
 
-- **두 방식 고르기**: README는 SDD를 “most thorough”, executing-plans를 “cheapest”라 부릅니다. executing-plans는 사용자의 선택 또는 도구 없음. 둘 다 작업이 대체로 독립일 것. 작업마다 리뷰를 원하거나 계획이 길면 SDD. [[#참고문헌 5|5)]] [[#참고문헌 3|3)]]
-- **작업 하나의 순환(SDD)**: BASE 기록 → `task-brief` → 구현 보조 에이전트(구현·테스트·커밋·자기 리뷰, 상태 넷) → `review-package` → 작업 리뷰(명세 준수 + 코드 품질) → 수정 루프 → `Task N: complete`. 구현 보조 에이전트는 동시에 보내지 않고 스스로 리뷰어를 띄우지 않습니다. [[#참고문헌 1|1)]] [[#참고문헌 6|6)]]
-- **진행 기록**: `.superpowers/sdd/<계획 이름>/progress.md`, 첫 줄에 계획 경로. 압축 뒤에는 기억보다 기록과 `git log`. 판정과 미룬 지적은 git에 없어 마지막 메시지로 모두 보고합니다. [[#참고문헌 1|1)]] [[#참고문헌 7|7)]]
-- **executing-plans가 부르는 스킬**: 첫 작업 전 test-driven-development(필수), 코드가 틀리면 systematic-debugging, 완료 주장에 verification-before-completion(필수), 끝에 finishing. SDD 본문에는 TDD 이름이 없습니다. [[#참고문헌 3|3)]] [[#참고문헌 12|12)]]
-- **main에서 새 브랜치**: “구현해”는 main 동의가 아닙니다. 7.0.2에서 21번 중 21번 main에 커밋하던 것이 새 지시로 0번. [[#참고문헌 8|8)]]
+- **작업 하나의 순서(SDD)**: BASE 기록 → `task-brief` → 구현 보조 에이전트(구현·테스트·커밋·자기 리뷰, 상태 넷) → `review-package` → 작업 리뷰(명세 준수 + 코드 품질) → 수정 루프 → `Task N: complete`. 보조 에이전트는 세션의 기록을 물려받지 않고 지휘 에이전트가 만든 지시서만 받습니다. 구현 보조 에이전트는 동시에 보내지 않고 스스로 리뷰어를 띄우지 않습니다. [[#참고문헌 1|1)]] [[#참고문헌 6|6)]]
+- **수정 루프**: 명세 ❌이거나 Critical·Important면 들어가고 Minor는 기록만 합니다. 한 라운드는 수정 한 번과 범위 재리뷰 한 번입니다. 세 번 이어서 불러도 남는 루프는 대개 구현자가 자기 문제를 보지 못한다는 뜻이라 4라운드부터 담당자와 모델을 함께 바꿉니다. 지휘 에이전트는 직접 고치지 않습니다. [[#참고문헌 2|2)]]
+- **진행 기록**: `.superpowers/sdd/<계획 이름>/progress.md`, 첫 줄에 계획 경로. 압축 뒤에는 기억보다 기록과 `git log`를 믿습니다. 판정과 미룬 지적은 git에 없어서 마지막 메시지로 모두 보고합니다. [[#참고문헌 1|1)]] [[#참고문헌 7|7)]]
+- **executing-plans가 부르는 스킬**: 첫 작업 전 test-driven-development(필수), 코드가 틀리면 systematic-debugging, 완료 주장에 verification-before-completion(필수), 끝에 finishing. `task-done`은 테스트가 통과할 때만 완료 줄을 남깁니다. SDD 본문에는 TDD 이름이 없습니다. [[#참고문헌 3|3)]] [[#참고문헌 12|12)]]
+- **main에서 새 브랜치**: “구현해”는 main에 두라는 동의가 아닙니다. 작성자 자체 시험(Cursor CLI, 21번씩)에서 7.0.2는 21번 모두 main에 커밋했고 새 지시로는 한 번도 없었습니다. [[#참고문헌 8|8)]]
 
 ## 판단 근거와 비용
 
-- **원문** 6.0은 리뷰어 둘을 하나로 합쳐 비슷한 품질에 약 두 배 빠르고 토큰을 50% 가까이 덜 썼다고 적습니다. 다섯 라운드 상한은 “Repeat until approved”뿐이던 루프에서 재리뷰마다 전체 diff를 새로 보는 바람에 지적이 끝없이 새로 나온 일에서 나왔습니다. [[#참고문헌 13|13)]] [[#참고문헌 9|9)]]
+- **원문** 6.0은 리뷰어 둘을 하나로 합쳐 비슷한 품질에 약 두 배 빠르고 토큰을 50% 가까이 덜 썼다고 적습니다(작성자 자체 시험). 다섯 라운드 상한은 “Repeat until approved”뿐이던 루프에서 재리뷰마다 전체 diff를 새로 보는 바람에 지적이 끝없이 새로 나온 일에서 나왔습니다. [[#참고문헌 13|13)]] [[#참고문헌 9|9)]]
 - **원문** 계획별 작업 폴더 평가에서 예상한 실패는 재현되지 않았고 변경은 구조적 근거로 승인됐다고 그대로 적습니다. [[#참고문헌 10|10)]]
-- **원문** 싼 모델 지휘 에이전트 실험에서 심어 둔 결함이 5번 중 4번 배포됐습니다. “Cheapen mechanics, never judgment.” [[#참고문헌 11|11)]]
+- **원문** 싼 모델 지휘 에이전트 실험에서 심어 둔 결함이 5번 중 4번 배포됐습니다(작성자 자체 시험). “Cheapen mechanics, never judgment.” [[#참고문헌 11|11)]]
 - **해석** 묻지 않는 대신 끝에 모아 보여 주는 판정 목록은 사람이 읽어야 의미가 있습니다.
 - 원문끼리 어긋나는 곳: README의 TDD 언급과 SDD 본문, batching.md와 비용 설계 문서의 “묶어 보내기는 논지에 반함”, 수정 루프 설계 문서(BLOCKED로 멈춤)와 지금의 fix-loop.md(판정하고 계속).
+- 판단 단계에서 다룰 질문: 작업 수, 작업끼리의 얽힘, 실수가 배포됐을 때의 비용 가운데 무엇을 보고 실행 방식을 골라야 할까? 끝에서 읽을 판정 목록이 길어지면 누가 어떻게 검토해야 할까?
+
+## 복습 질문
+
+SDD로 실행하는데 작업 3의 Important 지적이 처음 구현자를 세 번 이어서 불러도 남았습니다. 넷째 라운드는 누구에게 맡기고 왜 담당자를 바꾸는지, 지휘 에이전트가 지금 보류로 판정하고 넘어가자고 하면 원문은 어떻게 보는지 설명해 보세요.
+
+예시 답에서는 원문이 요구한 행동(4~5라운드는 더 높은 성능의 모델을 쓰는 새 구현 보조 에이전트, 상한에서만 판정, 계획 본문과 부딪치는 지적만 바로 판정)과 독자가 추론한 대응(리뷰어가 틀렸다고 보는 근거가 계획 본문과의 충돌인지 먼저 묻기)을 나눕니다.
+
+[수업 질문](../lessons/0035-superpowers-executing.html#recall) · [수업](../lessons/0035-superpowers-executing.html) · [전체 목차](../reference/superpowers-course.html) · [용어집](../reference/superpowers-glossary.html) · [복습 노트](../reference/0035-superpowers-executing.html)
 
 ## 참고문헌
 
@@ -50,21 +65,21 @@ writing-plans가 묻고 사용자가 고른 쪽이 계획을 실행합니다. su
 
 ### 참고문헌 1
 
-**SDD 머리말: 왜 보조 에이전트인가, 멈추지 않기, 네 가지 멈춤, 언제 쓰나** · “They should never inherit your session's context or history — you construct exactly what they need.” · 보조 에이전트는 당신 세션의 컨텍스트나 기록을 물려받아서는 안 된다. 필요한 것을 정확히 당신이 지어 준다. (10번째 줄의 셋째 문장)  
-“A wrong ruling costs rework your human partner can see and undo; a session parked on a question costs their whole day and buys nothing.” · 틀린 판정은 사용자가 보고 되돌릴 수 있는 재작업을 치르게 한다. 질문 하나에 멈춘 세션은 사용자의 하루를 통째로 쓰고 아무것도 얻지 못한다. (24번째 줄부터 25번째 줄까지)  
+**SDD 머리말: 왜 보조 에이전트인가, 멈추지 않기, 네 가지 멈춤, 언제 쓰나** · “They should never inherit your session's context or history — you construct exactly what they need.” · 보조 에이전트는 당신 세션의 컨텍스트나 기록을 물려받아서는 안 된다. 필요한 것은 당신이 정확히 만들어 준다. (10번째 줄의 셋째 문장)  
+“A wrong ruling costs rework your human partner can see and undo; a session parked on a question costs their whole day and buys nothing.” · 틀린 판정은 사용자가 보고 되돌릴 수 있는 재작업을 남긴다. 질문 하나에 멈춘 세션은 사용자의 하루를 통째로 쓰고 아무것도 얻지 못한다. (24번째 줄부터 25번째 줄까지)  
 description은 3번째 줄, 작업마다 새 구현자·작업 리뷰·마지막 넓은 리뷰라는 요약은 8번째 줄, 핵심 원칙은 12번째 줄, 작업 사이에 멈추지 않기는 17번째 줄, 판정의 형식은 19번째 줄부터 23번째 줄까지, 네 가지 멈춤은 27번째 줄부터 31번째 줄까지. 판단 그림 35번째 줄부터 51번째 줄까지(작업이 강하게 얽혀 있으면 “Manual execution or brainstorm first”), 직접 실행과의 비교 53번째 줄부터 57번째 줄까지(54번째 줄 “Fresh subagent per task (no context pollution)”, 56번째 줄 비용 비교), 작업 하나의 순환 그림 61번째 줄부터 99번째 줄까지.  
 [skills/subagent-driven-development/SKILL.md](../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/subagent-driven-development/SKILL.md) · [인용 위치 열기](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/SKILL.md#L1-L99)
 
 ### 참고문헌 2
 
 **수정 루프** · “Adjudicate only at the cap. Adjudicating earlier to end a loop is pre-judging with a different name.” · 판정은 상한에 이르렀을 때만 하라. 루프를 끝내려고 그 전에 판정하는 것은 이름만 바꾼 예단이다.  
-75번째 줄부터 76번째 줄까지. 계기 3번째 줄부터 5번째 줄까지, Minor는 기록으로 9번째 줄부터 13번째 줄까지, 계획과 부딪치는 지적은 명세를 기준으로 판정 14번째 줄부터 19번째 줄까지, 한 라운드와 다섯 라운드 상한 20번째 줄부터 21번째 줄까지, 1~3라운드 이어서 부르기 23번째 줄부터 27번째 줄까지, 4~5라운드 더 강한 새 구현자 29번째 줄부터 34번째 줄까지, 수정 보고 확인 36번째 줄부터 42번째 줄까지, 범위 재리뷰 44번째 줄부터 51번째 줄까지, 라운드 기록 줄 53번째 줄부터 54번째 줄까지, 직접 고치지 않기 56번째 줄부터 57번째 줄까지, 차단기와 세 갈래 판정 59번째 줄부터 73번째 줄까지(“Stop only when the defect leaves every path forward a guess.” 72번째 줄부터 73번째 줄까지), 조용히 버리기 금지 76번째 줄부터 77번째 줄까지.  
+75번째 줄부터 76번째 줄까지. 계기 3번째 줄부터 5번째 줄까지, Minor는 기록으로 9번째 줄부터 13번째 줄까지, 계획과 부딪치는 지적은 명세를 기준으로 판정 14번째 줄부터 19번째 줄까지, 한 라운드와 다섯 라운드 상한 20번째 줄부터 21번째 줄까지, 1~3라운드 이어서 부르기 23번째 줄부터 27번째 줄까지, 4~5라운드 더 높은 성능의 모델을 쓰는 새 구현 보조 에이전트 29번째 줄부터 34번째 줄까지, 수정 보고 확인 36번째 줄부터 42번째 줄까지, 범위 재리뷰 44번째 줄부터 51번째 줄까지, 라운드 기록 줄 53번째 줄부터 54번째 줄까지, 직접 고치지 않기 56번째 줄부터 57번째 줄까지, 차단기와 세 갈래 판정 59번째 줄부터 73번째 줄까지(“Stop only when the defect leaves every path forward a guess.” 72번째 줄부터 73번째 줄까지), 조용히 버리기 금지 76번째 줄부터 77번째 줄까지.  
 [skills/subagent-driven-development/references/fix-loop.md](../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/subagent-driven-development/references/fix-loop.md) · [인용 위치 열기](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/references/fix-loop.md#L1-L77)
 
 ### 참고문헌 3
 
 **executing-plans 머리말과 언제 쓰나** · “The plan already did the thinking. Execute it exactly, prove each step with a test you watched fail and then pass, and leave a record that survives your own forgetting.” · 생각은 계획이 이미 했다. 계획대로 정확히 실행하고 실패를 보고 통과를 본 테스트로 단계마다 증명하고 내가 잊어도 남는 기록을 남겨라. (20번째 줄부터 22번째 줄까지)  
-“the brief is the spec, the ledger is your memory, TDD is the per-task gate, and the final reviewer is the second pair of eyes.” · 지시서가 명세이고 진행 기록이 기억이며 TDD가 작업마다의 관문이고 마지막 리뷰어가 두 번째 눈이다. (17번째 줄부터 18번째 줄까지의 쌍점 뒤)  
+“the brief is the spec, the ledger is your memory, TDD is the per-task gate, and the final reviewer is the second pair of eyes.” · 작업 요구사항은 지시서에서, 이전 진행 상황은 진행 기록에서 확인하고, 테스트를 통과해야 다음 작업으로 넘어가며, 마지막에 별도의 리뷰어가 전체 변경을 다시 확인한다. (17번째 줄부터 18번째 줄까지의 쌍점 뒤)  
 description은 3번째 줄, 직접 실행이 포기하는 것은 12번째 줄부터 16번째 줄까지, main 금지 24번째 줄부터 26번째 줄까지, 멈추지 않기 31번째 줄부터 34번째 줄까지, 판정과 네 가지 멈춤 36번째 줄부터 47번째 줄까지. 쓰는 때 51번째 줄부터 57번째 줄까지(사용자가 직접 실행을 골랐을 때, 보조 에이전트 도구가 없을 때, 작업이 대체로 독립일 때), 중간 모델 세션으로 충분하다는 설명 59번째 줄부터 62번째 줄까지, SDD를 권하는 경우와 “the last tasks get the least of you” 64번째 줄부터 68번째 줄까지.  
 [skills/executing-plans/SKILL.md](../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/executing-plans/SKILL.md) · [인용 위치 열기](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/executing-plans/SKILL.md#L1-L68)
 
@@ -125,5 +140,5 @@ description은 3번째 줄, 직접 실행이 포기하는 것은 12번째 줄부
 ### 참고문헌 13
 
 **예전 릴리스 노트의 SDD·executing-plans 항목** · “installs a five-round circuit breaker with controller adjudication when it trips” · 다섯 라운드 회로 차단기를 두고 작동하면 지휘 에이전트가 판정한다.  
-6.2.0(388번째 줄부터 393번째 줄까지)의 393번째 줄 가운데. 6.0.0의 SDD 절 488번째 줄부터 499번째 줄까지: 리뷰어 하나에 두 판정(492), 끝에 넓은 리뷰 한 번(493), diff와 작업 글은 파일로(495), 모델을 적으라와 리뷰어 26개 최상위 모델(496), 무엇을 무시할지 정해 주지 못함(497), 증거·보고 파일·진행 기록(499). 471번째 줄은 비슷한 품질에 약 두 배 빠르고 토큰을 50% 가까이 덜 썼다고 적습니다. 6.4.1: executing-plans가 64줄짜리 껍데기에서 다시 만들어짐 302번째 줄, 실행 방식 두 선택지 303번째 줄, 중간 모델 지휘 에이전트 327번째 줄. 7.0.1: 압축 뒤 2만 자에서 잘려 18라운드를 돈 일과 references/로 옮김 211번째 줄부터 215번째 줄까지. 5.0.2: 위임하는 스킬 모두에 컨텍스트 격리 원칙 757번째 줄부터 760번째 줄까지.  
+6.2.0(388번째 줄부터 393번째 줄까지)의 393번째 줄 가운데. 6.0.0의 SDD 절 488번째 줄부터 499번째 줄까지: 리뷰어 하나에 두 판정(492), 끝에 넓은 리뷰 한 번(493), diff와 작업 글은 파일로(495), 모델을 적으라와 리뷰어 26개 최상위 모델(496), 무엇을 무시할지 정해 주지 못함(497), 증거·보고 파일·진행 기록(499). 471번째 줄은 비슷한 품질에 약 두 배 빠르고 토큰을 50% 가까이 덜 썼다고 적습니다. 6.4.1: executing-plans가 64줄짜리 껍데기에서 다시 만들어짐 302번째 줄, 실행 방식 두 선택지 303번째 줄, 중간 모델 지휘 에이전트 327번째 줄. 7.0.1: 압축 뒤 2만 자에서 잘려 18라운드까지 수정을 반복한 일과 references/로 옮김 211번째 줄부터 215번째 줄까지. 5.0.2: 위임하는 스킬 모두에 컨텍스트 격리 원칙 757번째 줄부터 760번째 줄까지.  
 [RELEASE-NOTES.md](../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/RELEASE-NOTES.md) · [인용 위치 열기](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/RELEASE-NOTES.md#L388-L393)

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8장 · 증거로 끝내고 리뷰 주고받기</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<script defer src="../assets/citation-preview.js"></script>
+<link rel="stylesheet" href="../assets/course-reader.css">
+<script defer src="../assets/course-reader.js"></script>
+</head>
+<body><main>
+
+<header>
+<p class="byline">Superpowers · 이해 · 8장</p>
+<h1>증거로 끝내고 리뷰 주고받기: “됐다”고 말하기 전에, 리뷰를 맡길 때, 지적을 받을 때</h1>
+<p><a href="0037-superpowers-debugging.html">7장</a>에서는 원인을 찾아 고치는 법을 봤습니다. 이번 장은 일을 마무리할 때 쓰는 세 스킬을 읽습니다. verification-before-completion은 완료를 말하기 직전에, requesting-code-review는 다른 에이전트에게 리뷰를 맡길 때, receiving-code-review는 리뷰 지적을 받았을 때 적용됩니다.</p>
+<p>이 장의 질문은 이것입니다. <b>에이전트가 “끝났다”, “맞는 지적이다”라고 말하기 전에 Vincent는 무엇을 확인하게 하고 리뷰를 맡기는 쪽과 받는 쪽에서 각각 무엇을 막는가?</b></p>
+<p><small>학습 기준 원본: Superpowers · 플러그인 버전 7.1.0 · 개별 버전 미표기 · 2026-12-14 수집 · 522986da · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p>
+<p class="read-guide"><b>핵심 읽기 약 14분 · 심화까지 약 32분.</b> 접힌 “심화 읽기” 상자는 건너뛰어도 복습 질문에 답할 수 있습니다.</p>
+<nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#where">세 스킬의 자리</a><a href="#verify">완료 전 검증</a><a href="#request">리뷰 맡기기</a><a href="#background">배경지식</a><a href="#receive">리뷰 받기</a><a href="#tradeoff">비용과 한계</a><a href="#summary">정리</a></nav>
+</header>
+
+<section id="terms">
+<h2>먼저 알아 둘 말 <span class="level core">핵심</span></h2>
+<p>원문의 “your human partner”는 ‘사용자’로 옮깁니다. 다른 말은 <a href="../reference/superpowers-glossary.html">용어집</a>에 있습니다.</p>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row" id="term-fresh">새로 확인한 증거</th><td>원문의 fresh verification evidence. 이번 메시지에서 직접 돌린 확인 명령과 그 출력입니다.</td></tr>
+<tr><th scope="row" id="term-severity">심각도</th><td>리뷰 지적의 세 등급. Critical(반드시 고침), Important(고쳐야 함), Minor(있으면 좋음).</td></tr>
+<tr><th scope="row" id="term-performative">시늉뿐인 동의</th><td>원문의 performative agreement. 확인하지 않고 “맞습니다!”부터 말하는 반응입니다.</td></tr>
+<tr><th scope="row" id="term-pushback">반박</th><td>원문의 push back. 지적이 틀렸다고 볼 때 기술적 근거를 들어 되묻거나 받아들이지 않는 것입니다.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="where">
+<h2>세 스킬은 흐름의 어디에 있나 <span class="level core">핵심</span></h2>
+<p>README 철학의 넷째 줄은 “Evidence over claims - Verify before declaring success”, 곧 성공을 선언하기 전에 확인하라는 말입니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> 기본 흐름의 6단계는 코드 리뷰로, 계획에 비춰 검토하고 심각도별로 문제를 보고하며 Critical이면 진행을 막는다고 적습니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> 그런데 세 스킬이 불리는 길은 서로 다릅니다.</p>
+<table>
+<thead><tr><th scope="col">스킬</th><th scope="col">적용 조건</th><th scope="col">누가 부르나</th></tr></thead>
+<tbody>
+<tr><th scope="row">verification-before-completion</th><td>끝났다·고쳤다·통과한다고 말하려 할 때, 커밋이나 PR 전 <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></td><td>executing-plans가 작업 완료를 주장할 때 필수로, systematic-debugging이 성공을 말하기 전에 부릅니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></td></tr>
+<tr><th scope="row">requesting-code-review</th><td>작업을 마쳤을 때, 큰 기능을 구현했을 때, 병합 전 <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></td><td>본문을 부르는 스킬은 없습니다. 두 실행 스킬이 마지막 리뷰에 템플릿 <code>code-reviewer.md</code>만 씁니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></td></tr>
+<tr><th scope="row">receiving-code-review</th><td>리뷰 지적을 받아 반영하기 전, 특히 지적이 불분명하거나 의심스러울 때 <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></td><td>부르는 스킬이 없습니다. 적용 조건이 맞을 때 혼자 쓰입니다.</td></tr>
+</tbody>
+</table>
+<p>계획을 실행하는 중이라면 리뷰는 <a href="0035-superpowers-executing.html">5장</a>의 실행 스킬이 맡습니다. requesting-code-review도 그때는 실행 스킬의 리뷰 단계를 따르고 작업마다 리뷰를 덧붙이지 말라고 적습니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></p>
+</section>
+
+<section id="verify">
+<h2>verification-before-completion: 이번 메시지에서 돌린 명령만 증거다 <span class="level core">핵심</span></h2>
+<p>에이전트가 “다 됐습니다”라고 하면 사용자는 믿고 다음 일로 넘어갑니다. 그 말이 틀렸으면 문제는 더 늦게, 더 비싸게 드러납니다. 철칙은 이렇습니다.</p>
+<blockquote lang="en">NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE<br>If you haven't run the verification command in this message, you cannot claim it passes. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></blockquote>
+<p class="opening"><strong>새로 확인한 증거 없이 완료를 주장하지 않는다. 이번 메시지에서 확인 명령을 돌리지 않았다면 통과한다고 말할 수 없다.</strong></p>
+<p>무게는 ‘이번 메시지’에 있습니다. 앞에서 통과한 테스트라도 그 뒤에 코드를 고쳤으면 증거가 아닙니다. 원문은 주장 앞에 다섯 단계를 둡니다. 이 주장을 증명할 명령을 정하고 그 명령 전체를 새로 돌립니다. 출력 전체와 종료 코드와 실패 수를 읽고 출력이 주장을 뒷받침하는지 확인한 뒤에야 말합니다. 뒷받침하지 않으면 실제 상태를 증거와 함께 말합니다. 한 단계라도 건너뛰면 “검증이 아니라 거짓말”이라고 적습니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></p>
+<p>무엇이 증거인지는 주장마다 다릅니다. 원문의 표 전체입니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></p>
+<table>
+<caption>주장마다 필요한 증거</caption>
+<thead><tr><th scope="col">주장</th><th scope="col">필요한 증거</th><th scope="col">증거가 못 되는 것</th></tr></thead>
+<tbody>
+<tr><th scope="row">테스트 통과</th><td>테스트 명령 출력, 실패 0</td><td>앞선 실행, “통과할 것”</td></tr>
+<tr><th scope="row">린터 오류 없음</th><td>린터 출력, 오류 0</td><td>일부만 검사, 미루어 짐작</td></tr>
+<tr><th scope="row">빌드 성공</th><td>빌드 명령의 종료 코드 0</td><td>린터 통과, 로그가 괜찮아 보임</td></tr>
+<tr><th scope="row">버그 수정</th><td>원래 증상을 다시 시험해 통과</td><td>코드를 바꿨으니 고쳐졌으리라는 가정</td></tr>
+<tr><th scope="row">회귀 테스트가 제 몫을 함</th><td>레드·그린 순환 확인</td><td>한 번 통과</td></tr>
+<tr><th scope="row">보조 에이전트가 일을 마침</th><td>버전 관리의 diff에 변경이 보임</td><td>에이전트의 “성공” 보고</td></tr>
+<tr><th scope="row">요구사항 충족</th><td>한 줄씩 대조한 체크리스트</td><td>테스트 통과</td></tr>
+</tbody>
+</table>
+<p>레드·그린 순환은 회귀 테스트의 통과를 본 뒤 수정을 되돌려 실패하는지 보고 복구해 다시 통과를 보는 순서입니다. 되돌려도 통과하는 테스트는 그 버그를 지키지 못합니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></p>
+<p>그다음 멈춰야 할 위험 신호 여덟 가지가 있습니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></p>
+<ul>
+<li>“should”, “probably”, “seems to”(~일 것이다, 아마, ~인 것 같다)라고 말한다.</li>
+<li>확인하기 전에 만족을 드러낸다(“Great!”, “Perfect!”, “Done!” 등).</li>
+<li>확인 없이 커밋·푸시·PR을 하려 한다.</li>
+<li>에이전트의 성공 보고를 믿는다.</li>
+<li>일부만 확인하고 그것에 기댄다.</li>
+<li>“이번 한 번만”이라고 생각한다.</li>
+<li>지쳐서 일을 끝내고 싶다.</li>
+<li>확인 명령을 돌리지 않은 채 성공을 뜻하는 어떤 표현이든 쓴다.</li>
+</ul>
+<p>마지막 항목은 말을 바꿔 빠져나가는 길을 막습니다. 원문은 이 규칙이 정확한 문구뿐 아니라 바꿔 말한 표현, 성공을 넌지시 비치는 말에도 적용된다고 하고 자기 합리화 표에 “말이 다르니 규칙이 적용되지 않는다”를 따로 넣어 둡니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> <span class="claim author">원문</span> 왜 이렇게 세게 쓰는지는 writing-skills에 있습니다. 이 스킬을 규율을 지키게 하는 스킬의 예로 들고 규칙을 알면서 압박 속에서 어기는 실패에는 금지 문구와 자기 합리화 표와 위험 신호가 맞는 형식이라고 적습니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></p>
+<details class="deep">
+<summary>자기 합리화 표 전체, 모범 패턴 다섯, 적용 시점, 채택되지 않은 제안</summary>
+<table>
+<caption>흔한 자기 합리화 (원문 여덟 줄 전체)</caption>
+<thead><tr><th scope="col">핑계</th><th scope="col">실제</th></tr></thead>
+<tbody>
+<tr><th scope="row">“이제 될 거야”</th><td>확인을 돌려라.</td></tr>
+<tr><th scope="row">“자신 있어”</th><td>자신감은 증거가 아니다.</td></tr>
+<tr><th scope="row">“이번 한 번만”</th><td>예외는 없다.</td></tr>
+<tr><th scope="row">“린터를 통과했어”</th><td>린터는 컴파일러가 아니다.</td></tr>
+<tr><th scope="row">“에이전트가 성공이래”</th><td>따로 확인하라.</td></tr>
+<tr><th scope="row">“지쳤어”</th><td>지친 것은 핑계가 아니다.</td></tr>
+<tr><th scope="row">“일부만 봐도 충분해”</th><td>일부 확인은 아무것도 증명하지 않는다.</td></tr>
+<tr><th scope="row">“말이 다르니 규칙이 적용되지 않아”</th><td>문구보다 취지다.</td></tr>
+</tbody>
+</table>
+<p><b>모범 패턴 다섯.</b> 테스트: 명령을 돌려 “34/34 pass”를 본 뒤 “모든 테스트 통과”라고 말한다. “이제 통과할 거예요”, “맞아 보여요”는 안 된다. 회귀 테스트: 쓰기 → 실행(통과) → 수정 되돌리기 → 실행(반드시 실패) → 복구 → 실행(통과). 빌드: 빌드를 돌려 종료 코드 0을 본다. 린터는 컴파일을 검사하지 않는다. 요구사항: 계획을 다시 읽고 체크리스트를 만들어 하나씩 확인한 뒤 빈 곳이나 완료를 보고한다. “테스트가 통과했으니 이 단계는 끝”은 안 된다. 일 맡기기: 에이전트가 성공을 보고하면 diff를 보고 변경을 확인한 뒤 실제 상태를 보고한다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></p>
+<p><b>언제 적용하나.</b> 어떤 형태의 성공·완료 주장, 어떤 만족의 표현, 일의 상태에 대한 어떤 긍정적 진술 앞에서든 적용합니다. 커밋, PR 만들기, 작업 완료 처리, 다음 작업으로 넘어가기, 에이전트에게 일 맡기기 앞에서도 그렇습니다. 적용 대상은 정확한 문구, 바꿔 말한 표현과 동의어, 성공을 함축하는 말, 완료나 정확함을 시사하는 모든 소통입니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> executing-plans는 작업 기록 한 줄을 쓰기 전에 네 가지가 이 세션의 증거로 참이어야 한다고 하고 그 주장을 이 스킬이 다스린다고 적습니다. diff가 맞아 보인다는 추론은 증거가 아니라고 합니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
+<p><b>줄어든 본문.</b> 6.2.0판은 이 스킬을 포함한 열한 스킬에서 요약·설득용 절(Bottom Line, Key Principles, Real-World Impact 등)을 지웠습니다. 줄일 때마다 보조 에이전트로 미세 시험을 했다고 밝힙니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> 그래서 7.1.0 본문은 철칙, 다섯 단계, 표 세 개, 패턴, 적용 시점만 남았습니다.</p>
+<p><b>채택되지 않은 제안.</b> 2025-11-28의 초안 계획 문서는 실제 세션에서 보조 에이전트가 “OpenAI 연동이 된다”고 보고했지만 응답의 모델 이름은 Anthropic 것이었던 사례를 들어, 이 스킬이 작업이 성공했는지만 보고 의도한 설정이 반영됐는지는 보지 않는다고 지적합니다. 설정 변경 검증 절을 더하자고 제안했지만 7.1.0 본문에는 그런 절이 없습니다. 문서의 상태도 초안(Draft)입니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup> <span class="claim reading">해석</span> 표의 “버그 수정” 줄(원래 증상을 다시 시험)이 같은 생각을 가장 가깝게 담고 있습니다.</p>
+</details>
+</section>
+
+<section id="request">
+<h2>requesting-code-review: 리뷰어에게 세션 기록 대신 만든 맥락을 <span class="level core">핵심</span></h2>
+<p>쓴 사람이 다시 보면 같은 곳을 놓칩니다. executing-plans는 이를 “같은 작성자, 같은 사각지대”라고 적습니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> 그래서 리뷰는 새로 띄운 리뷰어 보조 에이전트에게 맡깁니다.</p>
+<blockquote lang="en">The reviewer gets precisely crafted context for evaluation — never your session's history. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></blockquote>
+<p class="opening"><strong>리뷰어는 평가에 필요한 맥락을 골라 만든 것으로 받는다. 지금 세션의 기록은 절대 넘기지 않는다.</strong></p>
+<p>이유는 자기 합리화 표 두 줄에 있습니다. diff를 직접 읽으면 일을 이끄는 데 필요한 주 대화의 컨텍스트 창을 태웁니다. 리뷰어에게 맡기면 diff와 평가는 리뷰어의 컨텍스트에 머물고 지적만 돌아옵니다. 세션 기록을 넘기면 리뷰어가 작업물 대신 작성자의 사고 과정을 따라가게 됩니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> <span class="claim reading">해석</span> 기록에는 “이렇게 하기로 했다”는 판단이 섞여 있어, 리뷰어가 그 판단에 끌려가면 새 눈을 쓴 의미가 사라집니다.</p>
+<p>리뷰는 큰 기능을 마친 뒤와 main에 병합하기 전에는 반드시 받습니다. 막혔을 때, 리팩터링 전, 복잡한 버그를 고친 뒤에는 받으면 좋습니다. 핵심 원칙은 “일찍, 자주 리뷰하라”입니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup> 받는 방법은 세 단계입니다. 시작 커밋과 끝 커밋의 SHA를 구하고 <code>general-purpose</code> 보조 에이전트에게 템플릿 <code>code-reviewer.md</code>를 채워 보냅니다. 채울 자리는 무엇을 만들었나, 무엇을 해야 하나(계획이나 요구사항), 시작 커밋, 끝 커밋 넷입니다. 결과가 오면 Critical은 바로, Important는 다음으로 넘어가기 전에 고치고 Minor는 적어 둡니다. 리뷰어가 틀렸으면 근거를 들어 반박합니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+<p>위험 신호는 “간단하니까” 리뷰를 건너뛰기, Critical 무시하기, Important를 고치지 않고 진행하기, 타당한 기술적 지적에 맞서기입니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> README는 Critical만 진행을 막는다고 쓰지만 스킬 본문은 Important도 고치기 전에는 다음으로 가지 말라고 합니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></p>
+<p>템플릿은 계획 일치, 코드 품질, 아키텍처, 테스트, 운영 준비의 다섯 묶음을 보게 하고 강점, 심각도별 문제(지적마다 파일과 줄, 이유), 권고, 병합 판정을 돌려받습니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
+<details class="deep">
+<summary>code-reviewer.md 전체: 점검 항목, 명세를 읽는 법, 읽기만 하는 리뷰, 변경 기록</summary>
+<table class="catalog compact">
+<caption>점검 항목 (원문 다섯 묶음 19개 전체)</caption>
+<thead><tr><th scope="col">묶음</th><th scope="col">묻는 것</th></tr></thead>
+<tbody>
+<tr><th scope="row">계획 일치</th><td>구현이 계획·요구사항과 맞나? 벗어난 곳은 정당한 개선인가, 문제가 되는 어긋남인가? 계획한 기능이 모두 있나?</td></tr>
+<tr><th scope="row">코드 품질</th><td>관심사가 깔끔히 나뉘었나? 오류 처리가 알맞나? 해당하는 곳에 타입 안전성이 있나? 섣부른 추상화 없이 중복을 없앴나(DRY)? 경계 사례를 다루나?</td></tr>
+<tr><th scope="row">아키텍처</th><td>설계 결정이 타당한가? 확장성과 성능이 무리 없나? 보안 문제는? 주변 코드와 깔끔히 맞물리나?</td></tr>
+<tr><th scope="row">테스트</th><td>목이 아니라 실제 동작을 검증하나? 경계 사례를 다루나? 필요한 곳에 통합 테스트가 있나? 테스트가 모두 통과하나?</td></tr>
+<tr><th scope="row">운영 준비</th><td>스키마가 바뀌었다면 이전 전략이 있나? 하위 호환을 고려했나? 문서가 갖춰졌나? 뻔한 버그는 없나?</td></tr>
+</tbody>
+</table>
+<p><sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
+<p><b>점검 항목 앞의 네 절.</b> 첫째, 명세는 비전 문서입니다. 명세는 소프트웨어가 해야 할 일을 말할 뿐 모든 입력과 환경을 늘어놓지 않으니 명세가 말하지 않은 동작은 이 소프트웨어를 쓰는 합리적인 사람이 기대할 만한 것으로 판단합니다. 명세의 침묵은 허락이 아니고 심각도는 그 사람이 받을 영향으로 매깁니다. 둘째, 판정 전에 계획이나 명세 밖이라며 제쳐 둔 동작을 한 줄씩 이유와 함께 모두 적습니다(Declined to judge). 실행하는 쪽이 줄마다 판단하므로 조용히 빠지는 것이 없습니다. 셋째, 리뷰는 읽기만 합니다. 작업 트리, 인덱스, HEAD, 브랜치를 바꾸지 않고 다른 리비전이 필요하면 임시 폴더에 워크트리를 따로 만듭니다. 넷째, 리뷰어는 보조 에이전트를 띄우지 않습니다. 리뷰 자리는 이미 절차가 다 마련했고 더 띄운 리뷰어는 같은 비용을 다시 내면서 판정에 아무 영향도 못 준다고 합니다. diff가 너무 크면 스스로 여러 번에 나눠 보고 그렇게 했다고 보고합니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></p>
+<p><b>보정과 규칙.</b> 실제 심각도대로 나누고 모든 것을 Critical로 만들지 않습니다. 문제를 늘어놓기 전에 잘한 점부터 인정합니다. 정확한 칭찬이 있어야 구현자가 나머지 지적도 믿는다고 봅니다. 계획에서 크게 벗어난 곳은 의도였는지 확인할 수 있게 따로 표시하고 구현이 아니라 계획 자체가 문제면 그렇다고 말합니다. 해야 할 것은 실제 심각도로 분류, 파일:줄로 구체적으로, 왜 중요한지 설명, 강점 인정, 분명한 판정입니다. 하지 말 것은 확인 없이 “좋아 보인다”, 사소한 지적을 Critical로, 읽지 않은 코드에 의견, 모호한 지적(“오류 처리 개선”), 판정 피하기입니다. 심각도의 예도 정해 둡니다. Critical은 버그·보안 문제·데이터 손실 위험·깨진 기능, Important는 아키텍처 문제·빠진 기능·부실한 오류 처리·테스트 공백, Minor는 코드 스타일·최적화 기회·문서 다듬기입니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup> 템플릿 끝의 예시 출력은 CLI 도움말 누락과 날짜 검증 누락을 Important로, 진행 표시를 Minor로 두고 “고치면 병합 가능”으로 판정합니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></p>
+<p><b>실행 스킬이 쓰는 방식.</b> 두 실행 스킬은 브랜치 전체를 묶은 리뷰 꾸러미 파일을 만들어 가장 성능 좋은 모델의 리뷰어에게 이 템플릿과 함께 보냅니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup> <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup> executing-plans는 리뷰어의 심각도 표시를 조언으로 보고 문을 지키는 쪽은 자신이라며 명세가 침묵했다는 이유로 Minor가 된 지적은 사용자가 받을 영향으로 다시 매기라고 합니다. 리뷰 범위의 시작은 <code>HEAD~1</code>이 아니라고도 적는데, requesting-code-review의 예시 명령은 <code>HEAD~1</code>을 기본으로 둡니다. 커밋 하나를 볼 때와 브랜치 전체를 볼 때의 차이로 읽힙니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></p>
+<p><b>변경 기록.</b> 5.0.2판은 일을 맡기는 스킬들에 맥락 격리 원칙을 넣었습니다. 보조 에이전트는 필요한 맥락만 받습니다. 5.1.0판은 하나뿐이던 이름 붙은 에이전트 <code>superpowers:code-reviewer</code>를 없애고 페르소나와 점검표를 이 템플릿 하나로 합쳤습니다. 두 곳에 있던 점검표가 따로 바뀌어 어긋났기 때문입니다. 같은 판에 SQL 주입, 평문 비밀번호, 자격 증명 기록을 심은 작은 프로젝트로 리뷰어가 모두 Critical·Important로 잡고 승인을 거부하는지 보는 시험을 넣었습니다. 이 시험은 2026-05-06에 <code>evals/</code>의 시나리오로 옮겨졌다고 적습니다. 이 보관본에는 <code>evals/</code> 폴더가 없습니다. 6.3.0판은 리뷰어가 보조 에이전트를 띄우지 못하게 했고(중복 리뷰 때문), 6.4.1판은 명세가 말하지 않은 동작을 합리적인 사용자의 기대로 판단하게 했습니다. 이름 없는 입력에서 나는 충돌이 Minor로 빠져나가던 문제였습니다. 7.1.0판은 작업마다 하던 중복 리뷰를 없앴습니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup></p>
+</details>
+</section>
+
+<aside class="background" id="background">
+<h3>배경지식: Google의 코드 리뷰 지침</h3>
+<p><b>지적을 받는 쪽.</b> Google 엔지니어링 실무 문서의 “How to handle reviewer comments”는 먼저 리뷰어가 무엇을 요청하는지 이해했는지 스스로 물으라고 합니다. 답할 수 없으면 리뷰어에게 설명을 청합니다. 리뷰 도구에 답글을 쓰는 것보다 코드 자체를 분명하게 고치는 것이 먼저라고 합니다. 그 이유로 도구 속 답글은 나중에 코드를 읽을 사람에게 도움이 되지 않는다는 점을 듭니다. 동의하지 않을 때는 “No, I'm not going to do that.” 대신 이유를 대며 말하라고 예를 듭니다. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup></p>
+<p><b>리뷰하는 쪽.</b> 같은 문서 묶음의 “The Standard of Code Review”는 기술적 사실과 데이터가 의견과 개인 취향을 이긴다고 쓰고 중요하지 않은 지적에는 “Nit:”을 붙이라고 합니다. <sup><a href="#ref-26" aria-label="참고문헌 26">26)</a></sup></p>
+<p><span class="claim reading">해석</span> 앞의 것은 receiving-code-review의 이해 단계와, 뒤의 것은 기술적 근거로 반박하라는 지시와 닮았습니다. 다만 Google 문서는 정중함을 으뜸으로 두고 Superpowers는 감사 표현까지 막습니다.</p>
+<p class="disclaimer">Vincent가 이 문서를 참고했다는 뜻이 아닙니다. 세 스킬은 Google 문서를 인용하지 않습니다. 원칙을 이해하는 데 도움이 되는 연관 자료입니다.</p>
+</aside>
+
+<section id="receive">
+<h2>receiving-code-review: 동의하기 전에 확인한다 <span class="level core">핵심</span></h2>
+<p>리뷰를 맡겼으면 지적이 돌아옵니다. 이 스킬은 그 지적을 다루는 쪽입니다. 핵심 원칙은 “구현하기 전에 확인하라. 짐작하기 전에 물어라. 사회적 편안함보다 기술적 정확성”입니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> 응답 순서는 여섯 단계입니다.</p>
+<ol>
+<li><b>읽기</b>: 반응하지 않고 지적을 끝까지 읽는다.</li>
+<li><b>이해</b>: 요구를 자기 말로 다시 말하거나 묻는다.</li>
+<li><b>확인</b>: 코드베이스의 실제와 대조한다.</li>
+<li><b>평가</b>: 이 코드베이스에서 기술적으로 맞는지 따진다.</li>
+<li><b>응답</b>: 기술적으로 인정하거나 근거를 들어 반박한다.</li>
+<li><b>구현</b>: 한 번에 하나씩, 하나마다 테스트한다.</li>
+</ol>
+<p>불분명한 항목이 하나라도 있으면 아무것도 구현하지 않고 먼저 묻습니다. 항목끼리 이어져 있을 수 있어 일부만 이해하고 고치면 틀리기 때문입니다. <sup><a href="#ref-27" aria-label="참고문헌 27">27)</a></sup></p>
+<blockquote lang="en">"You're absolutely right!" (explicit instruction-file violation) <sup><a href="#ref-27" aria-label="참고문헌 27">27)</a></sup></blockquote>
+<p class="opening"><strong>“You're absolutely right!”는 금지다. 지시 파일을 대놓고 어기는 말이다.</strong></p>
+<p>금지 목록은 “You're absolutely right!”, “Great point!”·“Excellent feedback!”(시늉), 확인하기 전의 “Let me implement that now”입니다. <sup><a href="#ref-27" aria-label="참고문헌 27">27)</a></sup> 괄호의 뜻은 설계 문서가 밝힙니다. 이 말은 문체만 나쁜 것이 아니라 많은 사용자가 지시 파일(CLAUDE.md, AGENTS.md 등)에 적어 둔 규칙을 실제로 어긴다는 표시입니다. <sup><a href="#ref-28" aria-label="참고문헌 28">28)</a></sup> 맞는 지적을 인정할 때도 “Thanks for catching that!”을 비롯한 감사 표현은 모두 금지입니다. “Fixed. [무엇을 바꿨나]”라고 말하거나 그냥 고쳐서 코드로 보입니다. 원문은 이유를 “행동이 말한다. 코드가 지적을 들었다는 것을 보여 준다”고 적습니다. <sup><a href="#ref-29" aria-label="참고문헌 29">29)</a></sup></p>
+<p>누가 지적했는지에 따라 다루는 법이 다릅니다. <sup><a href="#ref-30" aria-label="참고문헌 30">30)</a></sup></p>
+<table>
+<thead><tr><th scope="col">지적한 쪽</th><th scope="col">다루는 법</th></tr></thead>
+<tbody>
+<tr><th scope="row">사용자</th><td>믿을 만하니 이해한 뒤 구현합니다. 범위가 불분명하면 그래도 묻습니다. 시늉뿐인 동의 없이 바로 행동하거나 기술적으로만 인정합니다.</td></tr>
+<tr><th scope="row">외부 리뷰어</th><td>구현 전에 다섯 가지를 확인합니다. 이 코드베이스에서 기술적으로 맞나, 기존 기능을 깨나, 지금 구현에 이유가 있나, 모든 플랫폼·버전에서 되나, 리뷰어가 전체 맥락을 아나. 틀려 보이면 근거로 반박합니다. 쉽게 확인할 수 없으면 무엇이 없어 확인 못 하는지 말하고 어떻게 할지 묻습니다. 사용자의 이전 결정과 부딪치면 멈추고 사용자와 먼저 논의합니다.</td></tr>
+</tbody>
+</table>
+<p>외부 리뷰어가 기능을 “제대로 구현하라”고 하면 YAGNI 검사를 합니다. 코드베이스를 grep해 실제로 쓰이는지 보고 아무도 부르지 않으면 “This endpoint isn't called. Remove it (YAGNI)?”라고 묻습니다. 쓰이면 그때 제대로 구현합니다. 원문은 이를 사용자의 규칙으로 적습니다. “너와 리뷰어 모두 나에게 보고한다. 필요 없는 기능이면 넣지 마라.” <sup><a href="#ref-30" aria-label="참고문헌 30">30)</a></sup></p>
+<p>반박할 때는 여섯 가지입니다. 제안이 기존 기능을 깰 때, 리뷰어에게 전체 맥락이 없을 때, YAGNI를 어길 때(쓰이지 않는 기능), 이 기술 스택에서 기술적으로 틀릴 때, 레거시·호환성 이유가 있을 때, 사용자의 아키텍처 결정과 부딪칠 때입니다. 방어하지 말고 기술적 근거를 대고 동작하는 테스트나 코드를 가리킵니다. 아키텍처 문제면 사용자를 부릅니다. <sup><a href="#ref-29" aria-label="참고문헌 29">29)</a></sup></p>
+<details class="deep">
+<summary>구현 순서, 반박을 거둘 때, 흔한 실수 표, 실제 예, GitHub 답글</summary>
+<p><b>여러 항목을 고치는 순서.</b> 불분명한 것을 먼저 모두 묻습니다. 그다음 진행을 막는 문제(깨짐, 보안) → 간단한 수정(오타, import) → 복잡한 수정(리팩터링, 로직) 순으로 고치고 하나씩 테스트한 뒤 회귀가 없는지 확인합니다. 반박하기가 불편하면 그 긴장을 말하고 본 문제를 사용자에게 알리라고 합니다. 사용자가 솔직함을 고마워할 것이라고 덧붙입니다. <sup><a href="#ref-29" aria-label="참고문헌 29">29)</a></sup></p>
+<p><b>반박이 틀렸을 때.</b> “You were right - I checked [X] and it does [Y]. Implementing now.”처럼 사실만 말하고 넘어갑니다. 긴 사과, 왜 반박했는지 변호하기, 지나친 설명은 하지 않습니다. <sup><a href="#ref-29" aria-label="참고문헌 29">29)</a></sup></p>
+<table>
+<caption>흔한 실수 (원문 일곱 줄 전체)</caption>
+<thead><tr><th scope="col">실수</th><th scope="col">고치는 법</th></tr></thead>
+<tbody>
+<tr><th scope="row">시늉뿐인 동의</th><td>요구를 다시 말하거나 그냥 행동한다</td></tr>
+<tr><th scope="row">확인 없는 구현</th><td>먼저 코드베이스와 대조한다</td></tr>
+<tr><th scope="row">테스트 없이 몰아서 고치기</th><td>하나씩, 하나마다 테스트</td></tr>
+<tr><th scope="row">리뷰어가 맞다고 가정</th><td>무언가를 깨는지 확인한다</td></tr>
+<tr><th scope="row">반박 피하기</th><td>기술적 정확성이 편안함보다 앞선다</td></tr>
+<tr><th scope="row">일부만 구현</th><td>모든 항목을 먼저 분명히 한다</td></tr>
+<tr><th scope="row">확인 못 했는데 진행</th><td>한계를 말하고 방향을 묻는다</td></tr>
+</tbody>
+</table>
+<p><b>실제 예.</b> 리뷰어가 “레거시 코드를 지우라”고 했을 때 나쁜 답은 “You're absolutely right! Let me remove that...”입니다. 좋은 답은 빌드 대상이 10.15 이상인데 이 API는 13 이상이 필요하니 하위 호환을 위해 레거시가 필요하다고 확인합니다. 그리고 지금 구현의 번들 ID가 틀렸으니 그것을 고칠지 13 미만 지원을 접을지 묻습니다. 데이터베이스·날짜 필터·CSV 내보내기를 갖춘 지표 추적을 제대로 구현하라는 지적에는 grep해 보니 이 엔드포인트를 부르는 곳이 없다며 지울지 아니면 놓친 쓰임이 있는지 묻습니다. <sup><a href="#ref-31" aria-label="참고문헌 31">31)</a></sup></p>
+<p><b>GitHub 답글.</b> 인라인 리뷰 댓글에는 PR 맨 위 댓글이 아니라 그 댓글 스레드에 답합니다(<code>gh api repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies</code>). 이 안내는 4.0.1판에 들어갔습니다. <sup><a href="#ref-31" aria-label="참고문헌 31">31)</a></sup> <sup><a href="#ref-32" aria-label="참고문헌 32">32)</a></sup></p>
+<p><b>괄호가 바뀐 기록.</b> 이 줄은 원래 “(explicit CLAUDE.md violation)”이었습니다. 여러 하네스가 각자 다른 지시 파일을 읽으니 한 파일 이름을 고르지 않으려고 “instruction-file”로 바꿨다고 설계 문서가 적습니다. <sup><a href="#ref-28" aria-label="참고문헌 28">28)</a></sup> <span class="claim reading">해석</span> 원문이 “your human partner's rule”이라며 사용자 규칙 두 개를 직접 인용하는 것도 이런 금지가 한 사람의 지시 파일에서 나왔다는 흔적으로 읽힙니다.</p>
+<p><b>형식의 차이.</b> <span class="claim reading">해석</span> writing-skills는 결과물의 모양이 틀리는 실패에는 금지 목록이 역효과를 내니 무엇을 쓸지 정해 주라고 합니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup> receiving-code-review는 금지 목록 바로 아래에 “INSTEAD”로 대신 할 말을 두고 code-reviewer.md는 출력의 모양을 순서대로 정해 줍니다. 위반을 막는 표와 모양을 정하는 틀이 한 장 안에 함께 쓰인 셈입니다.</p>
+</details>
+<details class="deep">
+<summary>pstack·Matt와 견주면</summary>
+<p><span class="claim reading">해석</span> <a href="0006-pstack-what-counts-as-proof.html#prove">pstack의 prove-it-works</a>도 자기 보고와 “컴파일된다” 같은 대리 지표를 증거에서 뺍니다. Superpowers는 여기에 시점(이번 메시지)과 말투(“should”, 만족 표현)까지 걸어, 증거를 무엇으로 볼지에 더해 언제 무슨 말을 해도 되는지를 정합니다. <a href="0025-mattpocock-review-and-pr.html#two-axes">Matt의 code-review</a>는 표준과 명세 두 축을 새 컨텍스트의 하위 에이전트 둘에게 따로 맡깁니다. Superpowers는 리뷰어 하나가 다섯 묶음을 보고 심각도로 나눕니다. 두 쪽 모두 리뷰어에게 깨끗한 맥락을 주지만 지적을 받는 쪽의 태도까지 스킬로 둔 것은 셋 가운데 Superpowers뿐입니다.</p>
+</details>
+</section>
+
+<aside class="tradeoff" id="tradeoff">
+<h3>비용과 한계: 증거와 의심에도 값이 든다</h3>
+<p><span class="claim author">원문</span> verification-before-completion에는 예외가 없습니다(“No exceptions”). <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> 대신 다른 두 스킬에는 제동 장치가 있습니다. receiving-code-review는 확인할 수 없으면 그렇다고 말하고 방향을 물으라 하고 사용자의 결정과 부딪치면 멈추게 합니다. <sup><a href="#ref-30" aria-label="참고문헌 30">30)</a></sup> requesting-code-review는 리뷰어가 틀리면 반박하라면서도 타당한 지적에 맞서는 것을 위험 신호로 둡니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> 리뷰어가 보조 에이전트를 더 띄우지 못하게 한 것은 리뷰 비용이 겹치는 것을 막으려는 장치입니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></p>
+<p><span class="claim reading">해석</span> 주장마다 전체 명령을 새로 돌리면 테스트가 느린 프로젝트에서 시간이 많이 듭니다. 감사 표현을 막는 규칙은 사람 리뷰어와 주고받는 PR 댓글에서 무례하게 읽힐 수 있습니다. README와 스킬 본문이 진행을 막는 심각도를 다르게 적어 어디서 멈출지 헷갈릴 수 있습니다.</p>
+<p>판단 단계에서 물을 것은 둘입니다. 전체 테스트가 30분 걸리는 저장소에서 ‘이번 메시지에서 전체 명령’ 규칙을 어떻게 지킬까요? 감사 금지 규칙이 팀의 리뷰 문화와 부딪치면 무엇이 앞서야 할까요?</p>
+</aside>
+
+<section id="summary">
+<h2>한 문단으로 정리</h2>
+<p>verification-before-completion은 이번 메시지에서 돌린 명령의 출력만 증거로 치고 “should”나 확인 전의 만족 표현을 위험 신호로 막습니다. requesting-code-review는 새 리뷰어 보조 에이전트에게 세션 기록 대신 골라 만든 맥락을 줍니다. Critical은 바로 Important는 넘어가기 전에 고칩니다. receiving-code-review는 시늉으로 동의하지 않고 읽기·이해·확인·평가·응답·구현 순으로 다룹니다. 사용자의 지적은 이해한 뒤 구현하고 외부 리뷰어의 지적은 다섯 가지를 확인하고 YAGNI를 따져 필요하면 반박합니다.</p>
+</section>
+
+<section class="recall" id="recall">
+<h2>내 말로 설명해 보기</h2>
+<p id="recall-question">동료의 에이전트가 PR에 달린 외부 리뷰어의 댓글 “이 지표 엔드포인트를 제대로 구현하세요. 데이터베이스와 날짜 필터를 붙이세요”에 “You're absolutely right! 지금 바로 구현할게요”라고 답했습니다. 구현을 마친 뒤에는 “이제 테스트는 통과할 거예요. 완료!”라고 보고했습니다. (가) receiving-code-review에 비추면 이 에이전트는 무엇을 건너뛰었고 구현 전에 무엇을 했어야 하나요? (나) 완료 보고는 verification-before-completion의 어느 신호에 걸리고 무엇을 거쳐야 “완료”라고 말할 수 있나요? (다) 같은 댓글을 외부 리뷰어가 아니라 사용자가 남겼다면 무엇이 달라지고 무엇은 그대로인가요?</p>
+<details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
+<li><a href="#receive">receiving-code-review</a><span class="review-excerpt">금지 표현, 여섯 단계, 외부 리뷰어의 다섯 확인, YAGNI 검사, 사용자의 지적은 믿되 범위가 불분명하면 묻기.</span></li>
+<li><a href="#verify">verification-before-completion</a><span class="review-excerpt">이번 메시지에서 명령을 돌리지 않았으면 통과한다고 말할 수 없다. “should”와 확인 전 만족 표현은 위험 신호.</span></li>
+</ul></details>
+<label for="reader-answer">내 답</label>
+<textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
+<details><summary>쓴 뒤에 예시 답과 대조하기</summary>
+<p>(가) 첫마디부터 금지 표현이야. “You're absolutely right!”는 지시 파일을 대놓고 어기는 말이야. 확인하기 전의 “지금 바로 구현할게요”도 금지 목록에 있어. 읽고 자기 말로 이해하고 코드베이스와 대조하고 이 코드베이스에 맞는지 평가하는 단계를 다 건너뛰고 응답과 구현으로 직행했지. 외부 리뷰어니까 구현 전에 다섯 가지를 확인했어야 해. 기술적으로 맞나, 기존 기능을 깨나, 지금 구현에 이유가 있나, 모든 플랫폼에서 되나, 리뷰어가 맥락을 아나. 특히 “제대로 구현하라”는 지적이니 YAGNI 검사부터야. grep해서 아무도 그 엔드포인트를 안 부르면 “부르는 곳이 없는데 지울까요(YAGNI)?”라고 물었어야 해.</p>
+<p>(나) “통과할 거예요”의 “할 거예요”는 “should”류의 말이야. 확인 전에 “완료!”라고 만족을 드러낸 것도 위험 신호야. 이번 메시지에서 테스트 명령을 돌린 적이 없으니 통과한다고 말할 수 없어. 증명할 명령을 정하고 전체를 새로 돌린 다음 출력과 종료 코드와 실패 수를 읽어. 출력이 주장을 뒷받침할 때만 “34/34 통과”처럼 증거와 함께 말해야 해. 요구사항을 채웠다고 하려면 테스트 통과로는 부족하고 한 줄씩 대조한 체크리스트가 있어야 하고.</p>
+<p>(다) 사용자의 지적은 믿을 만한 것으로 다루니까 외부 리뷰어용 다섯 확인 없이 이해한 뒤 구현하면 돼. 그래도 “제대로”가 어디까지인지 범위가 불분명하면 묻고 “맞아요!” 같은 시늉은 여전히 안 되고 바로 행동하거나 기술적으로만 인정해. 완료 보고의 증거 규칙도 누가 지적했든 그대로야. 그리고 YAGNI 규칙 자체가 사용자의 말(“필요 없는 기능이면 넣지 마라”)이니 사용자가 직접 넣으라고 했다면 필요하다고 본 거겠지. 다만 쓰는 곳이 없는 게 확인되면 그 사실은 알려 줄 만해.</p>
+<p><small>이 답이 좋은 이유: (가)는 금지 표현과 여섯 단계, 외부 리뷰어의 다섯 확인, YAGNI 검사를 원문 그대로 짝지었습니다. (나)는 위험 신호 두 개와 다섯 단계에 요구사항 줄의 증거까지 들었습니다. (다)는 지적한 쪽에 따라 달라지는 조건과 달라지지 않는 규칙(시늉 금지, 증거)을 나눴습니다.</small></p>
+</details>
+</section>
+
+<section id="next">
+<h2>다음에 읽을 장 고르기</h2>
+<p>리뷰가 끝나면 finishing-a-development-branch가 병합·PR·보존을 묻습니다(<a href="0034-superpowers-worktrees-and-finishing.html">4장</a>). 실행 스킬이 이 리뷰 템플릿을 어떻게 부르는지는 <a href="0035-superpowers-executing.html">5장</a>에, 위험 신호와 자기 합리화 표를 어떻게 시험해 쓰는지는 <a href="0039-superpowers-skills-and-diagnosis.html">9장</a>에 있습니다.</p>
+<p><b>더 읽을 1차 자료:</b> <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md">receiving-code-review의 SKILL.md</a>입니다. 205줄이 금지 표현, 지적한 쪽별 처리, 실제 예로 짧게 이어져 이 장의 판단이 가장 또렷이 보입니다. 배경지식으로는 Google의 <a href="https://google.github.io/eng-practices/review/developer/handling-comments.html">How to handle reviewer comments</a>가 짧습니다.</p>
+<p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
+</section>
+
+<nav aria-label="관련 자료"><a href="0037-superpowers-debugging.html">이전 · 7장 원인부터 찾는 디버깅</a><a href="../reference/superpowers-course.html">전체 목차</a><a href="../reference/0038-superpowers-verify-and-review.html">복습 노트</a><a href="../reference/superpowers-glossary.html">용어집</a><a href="../02-analysis/0038-superpowers-verify-and-review.md">Obsidian 노트</a><a href="0039-superpowers-skills-and-diagnosis.html">다음 · 9장 스킬을 만들고 세션을 진단하기</a></nav>
+
+<section class="citations">
+<h2>참고문헌</h2>
+<p>개별 버전 미표기 · Superpowers 플러그인 버전 7.1.0 · 2026-12-14 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 522986da</a>. 원본 링크는 보관본과 고정 커밋 522986dabe61efd8bee711a6ffe30df679cf6195를 가리킵니다.</p>
+<p id="ref-1"><b>1) 철학 넷째 줄</b><br><q lang="en">**Evidence over claims** - Verify before declaring success</q> · 주장보다 증거. 성공을 선언하기 전에 확인하라.<br>372번째 줄 전체. Philosophy 절은 367번째 줄부터 372번째 줄까지입니다.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/README.md">README.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md#L367-L372">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) 기본 흐름 6단계와 스킬 목록</b><br><q lang="en">**requesting-code-review** - Activates on whole branches, milestones, or before merging. Reviews against plan, reports issues by severity. Critical issues block progress.</q> · 브랜치 전체, 중요한 지점, 병합 전에 적용된다. 계획에 비춰 리뷰하고 심각도별로 문제를 보고한다. Critical 문제는 진행을 막는다.<br>320번째 줄 전체. 일곱 단계는 308번째 줄부터 322번째 줄까지. What's Inside의 한 줄 설명은 349번째 줄(verification-before-completion, “Ensure it's actually fixed”), 357번째 줄(requesting-code-review, “Pre-review checklist”), 358번째 줄(receiving-code-review, “Responding to feedback”).<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/README.md">README.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md#L308-L358">인용 위치 열기</a></p>
+<p id="ref-3"><b>3) verification-before-completion의 적용 조건과 철칙</b><br><q lang="en">If you haven't run the verification command in this message, you cannot claim it passes.</q> · 이번 메시지에서 확인 명령을 돌리지 않았다면 통과한다고 주장할 수 없다.<br>20번째 줄 전체. description은 3번째 줄(“Use when about to claim work is complete, fixed, or passing, before committing or creating PRs”), 핵심 원칙 “Evidence before claims, always.”는 10번째 줄, “Violating the letter of this rule is violating the spirit of this rule.”은 12번째 줄, 철칙 “NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE”는 17번째 줄.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/verification-before-completion/SKILL.md">skills/verification-before-completion/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md#L1-L20">인용 위치 열기</a></p>
+<p id="ref-4"><b>4) verification-before-completion을 부르는 곳</b><br><q lang="en">**REQUIRED SUB-SKILL:** superpowers:verification-before-completion governs the claim. If any item is missing, the task is not complete: finish it.</q> · 필수 하위 스킬: verification-before-completion이 그 주장을 다스린다. 한 항목이라도 빠졌으면 작업은 끝나지 않았다. 마저 하라.<br>executing-plans 236번째 줄부터 237번째 줄까지. 앞의 225번째 줄부터 234번째 줄까지는 작업 기록 한 줄을 쓰기 전 이 세션의 증거로 참이어야 할 네 가지(작업 지시서가 지정한 테스트가 존재하고 이번 작업에서 돌았고 출력을 읽었다, 마지막 실행이 통과했다, 모든 <code>Expected:</code> 줄을 실제 출력과 비교했다, 작업 지시서에서 벗어난 곳마다 <code>Ruling:</code> 줄이 있다)를 들고 “not inferred from the diff looking right”라고 적습니다. systematic-debugging 189번째 줄은 “Use the `superpowers:verification-before-completion` skill before claiming success”입니다.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/executing-plans/SKILL.md">skills/executing-plans/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/executing-plans/SKILL.md#L225-L237">인용 위치 열기</a> · <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/systematic-debugging/SKILL.md">skills/systematic-debugging/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md#L189">인용 위치 열기</a></p>
+<p id="ref-5"><b>5) requesting-code-review의 적용 조건, 첫 문단, 리뷰 시점</b><br><q lang="en">Dispatch a code reviewer subagent to catch issues before they cascade. The reviewer gets precisely crafted context for evaluation — never your session's history.</q> · 문제가 연쇄로 번지기 전에 잡도록 코드 리뷰어 보조 에이전트를 보내라. 리뷰어는 평가를 위해 정확하게 만든 맥락을 받는다. 지금 세션의 기록은 절대 받지 않는다.<br>8번째 줄 전체. description은 3번째 줄(“Use when completing tasks, implementing major features, or before merging to verify work meets requirements”), 핵심 원칙 “Review early, review often.”은 10번째 줄, 필수 시점(큰 기능 완료 뒤, main 병합 전)은 14번째 줄부터 16번째 줄까지, 선택 시점(막혔을 때, 리팩터링 전, 복잡한 버그를 고친 뒤)은 18번째 줄부터 21번째 줄까지, 계획 실행 중이면 실행 스킬의 리뷰 단계를 따르고 작업마다 리뷰를 덧붙이지 말라는 문장은 23번째 줄.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/requesting-code-review/SKILL.md">skills/requesting-code-review/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/SKILL.md#L1-L23">인용 위치 열기</a></p>
+<p id="ref-6"><b>6) 실행 스킬의 마지막 전체 리뷰</b><br><q lang="en">Dispatch on the most capable available model (see SKILL.md's Model Selection), using superpowers:requesting-code-review's [code-reviewer.md](../../requesting-code-review/code-reviewer.md).</q> · 가장 성능 좋은 모델로 보내되 requesting-code-review의 code-reviewer.md를 써라.<br>subagent-driven-development의 references/final-review.md 20번째 줄부터 23번째 줄까지. 리뷰 꾸러미를 만들라는 지시는 15번째 줄부터 20번째 줄까지. executing-plans도 264번째 줄부터 267번째 줄까지에서 같은 템플릿을 씁니다.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/subagent-driven-development/references/final-review.md">skills/subagent-driven-development/references/final-review.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/references/final-review.md#L15-L25">인용 위치 열기</a> · <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/executing-plans/SKILL.md">skills/executing-plans/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/executing-plans/SKILL.md#L264-L267">인용 위치 열기</a></p>
+<p id="ref-7"><b>7) receiving-code-review의 적용 조건, 핵심 원칙, 응답 순서</b><br><q lang="en">**Core principle:** Verify before implementing. Ask before assuming. Technical correctness over social comfort.</q> · 핵심 원칙: 구현하기 전에 확인하라. 짐작하기 전에 물어라. 사회적 편안함보다 기술적 정확성.<br>12번째 줄 전체. description은 3번째 줄(“requires technical rigor and verification, not performative agreement or blind implementation”), “Code review requires technical evaluation, not emotional performance.”는 10번째 줄, 여섯 단계 READ·UNDERSTAND·VERIFY·EVALUATE·RESPOND·IMPLEMENT는 16번째 줄부터 25번째 줄까지.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/receiving-code-review/SKILL.md">skills/receiving-code-review/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md#L1-L25">인용 위치 열기</a></p>
+<p id="ref-8"><b>8) 다섯 단계 확인 절차</b><br><q lang="en">Skip any step = lying, not verifying</q> · 한 단계라도 건너뛰면 검증이 아니라 거짓말이다.<br>35번째 줄. IDENTIFY(이 주장을 증명할 명령은?), RUN(전체 명령을 새로 끝까지), READ(출력 전체, 종료 코드, 실패 수), VERIFY(출력이 주장을 확인하나? 아니면 실제 상태를 증거와 함께, 맞으면 주장을 증거와 함께), ONLY THEN(그때에만 주장)은 25번째 줄부터 33번째 줄까지.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/verification-before-completion/SKILL.md">skills/verification-before-completion/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md#L22-L36">인용 위치 열기</a></p>
+<p id="ref-9"><b>9) 주장마다 필요한 증거</b><br><q lang="en">| Agent completed | VCS diff shows changes | Agent reports "success" |</q> · 에이전트가 마침 | 버전 관리 diff에 변경이 보임 | 에이전트가 “성공”이라고 보고.<br>47번째 줄. 표 머리(Claim, Requires, Not Sufficient)는 40번째 줄, 일곱 행은 42번째 줄부터 48번째 줄까지(Tests pass, Linter clean, Build succeeds, Bug fixed, Regression test works, Agent completed, Requirements met).<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/verification-before-completion/SKILL.md">skills/verification-before-completion/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md#L38-L48">인용 위치 열기</a></p>
+<p id="ref-10"><b>10) 자기 합리화 표, 모범 패턴, 적용 시점</b><br><q lang="en">| "Different words so rule doesn't apply" | Spirit over letter |</q> · “말이 다르니 규칙이 적용되지 않는다” | 문구보다 취지.<br>72번째 줄. 자기 합리화 표는 61번째 줄부터 72번째 줄까지(“Just this once” → “No exceptions”는 67번째 줄), 모범 패턴 다섯(Tests, Regression tests, Build, Requirements, Agent delegation)은 74번째 줄부터 104번째 줄까지(회귀 테스트의 “Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)”는 84번째 줄), 적용 시점과 대상(“Exact phrases”, “Paraphrases and synonyms”, “Implications of success”)은 106번째 줄부터 120번째 줄까지.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/verification-before-completion/SKILL.md">skills/verification-before-completion/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md#L61-L120">인용 위치 열기</a></p>
+<p id="ref-11"><b>11) 위험 신호</b><br><q lang="en">**ANY wording implying success without having run verification**</q> · 확인을 돌리지 않은 채 성공을 함축하는 어떤 표현이든.<br>59번째 줄. 절 제목 “Red Flags - STOP”은 50번째 줄, 여덟 항목은 52번째 줄부터 59번째 줄까지(“Using "should", "probably", "seems to"”, “Expressing satisfaction before verification ("Great!", "Perfect!", "Done!", etc.)”, “About to commit/push/PR without verification”, “Trusting agent success reports”, “Relying on partial verification”, “Thinking "just this once"”, “Tired and wanting work over”).<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/verification-before-completion/SKILL.md">skills/verification-before-completion/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md#L50-L59">인용 위치 열기</a></p>
+<p id="ref-12"><b>12) writing-skills: 규율 스킬과 실패에 맞는 형식</b><br><q lang="en">| Skips/violates a rule under pressure (knows better, does it anyway) | Prohibition + rationalization table + red flags (see references/bulletproofing.md) | Soft guidance ("prefer...", "consider...") |</q> · 압박 속에서 규칙을 건너뛰거나 어긴다(알면서도 한다) | 금지 + 자기 합리화 표 + 위험 신호 | 부드러운 안내(“되도록”, “고려하라”).<br>254번째 줄. “Discipline-Enforcing Skills (rules/requirements)”의 예 “TDD, verification-before-completion, designing-before-coding”은 188번째 줄부터 190번째 줄까지, 압박 시나리오로 시험하라는 목록은 192번째 줄부터 197번째 줄까지. 결과물의 모양이 틀리는 실패에는 금지 목록이 틀린 형식이고 무엇을 쓸지 정해 주라는 줄은 255번째 줄.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/writing-skills/SKILL.md">skills/writing-skills/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills/SKILL.md#L188-L256">인용 위치 열기</a></p>
+<p id="ref-13"><b>13) 6.2.0판의 압축</b><br><q lang="en">Each cut was micro-tested with subagent probes, and the one cut that measurably degraded behavior was reworked rather than shipped.</q> · 줄인 곳마다 보조 에이전트 탐침으로 미세 시험을 했고, 행동을 눈에 띄게 나쁘게 만든 한 곳은 내보내지 않고 다시 고쳤다.<br>397번째 줄의 마지막 문장(v6.2.0, 2026-07-23). 열한 스킬에서 Bottom Line·Key Principles·Real-World Impact·Advantages 절을 지운 기록은 402번째 줄.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/RELEASE-NOTES.md">RELEASE-NOTES.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/RELEASE-NOTES.md#L397-L402">인용 위치 열기</a></p>
+<p id="ref-14"><b>14) 채택되지 않은 설정 변경 검증 제안</b><br><q lang="en">`verification-before-completion` checks operations succeed but not that outcomes reflect intended configuration changes.</q> · verification-before-completion은 작업이 성공했는지는 확인하지만 결과가 의도한 설정 변경을 반영하는지는 확인하지 않는다.<br>37번째 줄. 상태 “Draft”는 4번째 줄, OpenAI 연동 사례는 30번째 줄부터 35번째 줄까지, 제안한 “Verifying Configuration Changes” 절은 186번째 줄부터 215번째 줄 근처까지. 7.1.0의 verification-before-completion SKILL.md(120줄)에는 이 절이 없습니다.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/docs/plans/2025-11-28-skills-improvements-from-user-feedback.md">docs/plans/2025-11-28-skills-improvements-from-user-feedback.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/docs/plans/2025-11-28-skills-improvements-from-user-feedback.md#L1-L37">인용 위치 열기</a></p>
+<p id="ref-15"><b>15) 같은 작성자, 같은 사각지대</b><br><q lang="en">| "I read my own diff carefully; the final reviewer is redundant" | Same author, same blind spots. The reviewer is the only fresh context this run buys. |</q> · “내 diff를 꼼꼼히 읽었으니 마지막 리뷰어는 불필요하다” | 같은 작성자, 같은 사각지대. 리뷰어는 이번 실행이 사는 유일한 새 맥락이다.<br>341번째 줄. 6.0.0판(2026-06-16) 변경 기록 498번째 줄은 구현자가 “일부러 추상화하지 않았다”고 해도 리뷰어가 실제 지적을 거두지 않게 했다고 적습니다.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/executing-plans/SKILL.md">skills/executing-plans/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/executing-plans/SKILL.md#L341">인용 위치 열기</a> · <a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/RELEASE-NOTES.md">RELEASE-NOTES.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/RELEASE-NOTES.md#L498">인용 위치 열기</a></p>
+<p id="ref-16"><b>16) 리뷰를 맡기는 이유: 자기 합리화 표</b><br><q lang="en">Hand it precisely crafted context, never your session's history. That keeps the reviewer on the work product, not your thought process.</q> · 정확하게 만든 맥락을 주고 세션 기록은 절대 주지 마라. 그래야 리뷰어가 네 사고 과정이 아니라 작업물을 본다.<br>54번째 줄의 오른쪽 칸. 53번째 줄은 “You're the coordinator — reviewing the diff inline burns the context window you need to keep driving the work. Dispatch a reviewer subagent: the diff and the evaluation live in its context, and only the findings come back to you.”입니다.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/requesting-code-review/SKILL.md">skills/requesting-code-review/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/SKILL.md#L49-L54">인용 위치 열기</a></p>
+<p id="ref-17"><b>17) 리뷰를 요청하는 방법</b><br><q lang="en">Push back if reviewer is wrong (with reasoning)</q> · 리뷰어가 틀렸으면 (근거를 들어) 반박하라.<br>47번째 줄. SHA 구하기(<code>git rev-parse HEAD~1</code> 또는 <code>git merge-base origin/main HEAD</code>)는 27번째 줄부터 31번째 줄까지, <code>general-purpose</code> 보조 에이전트에 템플릿을 채워 보내기는 35번째 줄, 자리 표시 넷(DESCRIPTION, PLAN_OR_REQUIREMENTS, BASE_SHA, HEAD_SHA)은 37번째 줄부터 41번째 줄까지, “Fix Critical issues immediately”, “Fix Important issues before proceeding”, “Note Minor issues for later”는 44번째 줄부터 46번째 줄까지.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/requesting-code-review/SKILL.md">skills/requesting-code-review/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/SKILL.md#L25-L47">인용 위치 열기</a></p>
+<p id="ref-18"><b>18) requesting-code-review의 위험 신호</b><br><q lang="en">Argue with valid technical feedback</q> · 타당한 기술적 지적에 맞서기.<br>62번째 줄. “Never:” 아래 네 항목(“Skip review because "it's simple"”, “Ignore Critical issues”, “Proceed with unfixed Important issues”)은 58번째 줄부터 62번째 줄까지, 리뷰어가 틀렸을 때 할 일(기술적 근거로 반박, 동작을 증명하는 코드·테스트 보이기, 설명 요청)은 64번째 줄부터 67번째 줄까지.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/requesting-code-review/SKILL.md">skills/requesting-code-review/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/SKILL.md#L56-L69">인용 위치 열기</a></p>
+<p id="ref-19"><b>19) code-reviewer.md의 점검 항목과 출력 형식</b><br><q lang="en">Categorize issues by actual severity. Not everything is Critical. Acknowledge what was done well before listing issues — accurate praise helps the implementer trust the rest of the feedback.</q> · 실제 심각도로 문제를 나눠라. 모든 것이 Critical은 아니다. 문제를 늘어놓기 전에 잘한 것을 인정하라. 정확한 칭찬은 구현자가 나머지 지적을 믿게 돕는다.<br>97번째 줄부터 99번째 줄까지. 다섯 묶음의 점검 항목은 63번째 줄부터 93번째 줄까지, 계획에서 크게 벗어난 곳과 계획 자체의 문제는 101번째 줄부터 104번째 줄까지, 출력 형식(Strengths, Critical·Important·Minor와 각각의 예, 지적마다 파일:줄·무엇이 틀렸나·왜 중요한가·고치는 법, Recommendations, “Ready to merge? [Yes | No | With fixes]”)은 106번째 줄부터 135번째 줄까지, DO/DON'T는 137번째 줄부터 151번째 줄까지.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/requesting-code-review/code-reviewer.md">skills/requesting-code-review/code-reviewer.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/code-reviewer.md#L63-L151">인용 위치 열기</a></p>
+<p id="ref-20"><b>20) code-reviewer.md 점검 항목 앞의 네 절</b><br><q lang="en">This process already provides every review seat the work gets; a reviewer you spawn duplicates one of them at full cost, and its verdict counts for nothing.</q> · 이 절차가 이미 그 일이 받을 리뷰 자리를 모두 마련한다. 네가 띄운 리뷰어는 그중 하나를 같은 비용으로 겹칠 뿐이고 그 판정은 아무것도 세지 않는다.<br>58번째 줄부터 60번째 줄까지. “The spec is a vision document”(“a spec's silence is not permission”)는 33번째 줄부터 41번째 줄까지, “Declined to judge”는 43번째 줄부터 48번째 줄까지, “Read-Only Review”는 50번째 줄부터 52번째 줄까지, “You Do Not Dispatch Subagents”는 54번째 줄부터 61번째 줄까지.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/requesting-code-review/code-reviewer.md">skills/requesting-code-review/code-reviewer.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/code-reviewer.md#L33-L61">인용 위치 열기</a></p>
+<p id="ref-21"><b>21) code-reviewer.md의 예시 출력</b><br><q lang="en">**Ready to merge: With fixes**</q> · 병합 가능: 고치면.<br>195번째 줄. 예시 출력은 164번째 줄부터 198번째 줄까지, 자리 표시 설명과 돌려받는 것은 154번째 줄부터 160번째 줄까지.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/requesting-code-review/code-reviewer.md">skills/requesting-code-review/code-reviewer.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/code-reviewer.md#L154-L198">인용 위치 열기</a></p>
+<p id="ref-22"><b>22) 리뷰 꾸러미에 커밋 메시지 전체를 넣는다</b><br><q lang="en">git -C "$repo" log --format=medium "${base}..${head}"</q> · 시작과 끝 사이 커밋을 medium 형식(메시지 본문 포함)으로 출력한다.<br>60번째 줄. “## Commits” 제목은 59번째 줄. 1번째 줄부터 4번째 줄까지 주석은 이 스크립트가 커밋 목록, 변경 요약, 순 diff를 만든다고 적습니다.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/subagent-driven-development/scripts/review-package">skills/subagent-driven-development/scripts/review-package</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/scripts/review-package#L56-L60">인용 위치 열기</a></p>
+<p id="ref-23"><b>23) 코드 리뷰 관련 변경 기록</b><br><q lang="en">**Reviewers get full commit messages.** A subject line alone can leave out why you made a change.</q> · 리뷰어는 커밋 메시지 전체를 받는다. 제목 한 줄만으로는 왜 바꿨는지가 빠질 수 있다.<br>52번째 줄(v7.1.0, 2026-12-11). 같은 판 65번째 줄은 작업마다 하던 중복 리뷰를 건너뛴다고, 6.4.1판 316번째 줄은 명세가 말하지 않은 동작을 합리적인 사용자의 기대로 판단하고 “Declined to judge” 목록을 둔다고, 6.3.0판 364번째 줄은 구현자와 리뷰어가 보조 에이전트를 띄우지 못하게 했다고(중복 리뷰, #2059), 5.1.0판 570번째 줄과 610번째 줄부터 616번째 줄까지는 이름 붙은 에이전트 <code>superpowers:code-reviewer</code>를 없애고 템플릿 하나로 합쳤으며 심은 버그를 잡는지 보는 시험을 넣었다가 2026-05-06에 <code>evals/scenarios/code-review-catches-planted-bugs.yaml</code>로 옮겼다고, 5.0.2판 757번째 줄부터 758번째 줄까지는 일을 맡기는 스킬에 맥락 격리 원칙을 넣었다고 적습니다.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/RELEASE-NOTES.md">RELEASE-NOTES.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/RELEASE-NOTES.md#L52-L758">인용 위치 열기</a></p>
+<p id="ref-24"><b>24) executing-plans: 심각도는 조언, 범위는 HEAD~1이 아니다</b><br><q lang="en">The reviewer's severity labels are advice; the gate is yours.</q> · 리뷰어의 심각도 표시는 조언이다. 문을 지키는 것은 너다.<br>284번째 줄부터 285번째 줄까지. 다시 매기는 기준은 288번째 줄부터 293번째 줄까지, “BASE is what the review range is cut from, never `HEAD~1`.”는 222번째 줄. requesting-code-review의 예시는 <code>BASE_SHA=$(git rev-parse HEAD~1)</code>입니다(29번째 줄).<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/executing-plans/SKILL.md">skills/executing-plans/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/executing-plans/SKILL.md#L222-L293">인용 위치 열기</a></p>
+<p id="ref-25"><b>25) 배경지식: How to handle reviewer comments</b><br><q lang="en">Your first question to yourself should always be, "Do I understand what the reviewer is asking for?"</q> · 스스로에게 던질 첫 질문은 언제나 “리뷰어가 무엇을 요청하는지 내가 이해했나?”여야 한다.<br>“Think Collaboratively” 절. “Fix the Code” 절의 “your first response should be to clarify the code itself.”와 “Writing a response in the code review tool doesn't help future code readers”, 동의하지 않을 때의 나쁜 예 “No, I'm not going to do that.”과 좋은 예 “My understanding is that using Y would be worse because of [these reasons].”, “courtesy and respect should always be a first priority”. Google Engineering Practices Documentation. 2026-12-14 확인. <a href="https://google.github.io/eng-practices/review/developer/handling-comments.html">google.github.io/eng-practices/review/developer/handling-comments.html</a></p>
+<p id="ref-26"><b>26) 배경지식: The Standard of Code Review</b><br><q lang="en">Technical facts and data overrule opinions and personal preferences.</q> · 기술적 사실과 데이터가 의견과 개인 취향을 이긴다.<br>“Principles” 절. 중요하지 않은 지적에는 “Nit:”을 붙여 다듬기 의견일 뿐임을 알리라는 문장(“prefix it with something like “Nit: “ to let the author know that it’s just a point of polish”)은 문서 첫머리에, 같은 뜻의 문장이 “Mentoring” 절에도 있습니다. Google Engineering Practices Documentation. 2026-12-14 확인. <a href="https://google.github.io/eng-practices/review/reviewer/standard.html">google.github.io/eng-practices/review/reviewer/standard.html</a></p>
+<p id="ref-27"><b>27) 금지 표현과 불분명한 지적</b><br><q lang="en">"You're absolutely right!" (explicit instruction-file violation)</q> · “You're absolutely right!”(지시 파일을 대놓고 어김).<br>30번째 줄. “NEVER:” 아래 셋은 29번째 줄부터 32번째 줄까지(“"Great point!" / "Excellent feedback!" (performative)”, “"Let me implement that now" (before verification)”), “INSTEAD:” 아래 넷(요구 다시 말하기, 확인 질문, 틀리면 기술적 근거로 반박, 그냥 일 시작하기)은 34번째 줄부터 38번째 줄까지, 불분명한 항목이 있으면 아무것도 구현하지 말고 묻기와 그 이유 “Items may be related. Partial understanding = wrong implementation.”은 42번째 줄부터 48번째 줄까지, 1~6번 예는 50번째 줄부터 57번째 줄까지.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/receiving-code-review/SKILL.md">skills/receiving-code-review/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md#L27-L57">인용 위치 열기</a></p>
+<p id="ref-28"><b>28) 괄호 문구를 바꾼 설계 문서</b><br><q lang="en">The parenthetical is doing real work — it signals this phrase isn't just stylistically bad, it actively violates rules many users put in their instruction files.</q> · 이 괄호는 실제로 일을 한다. 이 문구가 문체만 나쁜 것이 아니라 많은 사용자가 지시 파일에 넣어 둔 규칙을 실제로 어긴다는 신호다.<br>46번째 줄. 바꾸기 전 “(explicit CLAUDE.md violation)”과 바꾼 뒤 “(explicit instruction-file violation)”은 43번째 줄부터 44번째 줄까지, 하네스마다 다른 지시 파일을 읽는다는 배경은 5번째 줄부터 7번째 줄까지.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/docs/superpowers/specs/2026-05-05-platform-neutral-config-refs-design.md">docs/superpowers/specs/2026-05-05-platform-neutral-config-refs-design.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/docs/superpowers/specs/2026-05-05-platform-neutral-config-refs-design.md#L5-L46">인용 위치 열기</a></p>
+<p id="ref-29"><b>29) 구현 순서, 반박, 맞는 지적 인정하기</b><br><q lang="en">**Why no thanks:** Actions speak. Just fix it. The code itself shows you heard the feedback.</q> · 왜 감사하지 않나: 행동이 말한다. 그냥 고쳐라. 코드 자체가 지적을 들었다는 것을 보여 준다.<br>146번째 줄. 구현 순서는 100번째 줄부터 111번째 줄까지, 반박할 여섯 경우와 방법은 113번째 줄부터 127번째 줄까지, 반박하기 불편할 때는 129번째 줄, 맞는 지적 인정(“Fixed. [Brief description of what changed]”, “❌ ANY gratitude expression”)은 131번째 줄부터 148번째 줄까지, 반박이 틀렸을 때는 150번째 줄부터 162번째 줄까지.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/receiving-code-review/SKILL.md">skills/receiving-code-review/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md#L100-L162">인용 위치 열기</a></p>
+<p id="ref-30"><b>30) 지적한 쪽에 따라 다루기와 YAGNI 검사</b><br><q lang="en">**your human partner's rule:** "You and reviewer both report to me. If we don't need this feature, don't add it."</q> · 사용자의 규칙: “너와 리뷰어 모두 나에게 보고한다. 필요 없는 기능이면 넣지 마라.”<br>98번째 줄. 사용자에게서 온 지적(Trusted, Still ask if scope unclear, No performative agreement, Skip to action)은 61번째 줄부터 65번째 줄까지, 외부 리뷰어의 다섯 확인과 세 갈래(틀려 보이면 반박, 확인 못 하면 “I can't verify this without [X]. Should I [investigate/ask/proceed]?”, 사용자의 이전 결정과 부딪치면 먼저 논의)는 67번째 줄부터 84번째 줄까지, “External feedback - be skeptical, but check carefully”는 86번째 줄, YAGNI 검사는 88번째 줄부터 96번째 줄까지.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/receiving-code-review/SKILL.md">skills/receiving-code-review/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md#L59-L98">인용 위치 열기</a></p>
+<p id="ref-31"><b>31) 흔한 실수, 실제 예, GitHub 답글</b><br><q lang="en">✅ "Grepped codebase - nothing calls this endpoint. Remove it (YAGNI)? Or is there usage I'm missing?"</q> · 좋은 예: “코드베이스를 grep했더니 이 엔드포인트를 부르는 곳이 없다. 지울까(YAGNI)? 아니면 내가 놓친 쓰임이 있나?”<br>193번째 줄. 흔한 실수 표는 164번째 줄부터 174번째 줄까지, 실제 예 넷은 176번째 줄부터 201번째 줄까지(레거시 예 187번째 줄), GitHub 스레드 답글은 203번째 줄부터 205번째 줄까지.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/skills/receiving-code-review/SKILL.md">skills/receiving-code-review/SKILL.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md#L164-L205">인용 위치 열기</a></p>
+<p id="ref-32"><b>32) GitHub 답글 안내가 들어간 판</b><br><q lang="en">Added a note about replying to inline review comments in the original thread rather than as top-level PR comments.</q> · 인라인 리뷰 댓글에는 PR 맨 위 댓글이 아니라 원래 스레드에 답하라는 안내를 더했다.<br>1151번째 줄(v4.0.1, 2025-12-23). 제목 줄은 1149번째 줄.<br><a href="../01-originals/obra--superpowers/2026-12-14--522986dabe61/files/RELEASE-NOTES.md">RELEASE-NOTES.md</a> · <a href="https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/RELEASE-NOTES.md#L1149-L1151">인용 위치 열기</a></p>
+</section>
+
+</main></body></html>
