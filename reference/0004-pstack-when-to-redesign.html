@@ -15,7 +15,7 @@
 
 <section>
 <h2>한 문단 요약</h2>
-<p>로직을 쓰기 전에는 자료 구조부터 설계합니다. 새 요구가 들어오면 처음부터 그 요구가 있었다고 보고 설계를 다시 검토합니다. 선례가 없으면 시제품 두세 개를 만들어 봅니다. 미리 계획한 큰 개편이라면 호환 코드 없이 목표 구조로 바꿉니다. 같은 전제에서 출발한 수정이 거듭 실패하면 전제부터 시험합니다. 원문은 이 원칙들을 이유로 작업 범위를 넓혀서는 안 된다고 명시합니다.</p>
+<p>로직을 쓰기 전에는 자료 구조부터 설계하고 새 요구가 들어오면 처음부터 그 요구가 있었다고 보고 설계를 다시 검토합니다. 선례가 없으면 시제품 두세 개를 만들어 봅니다. 미리 계획한 큰 개편이라면 호환 코드 없이 목표 구조로 바꿉니다. 같은 전제에서 출발한 수정이 거듭 실패하면 전제부터 시험합니다. 다만 범위에는 제한이 있습니다. no-comments 스킬은 주석을 정리하다 근본 원인을 고칠 때 redesign-from-first-principles가 방향만 잡아 줄 뿐 작업 범위를 넓혀 주지는 않는다고 적습니다. 이 장의 다른 원칙에도 같은 제한이 걸리는지는 원문에 적혀 있지 않습니다.</p>
 </section>
 
 <section>
@@ -42,7 +42,7 @@
 <tr><th scope="row">redesign-from-first-principles</th><td>새 요구 사항을 기존 설계에 넣을 때</td><td>덧붙이지 않고 처음부터 있었던 것처럼 다시 설계한다. 변경을 모든 참조로 퍼뜨린다.</td><td>타입, 문서, 예제, 설계 이유 절까지 새 설계를 설명하는가</td></tr>
 <tr><th scope="row">exhaust-the-design-space</th><td>선례가 없는 새 UI 상호작용이나 아키텍처 결정, 느낌에 달린 제품 설계 결정</td><td>경쟁 시제품 두세 개를 나란히 비교한 뒤 확정한다. 시제품 플레이북에서는 전환 장치 하나 뒤에 변형을 모은다.</td><td>확정 전에 비교한 변형이 둘 이상 있는가</td></tr>
 <tr><th scope="row">outcome-oriented-execution</th><td>단계 경계가 분명한 계획된 재작성과 마이그레이션</td><td>임시 호환 코드로 중간 상태를 지키지 않고 목표 구조로 수렴한다.</td><td>깨져도 되는 곳을 밝혔는가, 끝에서 정적·런타임 검증을 모두 했는가</td></tr>
-<tr><th scope="row">attack-the-premise</th><td>전제 하나를 공유한 수정 둘 이상이 같은 검증 기준을 통과하지 못했을 때</td><td>전제를 적고 직접 시험한다. 증거가 전제와 어긋나고 한 부분이 늘 지는 쪽에 놓이면 뒤처리 장치를 더하지 않고 그 원인을 바꾼다.</td><td>다음 수정 전에 전제 문장과 시험 결과가 있는가</td></tr>
+<tr><th scope="row">attack-the-premise</th><td>전제 하나를 공유한 수정 둘 이상이 같은 검증 기준을 통과하지 못했을 때</td><td>전제를 적고 직접 시험한다. 증거가 전제와 어긋나고 한 부분이 늘 불리한 쪽으로 밀려나면 밀려난 뒤를 정리하는 장치를 더하지 않고 밀어내는 원인을 바꾼다.</td><td>다음 수정 전에 전제 문장과 시험 결과가 있는가</td></tr>
 </tbody>
 </table>
 </section>
@@ -77,7 +77,7 @@
 </ul>
 </section>
 
-<nav aria-label="관련 자료"><a href="../lessons/0004-pstack-when-to-redesign.html#recall">수업 질문</a><a href="pstack-catalog.html">스킬 카탈로그</a><a href="pstack-course.html">전체 목차</a><a href="pstack-glossary.html">용어집</a><a href="../02-analysis/0004-pstack-when-to-redesign.md">Obsidian 노트</a></nav>
+<nav aria-label="관련 자료"><a href="../lessons/0004-pstack-when-to-redesign.html#recall">수업 질문</a><a href="pstack-catalog.html">스킬 카탈로그</a><a href="pstack-course.html">전체 목차</a><a href="../02-analysis/0004-pstack-when-to-redesign.md">Obsidian 노트</a></nav>
 
 <section class="citations">
 <h2>참고문헌</h2>

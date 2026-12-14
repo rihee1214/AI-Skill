@@ -14,7 +14,7 @@
 
 <section>
 <h2>한 문단 요약</h2>
-<p>맥락을 모르는 에이전트는 맨 처음 눈에 띈 곳이 그럴듯해 보이면 거기서 증상만 고칠 수 있습니다. 이런 실수를 막으려면 고치기 전에 먼저 이해해야 합니다. 이때 에이전트는 자신이 이해한 내용을 내가 확인할 수 있게 설명합니다. how에서는 읽기 전용 보조 에이전트가 현재 코드를 보고 처음 합류한 선배 엔지니어에게 구조를 설명하는 글을 씁니다. why는 커밋과 PR 토론 같은 기록을 근거로 저자의 말, 자기 추론, 기록이 답하지 않는 것을 나눠 적습니다. teach는 how와 why를 불러 하나의 쉬운 설명으로 엮되 why의 확신 표현은 그대로 둡니다. 설명은 대화여야 하므로 퀴즈와 속도 연출을 쓰지 않습니다. recall은 내 대화 기록과 공유 기록을 따로 조사합니다. 버그가 길게 이어진 기능의 이야기는 대부분 공유 기록에 있기 때문입니다. 결과는 상태 태그를 단 브리프입니다. 대화나 브랜치 하나를 이어받는 일은 Session pickup이 맡습니다.</p>
+<p>맥락을 모르는 에이전트는 맨 처음 눈에 띈 곳이 그럴듯해 보이면 거기서 증상만 고칠 수 있습니다. 이런 실수를 막으려면 고치기 전에 먼저 이해해야 합니다. 이때 에이전트는 자신이 이해한 내용을 내가 확인할 수 있게 설명합니다. how에서는 읽기 전용 보조 에이전트가 현재 코드를 보고 처음 합류한 숙련된 엔지니어에게 구조를 설명하는 글을 씁니다. why는 커밋과 PR 토론 같은 기록을 근거로 저자의 말, 자기 추론, 기록이 답하지 않는 것을 나눠 적습니다. teach는 how와 why를 불러 하나의 쉬운 설명으로 엮되 why의 확신 표현은 그대로 둡니다. 설명은 대화여야 하므로 퀴즈와 속도 연출을 쓰지 않습니다. recall은 내 대화 기록과 공유 기록을 따로 조사합니다. 버그가 길게 이어진 기능의 이야기는 대부분 공유 기록에 있기 때문입니다. 결과는 상태 태그를 단 브리프입니다. 대화나 브랜치 하나를 이어받는 일은 Session pickup이 맡습니다.</p>
 </section>
 
 <section>
@@ -23,7 +23,7 @@
 <thead><tr><th scope="col">원문</th><th scope="col">뜻과 판단의 근거</th></tr></thead>
 <tbody>
 <tr><th scope="row"><q lang="en">Each one also makes the agent explain itself in words you can check.</q> <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></th><td>네 스킬의 공통점입니다. 에이전트가 내가 확인할 수 있는 말로 자기를 설명하게 만들어 나보다 코드를 잘 아는 에이전트도 감독할 수 있게 합니다. 모형 없이 고치기 시작하면 그럴듯한 첫 자리에서 증상을 고치기 쉽다는 함정이 이 단계를 따로 두는 까닭입니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></td></tr>
-<tr><th scope="row"><q lang="en">Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation.</q> <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></th><td>how. 근거는 지금의 코드입니다. 읽기 전용 보조 에이전트 하나가 이 영역을 모르는 선배 엔지니어를 위한 구조 설명을 쓰고 주 대화는 크게 고치지 않고 전합니다.</td></tr>
+<tr><th scope="row"><q lang="en">Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation.</q> <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></th><td>how. 근거는 지금의 코드입니다. 읽기 전용 보조 에이전트 하나가 이 영역을 모르는 숙련된 엔지니어를 위한 구조 설명을 쓰고 주 대화는 크게 고치지 않고 전합니다.</td></tr>
 <tr><th scope="row"><q lang="en">Cite what the authors wrote, mark your own inferences as inferences, and say what the record does not answer.</q> <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></th><td>why. 코드가 아니라 커밋과 PR 토론 같은 기록에서 답합니다. 인용, 추론 표시, 기록이 답하지 않는 것의 세 갈래로 적어서 무엇이 기록이고 무엇이 짐작인지 가려 읽을 수 있습니다.</td></tr>
 <tr><th scope="row"><q lang="en">Keep it a conversation, not a lecture or a performance. Offer to go deeper or move on, and follow their lead. No quizzes. No pacing theater.</q> <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></th><td>teach. how와 why를 불러 하나의 쉬운 설명으로 엮습니다. why의 확신 표현은 조사 결과라서 바꾸지 않습니다. 상대가 아는 것은 대화에서 읽고 퀴즈로 캐내지 않습니다.</td></tr>
 <tr><th scope="row"><q lang="en">A feature with a long bug tail keeps most of its story there, so don't reconstruct it from your transcripts alone.</q> <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></th><td>recall. 맥락은 내 대화 기록과 공유 기록 두 곳에 있습니다. 대화 기록은 보조 에이전트 여러 개가 나눠 읽고 공유 기록은 자료원마다 조사원이 따로 봅니다. 공유 기록 조사는 기본값입니다.</td></tr>
@@ -37,7 +37,7 @@
 <table class="inventory">
 <thead><tr><th scope="col">이름</th><th scope="col">언제</th><th scope="col">근거</th><th scope="col">띄우는 것</th><th scope="col">돌려주는 것</th></tr></thead>
 <tbody>
-<tr><th scope="row">how</th><td>코드가 어떻게 돌아가는지, 새 코드를 어디에 둘지</td><td>지금의 코드</td><td>읽기 전용 보조 에이전트 하나</td><td>처음 온 선배 엔지니어용 구조 설명</td></tr>
+<tr><th scope="row">how</th><td>코드가 어떻게 돌아가는지, 새 코드를 어디에 둘지</td><td>지금의 코드</td><td>읽기 전용 보조 에이전트 하나</td><td>처음 온 숙련된 엔지니어용 구조 설명</td></tr>
 <tr><th scope="row">why</th><td>왜 이렇게 만들었는지, 회귀, 사후 분석, 기준값</td><td>커밋, PR 토론, 그 밖의 기록</td><td>본문에 지시 없음</td><td>인용, 추론 표시, 답하지 못한 것</td></tr>
 <tr><th scope="row">teach</th><td>요약으로는 부족할 때</td><td>how와 why가 찾은 것</td><td>how와 why 스킬</td><td>짧은 답부터 깊어지는 대화형 설명과 한 부분씩 쌓는 그림</td></tr>
 <tr><th scope="row">recall</th><td>지난 작업을 다시 시작할 때</td><td>내 대화 기록, 공유 기록, git 상태</td><td>대화 기록을 나눠 읽는 보조 에이전트 여러 개, 자료원별 조사원</td><td>요약, 태그 단 줄기, 문제, 다음 할 일</td></tr>
@@ -81,7 +81,7 @@
 <p>판단 단계에서 물을 것: 내가 이 코드를 이미 이해한다고 말하려면 무엇을 확인해야 할까? why가 기록에 이유가 없다고 답하면 고쳐도 된다는 근거는 어디서 찾을까?</p>
 </section>
 
-<nav aria-label="관련 자료"><a href="../lessons/0009-pstack-understand-first.html#recall">수업 질문</a><a href="pstack-catalog.html">스킬 카탈로그</a><a href="pstack-course.html">전체 목차</a><a href="pstack-glossary.html">용어집</a><a href="../02-analysis/0009-pstack-understand-first.md">Obsidian 노트</a></nav>
+<nav aria-label="관련 자료"><a href="../lessons/0009-pstack-understand-first.html#recall">수업 질문</a><a href="pstack-catalog.html">스킬 카탈로그</a><a href="pstack-course.html">전체 목차</a><a href="../02-analysis/0009-pstack-understand-first.md">Obsidian 노트</a></nav>
 
 <section class="citations">
 <h2>참고문헌</h2>

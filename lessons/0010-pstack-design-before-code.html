@@ -23,11 +23,11 @@
 
 <section id="terms">
 <h2>먼저 알아 둘 말</h2>
-<p>보조 에이전트, 워크트리, 시제품, 플레이북은 <a href="../reference/pstack-glossary.html">용어집</a>에, 팬아웃과 불변식은 <a href="0003-pstack-how-much-to-build.html#terms">1장</a>에, 운영자와 트렁크는 <a href="0008-pstack-entry-and-playbooks.html#terms">6장</a>에 있습니다. 핵심 읽기에 필요한 말은 아래 여섯 가지입니다.</p>
+<p>보조 에이전트, 워크트리, 시제품, 플레이북은 아래 접힌 표에, 팬아웃과 불변식은 <a href="0003-pstack-how-much-to-build.html#terms">1장</a>에, 운영자와 트렁크는 <a href="0008-pstack-entry-and-playbooks.html#terms">6장</a>에 있습니다. 핵심 읽기에는 아래 여섯 가지 말이 필요합니다.</p>
 <table>
 <thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
 <tbody>
-<tr><th scope="row" id="term-signature">시그니처와 모듈 경계</th><td>시그니처는 함수의 이름과 받는 값, 돌려주는 값의 모양이고 그 함수를 쓰는 코드가 호출하는 쪽(caller)입니다. 모듈 경계는 코드를 파일이나 패키지로 나눠 무엇을 밖에 보여 줄지 정하는 선입니다.</td></tr>
+<tr><th scope="row" id="term-signature">시그니처와 모듈 경계</th><td>시그니처는 함수의 이름과 받는 값, 돌려주는 값의 모양입니다. 그 함수를 부르는 코드는 호출하는 쪽(caller)이라고 합니다. 모듈 경계는 코드를 파일이나 패키지로 나눠 무엇을 밖에 보여 줄지 정하는 선입니다.</td></tr>
 <tr><th scope="row" id="term-candidate">후보, 기본안, 장점 반영</th><td>arena에서 보조 에이전트 하나가 만든 결과물이 후보, 기본으로 쓰려고 고른 후보가 기본안(base)입니다. 진 후보의 좋은 부분을 기본안에 손으로 합치는 일이 장점 반영(graft)입니다.</td></tr>
 <tr><th scope="row" id="term-judge">채점자</th><td>cross-judge. 후보들에 채점 기준으로 점수를 매기는 읽기 전용 보조 에이전트입니다.</td></tr>
 <tr><th scope="row" id="term-vendor">벤더</th><td>vendor. 모델을 만든 회사입니다. Fable과 Opus는 둘 다 Claude 모델이라 같은 벤더입니다.</td></tr>
@@ -35,6 +35,17 @@
 <tr><th scope="row" id="term-adversary">공격자와 발견</th><td>interrogate에서 변경을 깨뜨려 보는 보조 에이전트가 공격자, 그들이 찾은 문제 하나가 발견(finding)입니다.</td></tr>
 </tbody>
 </table>
+<details class="recap"><summary>앞 장에서 나온 말 다시 보기</summary>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row">보조 에이전트</th><td>주 대화의 에이전트가 일부 작업을 떼어 맡기려고 따로 띄우는 에이전트입니다. 서브에이전트라고도 합니다. 맡은 일을 끝내면 결과를 주 대화에 돌려줍니다.</td></tr>
+<tr><th scope="row">워크트리</th><td>저장소 하나를 여러 폴더에 동시에 꺼내 놓는 git 기능입니다. 에이전트마다 자기 폴더에서 일하면 서로의 파일을 덮어쓰지 않습니다.</td></tr>
+<tr><th scope="row">시제품(prototype)</th><td>결정을 내리려고 빠르게 만들어 보는 임시 구현입니다. 제품에 그대로 넣으려고 만드는 코드가 아닙니다.</td></tr>
+<tr><th scope="row">플레이북</th><td>작업 종류별로 해야 할 단계를 순서대로 적어 둔 문서입니다. pstack에는 22가지가 있습니다. 스킬이 아니라 poteto-mode 폴더 안에 있는 문서여서 슬래시 명령으로 부를 수는 없습니다. 운영 분야에서 장애 대응 절차를 적어 두는 플레이북·런북(Google SRE)과 같은 낱말입니다(<a href="../lessons/0008-pstack-entry-and-playbooks.html#background">6장 배경지식</a>).</td></tr>
+</tbody>
+</table>
+</details>
 <details class="deep"><summary>심화 읽기에 나오는 말 다섯 가지</summary>
 <table>
 <thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
@@ -237,7 +248,7 @@
 <tr><th scope="row">1</th><td>한두 파일에 접근이 뻔하면 계획을 건너뛴다고 말하고 멈춘다.</td></tr>
 <tr><th scope="row">2</th><td>열린 질문은 쓰기 전에 시제품으로 정한다. 운영자에게는 실행으로 정할 수 없는 제품 판단이나 취향만 묻는다.</td></tr>
 <tr><th scope="row">3</th><td>계획 파일을 무엇이 바뀌는지, 병합 순서의 PR 번호, 의존 그래프(독립 PR, 기다리는 PR, PR마다 건드릴 파일)로 시작한다. PR마다 절 하나를 두고 기다리는 것, 고칠 파일, 변경 하나, 보게 될 결과, 검증을 체크박스로 둔다(4장 sequence-verifiable-units).</td></tr>
-<tr><th scope="row">4</th><td>테스트만으로는 부족하다. 단위, 실제 화면, 성능 칸이 모두 체크돼야 검증된 PR이다. 화면 칸은 시나리오와 통과 조건, 성능 칸은 지표, 재는 방법, 먼저 잰 트렁크 기준값, 실패 수치를 적는다. 상호작용을 바꾸는 PR은 운영자 검토를 기다린다.</td></tr>
+<tr><th scope="row">4</th><td>테스트만으로는 부족하다. 단위, 실제 화면, 성능 칸이 모두 체크돼야 검증된 PR이다. 화면 칸은 시나리오와 통과 조건, 성능 칸은 지표, 재는 방법, 먼저 잰 트렁크 기준선, 실패 수치를 적는다. 상호작용을 바꾸는 PR은 운영자 검토를 기다린다.</td></tr>
 <tr><th scope="row">5</th><td>계획 경로를 넘기고 멈춘다. 실행은 운영자가 시작하라고 할 때 한다.</td></tr>
 </tbody>
 </table>
@@ -262,7 +273,7 @@
 
 <aside class="tradeoff" id="tradeoff">
 <h3>비용과 한계: 설계 도구가 오히려 짐이 될 때</h3>
-<p>이 장의 도구는 모두 시간과 모델 호출을 더 씁니다.</p>
+<p>이 장의 도구는 시간을 더 씁니다. arena, swarm, interrogate처럼 보조 에이전트를 여럿 띄우는 도구는 모델 호출도 크게 늘어납니다. architect는 주 대화가 직접 그립니다.</p>
 <ul>
 <li><b>architect: 사전 설계가 개발을 늦추는 때.</b> <span class="claim author">원문</span> 적용 조건은 바로 코드로 가면 잘못된 모양이 굳을 사소하지 않은 일입니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup> 계획도 한두 파일에 접근이 뻔하면 건너뜁니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup> <span class="claim reading">해석</span> 한 함수 안에서 끝나는 수정, 돌려 봐야 답이 나오는 질문, 두 모양을 견줄 만큼 요구가 정해지지 않은 일에서는 설계 시간이 그대로 지연이 됩니다.</li>
 <li><b>arena: 후보 여럿이 제값을 하는 때.</b> <span class="claim author">원문</span> 결정이 중요할 때 후보를 늘리고 아닐 때 줄이라고 하며, 예시 요청은 “나중에 바꾸기 비싼” 캐시 키 형식에 후보 다섯 개를 거는 것입니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> <span class="claim reading">해석</span> 후보 N개는 모델 호출 N번에 모든 후보를 끝까지 읽고 장점을 반영하는 시간이 더해집니다. 결정을 되돌리는 비용이 이보다 클 때만 남는 장사이고, 후보가 크게 갈라져 다시 돌리면 비용은 또 늘어납니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></li>
@@ -276,7 +287,7 @@
 
 <section id="summary">
 <h2>한 문단으로 정리</h2>
-<p>여섯 도구는 첫 모양이 굳는 문제를 서로 다른 자리에서 막지만 대부분의 변경에는 필요 없습니다. architect는 모양 둘 중에 고르고, arena는 후보를 기준으로 채점해 합치고, swarm은 나눠서 빠짐없이 확인하고, interrogate는 증명된 실패만 보고합니다. 결정은 시제품으로, 계획은 설계 뒤에 합니다.</p>
+<p>여섯 도구는 코드를 쓰기 전에 설계를 확인하는 방법이지만 대부분의 변경에는 필요 없습니다. architect는 모양 둘 중에 고르고 arena는 후보를 기준으로 채점해 합칩니다. swarm은 설계를 합치지 않고 일을 나눠 빠짐없이 확인하며 interrogate는 증명된 실패만 보고합니다. 결정은 시제품으로, 계획은 설계 뒤에 합니다.</p>
 </section>
 
 <section class="recall" id="recall">
@@ -292,7 +303,7 @@
 <label for="reader-answer">내 답</label>
 <textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
 <details><summary>쓴 뒤에 예시 답과 대조하기</summary>
-<p>(가) 얼핏 보면 맞아. 사다리에 “이름, 형식, 알고리즘처럼 독립된 시도 여럿이 도움이 되는 단독 결정”은 arena를 바로 쓰라고 돼 있고, 가이드 예시도 똑같이 “캐시 키 형식은 바꾸기 비싸니까 후보 5개”야. 결정이 중요하면 후보를 늘리라는 문장(<q lang="en">Ask for more candidates when the decision matters</q>)도 후보 다섯 개의 근거가 돼. 그런데 동료 말만으로는 세 가지를 모르겠어. 첫째, 정말 단독 결정인가? 키 형식을 바꾸는 김에 캐시를 누가 관리하는지까지 옮긴다면 함수 경계를 넘는 변경이라 architect가 먼저고, arena는 설계가 크거나 의견이 갈릴 때 따라오는 거야. 둘째, 돌려 보면 답이 나오는 질문은 아닌가? 적중률이나 속도를 재서 정할 수 있다면 사다리상 토론이나 후보 비교보다 시제품이 먼저야. 셋째, “바꾸기 비싸다”가 얼마나 비싼가? 후보 다섯 개를 다 읽고 장점을 반영하는 비용보다 되돌리는 비용이 커야 남는 장사거든. 덧붙여 Claude Code 기본 설정이면 다른 벤더 채점자가 없어서 C단계를 건너뛰니까, 채점 기준을 더 구체적으로 적어 둬야 해.</p>
+<p>(가) 얼핏 보면 맞아. 사다리에 “이름, 형식, 알고리즘처럼 독립된 시도 여럿이 도움이 되는 단독 결정”은 arena를 바로 쓰라고 돼 있고, 가이드 예시도 똑같이 “캐시 키 형식은 바꾸기 비싸니까 후보 5개”야. 결정이 중요하면 후보를 늘리라는 문장(<q lang="en">Ask for more candidates when the decision matters</q>)도 후보 다섯 개의 근거가 돼. 그런데 동료 말만으로는 세 가지를 모르겠어. 첫째, 정말 단독 결정인가? 키 형식을 바꾸는 김에 캐시를 누가 관리하는지까지 옮긴다면 함수 경계를 넘는 변경이라 architect가 먼저고, arena는 설계가 크거나 의견이 갈릴 때 따라오는 거야. 둘째, 돌려 보면 답이 나오는 질문은 아닌가? 적중률이나 속도를 재서 정할 수 있다면 사다리는 토론 대신 시제품으로 정하라고 해(prototype, not a debate). 셋째, “바꾸기 비싸다”가 얼마나 비싼가? 후보 다섯 개를 다 읽고 장점을 반영하는 비용보다 되돌리는 비용이 커야 남는 장사거든. 덧붙여 Claude Code 기본 설정이면 다른 벤더 채점자가 없어서 C단계를 건너뛰니까, 채점 기준을 더 구체적으로 적어 두는 게 좋겠어. 이건 본문에서 해석으로 든 권고야.</p>
 <p>(나) “pstack has no planning skill, on purpose”, 그리고 글로 쓴 계획은 설계가 정해진 다음에 요청하라는 문장과 어긋나. 형식도 안 정했는데 계획부터 쓰면 가이드가 꼽은 실수, 곧 코드로 시험하지 않은 계획을 다듬는 일이 돼. 그리고 계획이 필요한지부터 확인해야 해. 사다리에서 계획은 PR 여러 개에 걸치는 일에 붙고, 플레이북도 한두 파일에 접근이 뻔하면 계획을 건너뛰라고 하니까, 키 형식 변경이 몇 PR에 걸칠지 먼저 봐야 해.</p>
 <p><small>이 답이 좋은 이유: arena 칸 하나만 보고 끝내지 않고, 사다리의 다른 칸(architect, 시제품)이 먼저일 조건과 비용 조건까지 확인할 거리로 남겼습니다. 계획 쪽도 “설계 뒤에”와 “건너뛸 조건” 두 가지를 모두 근거로 들었습니다.</small></p>
 </details>
@@ -312,7 +323,7 @@
 <p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
 </section>
 
-<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0010-pstack-design-before-code.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../reference/pstack-glossary.html">용어집</a><a href="../02-analysis/0010-pstack-design-before-code.md">Obsidian 노트</a></nav>
+<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0010-pstack-design-before-code.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../02-analysis/0010-pstack-design-before-code.md">Obsidian 노트</a></nav>
 
 <section class="citations">
 <h2>참고문헌</h2>

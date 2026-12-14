@@ -69,7 +69,7 @@ Opening a PR 문서는 “다른 모든 플레이북의 끝에서 불린다”�
 - **비용과 한계 (원문).** 맞는 플레이북이 없는 일은 figure-it-out으로 보내고, “new task”를 말하지 않으면 이전 플레이북으로 잘못 이어 간다고 원문이 경고합니다.
 - **비용과 한계 (해석).** 입구 한 곳에서 플레이북을 잘못 고르면 뒤의 단계가 통째로 어긋나고 `/poteto-mode`를 잊으면 poteto-mode의 원칙과 플레이북이 적용되지 않습니다. 층이 여섯이라 익히는 데 시간이 들고, 문제가 어느 층에서 생겼는지 가려내기도 어렵습니다.
 
-[수업 질문](../lessons/0002-pstack-architecture.html#recall) · [전체 목차](../reference/pstack-course.html) · [용어집](../reference/pstack-glossary.html)
+[수업 질문](../lessons/0002-pstack-architecture.html#recall) · [전체 목차](../reference/pstack-course.html)
 
 ## 참고문헌
 

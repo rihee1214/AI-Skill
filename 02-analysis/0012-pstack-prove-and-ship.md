@@ -36,7 +36,7 @@
 
 **benchmark-checklist의 일곱 질문은 실행 증거로 답합니다.** [[#참고문헌 5|5)]]
 
-재현은 비교하는 양쪽을 각각 5번 이상 번갈아 돌려 중앙값과 범위로 봅니다. 차이가 있다면서 병목을 대지 못하거나 한쪽을 튜닝하지 않았거나 4번과 7번을 확인하지 못했으면 판단 불가입니다.
+재현은 비교하는 양쪽을 각각 5번 이상 번갈아 돌려 중앙값과 범위로 봅니다. 차이가 있다면서 병목을 설명하지 못하거나 한쪽을 튜닝하지 않았거나 4번과 7번을 확인하지 못했으면 판단 불가입니다.
 
 원문: “It never merges, even with everything green, because merging is a different decision.”
 
@@ -60,11 +60,11 @@
 | maintain-formal-verification-skill | 검증된 코드가 검사 없이 바뀐 뒤 | 결과가 아니라 코드를 보고 모델을 고친다. in sync, updated, bug, blocked. | 속성을 약하게 바꿔 통과시키지 않는다. |
 | statechart | 기획자나 디자이너에게 반례를 보여야 할 때 | TLA+ 모델이나 Lean 4 증명을 Mermaid 그림으로 그리고 실제 코드에서 재현한다. | 재현되지 않으면 모델을 틀린 것으로 본다. |
 | blast-radius | 다 믿기지 않는 작은 diff | grep에 안 보이는 깨짐을 찾고 안전의 근거 하나를 다섯 단계로 증명한다. | 증명 못 하면 unproven이라고 쓴다. |
-| benchmark-checklist | 성능 수치를 보고하거나 근거로 삼기 전 | 일곱 질문(왜 두 배가 아닌가, 튜닝, 한계, 오류, 재현, 의미, 일어났나)에 실행 증거로 답한다. 재현은 양쪽을 각각 5번 이상 번갈아 돌려 중앙값과 범위를 낸다. | 차이가 있다면서 병목을 대지 못하거나 한쪽이 튜닝되지 않았거나 4번·7번을 못 봤으면 판단 불가. |
+| benchmark-checklist | 성능 수치를 보고하거나 근거로 삼기 전 | 일곱 질문(왜 두 배가 아닌가, 튜닝, 한계, 오류, 재현, 의미, 일어났나)에 실행 증거로 답한다. 재현은 양쪽을 각각 5번 이상 번갈아 돌려 중앙값과 범위를 낸다. | 차이가 있다면서 병목을 설명하지 못하거나 한쪽이 튜닝되지 않았거나 4번·7번을 못 봤으면 판단 불가. |
 | Visual parity | 두 구현의 화면을 픽셀까지 맞출 때 | 기준 이미지를 먼저 만들고 이미지 diff가 0이 될 때까지 부품마다 옮긴다. | 기준 이미지가 틀려 보이면 멈추고 묻는다. |
 | Opening a PR | 코드를 바꾸는 플레이북의 끝. 읽기만 하는 Investigation은 PR을 열지 않는다. | 작은 커밋, 40줄 미만 본문(Why, What changed, Scope, Tradeoffs, Blast Radius, Verification). | PR을 열어도 Babysit은 시작되지 않는다. |
 | Babysit | 열린 PR을 병합 직전까지 끌고 갈 때 | drive, threads-only, check 모드. 충돌, 스레드, CI 순서. | 리베이스·force-push 금지, 결제·데이터·인증·보안은 사람에게, 병합하지 않는다. |
-| Shipping | 사람이 land the stack이라고 할 때 | PR마다 따로 검증하고 아래부터 이어진 검증 구간만 하나씩 병합한다. 판정 뒤 리베이스됐으면 patch-id를 비교한다. | 천장에서 멈추고 더 가려면 새 판정을 받는다. |
+| Shipping | 초록불이 된 PR 묶음을 병합하라고 할 때(예: land the stack) | PR마다 따로 검증하고 아래부터 이어진 검증 구간만 하나씩 병합한다. 판정 뒤 리베이스됐으면 patch-id를 비교한다. | 구간의 맨 위 PR에서 멈추고, 더 가려면 새 판정을 받는다. |
 
 ## 배경지식
 
@@ -80,7 +80,7 @@ Tan이 이 개념을 참고했다는 뜻이 아닙니다. 원칙을 이해하는
 - **해석** 검증 스킬의 매일 유지 패스, statechart의 Java·TLC 설치, Visual parity의 기준 이미지 하네스가 도구의 유지비다. 형식 검증의 통과는 모델에 대한 통과다.
 - 판단 단계 질문: 검증 스킬을 매일 유지하는 값이 아끼는 확인 시간보다 커지는 프로젝트는 어떤 모습인가?
 
-[수업](../lessons/0012-pstack-prove-and-ship.html) · [수업 질문](../lessons/0012-pstack-prove-and-ship.html#recall) · [HTML 복습 노트](../reference/0012-pstack-prove-and-ship.html) · [전체 목차](../reference/pstack-course.html) · [용어집](../reference/pstack-glossary.html)
+[수업](../lessons/0012-pstack-prove-and-ship.html) · [수업 질문](../lessons/0012-pstack-prove-and-ship.html#recall) · [HTML 복습 노트](../reference/0012-pstack-prove-and-ship.html) · [전체 목차](../reference/pstack-course.html)
 
 ## 참고문헌
 

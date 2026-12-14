@@ -14,7 +14,7 @@ poteto-mode는 고정 규칙을 조건에 따라 지킵니다. 실험으로 판�
 
 **실험으로 가릴 수 있는 갈림길은 묻지 않고 시제품으로 정합니다.** [[#참고문헌 2|2)]]
 
-“A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.” · 실험으로 가릴 수 있는 갈림길은 묻지 않고 시제품으로 정합니다. 사용자에게 남는 질문은 실험으로 가릴 수 없는 취향과 제품 방향입니다.
+“A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.” · 실험으로 가릴 수 있는 갈림길은 묻지 않고 시제품으로 정합니다. 이 규칙으로 보면 사용자에게 남는 질문은 실험으로 가릴 수 없는 취향과 제품 방향입니다. 되돌릴 수 없는 일 앞에서 확인을 받는 규칙은 따로 있습니다.
 
 **보조 에이전트는 킥오프의 통과 기준 위에 검사를 더하지 않습니다.** [[#참고문헌 3|3)]]
 
@@ -112,13 +112,13 @@ Tan이 이 개념을 참고했다는 뜻이 아닙니다. 원칙을 이해하는
 
 단계 수와 돌려주는 것은 22개 파일에서 직접 옮겼습니다. [[#참고문헌 10|10)]]
 
-[수업](../lessons/0008-pstack-entry-and-playbooks.html) · [수업 질문](../lessons/0008-pstack-entry-and-playbooks.html#recall) · [Opening a PR의 예외](../lessons/0008-pstack-entry-and-playbooks.html#opening-pr) · [복습 노트](../reference/0008-pstack-entry-and-playbooks.html) · [전체 목차](../reference/pstack-course.html) · [용어집](../reference/pstack-glossary.html)
+[수업](../lessons/0008-pstack-entry-and-playbooks.html) · [수업 질문](../lessons/0008-pstack-entry-and-playbooks.html#recall) · [Opening a PR의 예외](../lessons/0008-pstack-entry-and-playbooks.html#opening-pr) · [복습 노트](../reference/0008-pstack-entry-and-playbooks.html) · [전체 목차](../reference/pstack-course.html)
 
 ## 참고문헌
 
 ### 참고문헌 1
 
-**원칙을 대는 규칙** “The Principles section below grounds every trigger.” · 아래 원칙 절이 모든 트리거의 근거다.  
+**원칙 이름을 밝히는 규칙** “The Principles section below grounds every trigger.” · 아래 원칙 절이 모든 트리거의 근거다.  
 15번째 줄의 첫 문장. 본문 인용은 같은 줄의 둘째·셋째 문장. [poteto-mode/SKILL.md](../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md) · [인용 위치 열기](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L13-L15)
 
 ### 참고문헌 2

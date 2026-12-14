@@ -23,7 +23,7 @@
 
 <section id="terms">
 <h2>먼저 알아 둘 말</h2>
-<p>보조 에이전트, 컨텍스트 창, 린트는 <a href="../reference/pstack-glossary.html">용어집</a>에, 팬아웃은 <a href="0003-pstack-how-much-to-build.html#terms">1장</a>에 있습니다. 이 장에서 처음 나오는 말은 아래와 같습니다.</p>
+<p>보조 에이전트, 컨텍스트 창, 린트는 아래 접힌 표에서 다시 볼 수 있고 팬아웃은 <a href="0003-pstack-how-much-to-build.html#terms">1장</a>에 나옵니다. 이 장에서 처음 쓰는 말은 아래에 모았습니다.</p>
 <table>
 <thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
 <tbody>
@@ -37,6 +37,16 @@
 <tr><th scope="row">런타임 검사</th><td>프로그램이 실행되는 도중에 조건을 확인하고 어긋나면 멈추거나 오류를 내는 코드입니다.</td></tr>
 </tbody>
 </table>
+<details class="recap"><summary>앞 장에서 나온 말 다시 보기</summary>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row">보조 에이전트</th><td>주 대화의 에이전트가 일부 작업을 떼어 맡기려고 따로 띄우는 에이전트입니다. 서브에이전트라고도 합니다. 맡은 일을 끝내면 결과를 주 대화에 돌려줍니다.</td></tr>
+<tr><th scope="row">컨텍스트 창</th><td>에이전트가 한 번에 기억하고 참고할 수 있는 대화와 자료의 분량입니다. 가득 차면 앞의 내용을 잊거나 줄여야 하므로 아껴 써야 합니다.</td></tr>
+<tr><th scope="row">린트(lint)</th><td>코드를 실행하지 않고 읽어서 정해 둔 규칙에 어긋나는 패턴을 자동으로 찾아 주는 검사 도구입니다. 자바스크립트의 <a href="https://eslint.org/docs/latest/use/core-concepts/">ESLint</a>가 대표적입니다.</td></tr>
+</tbody>
+</table>
+</details>
 <details class="deep">
 <summary>심화에서 쓰는 말 여섯 개</summary>
 <table>
@@ -60,12 +70,12 @@
 <p class="opening"><strong>위임 원칙은 병렬 작업이 엉망이 되지 않게 지킨다.</strong></p>
 <p>그 아래에는 “그리고 메타 원칙 하나”라는 줄을 따로 두고 encode-lessons-in-structure를 놓습니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> 이 장은 짧은 원칙 파일과 그것을 옮긴 다른 문서를 함께 읽습니다.</p>
 <details class="deep">
-<summary>‘메타’라는 이름과 poteto-mode 원칙 목록의 발동 조건</summary>
+<summary>‘메타’라는 이름과 poteto-mode 원칙 목록의 적용 조건</summary>
 <p>세 원칙 파일은 머리말까지 합쳐 12줄, 15줄, 11줄입니다. <small>해석: 다른 원칙이 코드와 작업을 다룬다면 이 원칙은 교훈을 어디에 남길지를 다루므로 ‘메타’라고 부른 것으로 보입니다. 가이드는 이 말을 따로 풀지 않습니다.</small></p>
 <p>poteto-mode의 원칙 목록에는 세 원칙을 언제 적용하는지 한 줄씩 적혀 있습니다. 아래 표에서 각 원칙의 적용 조건과 원칙 파일에만 나오는 내용을 나란히 볼 수 있습니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></p>
 <table class="inventory">
-<caption>발동 조건(poteto-mode 원칙 목록)과 원칙 파일에 더 있는 것</caption>
-<thead><tr><th scope="col">원칙</th><th scope="col">발동 조건</th><th scope="col">파일에만 있는 것</th></tr></thead>
+<caption>적용 조건(poteto-mode 원칙 목록)과 원칙 파일에 더 있는 것</caption>
+<thead><tr><th scope="col">원칙</th><th scope="col">적용 조건</th><th scope="col">파일에만 있는 것</th></tr></thead>
 <tbody>
 <tr><th scope="row"><a href="#context">guard-the-context-window</a></th><td><q lang="en">Context fills up: large outputs, long files, repeated reads, fan-out planning.</q> 출력이 길거나 파일이 크거나 같은 자료를 여러 번 읽거나 팬아웃을 계획해 컨텍스트 창의 여유 공간이 줄어들 때.</td><td>작성자가 밝힌 이유, 단계의 크기와 범위를 정하라는 규칙</td></tr>
 <tr><th scope="row"><a href="#never-block">never-block-on-the-human</a></th><td><q lang="en">Tempted to ask "should I do X?" on reversible work.</q> 되돌릴 수 있는 일에서 “X를 할까요?”라고 묻고 싶을 때.</td><td>비동기 감독이라는 전제, 되돌릴 수 없는 일의 예, 방향은 사람이 정한다는 선</td></tr>
@@ -183,7 +193,7 @@
 <p>원칙의 “두 번째”는 correct에서 “두 번 일어나면 유형으로 친다”가 되고, “판단이 필요한 교훈만 글로”는 4단계가 됩니다. correct는 새 검사가 실제 과거 실수에서 실패하는지 증명하게 하고, 규칙과 그 규칙을 강제하는 장치를 짝지은 표를 에이전트 지시 파일에 둡니다. 이미 있는 규칙을 또 지적받았는데 강제하는 장치가 없으면 되풀이로 보고 가장 높은 수준에서 고칩니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup> 가이드 9장의 예시 요청은 이렇습니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
 <blockquote lang="en">/correct agents keep calling the database client directly instead of going through the repository layer</blockquote>
 <p>“에이전트들이 저장소 계층을 거치지 않고 데이터베이스 클라이언트를 직접 부른다”는 뜻입니다. 답에는 유형마다 증거, 고른 수준, 더 높은 수준이 왜 통하지 않았는지가 들어갑니다.</p>
-<p>다른 스킬도 이 원칙을 이름으로 부릅니다. figure-it-out은 큰 일을 마무리할 때 되풀이되는 수정을 관문, 린트 규칙, 검사, 스크립트로 옮기라고 합니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> show-me-your-work는 손으로 한 번 만든 증거보다 커밋된 스크립트가 만든 증거를 고르라고 합니다(<q lang="en">Prefer evidence produced by committed scripts over hand-made one-offs</q>). <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> 스킬을 쓰는 법을 다룬 authoring-a-skill 플레이북은 지시문에 내용을 다시 적지 말고 타입, README, 설정 같은 구조적 출처를 가리키라고 합니다(<q lang="en">Point at structural sources (types, READMEs, config)</q>). <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
+<p>다른 스킬도 이 원칙을 이름으로 부릅니다. figure-it-out은 큰 일을 마무리할 때 되풀이되는 수정을 검증 기준, 린트 규칙, 검사, 스크립트로 옮기라고 합니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> show-me-your-work는 손으로 한 번 만든 증거보다 커밋된 스크립트가 만든 증거를 고르라고 권합니다(<q lang="en">Prefer evidence produced by committed scripts over hand-made one-offs</q>). <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> 스킬을 쓰는 법을 다룬 authoring-a-skill 플레이북은 지시문에 내용을 다시 적지 말고 타입, README, 설정 같은 구조적 출처를 가리키라고 합니다(<q lang="en">Point at structural sources (types, READMEs, config)</q>). <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
 </details>
 <aside class="background">
 <h3>배경지식: 정적 분석과 린트</h3>
@@ -221,9 +231,9 @@
 <label for="reader-answer">내 답</label>
 <textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
 <details><summary>쓴 뒤에 예시 답과 대조하기</summary>
-<p>(가) 보내려는 쪽이 보조 에이전트니까 기준은 worker.md야. poteto-mode가 킥오프 첫 줄에 worker.md를 먼저 읽게 했으니까. worker.md는 “이 작업 밖의 사람에게 보내는 메시지”에서만 멈추라고 해. 그러니 갈림길은 채널에 있는 사람들이 이 작업 밖이냐 안이냐인데, 원문은 그걸 정의하지 않아. Autonomy 절만 보면 팀 채팅은 묻지 않고 해도 되는 외부 행동이고, 원칙 파일만 보면 외부 메시지는 전부 확인 대상이야. 세 문서의 범위가 다르니까 한 문서만 보고 “된다”고 하면 안 돼. 더 알아야 할 건 채널에 운영자와 팀 말고 누가 있는지야. 고객이나 바깥 사람이 있으면 멈춰야 해. 보낸 메시지는 git으로 되돌릴 수 없으니까 확실하지 않으면 보내지 않는 쪽이 맞아. 그리고 worker.md는 사람에게 질문을 띄우는 도구를 부르지 말라고 하니까, 묻는 대신 보내지 않았다는 사실과 이유를 결과에 적어서 돌려줘야 해.</p>
-<p>(나) 같은 지적을 두 번째로 하는 거니까 encode-lessons-in-structure의 발동 조건 그대로야. 한 줄 더 적는 건 맨 마지막 수단이야. 가이드 9장 말대로 에이전트가 규칙을 건너뛰어도 아무것도 실패하지 않으니까. 이건 기계가 가릴 수 있는 규칙이라 구조나 린트로 옮길 수 있어. 데이터베이스 클라이언트를 직접 부르면 실패하게 하고, 오류가 고칠 방법, 곧 저장소 계층을 쓰라고 알려 주게 하면 돼. 구조로 막았으면 지시 파일엔 같은 문장을 또 쓰지 않아. 지시문은 증상이라고 했으니까. 글로 남겨도 되는 건 상황을 봐야 하는 판단이 필요해서 검사로 못 만드는 교훈뿐이고, 그때도 더 잘 보이게 두고 실패 예를 붙여야 해. 하나 더 확인할 게 있어. 이미 그런 호출이 코드에 많다면 새로 늘어날 때만 실패하게 해야 하고, 그 검사가 지난주 실수에서 정말 실패하는지도 증명해야 해.</p>
-<p><small>이 답이 좋은 이유: (가)에서는 원칙 하나만 보지 않고 누가 어느 문서를 따르는지부터 정했습니다. 세 문서의 범위가 어긋나는 곳을 찾아냈고 원문만으로 판단할 수 없는 정보(채널에 누가 있는지)를 따로 밝혔습니다. (나)에서는 발동 조건(두 번째 지시)과 예외(판단이 필요한 교훈), 따름 정리(구조로 고쳤으면 글은 더하지 않기)를 모두 확인했습니다. 원칙 파일에 없는 “왜”는 가이드 9장에서 가져와 출처를 구분했습니다.</small></p>
+<p>(가) 보내려는 쪽이 보조 에이전트니까 기준은 worker.md야. poteto-mode가 킥오프 첫 줄에 worker.md를 먼저 읽게 했으니까. worker.md는 “이 작업 밖의 사람에게 보내는 메시지”에서만 멈추라고 해. 그러니 갈림길은 채널에 있는 사람들이 이 작업 밖이냐 안이냐인데, 원문은 그걸 정의하지 않아. Autonomy 절만 보면 팀 채팅은 묻지 않고 해도 되는 외부 행동이고, 원칙 파일만 보면 외부 메시지는 전부 확인 대상이야. 세 문서의 범위가 다르니까 한 문서만 보고 “된다”고 하면 안 돼. 더 알아야 할 건 채널에 운영자와 팀 말고 누가 있는지야. 고객이나 바깥 사람이 있으면 멈춰야 해. 보낸 메시지는 git으로 되돌릴 수 없으니까 확실하지 않으면 보내지 않는 쪽이 안전하다고 봐. 이건 원문이 정한 대응이 아니라 내 판단이야. 그리고 worker.md는 사람에게 질문을 띄우는 도구를 부르지 말라고 하니까, 묻는 대신 보내지 않았다는 사실과 이유를 결과에 적어서 돌려줘야 해.</p>
+<p>(나) 같은 지적을 두 번째로 하는 거니까 encode-lessons-in-structure의 적용 조건 그대로야. 한 줄 더 적는 건 맨 마지막 수단이야. 가이드 9장 말대로 에이전트가 규칙을 건너뛰어도 아무것도 실패하지 않으니까. 이건 기계가 가릴 수 있는 규칙이라 구조나 린트로 옮길 수 있어. 데이터베이스 클라이언트를 직접 부르면 실패하게 하고, 오류가 고칠 방법, 곧 저장소 계층을 쓰라고 알려 주게 하면 돼. 구조로 막았으면 지시 파일엔 같은 문장을 또 쓰지 않아. 지시문은 증상이라고 했으니까. 글로 남겨도 되는 건 상황을 봐야 하는 판단이 필요해서 검사로 못 만드는 교훈뿐이고, 그때도 더 잘 보이게 두고 실패 예를 붙여야 해. 하나 더 확인할 게 있어. 이미 그런 호출이 코드에 많다면 새로 늘어날 때만 실패하게 해야 하고, 그 검사가 지난주 실수에서 정말 실패하는지도 증명해야 해.</p>
+<p><small>이 답이 좋은 이유: (가)에서는 원칙 하나만 보지 않고 누가 어느 문서를 따르는지부터 정했습니다. 세 문서의 범위가 어긋나는 곳을 찾아냈고 원문만으로 판단할 수 없는 정보(채널에 누가 있는지)를 따로 밝혔습니다. (나)는 적용 조건(두 번째 지시)과 예외(판단이 필요한 교훈), 따름 정리(구조로 고쳤으면 글은 더하지 않기)까지 빠짐없이 짚었습니다. 원칙 파일에 없는 “왜”는 가이드 9장에서 가져와 출처를 구분했습니다.</small></p>
 </details>
 </section>
 
@@ -240,20 +250,20 @@
 <p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
 </section>
 
-<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0007-pstack-delegation-and-lessons.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../reference/pstack-glossary.html">용어집</a><a href="../02-analysis/0007-pstack-delegation-and-lessons.md">Obsidian 노트</a></nav>
+<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0007-pstack-delegation-and-lessons.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../02-analysis/0007-pstack-delegation-and-lessons.md">Obsidian 노트</a></nav>
 
 <section class="citations">
 <h2>참고문헌</h2>
 <p>개별 문서 버전 미표기 · pstack 플러그인 0.15.50 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 398a4386</a></p>
 <p id="ref-1"><b>1) 위임 원칙과 메타 원칙</b><br><q lang="en">The delegation principles keep parallel work sane</q> · 위임 원칙은 병렬 작업이 엉망이 되지 않게 지킨다.<br>61번째 줄 전체(끝의 쌍점 제외). 두 원칙 소개는 63번째·64번째 줄, <q lang="en">And one meta principle</q>는 66번째 줄, encode-lessons-in-structure와 /correct는 68번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/08-principles.md">docs/guide/08-principles.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/08-principles.md#L61-L68">인용 위치 열기</a></p>
-<p id="ref-2"><b>2) poteto-mode 원칙 목록의 발동 조건</b><br><q lang="en">Route bulk to subagents, keep summaries in the main thread.</q> · 분량이 많은 자료는 보조 에이전트에게 보내고 주 대화에는 요약을 남겨라.<br>표의 발동 조건은 각 항목의 첫 문장이다. guard-the-context-window 67번째 줄, never-block-on-the-human 68번째 줄, encode-lessons-in-structure 72번째 줄. 묶음 제목 Delegation은 65번째 줄, Meta는 70번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L65-L72">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) poteto-mode 원칙 목록의 적용 조건</b><br><q lang="en">Route bulk to subagents, keep summaries in the main thread.</q> · 분량이 많은 자료는 보조 에이전트에게 보내고 주 대화에는 요약을 남겨라.<br>표의 적용 조건은 각 항목의 첫 문장이다. guard-the-context-window 67번째 줄, never-block-on-the-human 68번째 줄, encode-lessons-in-structure 72번째 줄. 묶음 제목 Delegation은 65번째 줄, Meta는 70번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L65-L72">인용 위치 열기</a></p>
 <p id="ref-3"><b>3) guard-the-context-window 전문</b><br><q lang="en">Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning.</q> · 컨텍스트 창에 남은 공간이 부족해지면 적용하라. 출력이 길거나 파일이 크거나 같은 자료를 여러 번 읽거나 팬아웃을 계획할 때가 여기에 해당한다. (3번째 줄 설명의 첫 문장)<br>이유는 9번째 줄 한 문장, 규칙은 12번째 줄 한 항목. 보관본의 파일은 12번째 줄에서 끝난다. <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-guard-the-context-window/SKILL.md">skills/principle-guard-the-context-window/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-guard-the-context-window/SKILL.md#L1-L12">인용 위치 열기</a></p>
 <p id="ref-4"><b>4) runtime-forensics에서 큰 결과물 다루기</b><br><q lang="en">keep the reduced finding in the main thread.</q> · 추려 낸 결과는 주 대화에 남겨라.<br>6번째 줄 2단계의 둘째 문장. 본문 인용은 같은 문장의 앞부분이며 괄호 안에 guard-the-context-window를 붙인다. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/runtime-forensics.md">skills/poteto-mode/playbooks/runtime-forensics.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/runtime-forensics.md#L6">인용 위치 열기</a></p>
 <p id="ref-5"><b>5) 워크트리 정리에서 대화 기록 읽기</b><br><q lang="en">fan subagents out to read the transcripts</q> · 보조 에이전트들에게 나눠 대화 기록을 읽게 하라.<br>5번째 줄 3단계의 둘째 문장. 같은 문장의 괄호 안에 guard-the-context-window와 <q lang="en">transcripts are bulk</q>가 있다. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md">skills/poteto-mode/playbooks/worktree-cleanup.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md#L5">인용 위치 열기</a></p>
 <p id="ref-6"><b>6) hillclimb에서 변경 맡기기</b><br><q lang="en">Supervise and review the diff rather than typing it</q> · 직접 타이핑하지 말고 diff를 감독하고 검토하라.<br>12번째 줄(5단계 반복의 첫 하위 항목)의 셋째 문장. 괄호 안에 guard-the-context-window를 붙인다. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/hillclimb.md">skills/poteto-mode/playbooks/hillclimb.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/hillclimb.md#L12">인용 위치 열기</a></p>
 <p id="ref-7"><b>7) 보조 에이전트에게 일을 줄 때의 기본값</b><br><q lang="en">You own every subagent's work. Review the diff and write your own summary.</q> · 모든 보조 에이전트의 일은 네 책임이다. diff를 검토하고 요약은 직접 써라.<br>98번째 줄의 첫째·둘째 문장. 파일 위치를 알려 주라는 기본값은 88번째 줄의 둘째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L88-L98">인용 위치 열기</a></p>
 <p id="ref-8"><b>8) 배경지식: 컨텍스트 부패와 보조 에이전트 구조</b><br><span lang="en">“Context, therefore, must be treated as a finite resource with diminishing marginal returns.”</span> · 그러므로 컨텍스트는 더할수록 얻는 것이 줄어드는 한정된 자원으로 다뤄야 한다.<br>Prithvi Rajasekaran 외, 「Effective context engineering for AI agents」, Anthropic Engineering, 2025-09-29. 컨텍스트 부패(context rot)를 소개하는 문단과, 보조 에이전트가 <span lang="en">“returns only a condensed, distilled summary of its work (often 1,000-2,000 tokens)”</span>라고 적은 보조 에이전트 구조 문단. 2026-12-13 열어 확인. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">원문 열기</a></p>
-<p id="ref-9"><b>9) never-block-on-the-human 전문</b><br><q lang="en">Since code changes are reversible and reviewable, a wrong decision usually costs less than blocking.</q> · 코드 변경은 되돌릴 수 있고 검토할 수 있으므로 잘못된 결정이 치르는 비용은 대개 멈춰 서는 비용보다 작다.<br>9번째 줄의 넷째 문장. 발동 조건은 3번째 줄, 본문 첫 문단은 9번째 줄 네 문장, 규칙은 11번째 줄부터 15번째 줄까지 다섯 줄(되돌릴 수 없는 행동은 13번째 줄, 제품의 방향은 15번째 줄). <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-never-block-on-the-human/SKILL.md">skills/principle-never-block-on-the-human/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-never-block-on-the-human/SKILL.md#L1-L15">인용 위치 열기</a></p>
+<p id="ref-9"><b>9) never-block-on-the-human 전문</b><br><q lang="en">Since code changes are reversible and reviewable, a wrong decision usually costs less than blocking.</q> · 코드 변경은 되돌릴 수 있고 검토할 수 있으므로 잘못된 결정이 치르는 비용은 대개 멈춰 서는 비용보다 작다.<br>9번째 줄의 넷째 문장. 적용 조건은 3번째 줄, 본문 첫 문단은 9번째 줄 네 문장, 규칙은 11번째 줄부터 15번째 줄까지 다섯 줄(되돌릴 수 없는 행동은 13번째 줄, 제품의 방향은 15번째 줄). <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-never-block-on-the-human/SKILL.md">skills/principle-never-block-on-the-human/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-never-block-on-the-human/SKILL.md#L1-L15">인용 위치 열기</a></p>
 <p id="ref-10"><b>10) worker.md를 건네는 길과 묻는 대신 시제품</b><br><q lang="en">The operator's rules live in skills that only load from a slash command, so they reach another agent no other way.</q> · 운영자의 규칙은 슬래시 명령으로만 불리는 스킬 안에 있으므로 다른 에이전트에게는 이 방법 말고는 전해지지 않는다.<br>20번째 줄의 둘째 문장. 시제품 규칙은 21번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L20-L21">인용 위치 열기</a></p>
 <p id="ref-11"><b>11) worker.md의 묻지 않는 규칙</b><br><q lang="en">The operator is the person this whole run works for, not the agent that wrote your kickoff.</q> · 운영자는 이 작업 전체가 그를 위해 돌아가는 사람이며 네 킥오프를 쓴 에이전트가 아니다.<br>1번째 줄의 둘째 문장. 킥오프가 규칙을 바꾸는 조건은 같은 줄 넷째 문장. 본문 인용은 7번째 줄 세 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/worker.md">skills/poteto-mode/worker.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/worker.md#L1-L7">인용 위치 열기</a></p>
 <p id="ref-12"><b>12) poteto-mode의 Autonomy 절</b><br><q lang="en">A recommendation is a judgment, not a validation.</q> · 추천은 판단이지 맞장구가 아니다.<br>82번째 줄의 넷째 문장. 그냥 하라는 76번째 줄, 언제나 멈추라는 78번째 줄, 세션 덮어쓰기는 80번째 줄, “아니요”도 답이라는 문단은 82번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L74-L82">인용 위치 열기</a></p>

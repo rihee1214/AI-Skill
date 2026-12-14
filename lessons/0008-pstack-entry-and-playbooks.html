@@ -23,7 +23,7 @@
 
 <section id="terms">
 <h2>먼저 알아 둘 말 <span class="level core">핵심</span></h2>
-<p>플레이북, 보조 에이전트, 워크트리 같은 말은 <a href="../reference/pstack-glossary.html">용어집</a>에 있습니다. 이 장에서 새로 나오는 말 가운데 핵심 읽기에 필요한 것은 네 개입니다.</p>
+<p>플레이북, 보조 에이전트, 워크트리는 아래 접힌 표에서 다시 볼 수 있습니다. 이 장에서 새로 나오는 말 가운데 네 개가 핵심 읽기에 필요합니다.</p>
 <table>
 <thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
 <tbody>
@@ -33,6 +33,16 @@
 <tr><th scope="row" id="term-bar">통과 기준</th><td>원문의 bar. 일이 끝났다고 인정하는 기준입니다.</td></tr>
 </tbody>
 </table>
+<details class="recap"><summary>앞 장에서 나온 말 다시 보기</summary>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row">플레이북</th><td>작업 종류별로 해야 할 단계를 순서대로 적어 둔 문서입니다. pstack에는 22가지가 있습니다. 스킬이 아니라 poteto-mode 폴더 안에 있는 문서여서 슬래시 명령으로 부를 수는 없습니다. 운영 분야에서 장애 대응 절차를 적어 두는 플레이북·런북(Google SRE)과 같은 낱말입니다(<a href="../lessons/0008-pstack-entry-and-playbooks.html#background">6장 배경지식</a>).</td></tr>
+<tr><th scope="row">보조 에이전트</th><td>주 대화의 에이전트가 일부 작업을 떼어 맡기려고 따로 띄우는 에이전트입니다. 서브에이전트라고도 합니다. 맡은 일을 끝내면 결과를 주 대화에 돌려줍니다.</td></tr>
+<tr><th scope="row">워크트리</th><td>저장소 하나를 여러 폴더에 동시에 꺼내 놓는 git 기능입니다. 에이전트마다 자기 폴더에서 일하면 서로의 파일을 덮어쓰지 않습니다.</td></tr>
+</tbody>
+</table>
+</details>
 <details class="deep"><summary>심화 읽기에 나오는 말 여섯 개</summary>
 <p>심화 읽기의 worker.md, 고정 규칙 표, Feature 단계, Opening a PR 문단에 나오는 말입니다.</p>
 <table>
@@ -69,7 +79,7 @@
 </details>
 <p>1~5장에서 읽은 원칙은 이 파일 안에 한 줄 요약으로만 들어 있습니다. 그래서 파일은 원칙을 답변에서 어떻게 대는지부터 정합니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></p>
 <blockquote lang="en">Cite only principles whose leaf SKILL.md you read this session.</blockquote>
-<p>이번 세션에 원칙 파일을 직접 읽은 원칙만 대라고 합니다. 한 줄 요약만 보고 원칙 이름을 붙이는 일을 막는 규칙입니다. 그래서 답변에 원칙 이름이 나오면 사용자는 그 이름을 따라 근거 파일을 열어 볼 수 있습니다.</p>
+<p>이번 세션에 원칙 파일을 직접 읽은 원칙만 이름을 밝히라고 합니다. 한 줄 요약만 보고 원칙 이름을 붙이는 일을 막는 규칙입니다. 그래서 답변에 원칙 이름이 나오면 사용자는 그 이름을 따라 근거 파일을 열어 볼 수 있습니다.</p>
 </section>
 
 <section id="rules">
@@ -77,7 +87,7 @@
 <p>원칙은 지금 상황에 해당하는지 에이전트가 판단합니다. 반면 Non-negotiables 절의 규칙은 조건이 맞으면 그대로 따릅니다. 원문은 <q lang="en">The remaining triggers live only here:</q>라고 적어, 이 절의 11줄 말고 다른 곳에 흩어진 트리거는 없다고 밝힙니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> 그 가운데 사용자에게 묻는 횟수를 바꾸는 한 줄을 봅니다.</p>
 <blockquote lang="en">A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.</blockquote>
 <p class="opening"><strong>무언가를 실행해 보면 가릴 수 있는 갈림길이라면, 묻지 말고 Prototype 플레이북대로 시제품을 만들어라.</strong></p>
-<p>Prototype 플레이북은 이런 갈림길의 예로 어떤 동작, 시점, 방식이 나은지를 듭니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> 실험으로 답이 나오는 질문이면 에이전트는 묻는 대신 실험 결과를 들고 옵니다. 사용자에게 남는 질문은 취향이나 제품 방향처럼 실험으로 가릴 수 없는 것뿐입니다.</p>
+<p>Prototype 플레이북은 이런 갈림길의 예로 어떤 동작, 시점, 방식이 나은지를 듭니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> 실험으로 답이 나오는 질문이면 에이전트는 묻는 대신 실험 결과를 들고 옵니다. 이 규칙만 보면 사용자에게 남는 질문은 취향이나 제품 방향처럼 실험으로 가릴 수 없는 것입니다. 되돌릴 수 없는 일 앞에서 확인을 받는 규칙은 Autonomy 절에 따로 있습니다(<a href="0007-pstack-delegation-and-lessons.html">5장</a>).</p>
 <details class="deep"><summary>고정 규칙 11개 전체</summary>
 <table>
 <caption>Non-negotiables 전체 (19–29번째 줄)</caption>
@@ -116,7 +126,7 @@
 
 <section id="delegates">
 <h2>넘겨받는 쪽의 규칙: poteto-agent와 worker.md <span class="level core">핵심</span></h2>
-<p>코드 작업의 상당 부분은 보조 에이전트가 하므로 넘겨받는 쪽의 규칙도 알아야 합니다. 플레이북 단계 안에서 띄우는 보조 에이전트는 모두 <code>poteto-agent</code>입니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 보조 에이전트가 받는 킥오프의 첫 줄은 언제나 <code>worker.md</code>를 먼저 읽으라는 지시이고, 이 파일에서 일의 끝을 정하는 문장은 이것입니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></p>
+<p>코드 작업의 상당 부분은 보조 에이전트가 하므로 넘겨받는 쪽의 규칙도 알아야 합니다. 플레이북 단계 안에서 직접 띄우는 보조 에이전트는 <code>poteto-agent</code>입니다. 다만 interrogate, swarm처럼 플레이북이 부르는 스킬은 보조 에이전트 종류를 스스로 정합니다. 원문은 그 설정을 따르라고 합니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 보조 에이전트가 받는 킥오프의 첫 줄은 언제나 <code>worker.md</code>를 먼저 읽으라는 지시입니다. 이 파일에서 일의 끝을 정하는 문장은 이것입니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></p>
 <blockquote lang="en">The bar in your kickoff is the whole bar. Add no check, gate, sign-off or review round above it.</blockquote>
 <p>킥오프에 적힌 통과 기준이 전부이고 그 위에 검사나 검토 라운드를 더하지 말라는 말입니다. 보조 에이전트가 기준을 스스로 높이지 못하므로 일을 맡기는 쪽이 기준을 정확히 적어야 합니다. <small>해석입니다. 보조 에이전트마다 검사를 하나씩 더해 일이 끝나지 않는 것을 막으려는 규칙으로 보입니다. 원문은 이유를 적지 않았고 “the whole bar”라는 표현에서 읽었습니다.</small></p>
 <details class="deep"><summary>worker.md 전체와 Subagents 절의 기본값</summary>
@@ -130,7 +140,7 @@
 <thead><tr><th scope="col">규칙</th><th scope="col">뜻</th></tr></thead>
 <tbody>
 <tr><th scope="row">에이전트를 띄우면</th><td>그 킥오프 첫 줄도 worker.md 읽기입니다.</td></tr>
-<tr><th scope="row">통과 기준</th><td>킥오프의 기준이 전부입니다. 검사, 관문, 승인, 검토 라운드를 더하지 않습니다.</td></tr>
+<tr><th scope="row">통과 기준</th><td>킥오프의 기준이 전부입니다. 검사, 검증 기준, 승인, 검토 라운드를 더하지 않습니다.</td></tr>
 <tr><th scope="row">기준이 없을 때</th><td>기준점보다 나빠지지 않고 자기 테스트를 통과하면 됩니다.</td></tr>
 <tr><th scope="row">막을 때</th><td>지금 커밋에서 실패하는 실행이나 사용자가 겪을 버그만. 원래 있던 문제는 한 줄로 보고합니다.</td></tr>
 <tr><th scope="row">질문 금지</th><td>사람에게 질문을 띄우지 않습니다. 되돌릴 수 있는 선택은 직접 하고 이유를 말합니다. 배포, 데이터 삭제, 공유 브랜치 강제 푸시, 실행 밖 사람에게 가는 메시지에서만 멈춥니다.</td></tr>
@@ -219,7 +229,7 @@
 <tr><th scope="row">2</th><td>architect로 모양을 정합니다.</td></tr>
 <tr><th scope="row">3</th><td>처리량 점검을 할 일 네 개로 씁니다. 해당 없는 항목도 <code>n/a: &lt;이유&gt;</code>로 남깁니다.</td></tr>
 <tr><th scope="row">4</th><td>범위를 정해 코드 작성을 보조 에이전트에게 넘깁니다.</td></tr>
-<tr><th scope="row">5</th><td>맞는 화면에서 확인합니다. “판단 불가”나 다른 화면은 통과가 아닙니다.</td></tr>
+<tr><th scope="row">5</th><td>맞는 실행 환경에서 확인합니다. “판단 불가”나 다른 화면은 통과가 아닙니다.</td></tr>
 <tr><th scope="row">6</th><td>작고 순서 있는 커밋으로 리베이스하고 후속 작업은 쌓습니다.</td></tr>
 <tr><th scope="row">7</th><td>설계에 이견이 있으면 interrogate를 거칩니다.</td></tr>
 <tr><th scope="row">8</th><td>Opening a PR을 실행합니다.</td></tr>
@@ -370,12 +380,12 @@
 <p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요.</p>
 </section>
 
-<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0008-pstack-entry-and-playbooks.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../reference/pstack-glossary.html">용어집</a><a href="../02-analysis/0008-pstack-entry-and-playbooks.md">Obsidian 노트</a></nav>
+<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0008-pstack-entry-and-playbooks.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../02-analysis/0008-pstack-entry-and-playbooks.md">Obsidian 노트</a></nav>
 
 <section class="citations">
 <h2>참고문헌</h2>
 <p>개별 문서 버전 미표기 · pstack 플러그인 0.15.50 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 398a4386</a></p>
-<p id="ref-1"><b>1) 원칙을 대는 규칙</b><br><q lang="en">The Principles section below grounds every trigger.</q> · 아래 원칙 절이 모든 트리거의 근거다.<br>15번째 줄의 첫 문장. 본문 인용은 같은 줄의 둘째·셋째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L13-L15">인용 위치 열기</a></p>
+<p id="ref-1"><b>1) 원칙 이름을 밝히는 규칙</b><br><q lang="en">The Principles section below grounds every trigger.</q> · 아래 원칙 절이 모든 트리거의 근거다.<br>15번째 줄의 첫 문장. 본문 인용은 같은 줄의 둘째·셋째 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L13-L15">인용 위치 열기</a></p>
 <p id="ref-2"><b>2) 고정 규칙</b><br><q lang="en">The remaining triggers live only here:</q> · 나머지 트리거는 여기에만 있다.<br>17번째 줄. 11개 규칙은 19번째 줄부터 29번째 줄까지, 시제품 규칙은 21번째 줄, 데이터 모양은 22번째 줄의 첫 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L17-L29">인용 위치 열기</a></p>
 <p id="ref-3"><b>3) 실험으로 가릴 갈림길</b><br><q lang="en">for an empirical fork which behavior, timing, or approach</q> · 실험으로 가릴 갈림길이면 어떤 동작, 시점, 방식인지.<br>7번째 줄 첫 문장의 끝부분. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/prototype.md">playbooks/prototype.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/prototype.md#L7">인용 위치 열기</a></p>
 <p id="ref-4"><b>4) pstack에 없는 것</b><br><q lang="en">`/deslop`, `control-cli`, and `control-ui` ship in the `cursor-team-kit` plugin.</q> · 셋은 cursor-team-kit 플러그인에 들어 있다.<br>116번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-help/SKILL.md">poteto-help/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-help/SKILL.md#L116">인용 위치 열기</a></p>

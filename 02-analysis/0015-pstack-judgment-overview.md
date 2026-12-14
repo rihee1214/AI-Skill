@@ -85,7 +85,7 @@ Tan이 참고했다는 뜻이 아니라, 판단의 틀을 이해하는 데 도�
 - **원문** Tan은 poteto-mode를 “내 스타일”이라 부릅니다. 판단은 늘 ‘내 작업에서’라는 조건을 답니다. [[#참고문헌 7|7)]]
 - **해석** 원문만으로는 효과를 확인할 수 없습니다. 해석이 원문처럼 읽히거나 비용 쪽으로 기울 위험이 있습니다. 실행 기록도 몇 번의 관찰이라 넓히기 어렵습니다. 비교 기준이 없으면 숫자가 아무것도 말해 주지 않습니다.
 
-[수업 질문](../lessons/0015-pstack-judgment-overview.html#recall) · [전체 목차](../reference/pstack-course.html) · [용어집](../reference/pstack-glossary.html)
+[수업 질문](../lessons/0015-pstack-judgment-overview.html#recall) · [전체 목차](../reference/pstack-course.html)
 
 ## 참고문헌
 

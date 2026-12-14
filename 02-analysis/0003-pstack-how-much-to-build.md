@@ -4,7 +4,7 @@
 
 ## 한 문단 요약
 
-“얼마나 만들지”를 정하는 다섯 원칙은 poteto-mode 목록에 적용 조건만 있고 실제 규칙은 각 원칙 파일에 있습니다. laziness-protocol은 더하고 싶을 때 결정을 한 곳에 모으고 문제를 푸는 가장 작은 변경을 고르게 합니다. subtract-before-you-add는 더하기 전에 죽은 코드부터 지우게 하되 명세가 요구하는 검사는 남깁니다. minimize-reader-load는 30초 시험으로 계층과 상태를 각각 평가합니다. experience-first는 구현하기 편한지보다 쓰는 사람의 경험을 우선합니다. build-the-lever는 사소함을 기준으로 도구를 만들게 합니다. diff에 도구 파일이 없으면 적용하지 않은 것으로 봅니다. 어떤 경우에 원칙을 적용하지 않을지는 시제품 플레이북과 기능 플레이북이 정해 두었습니다.
+“얼마나 만들지”를 정하는 다섯 원칙은 poteto-mode 목록에 적용 조건과 규칙 한 줄만 있고 자세한 규칙은 각 원칙 파일에 있습니다. laziness-protocol은 더하고 싶을 때 결정을 한 곳에 모으고 문제를 푸는 가장 작은 변경을 고르게 합니다. subtract-before-you-add는 더하기 전에 죽은 코드부터 지우게 하되 명세가 요구하는 검사는 남깁니다. minimize-reader-load는 30초 시험으로 계층과 상태를 각각 평가합니다. experience-first는 구현하기 편한지보다 쓰는 사람의 경험을 우선합니다. build-the-lever는 사소함을 기준으로 도구를 만들게 합니다. diff에 도구 파일이 없으면 적용하지 않은 것으로 봅니다. 어떤 경우에 원칙을 적용하지 않을지는 시제품 플레이북과 기능 플레이북이 정해 두었습니다.
 
 ## 기억할 원문
 
@@ -12,7 +12,7 @@
 
 **laziness-protocol: 문제를 푸는 변경 가운데 가장 작은 것을 고릅니다.** [[#참고문헌 1|1)]]
 
-같은 선택은 한 곳에서 정하고 결과를 플래그로 넘깁니다. 무언가를 더하고 싶어지는 순간이 발동 조건입니다.
+같은 선택은 한 곳에서 정하고 결과를 플래그로 넘깁니다. 무언가를 더하고 싶어지는 순간이 적용 조건입니다.
 
 원문: “When evolving a system, remove complexity first, then build. Default to subtraction.”
 
@@ -46,7 +46,7 @@
 
 ## 다섯 원칙 한눈에
 
-| 원칙 | 발동 조건 | 바뀌는 선택 | 확인하는 법 |
+| 원칙 | 적용 조건 | 바뀌는 선택 | 확인하는 법 |
 | --- | --- | --- | --- |
 | laziness-protocol | 리팩터링, diff 크기 가늠, 추상화·계층·신호 전달을 더하고 싶을 때 | 새 계층 대신 가장 작은 변경. 여러 곳의 같은 판단은 한 곳으로 모으고 플래그로 넘긴다. | 같은 선택이 여러 곳에 되풀이되지 않는가 |
 | subtract-before-you-add | 기능 추가, 리팩터링, 재작성의 순서를 정할 때 | 덧붙이기 전에 지우기. 짐작으로 넣는 검증 코드와 스텁은 넣지 않는다. 명세가 요구하는 검사는 남긴다. | 빼기 커밋이 먼저 오는가 |
@@ -76,7 +76,7 @@ Tan이 이 개념을 참고했다는 뜻이 아닙니다. 원칙을 이해하는
 
 판단 단계에서 다룰 질문: 내 저장소에서 “사소하지 않은 일”의 선은 어디일까? 동작을 고정해 둘 테스트가 없는 코드에서 빼기는 어디까지 믿을 수 있을까?
 
-[수업](../lessons/0003-pstack-how-much-to-build.html) · [수업 질문](../lessons/0003-pstack-how-much-to-build.html#recall) · [HTML 복습 노트](../reference/0003-pstack-how-much-to-build.html) · [전체 목차](../reference/pstack-course.html) · [용어집](../reference/pstack-glossary.html)
+[수업](../lessons/0003-pstack-how-much-to-build.html) · [수업 질문](../lessons/0003-pstack-how-much-to-build.html#recall) · [HTML 복습 노트](../reference/0003-pstack-how-much-to-build.html) · [전체 목차](../reference/pstack-course.html)
 
 ## 참고문헌
 

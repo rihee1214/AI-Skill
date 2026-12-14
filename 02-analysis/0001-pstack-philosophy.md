@@ -56,7 +56,7 @@ Tan이 참고했다는 뜻이 아니라, 원칙을 이해하는 데 도움이 �
 
 원칙마다의 한국어 뜻은 [수업의 원칙 지도](../lessons/0001-pstack-philosophy.html#map)에 있습니다.
 
-[수업 질문](../lessons/0001-pstack-philosophy.html#recall) · [전체 목차](../reference/pstack-course.html) · [용어집](../reference/pstack-glossary.html)
+[수업 질문](../lessons/0001-pstack-philosophy.html#recall) · [전체 목차](../reference/pstack-course.html)
 
 ## 참고문헌
 

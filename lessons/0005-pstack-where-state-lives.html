@@ -22,7 +22,7 @@
 
 <section id="terms">
 <h2>먼저 알아 둘 말</h2>
-<p>불변식, 검증 코드, 래퍼, 단일 진실 공급원은 <a href="0003-pstack-how-much-to-build.html#terms">1장의 먼저 알아 둘 말</a>에, 워크트리와 보조 에이전트는 <a href="../reference/pstack-glossary.html">용어집</a>에 있습니다. 핵심 읽기에 꼭 필요한 말은 아래 여덟 개입니다.</p>
+<p>불변식, 검증 코드, 래퍼, 단일 진실 공급원은 <a href="0003-pstack-how-much-to-build.html#terms">1장의 먼저 알아 둘 말</a>에, 워크트리와 보조 에이전트는 아래 접힌 표에 있습니다. 핵심 읽기에 꼭 필요한 말 여덟 개는 아래에 모았습니다.</p>
 <table>
 <thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
 <tbody>
@@ -36,6 +36,15 @@
 <tr><th scope="row" id="term-compat">호환성 계층, shim</th><td>옛 API를 부르는 코드가 계속 돌아가도록 옛 이름을 새 API에 이어 주는 임시 코드입니다.</td></tr>
 </tbody>
 </table>
+<details class="recap"><summary>앞 장에서 나온 말 다시 보기</summary>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row">워크트리</th><td>저장소 하나를 여러 폴더에 동시에 꺼내 놓는 git 기능입니다. 에이전트마다 자기 폴더에서 일하면 서로의 파일을 덮어쓰지 않습니다.</td></tr>
+<tr><th scope="row">보조 에이전트</th><td>주 대화의 에이전트가 일부 작업을 떼어 맡기려고 따로 띄우는 에이전트입니다. 서브에이전트라고도 합니다. 맡은 일을 끝내면 결과를 주 대화에 돌려줍니다.</td></tr>
+</tbody>
+</table>
+</details>
 <details class="deep"><summary>심화 읽기에 나오는 말 열다섯 개</summary>
 <table>
 <thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
@@ -79,10 +88,10 @@
 <tr><th scope="row"><a href="#separate">separate-before-serializing-shared-state</a></th><td>여럿이 같이 쓰는 상태</td></tr>
 </tbody>
 </table>
-<details class="deep"><summary>여섯 원칙의 발동 조건과 README의 규칙 한 줄</summary>
-<p>poteto-mode의 원칙 목록에는 발동 조건만 있고 규칙은 원칙 파일에 있습니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> 아래 표는 그 발동 조건과 README의 규칙 한 줄입니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
+<details class="deep"><summary>여섯 원칙의 적용 조건과 README의 규칙 한 줄</summary>
+<p>poteto-mode의 원칙 목록에는 적용 조건과 규칙 한 줄만 있고 자세한 규칙은 원칙 파일에 있습니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> 아래 표는 그 적용 조건과 README의 규칙 한 줄입니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
 <table>
-<thead><tr><th scope="col">원칙</th><th scope="col">발동 조건(poteto-mode)</th><th scope="col">규칙 한 줄(README)</th></tr></thead>
+<thead><tr><th scope="col">원칙</th><th scope="col">적용 조건(poteto-mode)</th><th scope="col">규칙 한 줄(README)</th></tr></thead>
 <tbody>
 <tr><th scope="row">model-the-domain</th><td>상태를 다루는 로직을 쓸 때, 분기가 많거나 같은 모양 가정이 여러 파일에 되풀이될 때</td><td>도메인을 흩어진 조건문이 아니라 구조에 담는다.</td></tr>
 <tr><th scope="row">boundary-discipline</th><td>검증, 오류 처리, 프레임워크 어댑터를 연결할 때</td><td>검사는 시스템 경계에 모으고 안쪽 타입은 믿으며 업무 로직은 순수 함수에 둔다.</td></tr>
@@ -138,9 +147,9 @@ type DiffState =
 <p>상태의 모양 다음은 들어오는 데이터를 어디서 검사할지입니다. 1장의 subtract-before-you-add가 짐작으로 넣은 검증 코드를 빼라고 했다면, 이 원칙은 검증 코드가 있어야 할 자리를 알려 줍니다.</p>
 <blockquote lang="en">Validate, narrow types, and handle errors where data crosses a system boundary (CLI args, config files, external APIs, network). Inside, trust the types: no re-validation and no redundant nil checks. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></blockquote>
 <p class="opening"><strong>데이터가 시스템 경계(명령줄 인자, 설정 파일, 외부 API, 네트워크)를 넘어오는 곳에서 검사하고 타입을 좁히고 오류를 처리하라. 안쪽에서는 타입을 믿어라. 다시 검사하지 말고 쓸데없는 nil(값 없음) 검사도 하지 마라.</strong></p>
-<p>같은 검사가 함수마다 첫 줄에 반복된다면 이 원칙을 꺼낼 때입니다. 바깥에서 온 데이터는 들어오는 자리에서 한 번 파싱해 프로그램 안의 타입으로 바꾸고, 그 뒤의 함수들에서는 검사를 지웁니다. 원문의 판단 기준은 하나입니다. 지금 경계를 넘는 데이터가 아니면 그 검사는 쓸데없습니다.</p>
+<p>같은 검사가 함수마다 첫 줄에 반복된다면 이 원칙을 꺼낼 때입니다. 바깥에서 온 데이터는 들어오는 자리에서 한 번 파싱해 프로그램 안의 타입으로 바꾸고 그 뒤의 함수들에서는 검사를 지웁니다. 원문은 시험 두 가지를 둡니다. 첫째, 이 데이터가 지금 경계를 넘고 있는가. 아니라면 그 검사는 쓸데없습니다. 둘째, 이 일을 바깥 층이 부르기만 하는 순수 함수로 떼어 낼 수 있는가. 그렇다면 떼어 냅니다.</p>
 <details class="deep"><summary>본문의 나머지 요구와 경계 파싱 코드</summary>
-<p>발동 조건은 검증, 오류 처리, 프레임워크 어댑터를 연결할 때입니다. 본문은 세 가지를 더 요구합니다. 날것의 데이터는 경계에서 도메인 타입으로 파싱합니다. 네트워크 전송이나 프레임워크가 쓰는 타입은 바깥에 공개하는 면에 드러내지 않습니다. 업무 로직은 프레임워크에 기대지 않는 순수 함수에 두고 그 함수를 부르는 바깥 껍데기는 얇게 둡니다. 시험 문장 전체는 다음과 같습니다.</p>
+<p>적용 조건은 검증, 오류 처리, 프레임워크 어댑터를 연결할 때입니다. 본문은 세 가지를 더 요구합니다. 날것의 데이터는 경계에서 도메인 타입으로 파싱합니다. 네트워크 전송이나 프레임워크가 쓰는 타입은 바깥에 공개하는 면에 드러내지 않습니다. 업무 로직은 프레임워크에 기대지 않는 순수 함수에 두고 그 함수를 부르는 바깥 껍데기는 얇게 둡니다. 시험 문장 전체는 다음과 같습니다.</p>
 <blockquote lang="en">Two tests. Is this data crossing a boundary right now? If not, the validation is redundant. Can this be a pure function the shell just calls? If yes, extract it.</blockquote>
 <p class="opening"><strong>시험 두 개. 이 데이터는 지금 경계를 넘고 있는가? 아니라면 그 검사는 쓸데없다. 이것을 껍데기가 부르기만 하는 순수 함수로 만들 수 있는가? 그렇다면 떼어 내라.</strong></p>
 <p>경계에서 파싱하는 모습은 typescript-best-practices의 예제 파일에 있습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></p>
@@ -165,7 +174,7 @@ function parseUser(input: unknown): User {
 <p class="opening"><strong>불가능한 상태, 뒤바뀐 원시 값, 처리하지 않은 경우를 컴파일러가 거부하게 하라.</strong></p>
 <p>“뒤바뀐 원시 값”은 이런 실수입니다. 에이전트 ID와 사용자 이름이 둘 다 그냥 문자열이면 둘을 바꿔 넣어도 아무도 막지 않습니다. 원문은 뜻이 다른 두 원시 값에 각각 다른 타입(이름표)을 주라고 답합니다. 그러면 함수가 맨 문자열 대신 이름표가 붙은 타입을 받으므로, 잘못 넘긴 값을 실행 전에 컴파일러가 잡습니다.</p>
 <details class="deep"><summary>본문의 세 규칙, 브랜드 타입 코드, typescript-best-practices</summary>
-<p>발동 조건은 타입을 설계할 때, 함수 시그니처를 검토할 때, 정적 타입 언어로 코드를 쓸 때입니다. “불가능한 상태”는 model-the-domain 심화의 <code>DiffState</code> 예가 보여 줍니다. 본문 규칙은 세 개입니다.</p>
+<p>타입을 설계할 때, 함수 시그니처를 검토할 때, 정적 타입 언어로 코드를 쓸 때 이 원칙을 적용합니다. “불가능한 상태”는 model-the-domain 심화의 <code>DiffState</code> 예가 보여 줍니다. 본문 규칙은 세 개입니다.</p>
 <table>
 <thead><tr><th scope="col">원문</th><th scope="col">뜻</th></tr></thead>
 <tbody>
@@ -198,7 +207,7 @@ function focusAgent(id: AgentId): void { /* input is trusted */ }</code></pre>
 <p>원칙의 첫 문장은 이렇습니다.</p>
 <blockquote lang="en">Design every state-changing operation to converge to the correct state however many times it runs and wherever the previous run stopped.</blockquote>
 <p class="opening"><strong>상태를 바꾸는 모든 작업은 몇 번을 돌든, 앞선 실행이 어디서 멈췄든 올바른 상태로 모이게 설계하라.</strong></p>
-<p>발동 조건은 크래시, 재시작, 재시도 속에서 돌아가는 명령, 생명주기 단계, 반복 처리를 설계할 때입니다. 셋째 문단은 실행이 남긴 흔적을 다룹니다. 잠금, 임시 파일, 반쯤 쓴 기록, 맡았다고 표시한 작업은 다음 실행이 낡은 것으로 알아볼 수 있어야 합니다. 파일은 임시 경로에 쓴 뒤 제자리로 이름을 바꾸라고 합니다(<q lang="en">Write to a temporary path and rename it into place.</q>). 쓰다가 멈춰도 임시 파일만 남고 원래 파일은 온전합니다.</p>
+<p>적용 조건은 크래시, 재시작, 재시도 속에서 돌아가는 명령, 생명주기 단계, 반복 처리를 설계할 때입니다. 셋째 문단은 실행이 남긴 흔적을 다룹니다. 잠금, 임시 파일, 반쯤 쓴 기록, 맡았다고 표시한 작업은 다음 실행이 낡은 것으로 알아볼 수 있어야 합니다. 파일은 임시 경로에 쓴 뒤 제자리로 이름을 바꾸라고 합니다(<q lang="en">Write to a temporary path and rename it into place.</q>). 쓰다가 멈춰도 임시 파일만 남고 원래 파일은 온전합니다.</p>
 <blockquote lang="en">The test: what happens if this runs twice? What if the previous run crashed at every possible point? If the answer depends on what was left behind, add a reconciliation step.</blockquote>
 <p class="opening"><strong>시험: 이것을 두 번 돌리면 어떻게 되는가? 앞선 실행이 가능한 모든 지점에서 죽었다면? 답이 남은 흔적에 달려 있다면 맞춰 보는 단계를 더하라.</strong></p>
 <p id="term-reconcile">맞춰 보는 단계(reconciliation)는 남은 흔적과 실제 상태를 대조해 정리하는 단계입니다. pstack 안에서도 이 기준을 쓴 곳이 있습니다. setup-pstack은 모델 설정 파일을 쓸 때 이렇게 적습니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></p>
@@ -218,11 +227,11 @@ function focusAgent(id: AgentId): void { /* input is trusted */ }</code></pre>
 <li><q lang="en">The project can absorb coordinated breaking changes</q>: 여러 곳에서 호환성이 깨지는 변경을 한꺼번에 적용해도 프로젝트가 감당할 수 있다.</li>
 <li><q lang="en">The new API is part of a simplification or refactor initiative</q>: 새 API가 단순화나 리팩터링 작업의 일부다.</li>
 </ul>
-<p>“저장소 안에서만 쓴다”는 첫째 조건의 근거일 뿐입니다. 옛 API를 지우기 전에 세 조건을 하나씩 확인하고, 셋이 모두 맞을 때 호출자를 다 옮기고 옛 API를 같은 변경에서 지웁니다. 하나라도 어긋나면 이 원칙이 다루는 경우가 아니니 따로 판단합니다.</p>
+<p>옛 API를 저장소 안에서만 쓴다고 해서 곧바로 지워도 되는 것은 아닙니다. “저장소 안에서만 쓴다”는 첫째 조건(기존 방식에 의존하는 외부 사용자가 없음)을 뒷받침할 뿐입니다. 옛 API를 지우기 전에 세 조건을 하나씩 확인하고 셋이 모두 맞을 때 호출자를 다 옮기고 옛 API를 같은 변경에서 지웁니다. 하나라도 어긋나면 이 원칙이 다루는 경우가 아니니 따로 판단합니다.</p>
 <details class="deep"><summary>테스트 규칙과 플레이북, 같은 쪽을 가리키는 원칙</summary>
 <p>원칙 파일의 본문은 짧습니다. 첫 문장은 머리말 설명에 있고, 본문에는 테스트에 관한 한 줄과 위의 적용 조건 세 줄이 전부입니다.</p>
 <blockquote lang="en">Update tests to assert the new contract, and delete tests that only protect pre-refactor implementation details</blockquote>
-<p>테스트는 새 계약(무엇을 받고 돌려주는지의 약속)을 확인하게 고치고, 리팩터링 전의 내부 구현만 지키던 테스트는 지우라고 합니다. 발동 조건은 옛 호출자가 남아 있는데 새 <em>내부</em> API를 들일 때입니다. 바깥 사람들이 쓰는 공개 라이브러리는 처음부터 이 원칙의 대상이 아닙니다.</p>
+<p>테스트는 새 계약(무엇을 받고 돌려주는지의 약속)을 확인하게 고치고 리팩터링 전의 내부 구현만 지키던 테스트는 지우라고 합니다. 적용 조건은 옛 호출자가 남아 있는데 새 <em>내부</em> API를 들일 때입니다. 바깥 사람들이 쓰는 공개 라이브러리는 처음부터 이 원칙의 대상이 아닙니다.</p>
 <p>리팩터링 플레이북 5단계가 이 원칙을 씁니다. API 모양을 바꿀 때는 모든 호출자를 옮기고 옛 API를 같은 작업에서 지우라고 한 뒤 이렇게 덧붙입니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></p>
 <blockquote lang="en">No compatibility shims, no parallel old-and-new paths.</blockquote>
 <p class="opening"><strong>호환성을 위한 shim을 남기지 말고 기존 코드와 새 코드를 나란히 유지하지도 마라.</strong></p>
@@ -242,7 +251,7 @@ function focusAgent(id: AgentId): void { /* input is trusted */ }</code></pre>
 <p class="opening"><strong>동시에 움직이는 작업들이 같은 파일, 브랜치, 키, 객체에 쓸 수 있다면 먼저 물어라. 정말 하나의 공유 객체가 필요한가, 아니면 서로 무관한 사실을 각자 내놓는 것인가?</strong></p>
 <p>둘째 문단은 차례를 정해야 할 때를 다룹니다.</p>
 <blockquote lang="en">Only when one shared write target is a real invariant, serialize access structurally (a lockfile, a single writer, sequential phases, compare-and-swap). Instructions are not concurrency control, and "we need a lock" is a smell to check first.</blockquote>
-<p class="opening"><strong>쓰는 대상이 하나여야 한다는 것이 진짜 불변식일 때만 구조로 접근 차례를 정하라. lockfile, 쓰는 쪽 하나만 두기, 단계를 차례로 나누기, compare-and-swap이 그 방법이다. 지시문은 동시성 제어가 아니며 “잠금이 필요하다”는 말은 먼저 의심해 볼 냄새다.</strong></p>
+<p class="opening"><strong>쓰는 대상이 하나여야 한다는 것이 진짜 불변식일 때만 구조로 접근 차례를 정하라. lockfile, 쓰는 쪽 하나만 두기, 단계를 차례로 나누기, compare-and-swap이 그 방법이다. 지시문은 동시성 제어가 아니며 “잠금이 필요하다”는 말은 설계를 먼저 의심해 봐야 한다는 신호다.</strong></p>
 <p>보조 에이전트에게 “같은 파일은 건드리지 마”라고 적어 두는 것은 지시문일 뿐입니다. 차례를 정해야 한다면 코드나 파일 구조가 강제하는 방법을 씁니다. 원칙 이름의 순서대로 나누기(separate)가 먼저고 줄 세우기(serialize)는 그다음입니다.</p>
 <p>가이드 8장은 병렬로 돌던 두 시도가 같은 브랜치에 쓰려 할 때 이렇게 말하라고 합니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
 <blockquote lang="en">separate before serializing shared state. give each attempt its own worktree, no locks.</blockquote>
@@ -309,13 +318,13 @@ function focusAgent(id: AgentId): void { /* input is trusted */ }</code></pre>
 <p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
 </section>
 
-<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0005-pstack-where-state-lives.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../reference/pstack-glossary.html">용어집</a><a href="../02-analysis/0005-pstack-where-state-lives.md">Obsidian 노트</a></nav>
+<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0005-pstack-where-state-lives.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../02-analysis/0005-pstack-where-state-lives.md">Obsidian 노트</a></nav>
 
 <section class="citations">
 <h2>참고문헌</h2>
 <p>개별 문서 버전 미표기 · pstack 플러그인 0.15.50 · 2026-12-02 수집 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력 398a4386</a></p>
 <p id="ref-1"><b>1) 구조 원칙이 정하는 것</b><br><q lang="en">The architecture principles decide where state, validation, and compatibility live</q> · 구조 원칙은 상태와 검사, 호환성이 어디에 놓일지를 정한다.<br>44번째 줄. 여섯 원칙 소개는 46번째 줄부터 51번째 줄까지. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/08-principles.md">docs/guide/08-principles.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/08-principles.md#L44-L51">인용 위치 열기</a></p>
-<p id="ref-2"><b>2) poteto-mode 원칙 목록의 구조 묶음</b><br><q lang="en">Read the leaf skill in full for any principle you apply.</q> · 적용하는 원칙은 원칙 스킬을 끝까지 읽어라. (33번째 줄의 첫 문장)<br>발동 조건은 50번째 줄부터 55번째 줄까지 각 항목의 첫 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L48-L55">인용 위치 열기</a></p>
+<p id="ref-2"><b>2) poteto-mode 원칙 목록의 구조 묶음</b><br><q lang="en">Read the leaf skill in full for any principle you apply.</q> · 적용하는 원칙은 원칙 스킬을 끝까지 읽어라. (33번째 줄의 첫 문장)<br>적용 조건은 50번째 줄부터 55번째 줄까지 각 항목의 첫 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L48-L55">인용 위치 열기</a></p>
 <p id="ref-3"><b>3) README 원칙 표의 구조 묶음</b><br><q lang="en">Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant.</q> · 먼저 공유를 없애라. 쓰는 쪽이 하나여야 하는 것이 진짜 불변식일 때만 구조로 차례를 정하라. (247번째 줄)<br>여섯 원칙의 행은 242번째 줄부터 247번째 줄까지. <a href="../01-originals/cursor--pstack/files/pstack/README.md">README.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/README.md#L242-L247">인용 위치 열기</a></p>
 <p id="ref-4"><b>4) model-the-domain 전문</b><br><q lang="en">Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files.</q> · 상태를 다루는 로직을 쓸 때, 코드가 많이 갈라지거나 같은 모양 가정을 여러 파일에서 되풀이할 때 적용하라. (3번째 줄 설명)<br>규칙은 9번째 줄, 다섯 쌍은 11번째 줄, 제동 문장은 13번째 줄, 건너뛴 신호는 15번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-model-the-domain/SKILL.md">skills/principle-model-the-domain/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-model-the-domain/SKILL.md#L1-L15">인용 위치 열기</a></p>
 <p id="ref-5"><b>5) 판별 유니온 예</b><br><q lang="en">Model variants with a literal discriminant.</q> · 여러 경우를 리터럴 이름표로 나눠 모델링하라. (30번째 줄의 첫 문장)<br>코드는 32번째 줄부터 41번째 줄까지. <a href="../01-originals/cursor--pstack/files/pstack/skills/typescript-best-practices/references/patterns.md">skills/typescript-best-practices/references/patterns.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/typescript-best-practices/references/patterns.md#L28-L41">인용 위치 열기</a></p>

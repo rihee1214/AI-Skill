@@ -23,7 +23,7 @@
 
 <section id="terms">
 <h2>먼저 알아 둘 말</h2>
-<p>보조 에이전트, 빌드, PR, CI, 워크트리는 <a href="../reference/pstack-glossary.html">용어집</a>에, 트렁크, 리베이스, 스택, 컨트롤 스킬은 <a href="0008-pstack-entry-and-playbooks.html#terms">6장</a>에 있습니다. 이 장의 핵심 읽기에 꼭 필요한 말은 아래 네 개입니다.</p>
+<p>보조 에이전트, 빌드, PR, CI, 워크트리는 아래 접힌 표에서, 트렁크, 리베이스, 스택, 컨트롤 스킬은 <a href="0008-pstack-entry-and-playbooks.html#terms">6장</a>에서 찾을 수 있습니다. 이 장의 핵심을 읽는 데 꼭 필요한 말은 아래 네 개입니다.</p>
 <table>
 <thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
 <tbody>
@@ -33,6 +33,18 @@
 <tr><th scope="row" id="term-patch-id">SHA와 patch-id</th><td>SHA는 커밋의 고유값이라 리베이스하면 바뀝니다. patch-id는 변경 내용으로 계산해 내용이 같으면 그대로입니다.</td></tr>
 </tbody>
 </table>
+<details class="recap"><summary>앞 장에서 나온 말 다시 보기</summary>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row">보조 에이전트</th><td>주 대화의 에이전트가 일부 작업을 떼어 맡기려고 따로 띄우는 에이전트입니다. 서브에이전트라고도 합니다. 맡은 일을 끝내면 결과를 주 대화에 돌려줍니다.</td></tr>
+<tr><th scope="row">빌드</th><td>작성한 코드를 실행할 수 있는 형태로 만드는 과정입니다. 빌드가 통과하면 코드가 오류 없이 만들어졌다는 뜻일 뿐, 기능이 의도대로 돌아간다는 뜻은 아닙니다.</td></tr>
+<tr><th scope="row">PR</th><td>Pull Request. 바꾼 코드를 본래 코드에 합쳐 달라고 올리는 요청입니다. 다른 사람이나 에이전트가 검토한 뒤 합칩니다.</td></tr>
+<tr><th scope="row">CI</th><td>코드를 올릴 때마다 빌드와 테스트를 자동으로 돌려 주는 시스템입니다.</td></tr>
+<tr><th scope="row">워크트리</th><td>저장소 하나를 여러 폴더에 동시에 꺼내 놓는 git 기능입니다. 에이전트마다 자기 폴더에서 일하면 서로의 파일을 덮어쓰지 않습니다.</td></tr>
+</tbody>
+</table>
+</details>
 <details class="deep"><summary>심화 읽기에 나오는 말</summary>
 <table>
 <thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
@@ -49,7 +61,7 @@
 <tr><th scope="row" id="term-statechart">상태 차트(statechart)</th><td>시스템이 어떤 상태에서 어떤 사건으로 어느 상태로 옮겨 가는지 그린 그림입니다. 상태 안에 하위 상태를 넣고 동시에 진행되는 부분을 나란히 그릴 수 있습니다.</td></tr>
 <tr><th scope="row" id="term-drift">드리프트</th><td>문서나 검증이 바뀐 코드를 따라가지 못해 실제와 어긋나는 것입니다.</td></tr>
 <tr><th scope="row" id="term-blast-radius">영향 범위(blast radius)</th><td>한 변경이 diff 바깥에서 깨뜨릴 수 있는 곳의 범위입니다.</td></tr>
-<tr><th scope="row" id="term-run-ceiling">병합 구간과 천장</th><td>Shipping에서 맨 아래부터 판정이 이어진 PR들이 병합 구간이고 그 가운데 맨 위 PR이 천장입니다.</td></tr>
+<tr><th scope="row" id="term-run-ceiling">병합 구간(run)과 맨 위 PR(ceiling)</th><td>Shipping에서 맨 아래부터 판정이 끊기지 않고 이어진 PR들이 병합 구간입니다. Shipping은 그 구간의 맨 위 PR까지만 병합하고 멈춥니다.</td></tr>
 <tr><th scope="row" id="term-flake">플레이크</th><td>코드에 문제가 없는데도 가끔 실패하는 테스트나 빌드입니다.</td></tr>
 <tr><th scope="row" id="term-force-push">force-push</th><td>원격 브랜치의 기록을 내 기록으로 덮어쓰는 push입니다.</td></tr>
 <tr><th scope="row" id="term-auto-merge">자동 병합·병합 큐</th><td>조건이 채워지면 알아서 병합하게 걸어 두는 기능과, 병합 요청을 줄 세워 차례로 처리하는 기능입니다.</td></tr>
@@ -203,7 +215,7 @@
 <p>이 절은 “빨라졌다”를 따집니다. 가이드는 전후 수치가 실수로 틀리기 가장 쉬운 증거라고 합니다. 데워진 캐시나 한쪽만 디버그 빌드인 측정도 그럴듯한 개선을 만들기 때문입니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
 <blockquote lang="en">Answer each question with evidence from a run, not a guess about the code. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup></blockquote>
 <p class="opening"><strong>질문마다 코드를 보고 짐작하지 말고 돌려 본 증거로 답하라.</strong></p>
-<p>일곱 질문은 이렇습니다. ① 왜 두 배가 아닌가, 곧 수치를 막는 병목은 무엇인가. ② 양쪽 다 운영 환경처럼 맞췄나. ③ 디스크·네트워크 대역폭이나 코어 수 같은 물리 한계를 넘지 않았나. ④ 오류나 틀린 출력은 없었나. ⑤ 재현되나. 비교하는 양쪽을 A, B, A, B처럼 번갈아 각각 5번 이상 돌려 중앙값과 범위를 낸다. 실행마다 흔들리는 폭보다 작은 차이는 측정할 만한 차이가 아니다. ⑥ 사용자가 기다리는 전체 경로에서 의미가 있나. ⑦ 측정 구간 안에서 일이 실제로 일어났나. 보고는 빨라짐, 느려짐, 측정할 만한 차이 없음, 판단 불가 가운데 하나로 시작하고 단위를 붙인 수치, 실행 횟수, 범위, 병목을 적습니다. 차이가 있다면서 병목을 대지 못하거나 한쪽을 튜닝하지 않았거나 ④와 ⑦을 확인하지 못했으면 판단 불가입니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup></p>
+<p>일곱 질문은 이렇습니다. ① 왜 두 배가 아닌가, 곧 수치를 막는 병목은 무엇인가. ② 양쪽 다 운영 환경처럼 맞췄나. ③ 디스크·네트워크 대역폭이나 코어 수 같은 물리 한계를 넘지 않았나. ④ 오류나 틀린 출력은 없었나. ⑤ 재현되나. 비교하는 양쪽을 A, B, A, B처럼 번갈아 각각 5번 이상 돌려 중앙값과 범위를 낸다. 실행마다 흔들리는 폭보다 작은 차이는 측정할 만한 차이가 아니다. ⑥ 사용자가 기다리는 전체 경로에서 의미가 있나. ⑦ 측정 구간 안에서 일이 실제로 일어났나. 보고는 빨라짐, 느려짐, 측정할 만한 차이 없음, 판단 불가 가운데 하나로 시작하고 단위를 붙인 수치, 실행 횟수, 범위, 병목을 적습니다. 차이가 있다면서 병목을 설명하지 못하거나 한쪽을 튜닝하지 않았거나 ④와 ⑦을 확인하지 못했으면 판단 불가입니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup></p>
 <details class="deep"><summary>일곱 질문의 원문과 쓰는 법</summary>
 <p>돌리기 전에 내보낼 주장을 문장으로 적고 측정 스크립트와 컴퓨터 부하를 봅니다.</p>
 <table>
@@ -259,16 +271,16 @@
 
 <section id="shipping">
 <h2>Shipping: 검증된 것만 아래부터 병합하기 <span class="level core">핵심</span></h2>
-<p>그러면 병합은 누가 할까요? 사람이 <code>/poteto-mode land the stack.</code>이라고 말해야 Shipping 플레이북이 움직입니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup> Shipping은 세 가지를 확인한 PR만 병합합니다.</p>
+<p>그러면 병합은 누가 할까요? 초록불이 된 PR 묶음을 병합하라는 요청이 오면 poteto-mode가 Shipping 플레이북으로 보냅니다. 가이드는 그 요청의 예로 <code>/poteto-mode land the stack.</code>을 듭니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup> Shipping은 세 가지를 확인한 PR만 병합합니다.</p>
 <ol>
 <li><b>PR마다 따로 검증한다.</b> PR 하나에 새 검증 에이전트 하나가 붙어 사용자처럼 실행해 보고 <code>PASS</code>, <code>PASS+NOTES</code>, <code>FAIL</code> 가운데 하나의 판정을 남긴다.</li>
-<li><b>맨 아래부터 이어진 구간만 병합한다.</b> 가장 아래의 병합 안 된 PR부터 올라가다가 <code>PASS</code>나 <code>PASS+NOTES</code>를 받지 못한 첫 PR에서 멈춘다. 그 아래가 병합 구간이고 구간의 맨 위가 천장이다.</li>
+<li><b>맨 아래부터 이어진 구간만 병합한다.</b> 가장 아래의 병합 안 된 PR부터 올라가다가 <code>PASS</code>나 <code>PASS+NOTES</code>를 받지 못한 첫 PR에서 멈춘다. 그 아래가 병합 구간이고, 구간의 맨 위 PR까지만 병합한다.</li>
 <li><b>판정이 지금 코드를 설명하는지 다시 본다.</b> 리베이스하면 SHA가 바뀌므로 판정 때와 지금의 patch-id를 비교한다.</li>
 </ol>
-<p>그다음 하나씩 병합해 결과를 다시 읽고 천장에서 멈춥니다. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup> 첫째 조건의 이유는 이렇습니다.</p>
+<p>그다음 하나씩 병합해 결과를 다시 읽고 구간의 맨 위 PR에서 멈춥니다. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup> 첫째 조건의 이유는 이렇습니다.</p>
 <blockquote lang="en">Only a verdict from an agent that did not write the code counts, because an author checks what it meant to build. Green CI and an approving bot review are not verdicts, because neither runs the change as a user would. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup></blockquote>
 <p class="opening"><strong>코드를 쓰지 않은 에이전트의 판정만 인정한다. 작성자는 만들려던 것을 확인하기 때문이다. 초록불 CI와 봇의 승인은 판정이 아니다. 둘 다 사용자처럼 실행해 보지 않기 때문이다.</strong></p>
-<p>검증된 PR이라도 아래에 검증 안 된 PR이 있으면 기다립니다. 위를 병합하면 아래의 틈까지 끌려 들어가기 때문입니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></p>
+<p>검증된 PR이라도 아래에 검증 안 된 PR이 있으면 기다립니다. 위의 PR은 아래 PR의 코드 위에 쌓여 있어서 아래 PR 없이는 병합할 수 없기 때문입니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup></p>
 <details class="deep"><summary>여섯 단계 전체와 예외</summary>
 <blockquote lang="en">You own what lands. Verify each PR independently, land only the verified run from the root, then keep your hands off the stack. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup></blockquote>
 <p class="opening"><strong>병합되는 것이 네 몫이다. PR마다 따로 검증하고 맨 아래부터 검증된 구간만 병합한 뒤 스택에서 손을 떼라.</strong></p>
@@ -278,7 +290,7 @@
 <li><b>판정이 지금 코드를 설명하는지 확인.</b> <q lang="en">A verdict covers a patch, and a chain rebase moves every PR above it to a new SHA without failing any check.</q> 테스트, 문서, 린트 설정만 달라졌다면 두 SHA의 빌드 결과가 노이즈 말고는 같을 때 옛 결과를 인정하고 노이즈는 파일과 함께 보고합니다. 달라진 부분 자체는 새로 확인합니다.</li>
 <li><b>하나씩 병합하고 다시 읽기.</b> <q lang="en">a merge command can report success when a merge queue only queued the PR, and a requested auto-merge is not a merge</q> 큐에 넣기만 해도 성공이라 하고 자동 병합 예약은 병합이 아니기 때문입니다.</li>
 <li><b>병합 중 스택에 손대지 않기.</b> <q lang="en">If a merge stalls, find out why before you change anything.</q></li>
-<li><b>천장에서 멈추기.</b> <q lang="en">Extending the run takes new verdicts, so it is a new pass through step 1.</q> 더 가려면 1단계부터 다시 합니다. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup></li>
+<li><b>구간의 맨 위 PR에서 멈추기.</b> <q lang="en">Extending the run takes new verdicts, so it is a new pass through step 1.</q> 더 가려면 1단계부터 다시 합니다. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup></li>
 </ol>
 <p>가이드는 둘째 단계를 <q lang="en">A verified PR sitting above an unverified one waits, because merging it would pull the gap in underneath.</q>라고 풀어 씁니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup> 플레이북은 “아래 코드 없이는 병합할 수 없다”를, 가이드는 “병합하면 틈이 딸려 들어간다”를 이유로 듭니다. 같은 규칙을 두 쪽에서 설명한 셈입니다.</p>
 </details>
@@ -296,10 +308,10 @@
 
 <section id="human">
 <h2>어떤 결정은 사람이 내려야 할까</h2>
-<p>확인은 에이전트에게 넘어갔지만 병합할지는 끝까지 사람이 정합니다.</p>
+<p>확인은 에이전트에게 넘어갔습니다. 병합은 보통 사람이 요청할 때 합니다. 에이전트가 스스로 병합까지 가는 것은 운영자가 미리 허락한 대기열 안에서뿐입니다(<a href="0013-pstack-run-unattended.html">11장</a>의 Autopilot-full).</p>
 <details class="deep"><summary>원문이 사람 몫으로 남긴 자리 다섯 곳</summary>
 <ul>
-<li><b>병합할지.</b> Babysit은 승인을 기다리고 Shipping은 사람이 말해야 시작해 천장에서 멈춥니다.</li>
+<li><b>병합할지.</b> Babysit은 승인을 기다리고 Shipping은 병합 요청을 받아야 시작하고 구간의 맨 위 PR에서 멈춥니다.</li>
 <li><b>위험한 일.</b> Babysit은 충돌을 풀지 않고 알리며 결제, 데이터, 인증, 보안 댓글은 사람에게 올립니다.</li>
 <li><b>명세.</b> Visual parity에서 <q lang="en">If the baseline looks wrong, stop and ask, don't edit it.</q> <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></li>
 <li><b>제품 코드.</b> 형식 검증이 버그를 찾아도 요청 없이는 고치지 않고 maintain-verification-skill은 망가진 앱을 보고만 합니다.</li>
@@ -326,7 +338,7 @@
 <label for="reader-answer">내 답</label>
 <textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
 <details><summary>쓴 뒤에 예시 답과 대조하기</summary>
-<p>30%는 benchmark-checklist로 따져야 해. 바꾸기 전과 후를 각각 몇 번 돌렸는지, 양쪽을 5번 이상씩 번갈아 돌려서 중앙값이랑 범위를 냈는지 묻고 병목이 뭔지 대라고 해. 30%가 실행마다 흔들리는 폭보다 작으면 차이라고 할 수 없어. 양쪽 다 운영처럼 맞췄는지, 오류는 없었는지, 측정 구간 안에서 일이 진짜 일어났는지도 물어. 차이가 있다면서 병목을 못 대거나 한쪽이 튜닝 안 됐거나 ④랑 ⑦을 못 봤으면 판단 불가라고 원문에 적혀 있어. 한 번 잰 대략이라면 한 번이라고 밝히라고 해야 하고 ④랑 ⑦은 그래도 봐야 해.</p>
+<p>30%는 benchmark-checklist로 따져야 해. 바꾸기 전과 후를 각각 몇 번 돌렸는지, 양쪽을 5번 이상씩 번갈아 돌려서 중앙값이랑 범위를 냈는지 묻고 병목이 무엇인지 설명하라고 해. 30%가 실행마다 흔들리는 폭보다 작으면 차이라고 할 수 없어. 양쪽 다 운영처럼 맞췄는지, 오류는 없었는지, 측정 구간 안에서 일이 진짜 일어났는지도 물어. 차이가 있다면서 병목을 못 대거나 한쪽이 튜닝 안 됐거나 ④랑 ⑦을 못 봤으면 판단 불가라고 원문에 적혀 있어. 한 번 잰 대략이라면 한 번이라고 밝히라고 해야 하고 ④랑 ⑦은 그래도 봐야 해.</p>
 <p>“안전합니다”는 blast-radius 기준으로는 1단계, 그러니까 말뿐이야. 그것만으로는 가치가 없다고 했지. 안전의 근거가 되는 사실이 뭔지, 그걸 다섯 단계 중 어디까지 증명했는지 묻고 증명 못 했으면 unproven이라고 쓰라고 해.</p>
 <p>병합은 이 보고만으로 못 정해. Shipping은 초록불 CI를 판정으로 안 치니까 코드를 안 쓴 에이전트의 PASS나 PASS+NOTES가 이 PR에 있는지 먼저 봐야 해. 이 PR이 맨 위라고 했으니까 아래 PR들도 맨 아래부터 판정이 끊기지 않았는지 확인해야 해. 판정 뒤에 리베이스됐으면 patch-id가 같은지도 봐야 해. 셋이 다 맞아도 Babysit은 초록불이어도 병합 안 하고 Shipping은 내가 land the stack이라고 해야 움직여. 병합할지는 내가 정해.</p>
 <p><small>이 답이 좋은 이유: 수치에는 benchmark-checklist의 질문과 판단 불가 조건을, 안전 주장에는 blast-radius의 다섯 단계를 들었습니다. 병합은 Shipping의 세 조건을 모두 확인하고 보고에 빠진 정보(판정, 아래 PR, patch-id)를 무엇을 더 확인할지로 바꿔 적었습니다.</small></p>
@@ -346,7 +358,7 @@
 <p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
 </section>
 
-<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0012-pstack-prove-and-ship.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../reference/pstack-glossary.html">용어집</a><a href="../02-analysis/0012-pstack-prove-and-ship.md">Obsidian 노트</a></nav>
+<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0012-pstack-prove-and-ship.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../02-analysis/0012-pstack-prove-and-ship.md">Obsidian 노트</a></nav>
 
 <section class="citations">
 <h2>참고문헌</h2>

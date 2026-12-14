@@ -86,7 +86,7 @@ Tan이 이 개념을 참고했다는 뜻이 아닙니다. 원칙을 이해하는
 
 판단 단계에서 다룰 질문: 내 작업에서 “뒤집기 비싼 결정”은 무엇이고, 그 비용이 후보 여럿을 돌리는 비용보다 정말 클까요?
 
-[수업](../lessons/0010-pstack-design-before-code.html) · [수업 질문](../lessons/0010-pstack-design-before-code.html#recall) · [HTML 복습 노트](../reference/0010-pstack-design-before-code.html) · [전체 목차](../reference/pstack-course.html) · [용어집](../reference/pstack-glossary.html)
+[수업](../lessons/0010-pstack-design-before-code.html) · [수업 질문](../lessons/0010-pstack-design-before-code.html#recall) · [HTML 복습 노트](../reference/0010-pstack-design-before-code.html) · [전체 목차](../reference/pstack-course.html)
 
 ## 참고문헌
 

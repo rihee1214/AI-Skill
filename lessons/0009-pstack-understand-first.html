@@ -23,7 +23,7 @@
 
 <section id="terms">
 <h2>먼저 알아 둘 말</h2>
-<p>보조 에이전트, 컨텍스트 창, 플레이북, PR은 <a href="../reference/pstack-glossary.html">용어집</a>에, 라우팅과 MCP 도구는 <a href="0008-pstack-entry-and-playbooks.html#terms">6장</a>에 있습니다. 이 장에서 처음 나오는 말은 아래와 같습니다.</p>
+<p>보조 에이전트, 컨텍스트 창, 플레이북, PR은 아래 접힌 표에, 라우팅과 MCP 도구는 <a href="0008-pstack-entry-and-playbooks.html#terms">6장</a>에 있습니다. 이 장에서 처음 나오는 말은 아래에 모았습니다.</p>
 <table>
 <thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
 <tbody>
@@ -35,6 +35,17 @@
 <tr><th scope="row" id="term-mental-model">정신 모형(mental model)</th><td>시스템이 어떻게 돌아가는지 머릿속에 그려 둔 그림입니다.</td></tr>
 </tbody>
 </table>
+<details class="recap"><summary>앞 장에서 나온 말 다시 보기</summary>
+<table>
+<thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
+<tbody>
+<tr><th scope="row">보조 에이전트</th><td>주 대화의 에이전트가 일부 작업을 떼어 맡기려고 따로 띄우는 에이전트입니다. 서브에이전트라고도 합니다. 맡은 일을 끝내면 결과를 주 대화에 돌려줍니다.</td></tr>
+<tr><th scope="row">컨텍스트 창</th><td>에이전트가 한 번에 기억하고 참고할 수 있는 대화와 자료의 분량입니다. 가득 차면 앞의 내용을 잊거나 줄여야 하므로 아껴 써야 합니다.</td></tr>
+<tr><th scope="row">플레이북</th><td>작업 종류별로 해야 할 단계를 순서대로 적어 둔 문서입니다. pstack에는 22가지가 있습니다. 스킬이 아니라 poteto-mode 폴더 안에 있는 문서여서 슬래시 명령으로 부를 수는 없습니다. 운영 분야에서 장애 대응 절차를 적어 두는 플레이북·런북(Google SRE)과 같은 낱말입니다(<a href="../lessons/0008-pstack-entry-and-playbooks.html#background">6장 배경지식</a>).</td></tr>
+<tr><th scope="row">PR</th><td>Pull Request. 바꾼 코드를 본래 코드에 합쳐 달라고 올리는 요청입니다. 다른 사람이나 에이전트가 검토한 뒤 합칩니다.</td></tr>
+</tbody>
+</table>
+</details>
 <details class="deep"><summary>심화 읽기에서 쓰는 말 세 개</summary>
 <p>팬아웃은 <a href="0003-pstack-how-much-to-build.html#terms">1장</a>에서 풀었습니다.</p>
 <table>
@@ -78,11 +89,11 @@
 <p>how는 앞 절에서 말한 맥락 가운데 “지금 코드가 어떻게 돌아가나”를 채웁니다. 처음 보는 모듈을 고치거나 새 코드를 어디에 둘지 정할 때 부릅니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
 <blockquote lang="en">Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation.</blockquote>
 <p class="opening"><strong>하위 시스템의 구조, 실행 흐름, 처음 온 사람을 위한 정신 모형을 설명한다. 동기는 why를 써라.</strong></p>
-<p>how는 읽기 전용 보조 에이전트 하나에게 코드를 탐색해 이 영역을 모르는 선배 엔지니어가 읽을 설명을 쓰게 합니다. 주 대화는 그 결과를 보여 주되 <q lang="en">Do not substantially rewrite it.</q>, 곧 크게 고쳐 쓰지 말라고 합니다. <small>아래는 해석입니다. 탐색을 보조 에이전트에 맡기면 읽은 코드가 주 대화의 컨텍스트 창에 쌓이지 않습니다. 고쳐 쓰지 말라는 문장은 코드를 읽지 않은 주 대화가 설명을 덧칠하지 못하게 막습니다.</small></p>
+<p>how는 읽기 전용 보조 에이전트 하나에게 코드를 탐색해 이 영역을 모르는 숙련된 엔지니어가 읽을 설명을 쓰게 합니다. 주 대화는 그 결과를 보여 주되 <q lang="en">Do not substantially rewrite it.</q>, 곧 크게 고쳐 쓰지 말라고 합니다. <small>아래는 해석입니다. 탐색을 보조 에이전트에 맡기면 읽은 코드가 주 대화의 컨텍스트 창에 쌓이지 않습니다. 고쳐 쓰지 말라는 문장은 코드를 읽지 않은 주 대화가 설명을 덧칠하지 못하게 막습니다.</small></p>
 <details class="deep"><summary>how 원문의 나머지와 쓰는 법</summary>
 <p>머리말 설명의 앞부분은 “X는 어떻게 동작하나”, 고치기 전에 코드 따라가 보기, 배치 질문(어디에 둬야 하나, 어느 패키지가 맡나, 이 층이 맞나)을 듭니다. 본문은 범위가 모호하면 자기 해석을 밝히고 탐색하라고 합니다. 사용자가 방향을 바꿀 수 있기 때문입니다. 1단계는 <code>generalPurpose</code> 종류의 보조 에이전트 하나를 <code>readonly: true</code>로 띄우고 사용자의 질문과 함께 이 지시문을 건넵니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
 <blockquote lang="en">You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model.</blockquote>
-<p class="opening"><strong>너는 선배 엔지니어를 위한 구조 설명을 쓴다. 코드베이스를 탐색하라. 이 영역을 모르는 선배 엔지니어가 읽고 나서 탄탄한 정신 모형을 갖게 되는 설명을 써라.</strong></p>
+<p class="opening"><strong>너는 숙련된 엔지니어를 위한 구조 설명을 쓴다. 코드베이스를 탐색하라. 이 영역을 모르는 숙련된 엔지니어가 읽고 나서 탄탄한 정신 모형을 갖게 되는 설명을 써라.</strong></p>
 <p>2단계는 그 결과를 보여 주는 것입니다. 알아보기 쉽게 다듬거나 대화의 맥락을 덧붙이는 정도는 괜찮다고 합니다.</p>
 <p><b>어떻게 쓰나.</b> 가이드의 예시 요청입니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></p>
 <pre><code>/how do we dedupe notifications? is there an n+1 when we look up subscribers?</code></pre>
@@ -114,7 +125,7 @@
 <p>how와 why는 설명을 따로 돌려줍니다. 둘을 합치는 일은 내 몫으로 남습니다. 동료의 PR을 검토하거나 처음 맡은 하위 시스템을 정말로 이해해야 할 때는 그 일을 teach에 맡깁니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></p>
 <blockquote lang="en">You explain what a thing is, how it works, and why it's built that way, in one plain account at the person's pace. The goal is that they understand it, not that you change anything.</blockquote>
 <p class="opening"><strong>그것이 무엇인지, 어떻게 동작하는지, 왜 그렇게 만들었는지를 쉬운 설명 하나로 그 사람의 속도에 맞춰 설명한다. 목표는 그 사람이 이해하는 것이지 네가 무언가를 바꾸는 것이 아니다.</strong></p>
-<p>teach는 how와 why를 실제로 불러 찾은 것을 쉬운 설명 하나로 섞습니다. 말은 자유롭게 바꾸되 why의 확신 표현은 그대로 둡니다. 그 얼버무림은 문체가 아니라 조사 결과이기 때문입니다(<q lang="en">its hedges are findings, not style</q>). 4단계는 <q lang="en">No quizzes. No pacing theater.</q>라고 적어 퀴즈와 속도 연출을 금합니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> 설명은 강의나 공연이 아니라 대화여야 한다는 것이 원문의 근거입니다.</p>
+<p>teach는 how와 why를 실제로 불러 찾은 것을 쉬운 설명 하나로 섞습니다. 말은 자유롭게 바꾸되 why가 쓴 확신의 정도를 나타내는 표현은 그대로 둡니다. 확신을 낮춘 말투도 문체가 아니라 조사 결과이기 때문입니다(<q lang="en">its hedges are findings, not style</q>). 4단계는 <q lang="en">No quizzes. No pacing theater.</q>라고 적어 퀴즈와 속도 연출을 금합니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> 원문은 그 근거로 설명이 강의나 공연이 되면 안 되고 대화여야 한다고 적습니다.</p>
 <details class="deep"><summary>teach의 다섯 단계, 문장 규칙, 쓰는 법</summary>
 <table>
 <thead><tr><th scope="col">단계</th><th scope="col">하는 일</th></tr></thead>
@@ -266,7 +277,7 @@
 <details><summary>쓴 뒤에 예시 답과 대조하기</summary>
 <p>(가) 숫자가 왜 5인지는 why가 답해. why는 코드가 아니라 기록에서 답한다고 했으니까 그 숫자를 들여온 커밋이랑 PR 토론, 그 뒤 변경을 읽고 저자가 쓴 건 인용하고 자기 추론은 추론이라고 표시해. 그런데 3으로 낮췄을 때 어디가 영향을 받는지는 기록이 아니라 지금 코드에 있어. 그건 how 몫이야. 읽기 전용 보조 에이전트가 코드를 탐색해서 재시도가 어디서 어떻게 도는지 구조 설명을 써 와. 그러니까 이번엔 둘 다 필요하고, 둘을 엮어 한 번에 듣고 싶으면 teach를 부르면 돼.</p>
 <p>(나) 가이드가 “nobody wrote down why” is itself an answer라고 했어. 이유가 없다는 게 아니라 이유가 적혀 있지 않다는 답이야. 그것만 보고 맘대로 바꿔도 된다고 결론 내리면 안 돼. 더 확인할 건 세 가지야. 먼저 why가 커밋만 보고 멈췄는지, 흔적이 빈약할 때 다른 자료까지 읽었는지. 다음으로 how 설명에서 이 한도에 기대는 코드가 어디인지. 마지막으로 그 숫자 주변에 되돌린 수정이나 장애 신고 같은 게 있는지. 이건 recall이 말한 공유 기록 쪽이야.</p>
-<p>(다) 가이드는 건너뛰지 말라고 하고 “/how first is cheaper than the second bug”라고 했어. 근데 이건 모형 없이 고치는 경우 얘기야. 이번엔 처음 보는 모듈이라 거기에 해당해. 동시에 원문은 크기를 질문에 맞추라고 했고(teach는 작은 변경이면 하나로 충분할 수 있다고 함), recall도 사용자가 상태를 이미 다 줬으면 조사를 건너뛰어. 그러니 “한 줄이니까 건너뛴다”가 아니라 내가 이 코드를 이미 아는지가 기준이야. 이미 안다고 말할 근거가 뭔지는 아직 판단 못 했어. 판단 단계에서 따져 볼 거리야.</p>
+<p>(다) 가이드는 건너뛰지 말라고 하고 “/how first is cheaper than the second bug”라고 했어. 근데 이건 모형 없이 고치는 경우 얘기야. 이번엔 처음 보는 모듈이라 거기에 해당해. 동시에 원문은 크기를 질문에 맞추라고 했고(teach는 작은 변경이면 하나로 충분할 수 있다고 함), recall도 사용자가 상태를 이미 다 줬으면 조사를 건너뛰어. 그러니 원문을 보면 “한 줄이니까 건너뛴다”는 근거가 되지 않아. 내 생각엔 내가 이 코드를 이미 아는지가 기준이 될 것 같아. 이미 안다고 말할 근거가 뭔지는 아직 판단 못 했어. 판단 단계에서 따져 볼 거리야.</p>
 <p><small>이 답이 좋은 이유: (가)에서 두 스킬의 근거(기록과 지금의 코드)를 나눠 둘 다 필요한 까닭을 댔습니다. (나)에서 “기록에 없다”를 허락으로 읽지 않고 더 확인할 것을 본문(why의 ‘다른 자료’, how의 실행 흐름, recall의 공유 기록)에서 찾았습니다. (다)에서 원문의 주장이 걸어 둔 조건(모형 없이 고칠 때)과 제동 장치(크기를 질문에 맞춤)를 함께 확인했습니다.</small></p>
 </details>
 </section>
@@ -283,7 +294,7 @@
 <p>이해가 안 되는 문장이나 모르는 말이 있으면 그 문장을 그대로 복사해서 물어보세요. 다음 장을 쓸 때 반영하겠습니다.</p>
 </section>
 
-<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0009-pstack-understand-first.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../reference/pstack-glossary.html">용어집</a><a href="../02-analysis/0009-pstack-understand-first.md">Obsidian 노트</a></nav>
+<nav aria-label="관련 자료"><a href="../reference/pstack-course.html">전체 목차</a><a href="../reference/0009-pstack-understand-first.html">복습 노트</a><a href="../reference/pstack-catalog.html">스킬 카탈로그</a><a href="../02-analysis/0009-pstack-understand-first.md">Obsidian 노트</a></nav>
 
 <section class="citations">
 <h2>참고문헌</h2>

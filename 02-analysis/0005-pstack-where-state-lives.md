@@ -46,7 +46,7 @@
 
 ## 여섯 원칙 한눈에
 
-| 원칙 | 발동 조건 | 무엇을 어디에 | 확인하는 법 |
+| 원칙 | 적용 조건 | 무엇을 어디에 | 확인하는 법 |
 | --- | --- | --- | --- |
 | model-the-domain | 상태를 다루는 로직, 많은 분기, 여러 파일에 되풀이되는 모양 가정 | 상태와 규칙을 구조 하나에 | 둘째 불리언이나 늘어나는 if/else 사슬이 없는가 |
 | boundary-discipline | 검증, 오류 처리, 프레임워크 어댑터 연결 | 검사를 경계에, 업무 로직을 순수 함수에 | 지금 경계를 넘는 데이터인가 |
@@ -55,7 +55,7 @@
 | migrate-callers-then-delete-legacy-apis | 옛 호출자가 있는데 새 내부 API를 들일 때. 단 세 적용 조건을 모두 확인 | 호출부를 수정하면서 옛 API도 함께 삭제 | 호환성 계층이 남아 있거나 기존 코드와 새 코드가 같은 일을 하고 있지는 않은가 |
 | separate-before-serializing-shared-state | 동시에 도는 작업들이 같은 파일, 브랜치, 키, 객체에 쓸 때 | 쓰는 곳을 작업마다 따로 | “잠금이 필요하다” 전에 나눌 수 있는지 봤는가 |
 
-발동 조건은 poteto-mode 원칙 목록에서 옮겼습니다. [[#참고문헌 9|9)]] “무엇을 어디에”와 “확인하는 법”은 이 노트가 원칙 파일을 요약해 쓴 열입니다.
+적용 조건은 poteto-mode 원칙 목록에서 옮겼습니다. [[#참고문헌 9|9)]] “무엇을 어디에”와 “확인하는 법”은 이 노트가 원칙 파일을 요약해 쓴 열입니다.
 
 ## typescript-best-practices 규칙 표
 
@@ -100,7 +100,7 @@ Tan이 이 개념을 참고했다는 뜻이 아닙니다. 원칙을 이해하는
 - **원문.** migrate-callers-then-delete-legacy-apis는 세 조건이 맞을 때만 적용된다. [[#참고문헌 5|5)]] **해석.** 호출자가 다른 팀 저장소에 있거나 배포 시점이 다른 서비스라 한 번에 옮길 수 없을 때 어떻게 할지는 원문에 없다.
 - **해석.** 상태 기계는 상태가 둘뿐인 곳에서는 읽을 것만 늘릴 수 있다. 타입을 어디까지 강화할지도 원칙 파일이 정하지 않는다.
 
-[수업](../lessons/0005-pstack-where-state-lives.html) · [수업 질문](../lessons/0005-pstack-where-state-lives.html#recall) · [HTML 복습 노트](../reference/0005-pstack-where-state-lives.html) · [전체 목차](../reference/pstack-course.html) · [용어집](../reference/pstack-glossary.html)
+[수업](../lessons/0005-pstack-where-state-lives.html) · [수업 질문](../lessons/0005-pstack-where-state-lives.html#recall) · [HTML 복습 노트](../reference/0005-pstack-where-state-lives.html) · [전체 목차](../reference/pstack-course.html)
 
 ## 참고문헌
 
@@ -156,7 +156,7 @@ Tan이 이 개념을 참고했다는 뜻이 아닙니다. 원칙을 이해하는
 
 **poteto-mode 원칙 목록의 구조 묶음**  
 “Read the leaf skill in full for any principle you apply.” · 적용하는 원칙은 원칙 스킬을 끝까지 읽어라. (33번째 줄의 첫 문장)  
-발동 조건은 50번째 줄부터 55번째 줄까지 각 항목의 첫 문장. [skills/poteto-mode/SKILL.md](../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md) · [인용 위치 열기](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L48-L55)
+적용 조건은 50번째 줄부터 55번째 줄까지 각 항목의 첫 문장. [skills/poteto-mode/SKILL.md](../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md) · [인용 위치 열기](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L48-L55)
 
 ### 참고문헌 10
 

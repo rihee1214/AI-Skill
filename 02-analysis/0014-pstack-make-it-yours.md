@@ -4,7 +4,7 @@
 
 ## 한 문단 요약
 
-이 장의 도구는 “같은 실패가 두 번 나오면 그때 더한다”는 기준을 공유합니다. setup-pstack은 확인한 모델만 적습니다. automate-me와 reflect는 여러 번 나타났거나 오래 맞을 교훈만 스킬에 남기고 correct는 두 번 일어난 실수를 구조·타입과 검사·테스트·문서 순서로 가장 높은 수준에서 막습니다. 고친 스킬은 눈가림 평가로 시험하고 기능 작업과 따로 내보냅니다.
+이 장의 도구는 한 번 겪은 일을 곧바로 규칙으로 만들지 않습니다. 다만 그 기준은 도구마다 다릅니다. setup-pstack은 확인한 모델만 적습니다. automate-me와 reflect는 여러 번 나타났거나 오래 맞을 교훈만 스킬에 남기고 correct는 두 번 일어난 실수를 구조·타입과 검사·테스트·문서 순서로 가장 높은 수준에서 막습니다. 고친 스킬은 눈가림 평가로 시험하고 기능 작업과 따로 내보냅니다.
 
 ## 기억할 원문
 
@@ -96,7 +96,7 @@ Tan이 이 개념들을 참고했다는 뜻이 아닙니다. 원칙을 이해하
 
 **해석**: 검사 하나하나가 유지할 코드이고 오탐이 많으면 경고가 무시됩니다. 평가 비용 때문에 평가를 건너뛰면 검증되지 않은 스킬 수정이 쌓입니다. 판단 단계에서는 검사를 더하는 비용과 손으로 바로잡는 비용이 언제 뒤집히는지 묻습니다.
 
-[수업](../lessons/0014-pstack-make-it-yours.html) · [수업 질문](../lessons/0014-pstack-make-it-yours.html#recall) · [HTML 복습 노트](../reference/0014-pstack-make-it-yours.html) · [전체 목차](../reference/pstack-course.html) · [용어집](../reference/pstack-glossary.html)
+[수업](../lessons/0014-pstack-make-it-yours.html) · [수업 질문](../lessons/0014-pstack-make-it-yours.html#recall) · [HTML 복습 노트](../reference/0014-pstack-make-it-yours.html) · [전체 목차](../reference/pstack-course.html)
 
 ## 참고문헌
 

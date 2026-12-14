@@ -44,7 +44,7 @@ guard-the-context-window는 컨텍스트 창에 남은 공간이 부족해지면
 
 ## 세 원칙 한눈에
 
-| 원칙 | 발동 조건 | 바뀌는 선택 | 작성자가 밝힌 이유 |
+| 원칙 | 적용 조건 | 바뀌는 선택 | 작성자가 밝힌 이유 |
 | --- | --- | --- | --- |
 | guard-the-context-window | 긴 출력, 큰 파일, 반복해서 읽는 자료, 팬아웃 계획 등으로 컨텍스트 창의 여유 공간이 줄어들 때 | 원자료를 직접 읽지 않고 보조 에이전트에게 맡긴다. 단계마다 파일 수와 턴 예산에 상한을 두고 장치에 드는 비용도 셈에 넣는다. | 넘치면 추론의 질이 떨어지고 압축 흔적이 생기며 진행이 멈춘다. |
 | never-block-on-the-human | 되돌릴 수 있는 일에서 “X를 할까요?”라고 묻고 싶을 때 | 묻지 않고 진행한 뒤 결과와 이유를 보여 준다. 되돌릴 수 없는 일만 확인받는다. 방향은 사람이 정한다. | 사람은 비동기로 감독하고 코드는 되돌릴 수 있으므로 틀린 결정이 기다리는 것보다 대개 싸다. |
@@ -85,7 +85,7 @@ Tan이 이 개념들을 참고했다는 뜻이 아닙니다. 원칙을 이해하
 - **해석** 쓸모없는 경고가 많아지면 사람도 에이전트도 검사를 무시하거나 끄는 쪽으로 피해 갈 수 있습니다. [[#참고문헌 10|10)]]
 - **판단 단계에서 다룰 질문.** 묻지 않고 진행하는 자율이 잘못된 방향의 작업량을 늘리는 때는 언제일까요? 자동 검사 규칙이 너무 많아지면 어떤 문제가 생길까요?
 
-[수업](../lessons/0007-pstack-delegation-and-lessons.html) · [수업 질문](../lessons/0007-pstack-delegation-and-lessons.html#recall) · [비용과 한계](../lessons/0007-pstack-delegation-and-lessons.html#tradeoff) · [HTML 복습 노트](../reference/0007-pstack-delegation-and-lessons.html) · [전체 목차](../reference/pstack-course.html) · [용어집](../reference/pstack-glossary.html)
+[수업](../lessons/0007-pstack-delegation-and-lessons.html) · [수업 질문](../lessons/0007-pstack-delegation-and-lessons.html#recall) · [비용과 한계](../lessons/0007-pstack-delegation-and-lessons.html#tradeoff) · [HTML 복습 노트](../reference/0007-pstack-delegation-and-lessons.html) · [전체 목차](../reference/pstack-course.html)
 
 ## 참고문헌
 
@@ -99,7 +99,7 @@ Tan이 이 개념들을 참고했다는 뜻이 아닙니다. 원칙을 이해하
 
 **never-block-on-the-human 전문**  
 “Since code changes are reversible and reviewable, a wrong decision usually costs less than blocking.” · 코드 변경은 되돌릴 수 있고 검토할 수 있으므로 잘못된 결정이 치르는 비용은 대개 멈춰 서는 비용보다 작다.  
-9번째 줄의 넷째 문장. 발동 조건은 3번째 줄, 본문 첫 문단은 9번째 줄 네 문장, 규칙은 11번째 줄부터 15번째 줄까지 다섯 줄. [skills/principle-never-block-on-the-human/SKILL.md](../01-originals/cursor--pstack/files/pstack/skills/principle-never-block-on-the-human/SKILL.md) · [인용 위치 열기](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-never-block-on-the-human/SKILL.md#L1-L15)
+9번째 줄의 넷째 문장. 적용 조건은 3번째 줄, 본문 첫 문단은 9번째 줄 네 문장, 규칙은 11번째 줄부터 15번째 줄까지 다섯 줄. [skills/principle-never-block-on-the-human/SKILL.md](../01-originals/cursor--pstack/files/pstack/skills/principle-never-block-on-the-human/SKILL.md) · [인용 위치 열기](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-never-block-on-the-human/SKILL.md#L1-L15)
 
 ### 참고문헌 3
 

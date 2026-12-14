@@ -35,7 +35,7 @@
 <section>
 <h2>여섯 원칙 한눈에</h2>
 <table class="inventory">
-<thead><tr><th scope="col">원칙</th><th scope="col">발동 조건</th><th scope="col">무엇을 어디에</th><th scope="col">확인하는 법</th></tr></thead>
+<thead><tr><th scope="col">원칙</th><th scope="col">적용 조건</th><th scope="col">무엇을 어디에</th><th scope="col">확인하는 법</th></tr></thead>
 <tbody>
 <tr><th scope="row">model-the-domain</th><td>상태를 다루는 로직, 많은 분기, 여러 파일에 되풀이되는 모양 가정</td><td>상태와 규칙을 구조 하나에</td><td>둘째 불리언이나 늘어나는 if/else 사슬이 없는가</td></tr>
 <tr><th scope="row">boundary-discipline</th><td>검증, 오류 처리, 프레임워크 어댑터 연결</td><td>검사를 경계에, 업무 로직을 순수 함수에</td><td>지금 경계를 넘는 데이터인가</td></tr>
@@ -45,7 +45,7 @@
 <tr><th scope="row">separate-before-serializing-shared-state</th><td>동시에 도는 작업들이 같은 파일, 브랜치, 키, 객체에 쓸 때</td><td>쓰는 곳을 작업마다 따로</td><td>“잠금이 필요하다” 전에 나눌 수 있는지 봤는가</td></tr>
 </tbody>
 </table>
-<p>발동 조건은 poteto-mode 원칙 목록에서 옮겼습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> “무엇을 어디에”와 “확인하는 법”은 이 노트가 원칙 파일을 요약해 쓴 열입니다.</p>
+<p>적용 조건은 poteto-mode 원칙 목록에서 옮겼습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> “무엇을 어디에”와 “확인하는 법”은 이 노트가 원칙 파일을 요약해 쓴 열입니다.</p>
 </section>
 
 <section id="typescript">
@@ -102,7 +102,7 @@
 </ul>
 </section>
 
-<nav aria-label="관련 자료"><a href="../lessons/0005-pstack-where-state-lives.html#recall">수업 질문</a><a href="pstack-catalog.html">스킬 카탈로그</a><a href="pstack-course.html">전체 목차</a><a href="pstack-glossary.html">용어집</a><a href="../02-analysis/0005-pstack-where-state-lives.md">Obsidian 노트</a></nav>
+<nav aria-label="관련 자료"><a href="../lessons/0005-pstack-where-state-lives.html#recall">수업 질문</a><a href="pstack-catalog.html">스킬 카탈로그</a><a href="pstack-course.html">전체 목차</a><a href="../02-analysis/0005-pstack-where-state-lives.md">Obsidian 노트</a></nav>
 
 <section class="citations">
 <h2>참고문헌</h2>
@@ -115,7 +115,7 @@
 <p id="ref-6"><b>6) separate-before-serializing-shared-state 전문</b><br><q lang="en">Apply when concurrent actors might write to the same file, branch, key, or state object.</q> · 동시에 움직이는 작업들이 같은 파일, 브랜치, 키, 상태 객체에 쓸 수 있을 때 적용하라. (3번째 줄 설명의 첫 문장)<br>본문은 9번째 줄과 11번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md">skills/principle-separate-before-serializing-shared-state/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md#L1-L11">인용 위치 열기</a></p>
 <p id="ref-7"><b>7) typescript-best-practices 규칙 표</b><br><q lang="en">Parse where data crosses in, into a named domain type.</q> · 데이터가 들어오는 곳에서 이름 있는 도메인 타입으로 파싱하라. (25번째 줄 경계 검증 행의 첫 문장)<br>원칙을 먼저 적용하라는 안내는 10번째 줄, 규칙 표는 12번째 줄부터 29번째 줄까지. <a href="../01-originals/cursor--pstack/files/pstack/skills/typescript-best-practices/SKILL.md">skills/typescript-best-practices/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/typescript-best-practices/SKILL.md#L10-L31">인용 위치 열기</a></p>
 <p id="ref-8"><b>8) 리팩터링 플레이북의 두 단계</b><br><q lang="en">The reshape must delete branches or invalid states, not add indirection.</q> · 모양을 바꾸면 분기나 잘못된 상태가 지워져야 하며 간접 참조를 더하면 안 된다. (8번째 줄 2단계의 셋째 문장)<br><q lang="en">For API reshapes, migrate every caller and delete the old API in the same wave</q> · API 모양을 바꿀 때는 모든 호출자를 옮기고 옛 API를 같은 작업에서 지워라. (11번째 줄 5단계의 둘째 문장 앞부분, 본문 인용은 셋째 문장) <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/refactoring.md">skills/poteto-mode/playbooks/refactoring.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/refactoring.md#L8-L11">인용 위치 열기</a></p>
-<p id="ref-9"><b>9) poteto-mode 원칙 목록의 구조 묶음</b><br><q lang="en">Read the leaf skill in full for any principle you apply.</q> · 적용하는 원칙은 원칙 스킬을 끝까지 읽어라. (33번째 줄의 첫 문장)<br>발동 조건은 50번째 줄부터 55번째 줄까지 각 항목의 첫 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L48-L55">인용 위치 열기</a></p>
+<p id="ref-9"><b>9) poteto-mode 원칙 목록의 구조 묶음</b><br><q lang="en">Read the leaf skill in full for any principle you apply.</q> · 적용하는 원칙은 원칙 스킬을 끝까지 읽어라. (33번째 줄의 첫 문장)<br>적용 조건은 50번째 줄부터 55번째 줄까지 각 항목의 첫 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/SKILL.md">skills/poteto-mode/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/SKILL.md#L48-L55">인용 위치 열기</a></p>
 <p id="ref-10"><b>10) Alexis King, “Parse, don’t validate” (2019-11-05)</b><br><q lang="en">in my mind, the difference between validation and parsing lies almost entirely in how information is preserved.</q> · 내가 보기에 검증과 파싱의 차이는 거의 전부 정보를 어떻게 남기느냐에 있다. (“The power of parsing” 절)<br><q lang="en">Ideally, this should happen at the boundary of your system, before any of the data is acted upon.</q> · 이상적으로는 데이터를 쓰기 전에 시스템 경계에서 해야 한다. (“Parsing, not validating, in practice” 절) <a href="https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/">lexi-lambda.github.io</a> · 2026-12-13 확인</p>
 <p id="ref-11"><b>11) RFC 9110 HTTP Semantics, 9.2.2절 Idempotent Methods</b><br><q lang="en">A request method is considered "idempotent" if the intended effect on the server of multiple identical requests with that method is the same as the effect for a single such request.</q> · 같은 요청을 여러 번 보낸 효과가 한 번 보낸 효과와 같으면 그 요청 방식은 멱등하다. (9.2.2절 첫째 문단의 첫 문장) <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2">rfc-editor.org</a> · 2026-12-13 확인</p>
 <p id="ref-12"><b>12) Stripe API 문서, Idempotent requests</b><br><q lang="en">When creating or updating an object, use an idempotency key. Then, if a connection error occurs, you can safely repeat the request without risk of creating a second object or performing the update twice.</q> · 객체를 만들거나 고칠 때 멱등성 키를 쓰면, 연결 오류가 나도 객체를 두 번 만들거나 두 번 고칠 걱정 없이 요청을 다시 보낼 수 있다. (첫 문단의 둘째·셋째 문장) <a href="https://docs.stripe.com/api/idempotent_requests">docs.stripe.com</a> · 2026-12-13 확인</p>

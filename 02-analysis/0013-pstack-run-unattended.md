@@ -80,7 +80,7 @@ Tan이 이 개념을 참고했다는 뜻이 아닙니다. 원칙을 이해하는
 
 판단 단계로 넘길 질문: 방향이 틀렸음을 이른 반복에서 알아채려면 확인 지점을 어디에 둬야 할까요?
 
-[수업](../lessons/0013-pstack-run-unattended.html) · [수업 질문](../lessons/0013-pstack-run-unattended.html#recall) · [HTML 복습 노트](../reference/0013-pstack-run-unattended.html) · [전체 목차](../reference/pstack-course.html) · [용어집](../reference/pstack-glossary.html)
+[수업](../lessons/0013-pstack-run-unattended.html) · [수업 질문](../lessons/0013-pstack-run-unattended.html#recall) · [HTML 복습 노트](../reference/0013-pstack-run-unattended.html) · [전체 목차](../reference/pstack-course.html)
 
 ## 참고문헌
 
