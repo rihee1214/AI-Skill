@@ -14,14 +14,14 @@
 <header>
 <p class="byline">Matt Pocock Skills · 이해 단계 · 6장</p>
 <h1>피드백 루프로 구현하기: 테스트 하나씩, 티켓 하나씩, 리뷰는 알맞은 때에</h1>
-<p><a href="0021-mattpocock-spec-and-tickets.html">4장</a>에서 대화를 명세와 티켓으로 바꿨습니다. 이번 장은 그 티켓을 코드로 만드는 세 스킬을 읽습니다. tdd는 테스트를 쓰는 규칙을 담은 스킬이고, implement와 implement-spec은 그 규칙대로 구현을 진행하는 사용자 호출 스킬입니다.</p>
-<p>이 장의 질문은 이것입니다. <b>코드가 의도대로 작동한다는 증거는 무엇이고, 티켓 하나를 구현할 때(implement)와 명세 전체를 하위 에이전트에게 나눠 구현할 때(implement-spec)는 그 증거를 언제 확인하는가?</b></p>
+<p><a href="0021-mattpocock-spec-and-tickets.html">4장</a>에서는 대화에서 합의한 내용을 명세와 티켓으로 정리했습니다. 이번 장에서는 티켓에 적힌 내용을 구현할 때 쓰는 세 가지 스킬을 읽습니다. tdd는 테스트를 쓰는 규칙을 담은 스킬이고, implement와 implement-spec은 그 규칙대로 구현을 진행하는 사용자 호출 스킬입니다.</p>
+<p><b>코드가 의도대로 작동한다는 증거는 무엇이고, 티켓 하나를 구현할 때(implement)와 명세 전체를 하위 에이전트에게 나눠 구현할 때(implement-spec)는 그 증거를 언제 확인하는가?</b></p>
 <p><small>학습 기준 원본: Matt Pocock Skills · 플러그인 버전 1.3.2 · 개별 버전 미표기 · 2026-12-02 수집 · fe3b143d · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p>
 <p class="read-guide"><b>핵심 읽기 약 11분 · 심화까지 약 35분.</b> 접힌 “심화 읽기” 상자는 건너뛰어도 복습 질문에 답할 수 있습니다.</p>
 <aside class="takeaways"><h2>이 장에서 기억할 판단</h2><ol>
-<li>에이전트가 자기가 만든 코드의 실제 동작을 모른 채 일하는 문제를 막으려고, tdd는 미리 합의한 경계에서 공개 인터페이스로 동작을 검사하라고 지시해 에이전트가 테스트를 쓰기 전에 검사할 경계를 적어 사용자에게 확인받게 합니다.</li>
-<li>테스트를 한꺼번에 먼저 쓰면 상상한 동작만 검사하게 되므로, tdd는 “한 번에 한 조각”이라는 규칙으로 에이전트가 테스트 하나의 실패와 통과를 본 뒤에야 다음 테스트를 쓰게 하고 리팩터링은 리뷰 단계로 넘깁니다.</li>
-<li>리뷰가 볼 변경이 없거나 아직 만들지 않은 기능을 결함으로 읽는 일을 막으려고, implement는 커밋한 뒤에 리뷰하고 implement-spec은 모든 티켓이 모인 뒤에 한 번 리뷰하도록 정해 에이전트가 비교할 범위가 갖춰졌을 때 리뷰를 부르게 합니다.</li>
+<li>에이전트가 자신이 만든 코드의 실제 동작을 모른 채 일하지 않도록 tdd는 미리 합의한 경계에서 공개 인터페이스로 동작을 검사하라고 지시하며 이에 따라 에이전트는 테스트를 쓰기 전에 검사할 경계를 적어 사용자에게 확인받습니다.</li>
+<li>테스트를 한꺼번에 먼저 쓰면 상상한 동작만 검사하게 되므로 tdd의 “한 번에 한 조각” 규칙에 따라 에이전트는 테스트 하나가 실패했다가 통과하는 것을 확인한 뒤에야 다음 테스트를 쓰고 리팩터링은 리뷰 단계로 넘깁니다.</li>
+<li>검토할 변경 사항이 없거나 미완성 기능을 결함으로 오인하는 일을 막기 위해 에이전트는 implement를 쓸 때는 커밋한 뒤에, implement-spec을 쓸 때는 모든 티켓이 모인 뒤에 한 번 리뷰를 요청합니다.</li>
 </ol></aside>
 <nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#why">왜 피드백 루프인가</a><a href="#good-test">판단 ① 합의한 경계</a><a href="#loop">판단 ② 한 번에 한 조각</a><a href="#background">배경지식</a><a href="#implement">판단 ③ 리뷰를 부르는 때</a><a href="#implement-spec">implement-spec</a><a href="#tradeoff">비용과 한계</a><a href="#summary">정리</a></nav>
 </header>
@@ -43,10 +43,10 @@
 
 <section id="why">
 <h2>왜 피드백 루프인가 <span class="level core">핵심</span></h2>
-<p><a href="0016-mattpocock-philosophy.html#failures">개관</a>에서 본 네 실패 가운데 셋째는 무엇을 만들지 합의했는데도 코드가 의도대로 작동하지 않는 경우였습니다. Pocock은 원인을 이렇게 봅니다.</p>
+<p><a href="0016-mattpocock-philosophy.html#failures">개관</a>에서 살펴본 네 가지 실패 중 세 번째는 무엇을 만들지 합의했는데도 코드가 의도대로 작동하지 않는 경우였습니다. Pocock은 원인을 이렇게 봅니다.</p>
 <blockquote lang="en">Without feedback on how the code it produces actually runs, the agent will be flying blind. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup></blockquote>
 <p class="opening"><strong>자기가 만든 코드가 실제로 어떻게 작동하는지 알려 주는 피드백이 없으면 에이전트는 앞을 보지 못한 채 일한다.</strong></p>
-<p>처방은 정적 타입, 브라우저 접근, 자동 테스트입니다. 자동 테스트에서는 실패하는 테스트를 먼저 쓰는 방식이 결정적이라며 tdd를 소개합니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> 세 스킬은 일을 이렇게 나눕니다.</p>
+<p>Pocock이 제시한 해결책은 정적 타입을 쓰고 에이전트가 브라우저에 접근할 수 있게 하며 테스트를 자동화하는 것입니다. 자동 테스트에서는 실패하는 테스트를 먼저 쓰는 방식이 결정적이라며 tdd를 소개합니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> 세 스킬은 다음과 같이 역할을 나눕니다.</p>
 <table>
 <thead><tr><th scope="col">스킬</th><th scope="col">종류</th><th scope="col">맡는 일</th></tr></thead>
 <tbody>
@@ -194,12 +194,12 @@
 <h3>비용과 한계: 순환을 적용할 가치는 누가 정하나</h3>
 <p><span class="claim author">원문</span> tdd 문서는 경계를 어디에 둘지는 정해도 이 변경에 실패·통과 순환을 적용할 가치가 있는지는 정하지 않는다고 인정합니다. 설정, 연결 코드, 타입 표기, 단순 CRUD 위임처럼 독립된 정답이 없는 변경에 적용하면 동어반복 테스트가 나오니 사람이 판단하라고 합니다. 에이전트가 구현을 먼저 쓰는 일도 받아들입니다. 꼭 지켜야 하면 실행을 지켜보라고 합니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> implement-spec 문서는 리뷰 뒤 수정을 언제 멈출지 아직 정하지 않았다고 말합니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
 <p><span class="claim reading">해석</span> 경계 합의에는 사람의 시간과 판단이 듭니다. 리뷰를 건너뛰면 리팩터링도 함께 사라집니다. implement-spec에서는 마지막 리뷰가 놓친 것은 아무도 보지 않은 채 남을 수 있습니다.</p>
-<p>판단 단계에서 다룰 질문: 테스트를 하나씩 작성한다는 규칙은 어떤 문제를 예방하며 어떤 비용을 만드는가? 티켓을 병렬로 구현해도 전체 개발 시간이 줄어들지 않는 이유는 무엇인가?</p>
+<p>판단 단계에서 다룰 질문: 테스트를 하나씩 작성한다는 규칙은 어떤 문제를 예방하며 어떤 비용이 드는가? 티켓을 병렬로 구현해도 전체 개발 시간이 줄어들지 않는 이유는 무엇인가?</p>
 </aside>
 
 <section id="summary">
 <h2>한 문단으로 정리</h2>
-<p>코드가 의도대로 작동한다는 증거는 미리 합의한 경계에서 공개 인터페이스로 동작을 검사하는 테스트입니다. 테스트는 하나씩 실패를 보고 통과시킵니다. 리뷰는 비교할 범위가 갖춰졌을 때 부르므로 implement는 커밋한 뒤에, implement-spec은 모든 티켓이 모인 뒤에 한 번 리뷰합니다.</p>
+<p>코드가 의도대로 작동하는지는 미리 합의한 테스트 경계에서 공개 인터페이스를 통해 확인합니다. 테스트를 하나씩 작성하고 먼저 실패하는지 확인한 뒤 통과하도록 코드를 작성합니다. 리뷰를 요청하는 시점은 검토할 변경 사항이 언제 갖춰지는지에 따라 다릅니다. implement는 커밋한 뒤에, implement-spec은 모든 티켓의 작업이 통합된 뒤에 한 번 리뷰를 요청합니다.</p>
 </section>
 
 <section class="recall" id="recall">
@@ -212,9 +212,9 @@
 <label for="reader-answer">내 답</label>
 <textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
 <details><summary>쓴 뒤에 예시 답과 대조하기</summary>
-<p>(가) implement-spec은 code-review를 부르는 자리를 하나로 정해 뒀어. “Once all tickets are complete, call the Skill tool with `code-review` on the integration branch.” 모든 티켓이 끝난 뒤 통합 브랜치에서 한 번이야. 문서는 그 이유를 code-review가 코드를 명세 전체와 비교하기 때문이라고 설명해. 그래서 중간에 실행하면 “every unbuilt ticket reads as a failure”, 아직 만들지 않은 티켓이 모두 실패로 보여. 세 티켓만 병합된 상태였으니 나머지 세 티켓의 기능이 없다는 지적이 쏟아진 거지.</p>
+<p>(가) implement-spec은 code-review를 딱 한 번만 부르도록 정해 뒀어. “Once all tickets are complete, call the Skill tool with `code-review` on the integration branch.” 모든 티켓이 끝난 뒤 통합 브랜치에서 한 번이야. 문서는 그 이유를 code-review가 코드를 명세 전체와 비교하기 때문이라고 설명해. “every unbuilt ticket reads as a failure”라는 말처럼 중간에 실행하면 아직 만들지 않은 티켓이 모두 실패로 보여. 세 티켓만 병합된 상태였으니 나머지 세 티켓의 기능이 없다는 지적이 쏟아진 거지.</p>
 <p>(나) <b>원문이 요구한 행동</b>은 리뷰를 모든 티켓이 끝난 뒤 통합 브랜치에서 한 번 실행하는 거야. 지적은 새 구현 하위 에이전트 하나가 모두 고쳐. 문서는 그 마지막 리뷰가 실제 문제를 찾을 것으로 예상하라고도 해. 다만 중간에 따로 실행한 리뷰의 결과를 어떻게 처리할지는 원문이 정하지 않았어. <b>내가 추론한 대응</b>은 이래. 아직 구현하지 않은 티켓 때문에 발생한 지적은 작업이 완료된 뒤 다시 확인해야 해. 이미 구현한 기능에서 발견된 실제 결함은 따로 구분할 필요가 있어. 원문이 전체 리뷰를 마지막에 한 번 실행하도록 정한 이유는 미완료 작업을 결함으로 잘못 판단하는 일을 막기 위해서야. 이미 만든 부분의 결함까지 버리라는 뜻으로 읽을 근거는 없어. 그러니 “전부 무시”는 원문보다 센 결론이야. 확인할 것은 각 지적이 어느 티켓의 범위인지, 그 티켓이 이미 병합됐는지, 마지막 리뷰에서 같은 지적이 다시 나오는지야.</p>
-<p><small>이 답이 좋은 이유: (가)는 리뷰 자리를 정한 SKILL.md 구절과 이유를 설명한 문서 구절을 짝지었습니다. (나)는 원문이 정한 행동과 원문이 정하지 않은 대응을 문장에서 나눴습니다. ‘전부 무시’처럼 원문보다 센 결론 대신 지적을 나눠 볼 기준과 더 확인할 것을 남겼습니다.</small></p>
+<p><small>이 답이 좋은 이유: (가)에서는 SKILL.md에서 리뷰 시점을 확인하고 안내 문서에서 그 이유를 찾았습니다. (나)에서는 원문이 요구한 행동과 독자가 판단해야 할 대응을 구분했습니다. ‘전부 무시’한다고 단정하지 않고 리뷰 지적을 어떤 기준으로 나눠 살펴볼지, 무엇을 더 확인할지 설명했습니다.</small></p>
 </details>
 <details><summary>선택 복습</summary>
 <p><b>1. 테스트를 먼저 몰아 쓴 하위 에이전트.</b> 한 구현 하위 에이전트의 기록을 보니 테스트 여덟 개를 먼저 다 쓴 뒤 구현을 시작했습니다. tdd의 어느 규칙에 어긋나고, 원문은 그것이 왜 문제라고 하나요?</p>
@@ -228,7 +228,7 @@
 
 <section id="next">
 <h2>다음에 읽을 장 고르기</h2>
-<p>implement와 implement-spec이 끝에 부르는 code-review와, PR 본문을 다루는 pr은 8장에서 읽습니다. 테스트 경계와 깊은 모듈의 어휘가 궁금하면 9장의 codebase-design으로 가면 됩니다. 루프를 버그에 쓰는 법은 7장의 diagnosing-bugs가 다룹니다.</p>
+<p>implement와 implement-spec이 끝에 부르는 code-review와, PR 본문을 다루는 pr은 8장에서 읽습니다. 테스트 경계와 깊은 모듈이 무슨 뜻인지 궁금하면 9장의 codebase-design을 참고하세요. 피드백 루프로 버그를 진단하는 방법은 7장의 diagnosing-bugs에서 다룹니다.</p>
 <ul>
 <li><a href="0024-mattpocock-diagnosing-bugs.html">7장 · 어려운 버그 진단</a></li>
 <li><a href="0025-mattpocock-review-and-pr.html">8장 · 리뷰와 PR</a></li>

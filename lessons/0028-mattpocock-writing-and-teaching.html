@@ -14,14 +14,14 @@
 <header>
 <p class="byline">Matt Pocock Skills · 이해 단계 · 11장</p>
 <h1>에이전트를 위한 글쓰기와 배우기: 문서를 읽는 쪽은 에이전트, 기억하는 쪽은 폴더</h1>
-<p><a href="0027-mattpocock-environment-and-handoff.html">10장</a>에서 본 retro는 첫 단계에서 writing-for-agents를 불러옵니다. 이번 장은 이 스킬과, 이 수업을 만드는 데 쓰는 teach를 함께 읽습니다.</p>
-<p>이 장의 질문은 이것입니다. <b>에이전트가 읽을 문서(스킬, AGENTS.md·CLAUDE.md)는 어떻게 써야 하고, teach는 왜 수업 상태를 파일로 남기는가?</b></p>
+<p><a href="0027-mattpocock-environment-and-handoff.html">10장</a>에서 본 retro는 첫 단계에서 writing-for-agents를 불러옵니다. 이번 장에서는 writing-for-agents와 이 수업을 만드는 데 쓰는 teach를 함께 읽습니다.</p>
+<p><b>에이전트가 읽을 문서(스킬, AGENTS.md·CLAUDE.md)는 어떻게 써야 하고, teach는 왜 수업 상태를 파일로 남기는가?</b></p>
 <p><small>학습 기준 원본: Matt Pocock Skills · 플러그인 버전 1.3.2 · 개별 버전 미표기 · 2026-12-02 수집 · fe3b143d · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p>
 <p class="read-guide"><b>핵심 읽기 약 11분 · 심화까지 약 28분.</b> 접힌 “심화 읽기” 상자는 건너뛰어도 복습 질문에 답할 수 있습니다.</p>
 <aside class="takeaways"><h2>이 장에서 기억할 판단</h2><ol>
-<li>꼭 읽혀야 할 문서가 실행마다 열리기도 하고 안 열리기도 하자 writing-for-agents는 포인터의 문구부터 다듬으라고 했고, 그 덕에 에이전트는 요청이 문구에 적힌 경우와 맞을 때 그 문서를 더 꾸준히 엽니다.</li>
-<li>문서가 길어지고 모델이 원래 하던 일을 시키는 문장까지 쌓이자 writing-for-agents는 모든 경우에 필요한 것만 본문에 두고 지워도 행동이 그대로인 문장은 지우라고 했고, 그래서 에이전트는 짧은 본문을 읽다가 일부 경우에만 쓰는 자료를 그때 엽니다.</li>
-<li>세션이 끝나면 대화가 사라져 수업이 끊기는 문제를 막으려고 teach는 미션·학습 기록·수업을 폴더의 파일로 남기게 했으므로, 새 세션의 에이전트는 지난 대화 대신 그 파일을 읽고 다음 수업을 고릅니다.</li>
+<li>에이전트가 꼭 읽어야 할 문서를 어떤 실행에서는 읽고 어떤 실행에서는 건너뛰자 writing-for-agents는 포인터의 문구부터 다듬으라고 했고 에이전트는 요청이 포인터에 적힌 조건에 맞을 때 그 문서를 더 일관되게 엽니다.</li>
+<li>문서가 길어지고 모델이 원래 하는 일까지 지시하는 문장이 쌓이자 writing-for-agents는 모든 경우에 필요한 것만 본문에 두고 없어도 행동이 달라지지 않는 문장은 지우도록 해 에이전트가 짧은 본문을 읽고 나머지 자료는 필요할 때만 열도록 했습니다.</li>
+<li>세션이 끝나면 대화가 사라져 수업이 끊기는 문제를 막으려고 teach는 미션·학습 기록·수업을 폴더의 파일로 남기게 했고 새 세션의 에이전트는 지난 대화 대신 그 파일을 읽고 다음 수업을 고릅니다.</li>
 </ol></aside>
 <nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#place">두 스킬이 막으려는 문제</a><a href="#pointer">문구가 여는 시점을 정한다</a><a href="#ladder">남길 것, 뺄 것, 지울 것</a><a href="#retro">retro가 먼저 불러오는 이유</a><a href="#teach-state">teach: 상태를 파일로</a><a href="#teach-learning">teach: 오래 남는 배움</a><a href="#background">배경지식</a><a href="#workspace">이 작업공간이라는 사례</a><a href="#tradeoff">비용과 한계</a><a href="#summary">정리</a></nav>
 </header>
@@ -56,7 +56,7 @@
 
 <section id="ladder">
 <h2>writing-for-agents ②: 본문에 둘 것, 밖으로 뺄 것, 지울 것 <span class="level core">핵심</span></h2>
-<p>문서 안에서 무엇을 본문에 두고 무엇을 별도 파일로 뺄지는 이 문장으로 가릅니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
+<p>어떤 내용을 본문에 남기고 어떤 내용을 별도 파일로 옮길지 판단하는 기준은 다음 문장에 나옵니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
 <blockquote lang="en">inline what every branch needs, and push behind a pointer what only some branches reach. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></blockquote>
 <p class="opening"><strong>모든 갈래에 필요한 것은 본문에 두고, 일부 갈래에서만 쓰는 것은 별도 파일로 빼서 포인터로 가리켜라.</strong></p>
 <p>너무 많이 빼면 에이전트에게 꼭 필요한 것이 숨고, 너무 적게 빼면 본문이 길어져 주의가 흩어집니다. 원문은 뒤의 실패를 늘어짐(sprawl)이라 부르고, 내용을 별도 파일로 빼서 포인터로 가리키는 <dfn id="term-disclosure">점진적 공개</dfn>로 고치라고 합니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
@@ -131,7 +131,7 @@
 
 <section id="teach-learning">
 <h2>teach ②: 지금 술술 떠오르는 것과 오래 남는 것 <span class="level core">핵심</span></h2>
-<p id="term-storage">수업 하나하나는 무엇을 노릴까요. teach는 지금 쉽게 떠오르는 정도(<dfn>유창성</dfn>)와 오래 남는 기억의 힘(<dfn>저장 강도</dfn>)을 나눕니다.</p>
+<p id="term-storage">각 수업에서 무엇을 목표로 삼을까요? teach는 지금 얼마나 쉽게 떠올릴 수 있는지(<dfn>유창성</dfn>)와 기억이 얼마나 오래 남는지(<dfn>저장 강도</dfn>)를 구분합니다.</p>
 <blockquote lang="en">Fluency can give the user an illusory sense of mastery, but storage strength is the real goal. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></blockquote>
 <p class="opening"><strong>유창성은 다 익혔다는 착각을 줄 수 있다. 진짜 목표는 저장 강도다.</strong></p>
 <p>그래서 teach는 일부러 조금 어렵게 만들어(바람직한 어려움) 오래 남기라며 세 방법을 듭니다. 기억에서 떠올리기, 시간 간격 두기, 관련된 다른 주제 섞기(기술 연습에만)입니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></p>
@@ -194,12 +194,12 @@
 <h3>비용과 한계: 문서는 실행해 봐야 알고, 수업은 확인해야 믿는다</h3>
 <p><span class="claim author">원문</span> writing-for-agents에는 자동 평가가 없습니다. 사람이 문서를 직접 실행해 보며 확인해야 합니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> teach 문서 페이지는 수준을 재는 단계와 복습 일정이 없고 퀴즈 정답이 첫 보기에 몰리는 문제도 못 고쳤다고 밝히고, 지어낸 내용을 가르친 사례가 있으니 1차 자료로 확인하라고 합니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></p>
 <p><span class="claim reading">해석</span> NOTES.md는 피드백이 올 때마다 규칙이 늘어서 늘어짐과 낡은 문장이 생기기 쉽습니다. 퀴즈를 자유 서술 질문으로 바꾼 조정은 teach가 바란 즉각 피드백을 약하게 했을 수 있습니다.</p>
-<p><b>판단 단계에서 다룰 질문.</b> NOTES.md의 규칙 가운데 효과 없는 지시는 어떻게 가려낼까요? 보기형 퀴즈를 자유 서술 질문으로 바꾼 조정은 무엇을 얻고 무엇을 잃었을까요?</p>
+<p><b>판단 단계에서 다룰 질문.</b> NOTES.md의 규칙 가운데 효과 없는 지시는 어떻게 가려낼까요? 보기에서 답을 고르는 퀴즈를 자유롭게 서술하는 질문으로 바꾸면 무엇을 얻고 무엇을 잃을까요?</p>
 </aside>
 
 <section id="summary">
 <h2>정리</h2>
-<p>이해 단계는 이 장에서 끝납니다. <a href="../reference/mattpocock-course.html#completion">전체 목차의 과정 수료 기준</a>에 따라, 스킬마다 Pocock이 겪은 문제, 그래서 쓴 지시, 달라지는 에이전트 행동, 그 비용과 한계를 자기 말로 설명할 수 있는지 점검해 보세요. 이 장이라면 머리말의 기억할 판단 세 가지에 비용과 한계 상자를 더하면 됩니다.</p>
+<p>이 장으로 이해 단계를 마칩니다. <a href="../reference/mattpocock-course.html#completion">전체 목차의 과정 수료 기준</a>에 따라 각 스킬을 자기 말로 설명해 보세요. Pocock은 어떤 문제를 겪었고 이를 해결하기 위해 어떤 지시를 썼나요? 그 지시로 에이전트의 행동은 어떻게 달라졌고, 그 선택에는 어떤 비용과 한계가 있나요? 이번 장은 머리말의 ‘이 장에서 기억할 판단’ 세 가지와 ‘비용과 한계’를 함께 살펴보면 됩니다.</p>
 </section>
 
 <section class="recall" id="recall">
@@ -216,7 +216,7 @@
 <details><summary>쓴 뒤에 예시 답과 대조하기</summary>
 <p>(가) 길은 루트의 AGENTS.md야. CLAUDE.md가 <code>@AGENTS.md</code>로 불러오니까 teach를 안 불러도 매 세션 창에 들어가 있어. 그 문장에 “스킬 읽기 수업을 이어 가거나”라는 경우가 적혀 있고 시작 전에 NOTES.md를 읽으라고, 목표는 MISSION.md, 형식은 teach 지침을 따르라고 가리켜. writing-for-agents는 스킬 description과 AGENTS.md의 한 줄을 같은 컨텍스트 포인터로 보고 에이전트가 자료를 언제 얼마나 꾸준히 여는지는 포인터의 문구가 정한다고 해. 그러니 “다음 수업”이라는 요청이 “수업을 이어 갈 때”라는 문구와 맞아떨어지면 에이전트가 NOTES.md를 열 근거가 생겨. 이건 원문의 원리를 이 작업공간에 적용한 내 해석이야. 그다음은 teach 문서 페이지 말대로 상태가 폴더에 있으니까, 학습 기록과 MISSION.md를 읽으면 지난 대화가 없어도 이어 갈 재료는 있어.</p>
 <p>(나) 원문은 꼭 필요한 자료가 흐릿한 문구 뒤에 있으면 실행마다 결과가 달라진다고만 했지, 문구를 써 두면 늘 열린다고 하지는 않았어. 그래서 작동했다고 말하려면, 이번 세션에서 에이전트가 실제로 NOTES.md와 학습 기록을 열었는지 도구 호출 기록에서 확인해야 해. 어디를 볼지는 내 판단이고, 원문은 판단이 갈리면 문서를 실행해 보고 정하라고만 해. 안 열었다면 원문이 요구한 순서는 먼저 포인터 문구를 다듬고 그래도 안 될 때만 내용을 본문에 옮기는 거야. 문구를 어떻게 다듬을지는 내 추론인데, 내가 실제로 입력하는 “다음 수업” 같은 말을 핵심 낱말로 앞에 두는 방법을 먼저 시험해 보겠어. 가장 확실한 건 문서 페이지가 흔한 방식으로 든 대로 <code>/teach</code>로 직접 부르는 거고.</p>
-<p><small>이 답이 좋은 이유: (가)는 실제 AGENTS.md의 문구와 “문구가 여는 시점을 정한다”는 구절을 이어, 사용자 호출 스킬인 teach를 거치지 않고도 NOTES.md를 여는 길을 설명했습니다. (나)는 포인터가 있다고 반드시 열린다고 말하지 않고 확인할 것(도구 호출 기록)과 원문이 정한 수리 순서(문구 먼저, 본문 옮기기는 나중)를 짚었습니다. 문구를 어떻게 바꿀지는 원문이 정하지 않았으니 내 추론이라고 밝혔습니다.</small></p>
+<p><small>이 답이 좋은 이유: (가)에서는 실제 AGENTS.md의 문구를 “문구가 여는 시점을 정한다”는 구절과 연결했습니다. 사용자 호출 스킬인 teach를 거치지 않고도 에이전트가 NOTES.md를 읽는 이유를 설명했습니다. (나)에서는 포인터가 있어도 파일이 열렸는지는 도구 호출 기록으로 확인해야 한다고 짚었습니다. 먼저 문구를 고치고 나중에 본문을 옮기는 순서는 원문에 있습니다. 문구를 구체적으로 어떻게 바꿀지는 답변자의 해석이라고 밝혔습니다.</small></p>
 </details>
 <details><summary>선택 복습</summary>
 <ul>
@@ -229,7 +229,7 @@
 
 <section id="next">
 <h2>다음에 읽을 장 고르기</h2>
-<p>이해 단계의 마지막 장입니다. retro가 writing-for-agents를 불러 무엇을 고치는지 다시 보고 싶으면 10장으로, 스킬 전체의 호출 관계를 다시 보고 싶으면 구조 개관으로 돌아가면 됩니다. 전체 목차에서 판단 단계로 넘어갈 장을 고를 수 있습니다.</p>
+<p>이해 단계의 마지막 장입니다. retro가 writing-for-agents를 불러 무엇을 고치는지 다시 보고 싶으면 10장으로 돌아가세요. 스킬 전체의 호출 관계를 다시 보고 싶으면 구조 개관으로 돌아가면 됩니다. 전체 목차에서 판단 단계로 넘어갈 장을 고를 수 있습니다.</p>
 <ul>
 <li><a href="0027-mattpocock-environment-and-handoff.html">10장 · 환경을 고치고 일을 넘기기</a></li>
 <li><a href="0017-mattpocock-architecture.html#calls">구조 개관 · 스킬이 스킬을 부르는 지시</a></li>

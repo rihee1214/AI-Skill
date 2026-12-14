@@ -15,14 +15,14 @@
 <header>
 <p class="byline">Matt Pocock Skills · 구조 개관</p>
 <h1>Matt Pocock Skills는 어떻게 이어지나: 설정, 두 종류의 스킬, 요청 하나의 길</h1>
-<p><a href="0016-mattpocock-philosophy.html">개관</a>에서 Pocock이 본 네 가지 실패와 처방 스킬을 읽었습니다. 이번에는 그 스킬들이 어떻게 이어지는지 봅니다.</p>
-<p>이 장의 질문은 이것입니다. <b>이 스킬들은 어떻게 설치·설정되고 서로 무엇을 주고받으며 요청 하나는 어떤 순서로 지나가는가?</b></p>
+<p><a href="0016-mattpocock-philosophy.html">개관</a>에서는 Pocock이 겪은 네 가지 문제와 각각을 해결하기 위해 만든 스킬을 살펴봤습니다. 이번에는 그 스킬들이 어떻게 이어지는지 봅니다.</p>
+<p><b>스킬을 어떻게 설치하고 설정하는가? 요청 하나를 처리할 때 스킬들은 어떤 순서로 무엇을 주고받는가?</b></p>
 <p><small>학습 기준 원본: Matt Pocock Skills · 플러그인 버전 1.3.2 · 개별 버전 미표기 · 2026-12-02 수집 · fe3b143d · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></small></p>
 <p class="read-guide"><b>핵심 읽기 약 10분 · 심화까지 약 30분.</b> 접힌 “심화 읽기” 상자는 처음에 건너뛰고 복습 질문까지 읽어 보세요. 질문은 핵심 읽기만으로 답할 수 있습니다.</p>
 <aside class="takeaways"><h2>이 장에서 기억할 판단</h2><ol>
-<li>저장소마다 이슈 트래커·라벨·문서 위치가 달라서 Pocock은 저장소마다 setup을 한 번 실행해 그 차이를 <code>docs/agents/</code> 파일에 모으게 했고, 스킬은 어디서나 같은 내용으로 그 파일을 읽다가 설정이 없으면 사람에게 setup을 실행하라고 말합니다.</li>
-<li>Pocock은 과정을 통째로 맡는 도구가 사용자의 통제권을 빼앗는다고 보고 사용자 호출 스킬끼리는 서로 부르지 못하게 했고, 에이전트는 다음 단계로 저절로 넘어가지 않으며 사람이 단계마다 다음 스킬을 입력합니다. <small>(두 판단을 잇는 것은 우리의 해석입니다.)</small></li>
-<li>질문·명세·티켓이 같은 생각 위에 쌓여야 해서 ask-matt는 질문부터 티켓까지 한 컨텍스트 창에서 이어 가게 했고, to-spec은 다시 묻지 않고 그 대화로 명세를 쓰며 구현은 티켓마다 새로 시작합니다.</li>
+<li>이슈 트래커·라벨·문서 위치가 저장소마다 달라 Pocock은 setup을 한 번씩 실행해 각 저장소의 설정을 <code>docs/agents/</code> 파일에 모으도록 했으며 스킬은 어느 저장소에서나 같은 방식으로 파일을 읽되 설정이 없으면 사용자에게 setup 실행을 요청합니다.</li>
+<li>Pocock은 과정을 통째로 맡는 도구가 사용자의 통제권을 빼앗는다고 보고 사용자 호출 스킬끼리는 서로 부르지 못하게 해 사람이 다음 스킬을 입력해야만 에이전트가 다음 단계로 넘어가게 했습니다. <small>(두 판단을 잇는 것은 우리의 해석입니다.)</small></li>
+<li>질문을 주고받으며 합의한 내용이 명세와 티켓에 그대로 반영돼야 해서 ask-matt는 질문부터 티켓 작성까지 한 컨텍스트 창에서 이어 가도록 했고 이에 따라 to-spec은 다시 묻지 않고 대화로 명세를 쓰며 구현은 티켓마다 새로 시작합니다.</li>
 </ol></aside>
 <nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#setup">설치와 설정</a><a href="#layers">구성</a><a href="#flow">대표 흐름</a><a href="#tradeoff">비용과 한계</a><a href="#calls">호출 관계 전수 조사(심화)</a><a href="#all-skills">27개 입출력(심화)</a><a href="#summary">정리</a></nav>
 </header>
@@ -60,8 +60,8 @@
 </tbody>
 </table>
 <p>끝으로 setup은 CLAUDE.md가 있으면 CLAUDE.md에, 없으면 AGENTS.md에 <code>## Agent skills</code> 블록을 씁니다. 둘 다 없으면 어느 쪽을 만들지 사용자에게 묻습니다. 블록에는 항목마다 한 줄 요약과 “See <code>docs/agents/…</code>”만 들어갑니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></p>
-<p><span class="claim reading">해석</span> 무엇이 그 파일을 에이전트에게 “주는지”는 원문에 한 문장으로 적혀 있지 않습니다. retro는 CLAUDE.md와 AGENTS.md가 이 저장소에서 일하는 모든 에이전트의 컨텍스트 창에 들어간다고 적습니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> 이 설명에 기대어 setup이 쓴 블록을 그 통로로 읽었습니다.</p>
-<p>저장소 관리용 결정 기록(ADR 0001)은 설정 없이는 결과가 틀려지는 to-tickets, to-spec, triage에만 setup 안내를 넣고 tdd처럼 용어집만 참고하는 스킬은 문서가 없어도 작동한다고 나눕니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> 실제 원문에서는 이 안내 문장이 wayfinder, implement-spec, code-review에도 들어 있습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> 전체 대조는 <a href="#calls">호출 관계 전수 조사</a>에 있습니다.</p>
+<p><span class="claim reading">해석</span> 에이전트가 그 파일을 어떻게 전달받는지 원문에 명시되어 있지는 않습니다. retro는 CLAUDE.md와 AGENTS.md가 이 저장소에서 일하는 모든 에이전트의 컨텍스트 창에 들어간다고 적습니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> 이 설명을 근거로 에이전트가 이 두 파일을 통해 setup이 작성한 내용을 읽는다고 해석했습니다.</p>
+<p>저장소 관리용 결정 기록(ADR 0001)은 설정이 없으면 잘못된 결과를 내는 to-tickets, to-spec, triage에만 setup 안내를 넣고 tdd처럼 용어집만 참고하는 스킬은 문서가 없어도 작동한다고 나눕니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> 실제 원문에서는 이 안내 문장이 wayfinder, implement-spec, code-review에도 들어 있습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> 전체 대조는 <a href="#calls">호출 관계 전수 조사</a>에 있습니다.</p>
 </details>
 </section>
 
@@ -152,7 +152,7 @@
 </figure>
 <p>이 규칙을 “모델 호출 스킬은 부름을 받기만 한다”로 넓히면 틀립니다. tdd는 인터페이스 모양이 문제일 때 codebase-design을 부릅니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> 거꾸로 pr처럼 어느 스킬에게서도 불리지 않고 에이전트가 스스로 꺼낼 때만 쓰이는 스킬도 있습니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
 <details class="deep"><summary>공유 문서 층: 용어집과 ADR을 쓰는 스킬과 읽는 스킬</summary>
-<p>용어집과 ADR은 domain-modeling이 필요해질 때 만듭니다. 이 스킬은 말뜻을 정하고 고칠 때 쓰며 읽기만 하는 일과는 구분됩니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> 읽는 쪽은 여럿입니다. setup이 남기는 <code>docs/agents/domain.md</code>는 탐색하기 전에 GLOSSARY.md와 <code>docs/adr/</code>를 읽되, 없으면 알리지 말고 조용히 진행하라고 적습니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> 옛 이름 CONTEXT.md는 setup이 GLOSSARY.md로 옮기자고 제안합니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></p>
+<p>domain-modeling은 필요할 때 용어집과 ADR을 만듭니다. 이 스킬은 용어의 뜻을 정하거나 고칠 때 씁니다. 단순히 정의를 찾아볼 때는 호출하지 않습니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> 이미 정한 용어는 여러 스킬에서 참고합니다. setup이 남기는 <code>docs/agents/domain.md</code>는 탐색하기 전에 GLOSSARY.md와 <code>docs/adr/</code>를 읽되, 없으면 알리지 말고 조용히 진행하라고 적습니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> 옛 이름 CONTEXT.md는 setup이 GLOSSARY.md로 옮기자고 제안합니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></p>
 </details>
 </section>
 
@@ -308,13 +308,13 @@
 <p><span class="claim author">원문</span> Pocock의 ADR은 더 짧습니다. 한 문단이어도 되고 결정했다는 사실과 이유만 남기면 됩니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup> domain-modeling은 되돌리기 어렵고 맥락 없이는 의외이며 실제로 저울질한 결과라는 세 조건이 모두 맞을 때만 ADR을 제안합니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup></p>
 <p class="disclaimer">Pocock이 Nygard의 글을 참고했다는 뜻이 아닙니다. 원문은 Nygard를 인용하지 않습니다. 원문의 ADR을 이해하는 데 도움이 되는 연관 개념입니다.</p>
 <details class="deep"><summary>뒤집힌 결정을 다루는 두 방식</summary>
-<p>Nygard는 뒤집힌 결정도 지우지 않고 “대체됨”으로 표시해 남기자고 했습니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup> Pocock은 코드가 결정에서 멀어지면 새 ADR을 쓰고 옛 ADR은 지웁니다. 옛 기록은 Git이 보관하기 때문입니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></p>
+<p>Nygard는 나중에 바뀐 결정도 지우지 않고 “대체됨”으로 표시해 남기자고 했습니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup> Pocock은 코드가 기존 결정과 달라지면 새 ADR을 쓰고 옛 ADR은 지웁니다. 옛 기록은 Git이 보관하기 때문입니다. <sup><a href="#ref-22" aria-label="참고문헌 22">22)</a></sup></p>
 </details>
 </aside>
 
 <aside class="tradeoff" id="tradeoff">
 <h3>비용과 한계: 순서를 사람이 기억해야 한다</h3>
-<p><span class="claim author">원문</span> 원문은 이 구조가 사람의 판단에 기댄다는 것을 숨기지 않습니다. 단계 경계에서 고르는 일을 “이 지도 전체에서 가장 흐릿한 결정”이라 부르고 그 질문들이 객관적이지 않다고 적습니다. <sup><a href="#ref-32" aria-label="참고문헌 32">32)</a></sup></p>
+<p><span class="claim author">원문</span> 원문은 여러 단계에서 사람의 판단이 필요하다는 점을 분명히 밝힙니다. 단계 경계에서 고르는 일을 “이 지도 전체에서 가장 흐릿한 결정”이라 부르고 그 질문들이 객관적이지 않다고 적습니다. <sup><a href="#ref-32" aria-label="참고문헌 32">32)</a></sup></p>
 <p><span class="claim reading">해석</span> 사람은 단계마다 직접 고를 수 있는 대신 다음 스킬과 창을 비울 때를 기억해야 합니다. 질문을 마치고 습관처럼 창을 비우면 to-spec은 명세를 쓸 재료를 잃습니다. 손으로 관리하는 연결은 문서와 어긋나기도 쉽습니다. 저장소 관리 기록은 setup 안내를 세 스킬에만 넣는다고 했지만 실제로는 여섯 스킬에 있습니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></p>
 <p>판단 단계에서 다룰 질문: 다음 스킬을 사람이 입력하게 한 설계는 어떤 일에서 통제력이 되고 어떤 일에서 단계를 빠뜨리는 원인이 되나? 대화가 길어져 to-tickets 전에 압축해야 할 때도 “to-spec은 다시 묻지 않고 지금까지의 대화로 명세를 쓴다”는 전제가 성립하나?</p>
 </aside>
@@ -402,7 +402,7 @@
 
 <section id="summary">
 <h2>이 장에서 읽은 것 <span class="level core">핵심</span></h2>
-<p>저장소마다 다른 사실은 setup이 <code>docs/agents/</code>에 모으고 스킬 파일은 어디서나 같습니다. 사용자 호출 스킬은 모델 호출 스킬만 부르므로, 질문에서 마무리까지의 대표 흐름은 사람이 단계마다 다음 스킬을 입력해 잇습니다. 모든 일이 이 흐름을 다 거치지도 않습니다.</p>
+<p>setup은 저장소마다 다른 설정을 <code>docs/agents/</code>에 모읍니다. 덕분에 어느 저장소에서든 같은 스킬 파일을 쓸 수 있습니다. 사용자 호출 스킬은 모델 호출 스킬만 부를 수 있으므로 다음 단계로 넘어갈 때는 사용자가 직접 다음 스킬을 입력합니다. 작업에 따라 질문부터 마무리까지 모든 단계를 거칠 필요는 없습니다.</p>
 </section>
 
 <section class="recall" id="recall">
@@ -417,7 +417,7 @@
 <details><summary>쓴 뒤에 예시 답과 비교하기</summary>
 <p>(가) to-tickets와 implement는 둘 다 사용자 호출 스킬이야. 사용자 호출 스킬은 사람이 이름을 입력할 때만 실행되고 README는 “A user-invoked skill may invoke model-invoked skills, but never another user-invoked one.”이라고 적어. 사용자 호출 스킬은 모델 호출 스킬은 불러도 다른 사용자 호출 스킬은 절대 부르지 않는다는 거지. 저장소 관리 문서도 에이전트가 이 스킬들을 대신 불러 주지 않으니 언제 무엇을 꺼낼지 기억하는 건 사람이라고 해. 그러니 <b>원문대로라면</b> 기다려도 to-tickets가 implement를 이어 부르는 일은 없어.</p>
 <p>(나) <b>원문이 사람에게 맡긴 선택</b>은 구현 방식이야. ask-matt는 두 길을 적어 둬. 티켓마다 <code>/implement</code>를 부르고 그 사이마다 <code>/clear</code>로 창을 비우거나, <code>/implement-spec</code>으로 명세 전체를 한 번에 처리하는 거야. 어느 쪽이든 tdd와 code-review는 모델 호출 스킬이라 구현 스킬이 Skill 도구로 불러 주니, 동료가 따로 입력할 필요는 없어. <b>내가 덧붙이는 확인</b>으로는, 티켓마다 적힌 막는 관계를 보고 어느 티켓부터 시작할 수 있는지 먼저 살펴보라고 하겠어. 원문이 이 순서를 구현 스킬 안에서 어떻게 다루는지는 6장에서 확인할 부분이야.</p>
-<p><small>이 답이 좋은 이유: (가)는 “기다리면 된다”는 기대를 사용자 호출 스킬끼리 부르지 않는다는 원문 규칙 하나로 반박했습니다. (나)는 원문이 사람에게 남긴 선택(implement와 implement-spec)과 답하는 사람이 덧붙인 확인을 나눠 말하고 이 장에서 다루지 않은 내용은 어디서 확인할지 밝혔습니다.</small></p>
+<p><small>이 답이 좋은 이유: (가)에서는 사용자 호출 스킬끼리는 서로 부르지 않는다는 원문 규칙을 근거로 왜 기다리기만 해서는 안 되는지 설명했습니다. (나)에서는 원문이 사용자에게 맡긴 선택(implement와 implement-spec)과 답변자가 추가로 확인하자고 제안한 사항을 구분했습니다. 이 장에서 다루지 않은 내용은 어디서 확인할 수 있는지도 밝혔습니다.</small></p>
 </details>
 <details><summary>선택 복습</summary>
 <p><b>1.</b> 동료가 “<code>/grill-with-docs</code>로 한참 이야기했으니 <code>/clear</code>로 창을 비우고 <code>/to-spec</code>을 부를게”라고 한다면, 이 순서의 문제를 to-spec이 무엇을 바탕으로 명세를 쓰는지로 설명해 보세요. <small>(다시 읽을 곳: <a href="#flow">대표 흐름</a>의 to-spec 문단)</small></p>
