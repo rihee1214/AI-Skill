@@ -42,7 +42,7 @@ why의 확신 표현은 조사 결과라서 바꾸지 않습니다. 상대가 �
 
 **Session pickup: 대화나 브랜치 하나를 이어받을 때 씁니다.** [[#참고문헌 6|6)]]
 
-한 일과 정한 것은 흔적을 믿고 다시 하지 않습니다. 이전 에이전트가 통과했다고 한 보고는 증거가 아니므로 실제 결과물로 확인합니다.
+이미 마친 일과 내린 결정은 기록을 믿고 되풀이하지 않습니다. 이전 에이전트가 통과했다고 보고해도 그 자체는 증거가 아니므로 실제 결과물로 확인합니다.
 
 ## 무엇을 근거로 무엇을 돌려주나
 
@@ -123,7 +123,7 @@ Tan이 이 개념을 참고했다는 뜻이 아닙니다. 원칙을 이해하는
 ### 참고문헌 6
 
 **Session pickup 플레이북 전문**  
-“The prior trail is authoritative input. Resist the bias to re-derive it.” · 이전 흔적은 믿을 만한 입력이다. 다시 따져 내려는 버릇을 눌러라.  
+“The prior trail is authoritative input. Resist the bias to re-derive it.” · 이전 작업 기록을 신뢰하라. 같은 결론을 처음부터 다시 도출하려는 습관을 경계하라.  
 6번째 줄 2단계의 셋째·넷째 문장. 책임 한 줄은 3번째 줄, 단계는 5번째 줄부터 9번째 줄까지, 본문 인용은 7번째 줄의 셋째 문장과 9번째 줄의 둘째 문장, 답은 11번째 줄. [skills/poteto-mode/playbooks/session-pickup.md](../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/session-pickup.md) · [인용 위치 열기](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/session-pickup.md#L1-L11)
 
 ### 참고문헌 7

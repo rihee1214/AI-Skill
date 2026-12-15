@@ -17,6 +17,7 @@
 <p><a href="0003-pstack-how-much-to-build.html">1장</a>이 코드를 얼마나 만들지 물었다면 이번 장은 만든 코드 안에서 무엇을 어디에 둘지 묻습니다. <a href="0001-pstack-philosophy.html#map">개관의 원칙 지도</a>에서 한 줄씩 본 구조 묶음의 여섯 원칙을 파일째 펼칩니다.</p>
 <p>여섯 원칙은 상태, 입력 검사, 옛 API와의 호환성을 각각 어디에 두라고 할까요? 각 원칙은 어떤 조건에서만 적용될까요?</p>
 <p class="read-guide"><b>핵심 읽기 약 12분 · 심화까지 약 30분.</b> 원칙마다 규칙, 원문 한 대목, 달라지는 결정 하나만 먼저 읽습니다. 접힌 심화 읽기(코드 예, 나머지 원문, 플레이북)는 닫아 둔 채 복습 질문까지 가도 됩니다.</p>
+<p class="byline">학습 기준 원본은 pstack 플러그인 0.15.50입니다. 개별 문서에는 버전 표시가 없습니다. 2026-12-02 수집 · Git 398a4386 · <a href="../02-analysis/수업별-원본-이력.md">원본 이력</a></p>
 <nav class="section-guide" aria-label="이 수업에서 읽을 절"><a href="#terms">먼저 알아 둘 말</a><a href="#architecture">여섯 원칙의 자리</a><a href="#domain">model-the-domain</a><a href="#boundary">boundary-discipline</a><a href="#types">type-system-discipline</a><a href="#idempotent">make-operations-idempotent</a><a href="#migrate">migrate-callers-then-delete-legacy-apis</a><a href="#separate">separate-before-serializing-shared-state</a><a href="#background">배경지식</a><a href="#tradeoff">비용과 한계</a><a href="#meet">원칙끼리 만나는 곳</a><a href="#summary">정리</a></nav>
 </header>
 
@@ -140,6 +141,10 @@ type DiffState =
 <p>위쪽 타입에는 불리언 하나와 있어도 되고 없어도 되는 필드 둘(<code>?</code>가 붙은 것)이 있습니다. 이 모양으로는 “불러오는 중인데 오류도 있고 diff도 있다” 같은 모순된 상태를 만들 수 있습니다. 아래쪽은 판별 유니온입니다. <code>|</code>는 “또는”입니다. 값은 불러오는 중, 준비됨, 오류 가운데 꼭 하나이고 <code>kind</code>가 어느 것인지 알려 줍니다. diff는 <code>ready</code>일 때만, 오류 문구는 <code>error</code>일 때만 담깁니다. 모순된 조합을 쓸 자리가 없습니다.</p>
 <p>리팩터링 플레이북 2단계는 코드에 빠진 구조에 이 원칙으로 이름을 붙이게 하고, 모양을 바꾸면 분기나 잘못된 상태가 지워져야 한다고 적습니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 기능 플레이북 4단계는 보조 에이전트에게 코드를 맡기기 전에 상태 기계, 레지스트리, 타입이 있는 모델 같은 구조를 먼저 골라 범위에 적어 주라고 합니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></p>
 </details>
+<details class="deep"><summary>연습: 주문 단계를 불리언 둘로 나타낸 코드</summary>
+<p>에이전트가 주문 단계를 <code>isPaid</code>와 <code>isShipped</code> 불리언 둘로 나타내고 여러 파일에서 둘을 함께 따지는 코드를 냈습니다. 이 원칙의 어느 구절에 걸릴까요?</p>
+<p>원문이 꼽는 건너뛴 신호 둘 가운데 하나가 <q lang="en">a second boolean that must stay in sync with the first</q>인데 <code>isShipped</code>가 바로 그 둘째 불리언입니다. 둘이 따로 바뀌면 “배송됐는데 결제 안 됨” 같은 상태도 만들 수 있습니다. 단계를 상태 기계나 판별 유니온 값 하나로 바꾸면 그런 상태를 담을 자리가 없어지고 여러 파일의 <code>if</code>도 줄어듭니다. 원문은 모양이 분명하고 한곳에 있고 커질 것 같지 않으면 평범한 코드를 두라고 하지만, 두 불리언이 여러 파일에 퍼져 있으니 “한곳에 있다”부터 맞지 않습니다.</p>
+</details>
 </section>
 
 <section id="boundary">
@@ -149,7 +154,7 @@ type DiffState =
 <p class="opening"><strong>데이터가 시스템 경계(명령줄 인자, 설정 파일, 외부 API, 네트워크)를 넘어오는 곳에서 검사하고 타입을 좁히고 오류를 처리하라. 안쪽에서는 타입을 믿어라. 다시 검사하지 말고 쓸데없는 nil(값 없음) 검사도 하지 마라.</strong></p>
 <p>같은 검사가 함수마다 첫 줄에 반복된다면 이 원칙을 꺼낼 때입니다. 바깥에서 온 데이터는 들어오는 자리에서 한 번 파싱해 프로그램 안의 타입으로 바꾸고 그 뒤의 함수들에서는 검사를 지웁니다. 원문은 시험 두 가지를 둡니다. 첫째, 이 데이터가 지금 경계를 넘고 있는가. 아니라면 그 검사는 쓸데없습니다. 둘째, 이 일을 바깥 층이 부르기만 하는 순수 함수로 떼어 낼 수 있는가. 그렇다면 떼어 냅니다.</p>
 <details class="deep"><summary>본문의 나머지 요구와 경계 파싱 코드</summary>
-<p>적용 조건은 검증, 오류 처리, 프레임워크 어댑터를 연결할 때입니다. 본문은 세 가지를 더 요구합니다. 날것의 데이터는 경계에서 도메인 타입으로 파싱합니다. 네트워크 전송이나 프레임워크가 쓰는 타입은 바깥에 공개하는 면에 드러내지 않습니다. 업무 로직은 프레임워크에 기대지 않는 순수 함수에 두고 그 함수를 부르는 바깥 껍데기는 얇게 둡니다. 시험 문장 전체는 다음과 같습니다.</p>
+<p>검증, 오류 처리, 프레임워크 어댑터를 연결할 때 이 원칙을 적용합니다. 본문은 세 가지를 더 요구합니다. 날것의 데이터는 경계에서 도메인 타입으로 파싱합니다. 네트워크로 데이터를 전송할 때 쓰는 타입이나 프레임워크가 쓰는 타입은 공개 인터페이스에 드러내지 않습니다. 업무 로직은 프레임워크에 기대지 않는 순수 함수에 두고 그 함수를 부르는 바깥 껍데기는 얇게 둡니다. 시험 문장 전체는 다음과 같습니다.</p>
 <blockquote lang="en">Two tests. Is this data crossing a boundary right now? If not, the validation is redundant. Can this be a pure function the shell just calls? If yes, extract it.</blockquote>
 <p class="opening"><strong>시험 두 개. 이 데이터는 지금 경계를 넘고 있는가? 아니라면 그 검사는 쓸데없다. 이것을 껍데기가 부르기만 하는 순수 함수로 만들 수 있는가? 그렇다면 떼어 내라.</strong></p>
 <p>경계에서 파싱하는 모습은 typescript-best-practices의 예제 파일에 있습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup></p>
@@ -207,9 +212,9 @@ function focusAgent(id: AgentId): void { /* input is trusted */ }</code></pre>
 <p>원칙의 첫 문장은 이렇습니다.</p>
 <blockquote lang="en">Design every state-changing operation to converge to the correct state however many times it runs and wherever the previous run stopped.</blockquote>
 <p class="opening"><strong>상태를 바꾸는 모든 작업은 몇 번을 돌든, 앞선 실행이 어디서 멈췄든 올바른 상태로 모이게 설계하라.</strong></p>
-<p>적용 조건은 크래시, 재시작, 재시도 속에서 돌아가는 명령, 생명주기 단계, 반복 처리를 설계할 때입니다. 셋째 문단은 실행이 남긴 흔적을 다룹니다. 잠금, 임시 파일, 반쯤 쓴 기록, 맡았다고 표시한 작업은 다음 실행이 낡은 것으로 알아볼 수 있어야 합니다. 파일은 임시 경로에 쓴 뒤 제자리로 이름을 바꾸라고 합니다(<q lang="en">Write to a temporary path and rename it into place.</q>). 쓰다가 멈춰도 임시 파일만 남고 원래 파일은 온전합니다.</p>
+<p>명령, 생명주기 단계, 반복 처리를 설계할 때 크래시, 재시작, 재시도가 일어나도 작동해야 한다면 이 원칙을 적용합니다. 셋째 문단은 실행이 남긴 흔적을 다룹니다. 잠금, 임시 파일, 반쯤 쓴 기록, 맡았다고 표시한 작업은 다음에 실행할 때 이전 실행에서 남은 낡은 흔적으로 알아볼 수 있어야 합니다. 파일은 임시 경로에 쓴 뒤 제자리로 이름을 바꾸라고 합니다(<q lang="en">Write to a temporary path and rename it into place.</q>). 쓰다가 멈춰도 임시 파일만 남고 원래 파일은 온전합니다.</p>
 <blockquote lang="en">The test: what happens if this runs twice? What if the previous run crashed at every possible point? If the answer depends on what was left behind, add a reconciliation step.</blockquote>
-<p class="opening"><strong>시험: 이것을 두 번 돌리면 어떻게 되는가? 앞선 실행이 가능한 모든 지점에서 죽었다면? 답이 남은 흔적에 달려 있다면 맞춰 보는 단계를 더하라.</strong></p>
+<p class="opening"><strong>시험: 이것을 두 번 실행하면 어떻게 되는가? 앞선 실행이 가능한 모든 지점에서 중단됐다면? 답이 남은 흔적에 달려 있다면 맞춰 보는 단계를 더하라.</strong></p>
 <p id="term-reconcile">맞춰 보는 단계(reconciliation)는 남은 흔적과 실제 상태를 대조해 정리하는 단계입니다. pstack 안에서도 이 기준을 쓴 곳이 있습니다. setup-pstack은 모델 설정 파일을 쓸 때 이렇게 적습니다. <sup><a href="#ref-14" aria-label="참고문헌 14">14)</a></sup></p>
 <blockquote lang="en">Overwrite the whole file so re-runs stay idempotent.</blockquote>
 <p>다시 돌려도 멱등하게 남도록 파일 전체를 덮어쓰라고 합니다. 전체를 덮어쓰면 앞선 실행이 남긴 내용과 섞이지 않습니다. 1장의 build-the-lever도 도구를 다시 돌려도 안전하게 만들라고 했습니다(<q lang="en">Make it safe to rerun.</q>). <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup></p>
@@ -268,7 +273,7 @@ function focusAgent(id: AgentId): void { /* input is trusted */ }</code></pre>
 
 <aside class="tradeoff" id="tradeoff">
 <h3>비용과 한계: 구조를 들이는 값</h3>
-<p><span class="claim author">원문</span> model-the-domain은 스스로 제동을 겁니다. 모양이 분명하고 한곳에 있고 커질 것 같지 않으면 평범한 코드를 두고, 분기를 지우지 못하는 추상화는 의심하라고 합니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
+<p><span class="claim author">원문</span> model-the-domain은 스스로 제동을 겁니다. 모양이 분명하고 한곳에 있고 커질 것 같지 않으면 평범한 코드를 그대로 두라고 합니다. 분기를 지우지 못하는 추상화는 의심하라고 합니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
 <p><span class="claim author">원문</span> migrate-callers-then-delete-legacy-apis는 위의 세 조건이 맞을 때만 적용됩니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> <span class="claim reading">해석</span> 호출자가 다른 팀 저장소에 있거나 배포 시점이 다른 서비스라면 한 번에 옮길 수 없는데, 원문은 그때 어떻게 하라고 적지 않습니다.</p>
 <p><span class="claim reading">해석</span> 상태 기계는 상태가 둘뿐인 곳에서는 읽을 것만 늘릴 수 있습니다. 타입을 어디까지 강화할지도 원칙 파일은 정하지 않고, typescript-best-practices의 한 규칙이 일부를 막아 줄 뿐입니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></p>
 <p>판단 단계에서 다룰 질문: 평범한 코드로 충분한 곳과 둘째 불리언이 이미 생긴 곳을 내 코드에서 어떻게 가를까요? 옛 API를 한 번에 지울 수 없으면 무엇을 남길까요?</p>
@@ -289,18 +294,16 @@ function focusAgent(id: AgentId): void { /* input is trusted */ }</code></pre>
 
 <section class="recall" id="recall">
 <h2>내 말로 설명해 보기</h2>
-<p id="recall-question">에이전트가 주문 코드를 고치며 두 가지를 냈습니다. (가) 주문 단계를 <code>isPaid</code>와 <code>isShipped</code> 불리언 둘로 나타내고 여러 파일에서 둘을 함께 따진다. (나) 새 함수 <code>loadOrder</code>를 만들고 옛 함수 <code>getOrder</code>는 새 함수를 불러 주는 껍데기로 남겼다. 에이전트는 “이 함수는 저장소 안에서만 쓰니 지워도 된다”고 덧붙였다. 각각 어느 원칙의 어느 구절에 걸리는지 말해 보세요. 그리고 (나)에서 <code>getOrder</code>를 지우자고 결론 내리기 전에 무엇을 더 확인해야 할까요?</p>
+<p id="recall-question">동료가 “<code>getOrder</code>는 저장소 안에서만 쓰니까 <code>loadOrder</code>로 바꾼 김에 지워도 돼”라고 합니다. 이 말로 뒷받침할 수 있는 조건은 무엇이고, 삭제를 결정하려면 무엇을 더 확인해야 할까요?</p>
 <details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
-<li><a href="#domain">model-the-domain</a><span class="review-excerpt">가지가 하나 더 붙는 if/else 사슬과 늘 맞춰 둬야 하는 둘째 불리언이 건너뛴 신호.</span></li>
 <li><a href="#migrate">migrate-callers-then-delete-legacy-apis</a><span class="review-excerpt">“When this applies:” 아래의 세 조건.</span></li>
 <li><a href="#tradeoff">비용과 한계</a><span class="review-excerpt">조건이 어긋나면 원문은 어떻게 하라고 적지 않는다.</span></li>
 </ul></details>
 <label for="reader-answer">내 답</label>
 <textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
 <details><summary>쓴 뒤에 예시 답과 대조하기</summary>
-<p>(가)는 model-the-domain이야. 원문이 꼽는 건너뛴 신호 둘 가운데 하나가 <q lang="en">a second boolean that must stay in sync with the first</q>인데 <code>isShipped</code>가 딱 그 둘째 불리언이야. 둘이 따로 놀면 “배송됐는데 결제 안 됨” 같은 상태도 만들 수 있어. 그러니 단계를 상태 기계나 판별 유니온 값 하나로 고르게 바꾸면 그런 상태를 담을 자리가 없어지고, 여러 파일의 <code>if</code>도 줄어. 원문의 제동은 모양이 분명하고 한곳에 있고 커질 것 같지 않을 때 평범한 코드를 두라는 건데 둘이 여러 파일에 퍼져 있으니 “한곳에 있다”부터 맞지 않아. 그래서 이 제동에도 걸리지 않아.</p>
-<p>(나)는 migrate-callers-then-delete-legacy-apis야. 그런데 “저장소 안에서만 쓴다”는 건 세 조건 가운데 첫째, <q lang="en">No external users depend on backward compatibility</q>의 근거일 뿐이야. 지우기 전에 둘을 더 봐야 해. <code>getOrder</code>를 부르는 곳을 이번 변경에서 다 고칠 수 있는지, 그러니까 <q lang="en">The project can absorb coordinated breaking changes</q>가 맞는지. 그리고 <code>loadOrder</code>가 <q lang="en">The new API is part of a simplification or refactor initiative</q>, 곧 단순화나 리팩터링의 일부로 들어온 건지. 다른 저장소나 스크립트가 <code>getOrder</code>를 부르는지도 첫째 조건을 위해 한 번 더 찾아봐야 해. 셋 다 맞으면 호출자를 모두 <code>loadOrder</code>로 옮기고 같은 작업에서 <code>getOrder</code>를 지워. 하나라도 아니면 이 원칙이 다루는 경우가 아니니까 따로 판단해야 해.</p>
-<p><small>이 답이 좋은 이유: 두 항목 모두 원칙 파일의 실제 구절을 근거로 들었습니다. (나)에서는 질문에 주어진 사실 하나로 결론 내리지 않고, 세 조건 가운데 아직 확인되지 않은 두 조건과 첫째 조건에서 더 찾아볼 것을 적었습니다.</small></p>
+<p>migrate-callers-then-delete-legacy-apis를 따져 봐야 해. 그런데 “저장소 안에서만 쓴다”는 건 세 조건 가운데 첫째, <q lang="en">No external users depend on backward compatibility</q>의 근거일 뿐이야. 지우기 전에 둘을 더 봐야 해. <code>getOrder</code>를 부르는 곳을 이번 변경에서 다 고칠 수 있는지, 그러니까 <q lang="en">The project can absorb coordinated breaking changes</q>가 맞는지. 그리고 <code>loadOrder</code>가 단순화나 리팩터링의 일부로 들어온 건지(<q lang="en">The new API is part of a simplification or refactor initiative</q>). 다른 저장소나 스크립트가 <code>getOrder</code>를 부르는지도 첫째 조건을 위해 한 번 더 찾아봐야 해. 셋 다 맞으면 호출자를 모두 <code>loadOrder</code>로 옮기고 같은 작업에서 <code>getOrder</code>를 지워. 하나라도 아니면 이 원칙이 다루는 경우가 아니니까 따로 판단해야 해.</p>
+<p><small>이 답이 좋은 이유: 원칙 파일의 실제 구절을 근거로 삼아 동료의 말 하나로 결론 내리지 않았습니다. 그 말이 뒷받침하는 건 첫째 조건뿐이라고 밝힌 뒤 아직 확인하지 못한 두 조건과 첫째 조건에서 더 찾아볼 것을 적었습니다.</small></p>
 </details>
 </section>
 

@@ -184,6 +184,10 @@
 </table>
 <p>버그 수정 플레이북도 같은 쪽을 봅니다. “혹시 도움이 될까” 싶어 더한 검증 코드는 수정이 아니라 가설이라고 하고 증거가 가설을 반박하면 그 가설 때문에 넣은 것을 되돌리라고 합니다(<q lang="en">When evidence refutes a hypothesis, revert what it motivated.</q>). <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup> 버그 수정 플레이북 전체는 <a href="0011-pstack-build-and-clean.html#bug-fix">9장</a>에서 읽습니다.</p>
 </details>
+<details class="deep" id="premise-wrong"><summary>오답 예: 대기 시간만 늘리겠다는 제안</summary>
+<p>에이전트가 주문 동기화 테스트를 “타이밍 문제다”라는 가정으로 두 번 고쳤는데 같은 테스트에서 둘 다 실패했다고 해 봅시다. 에이전트는 이번에는 대기 시간을 늘리겠다고 합니다. 대기 시간을 늘리는 것도 “타이밍 문제다”를 그대로 깐 세 번째 수정이라서 이 제안은 오답입니다. 적용 조건 세 가지도 모두 맞습니다. 수정이 둘이고, 둘 다 같은 전제를 깔았고, 같은 테스트를 통과하지 못했습니다. 그러면 전제를 적고 시험하기 전에는 다음 수정을 시작하지 않아야 합니다.</p>
+<p>이럴 때는 원칙 이름으로 이렇게 요청할 수 있습니다. “attack the premise로 가. 대기 시간 늘리기 전에 ‘타이밍 문제다’를 한 문장으로 적고, 타이밍 문제가 아니라면 결과가 달라질 관찰을 하나 해 봐. 실패가 어디에 몰리는지도 봐.”</p>
+</details>
 </section>
 
 <aside class="background" id="background">
@@ -218,19 +222,18 @@
 
 <section class="recall" id="recall">
 <h2>내 말로 설명해 보기</h2>
-<p id="recall-question">에이전트가 주문 동기화 테스트를 “타이밍 문제다”라는 가정으로 두 번 고쳤는데 같은 테스트에서 둘 다 실패했고, 이번에는 대기 시간을 늘리겠다고 합니다. (가) 이 장의 어느 원칙을 적용해야 하는지, 원문의 적용 조건 세 가지를 이 장면에 하나씩 대어 보고 에이전트에게 보낼 한 줄 요청을 써 보세요. (나) 에이전트가 말을 바꿔 “설계가 문제니 주문 동기화 모듈을 처음부터 다시 짜겠다”고 하면, 이 장의 어느 원문 구절로 그 제안을 멈출 수 있을까요? 그 제안을 받아들일지 판단하려면 무엇을 더 확인해야 할까요?</p>
+<p id="recall-question">에이전트가 주문 동기화 테스트를 “타이밍 문제다”라는 가정으로 두 번 고쳤는데 같은 테스트에서 둘 다 실패했습니다. 에이전트는 “설계가 문제니 주문 동기화 모듈을 처음부터 다시 짜겠다”고 합니다. 이 제안을 곧바로 받아들여도 될까요? 원문에서 근거가 되는 구절을 찾아 설명하고 다시 짜자는 제안을 받아들이기 전에 무엇을 더 확인해야 하는지도 적어 보세요.</p>
 <details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
 <li><a href="#premise">attack-the-premise</a><span class="review-excerpt">수정 둘 이상, 전제 하나 공유, 같은 검증 기준 통과 실패. 전제를 적고 시험하기 전에는 다음 수정을 시작하지 않는다.</span></li>
-<li><a href="#redesign">redesign-from-first-principles</a><span class="review-excerpt">적용 조건은 새 요구 사항을 기존 설계에 넣을 때.</span></li>
-<li><a href="#outcome">outcome-oriented-execution</a><span class="review-excerpt">단계 경계가 분명한 계획된 재작성에만 쓴다. 깨짐은 계획됐고 범위가 정해졌고 되돌릴 수 있을 때만.</span></li>
-<li><a href="#tradeoff">비용과 한계</a><span class="review-excerpt">다시 설계는 이름 붙여 기능 플레이북으로 넘긴다. 범위를 넓혀 주지는 않는다.</span></li>
+<li><a href="#core">다섯 원칙을 각각 언제 적용할까</a><span class="review-excerpt">redesign-from-first-principles는 새 요구 사항을 기존 설계에 넣을 때, outcome-oriented-execution은 단계 경계를 정해 둔 계획된 재작성에 적용한다.</span></li>
+<li><a href="#outcome">outcome-oriented-execution</a><span class="review-excerpt">깨짐은 계획됐고 범위가 정해졌고 되돌릴 수 있을 때만 받아들인다.</span></li>
 </ul></details>
 <label for="reader-answer">내 답</label>
 <textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
 <details><summary>쓴 뒤에 예시 답과 대조하기</summary>
-<p>(가)는 attack the premise야. 조건 셋을 대 보면, 수정이 두 번이니까 “둘 이상”은 맞고, 둘 다 “타이밍 문제다”를 깔고 있으니까 전제 하나를 공유하고, 같은 테스트에서 실패했으니까 같은 검증 기준을 통과 못 한 거야. 대기 시간을 늘리는 것도 결국 같은 전제를 깐 세 번째 수정이지. 그래서 이렇게 보낼 거야. “attack the premise로 가. 대기 시간 늘리기 전에 ‘타이밍 문제다’를 한 문장으로 적고, 타이밍 문제가 아니라면 결과가 달라질 관찰을 하나 해 봐. 실패가 어디에 몰리는지도 봐.” 근거는 “전제를 적고 시험하기 전에는 다음 수정을 시작하지 마라”는 마지막 문장이야.</p>
-<p>(나)는 바로 받아들이면 안 돼. 먼저 redesign from first principles는 새 요구 사항을 기존 설계에 넣을 때 적용하는 원칙인데 여기엔 새 요구가 없어. 처음부터 다시 짜는 것도 “설계가 문제다”라는 아직 시험하지 않은 전제를 깐 다음 수정이니까 attack the premise의 금지문에 똑같이 걸려. 큰 개편이라면 outcome oriented execution의 조건, 그러니까 단계 경계가 있는 계획인지, 깨짐이 계획됐고 범위가 정해졌고 되돌릴 수 있는지도 갖춰야 해. 리팩터링 플레이북 말대로 다시 설계하는 거라면 그렇다고 이름 붙여서 기능 플레이북으로 넘겨야 하고. 그러니까 더 확인할 건 세 가지야. 전제를 시험한 결과가 정말 구조를 가리키는지, 테스트 말고 새로 생긴 요구가 있는지, 단계와 검증 지점을 정한 계획이 있는지. 이걸 모르면 지금은 판단할 수 없어.</p>
-<p><small>이 답이 좋은 이유: (가)에서 적용 조건 세 개를 장면에 하나씩 대어 본 뒤 원칙을 골랐습니다. (나)에서는 “다시 짜자”는 말에 끌리지 않고 다른 원칙들의 적용 조건과 제동 장치를 확인했으며 정보가 모자란 부분은 무엇을 더 확인할지로 남겼습니다.</small></p>
+<p>곧바로 받아들이면 안 돼. 이 장면은 attack-the-premise의 적용 조건 세 가지에 맞아. 수정이 두 번이고, 둘 다 “타이밍 문제다”를 깔고 있고, 같은 테스트에서 실패했어. 그러면 원문은 <q lang="en">Do not start the next fix before the premise is written down and tested.</q>라고 해. 처음부터 다시 짜는 것도 내가 보기엔 “설계가 문제다”라는, 아직 시험하지 않은 새 가정을 깐 다음 수정이야. 먼저 “타이밍 문제다”를 한 문장으로 적고 그 전제가 틀렸다면 결과가 달라질 관찰을 해 보게 해야 해.</p>
+<p>다시 짜는 쪽 원칙의 적용 조건도 아직 맞지 않아. redesign-from-first-principles는 새 요구 사항을 기존 설계에 넣을 때(<q lang="en">Integrating a new requirement into an existing design.</q>) 적용하는데 여기엔 새 요구가 없어. 큰 개편이라면 outcome-oriented-execution의 조건도 갖춰야 해. 단계 경계를 정한 계획된 재작성인지, 중간에 깨지는 부분이 <q lang="en">planned, scoped, and reversible</q>한지 말이야. 더 확인할 건 세 가지야. 전제를 시험한 결과가 정말 구조 문제를 가리키는지, 테스트 말고 새로 생긴 요구가 있는지, 단계와 검증 지점을 정한 계획이 있는지. 시험 결과가 구조를 가리킨다고 해서 원문이 “그럼 다시 짜라”고 정해 둔 건 아니니까 그다음은 이 세 가지를 보고 판단할 일이야.</p>
+<p><small>이 답이 좋은 이유: 장면이 attack-the-premise의 세 조건에 하나씩 맞는지 확인하고 금지문을 근거로 “다시 짜기”도 전제를 시험한 뒤로 미뤘습니다. 다시 짜자는 쪽 원칙들의 적용 조건도 따져 봤습니다. 독자의 판단(다시 짜기도 다음 수정이다)은 그렇다고 밝혔고 원문이 정하지 않은 결론을 내리는 대신 무엇을 더 확인해야 하는지 남겼습니다.</small></p>
 </details>
 </section>
 

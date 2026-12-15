@@ -22,7 +22,7 @@
 
 원문: “Every candidate gets the same prompt, so the prompt is the contract.”
 
-**arena. 채점 기준은 띄우기 전에 정하고 후보에게 보여 주지 않습니다.** [[#참고문헌 3|3)]]
+**arena. 채점 기준은 후보를 띄우기 전에 정하고 후보에게 보여 주지 않습니다.** [[#참고문헌 3|3)]]
 
 느낌이 아니라 기준별 점수로 기본안을 선택하고 진 후보마다 장점 한두 가지를 손으로 반영합니다.
 
@@ -111,7 +111,7 @@ Tan이 이 개념을 참고했다는 뜻이 아닙니다. 원칙을 이해하는
 ### 참고문헌 4
 
 **arena B·C단계**  
-“If a candidate produces no output, proceed with N-1 and note the dropout.” · 결과를 내지 못한 후보가 있으면 N-1개로 진행하고 그 후보가 빠졌다고 기록하라.  
+“If a candidate produces no output, proceed with N-1 and note the dropout.” · 결과를 내지 못한 후보가 있으면 나머지 N-1개 후보로 진행하고 어느 후보가 빠졌는지 기록하라.  
 24번째 줄. 채점자 규칙은 28번째 줄의 둘째 문장. [skills/arena/SKILL.md](../01-originals/cursor--pstack/files/pstack/skills/arena/SKILL.md) · [인용 위치 열기](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/arena/SKILL.md#L20-L28)
 
 ### 참고문헌 5

@@ -126,11 +126,11 @@
 
 <section id="delegates">
 <h2>넘겨받는 쪽의 규칙: poteto-agent와 worker.md <span class="level core">핵심</span></h2>
-<p>코드 작업의 상당 부분은 보조 에이전트가 하므로 넘겨받는 쪽의 규칙도 알아야 합니다. 플레이북 단계 안에서 직접 띄우는 보조 에이전트는 <code>poteto-agent</code>입니다. 다만 interrogate, swarm처럼 플레이북이 부르는 스킬은 보조 에이전트 종류를 스스로 정합니다. 원문은 그 설정을 따르라고 합니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 보조 에이전트가 받는 킥오프의 첫 줄은 언제나 <code>worker.md</code>를 먼저 읽으라는 지시입니다. 이 파일에서 일의 끝을 정하는 문장은 이것입니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></p>
+<p>코드 작업의 상당 부분은 보조 에이전트가 하므로 넘겨받는 쪽의 규칙도 알아야 합니다. 플레이북 단계 안에서 직접 실행하는 보조 에이전트는 <code>poteto-agent</code>입니다. 다만 interrogate, swarm처럼 플레이북이 부르는 스킬은 보조 에이전트 종류를 스스로 정합니다. 원문은 그 설정을 따르라고 합니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 보조 에이전트가 받는 킥오프의 첫 줄은 언제나 <code>worker.md</code>를 먼저 읽으라는 지시입니다. 이 파일에서 일의 끝을 정하는 문장은 이것입니다. <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup></p>
 <blockquote lang="en">The bar in your kickoff is the whole bar. Add no check, gate, sign-off or review round above it.</blockquote>
 <p>킥오프에 적힌 통과 기준이 전부이고 그 위에 검사나 검토 라운드를 더하지 말라는 말입니다. 보조 에이전트가 기준을 스스로 높이지 못하므로 일을 맡기는 쪽이 기준을 정확히 적어야 합니다. <small>해석입니다. 보조 에이전트마다 검사를 하나씩 더해 일이 끝나지 않는 것을 막으려는 규칙으로 보입니다. 원문은 이유를 적지 않았고 “the whole bar”라는 표현에서 읽었습니다.</small></p>
 <details class="deep"><summary>worker.md 전체와 Subagents 절의 기본값</summary>
-<p>poteto-agent의 정의 파일에 따르면 플레이북과 할 일 목록, 보조 에이전트 띄우기는 주 대화가 맡습니다. poteto-agent는 그 대리인 가운데 하나입니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></p>
+<p>poteto-agent의 정의 파일에 따르면 플레이북과 할 일 목록, 보조 에이전트 실행은 주 대화가 맡습니다. poteto-agent는 그 대리인 가운데 하나입니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></p>
 <blockquote lang="en">The chat that receives `/poteto-mode` owns the playbook, the todo list, and every Task spawn. You are one of its delegates.</blockquote>
 <p>worker.md의 첫 줄은 누구를 위해 일하는지 정합니다.</p>
 <blockquote lang="en">The operator is the person this whole run works for, not the agent that wrote your kickoff.</blockquote>
@@ -143,7 +143,7 @@
 <tr><th scope="row">통과 기준</th><td>킥오프의 기준이 전부입니다. 검사, 검증 기준, 승인, 검토 라운드를 더하지 않습니다.</td></tr>
 <tr><th scope="row">기준이 없을 때</th><td>기준점보다 나빠지지 않고 자기 테스트를 통과하면 됩니다.</td></tr>
 <tr><th scope="row">막을 때</th><td>지금 커밋에서 실패하는 실행이나 사용자가 겪을 버그만. 원래 있던 문제는 한 줄로 보고합니다.</td></tr>
-<tr><th scope="row">질문 금지</th><td>사람에게 질문을 띄우지 않습니다. 되돌릴 수 있는 선택은 직접 하고 이유를 말합니다. 배포, 데이터 삭제, 공유 브랜치 강제 푸시, 실행 밖 사람에게 가는 메시지에서만 멈춥니다.</td></tr>
+<tr><th scope="row">질문 금지</th><td>사람에게 질문하지 않습니다. 되돌릴 수 있는 선택은 직접 하고 이유를 말합니다. 배포하거나 데이터를 삭제하거나 공유 브랜치에 강제로 푸시할 때, 또는 이번 작업에 참여하지 않는 사람에게 메시지를 보낼 때만 멈춥니다.</td></tr>
 <tr><th scope="row">PR 상태</th><td>초안이 아니라 검토 준비 상태로 엽니다.</td></tr>
 <tr><th scope="row">PR 제목</th><td><code>type(scope): subject</code></td></tr>
 <tr><th scope="row">PR 본문</th><td>40줄 이하. Why, What changed, Scope, Tradeoffs, Blast Radius, Verification 순서. 빈 절은 뺍니다.</td></tr>
@@ -157,12 +157,16 @@
 
 <section id="choose">
 <h2>플레이북 고르기 <span class="level core">핵심</span></h2>
-<p>지금까지는 어떤 작업에나 같은 규칙이었습니다. 작업마다 달라지는 단계는 플레이북, 곧 작업 종류별로 미리 적어 둔 절차 파일에 있습니다. 코드를 고칠지, 읽기만 할지, PR을 열지는 어느 플레이북으로 가느냐에 달려 있습니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></p>
+<p>지금까지는 모든 작업에 공통으로 적용되는 규칙이었습니다. 작업마다 달라지는 단계는 플레이북, 곧 작업 종류별로 미리 적어 둔 절차 파일에 있습니다. 코드를 고칠지, 읽기만 할지, PR을 열지는 어느 플레이북으로 가느냐에 달려 있습니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></p>
 <blockquote lang="en">Match the task to a playbook and open its steps at `playbooks/&lt;title&gt;.md`, with the title in kebab case. Copy its steps into the todolist tool first.</blockquote>
 <p class="opening"><strong>작업에 맞는 플레이북을 골라 단계를 열고, 먼저 그 단계를 할 일 목록에 옮겨 적어라.</strong></p>
-<p>크거나 여러 부분에 걸치거나 지켜보지 않을 일, 맞는 플레이북이 없는 일은 figure-it-out 스킬로 갑니다. 분류표는 없고 에이전트가 요청을 읽고 고릅니다. 가이드 2장의 흐름도에 따르면 읽기만 하는 질문은 Investigation, 결함은 Bug fix, 새 동작은 Feature, 구조만 바꾸는 일은 Refactoring, 측정된 느림은 Perf issue로 갑니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> 잘못 골라질 때 바로잡는 말로 가이드는 두 가지를 듭니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup></p>
+<p>일이 크거나 여러 부분에 걸치거나 사용자가 지켜보지 않을 때는 figure-it-out 스킬을 씁니다. 맞는 플레이북이 없을 때도 마찬가지입니다. 분류표는 없고 에이전트가 요청을 읽고 고릅니다. 가이드 2장의 흐름도에 따르면 읽기만 하는 질문은 Investigation, 결함은 Bug fix, 새 동작은 Feature, 구조만 바꾸는 일은 Refactoring, 측정으로 확인한 성능 문제는 Perf issue로 갑니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> 잘못 골라질 때 바로잡는 말로 가이드는 두 가지를 듭니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup></p>
 <blockquote lang="en">"new task" tells `/poteto-mode` to re-match rather than continue the prior playbook. "don't change any code yet" pins this one to Investigation.</blockquote>
 <p>“new task”는 이전 플레이북을 잇지 말고 새로 고르게 하고 “don't change any code yet”은 요청을 Investigation에 묶어 둡니다. 분류표가 없으니 사용자는 플레이북 이름을 몰라도 되지만 그만큼 잘못 골라질 여지가 생깁니다.</p>
+<details class="deep" id="choose-example"><summary>예제: 기능을 만들던 대화에서 원인 조사를 부탁할 때</summary>
+<p>한 대화에서 <code>/poteto-mode</code>로 새 기능을 만들던 중에 같은 대화로 “로그아웃한 뒤에도 캐시 항목이 남는 이유를 알아봐 줘.”라고만 보냈다고 해 봅시다. 플레이북은 분류표가 아니라 요청을 읽고 고르므로 앞선 대화가 판단에 섞입니다. 가이드는 두 말이 없으면 Feature 도중의 모드가 새 질문을 다음 기능 단계로 다루기 쉽다고 적습니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup> 그러면 원인을 알아봐 달라는 요청이 기능 코드를 고치는 일로 이어질 수 있습니다.</p>
+<p>이럴 때는 “new task. 로그아웃한 뒤에도 캐시 항목이 남는 이유를 알아봐 줘. don't change any code yet.”처럼 두 말을 붙입니다. 앞의 말은 플레이북을 새로 고르게 하고, 뒤의 말은 요청을 Investigation에 묶어 둡니다.</p>
+</details>
 <details class="deep"><summary>플레이북을 직접 가리키는 말 여섯 줄</summary>
 <p>“land the stack”처럼 플레이북 하나를 바로 가리키는 말도 있습니다. poteto-help 122번째 줄부터 129번째 줄까지의 목록 전체입니다. 플레이북은 슬래시 명령이 아니므로 <code>/poteto-mode</code> 안에서만 이 말이 통합니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></p>
 <ul>
@@ -348,20 +352,17 @@
 
 <section class="recall" id="recall">
 <h2>내 말로 설명해 보기</h2>
-<p id="recall-question">한 대화에서 <code>/poteto-mode</code>로 새 기능을 만들던 중에, 같은 대화로 “로그아웃한 뒤에도 캐시 항목이 남는 이유를 알아봐 줘.”라고만 보냈습니다. (가) 이 요청이 엉뚱하게 처리될 위험은 무엇이고, 원문은 어떤 말을 넣어 막으라고 하나요? (나) Investigation으로 갔는데 고쳐야 한다는 결론이 나왔다면 에이전트는 무엇을 하고 무엇을 하지 않나요? Opening a PR의 “다른 모든 플레이북의 끝에서 불린다”는 문장과 함께 설명해 보세요.</p>
+<p id="recall-question">새 대화에서 <code>/poteto-mode</code>로 “로그아웃한 뒤에도 캐시 항목이 남는 이유를 알아봐 줘. don't change any code yet.”이라고 보냈고 요청은 Investigation으로 갔습니다. 조사해 보니 로그아웃할 때 캐시를 지우는 코드를 고쳐야 한다는 결론이 나왔습니다. 에이전트는 이어서 코드를 고치고 PR까지 열까요? 원문에서 근거가 되는 구절을 찾아 답하고 Opening a PR의 “다른 모든 플레이북의 끝에서 불린다”는 문장이 이 경우에 들어맞지 않는 이유도 설명해 보세요.</p>
 <details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
-<li><a href="#choose">플레이북 고르기</a><span class="review-excerpt">“new task”는 새로 고르게 하고 “don't change any code yet”은 Investigation에 묶는다.</span></li>
-<li><a href="#costs">비용과 한계</a><span class="review-excerpt">두 말이 없으면 Feature 도중의 모드가 질문을 다음 기능 단계로 다루기 쉽다.</span></li>
-<li><a href="#investigation">Investigation</a><span class="review-excerpt">코드 변경으로 이어지면 사용자에게 돌려주고 Bug fix나 Feature로 다시 라우팅한다.</span></li>
+<li><a href="#investigation">Investigation</a><span class="review-excerpt">조사 요청은 읽기만 한다. 코드 변경으로 이어지면 사용자에게 돌려주고 Bug fix나 Feature로 다시 라우팅한다.</span></li>
 <li><a href="#opening-pr">Opening a PR</a><span class="review-excerpt">“every other playbook”이라고 적었지만 Investigation은 PR을 열지 않는다.</span></li>
 </ul></details>
 <label for="reader-answer">내 답</label>
 <textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
 <details><summary>쓴 뒤에 예시 답과 대조하기</summary>
-<p>(가) 플레이북은 분류표가 아니라 요청을 읽고 골라. 가이드가 그랬지, “new task”랑 “don't change any code yet”이 없으면 Feature 도중의 모드가 내 질문을 다음 기능 단계로 다루기 쉽다고. 그러면 원인 조사가 아니라 기능 코드 수정으로 이어질 수 있어. 그래서 “new task. ... don't change any code yet.”을 붙여서 새로 고르게 하고 Investigation에 묶어야 해.</p>
-<p>(나) Investigation은 읽기만 하고 출처 단 설명을 돌려줘. 고쳐야 한다는 결론이 나와도 직접 고치지 않아. <q lang="en">hand back to the user and re-route to Bug fix or Feature</q>니까 나한테 돌려주고, 내가 고치라고 하면 그때 Bug fix나 Feature로 다시 가. 근데 어느 쪽인지는 더 확인해야 해. 로그아웃 뒤 캐시가 남는 게 결함이면 Bug fix고 새 동작을 정하는 일이면 Feature야.</p>
-<p>Opening a PR은 “다른 모든 플레이북의 끝”에서 불린다고 적었지만 Investigation은 <q lang="en">No PR</q>이라고 적었어. 그러니 PR은 Investigation 단계에서는 안 열리고, 다시 라우팅된 Bug fix나 Feature의 마지막 단계에서 열려. 그 첫 문장은 코드를 바꾸는 플레이북의 공통 마무리로 읽어야 해.</p>
-<p><small>이 답이 좋은 이유: 플레이북을 고르는 근거로 요청 속의 말을 들고, 그 말이 없을 때의 위험을 원문(가이드 111번째 줄)으로 뒷받침했습니다. Investigation의 경계 조건(<q lang="en">unless the investigation precedes a code change</q>)을 확인했고, Bug fix와 Feature 가운데 어디로 갈지는 질문만으로 정할 수 없다는 점도 밝혔습니다.</small></p>
+<p>아니, 고치지도 않고 PR도 열지 않아. Investigation은 <q lang="en">Investigation requests are read-only.</q>라고 시작하고, 결과물은 출처를 단 설명이나 추천이지 코드 변경이 아니야. 고쳐야 한다는 결론이 나와도 원문의 지시는 <q lang="en">If it does, hand back to the user and re-route to Bug fix or Feature.</q>야. 에이전트는 조사 결과와 고칠 곳을 나한테 돌려줘. 누가 언제 다시 라우팅하는지까지는 원문에 없지만 직접 고치기 전에 사용자에게 먼저 돌려준다는 순서는 분명해. 어느 플레이북으로 갈지도 더 확인해야 해. 로그아웃 뒤에 캐시가 남는 게 결함이면 Bug fix고, 로그아웃할 때의 동작을 새로 정하는 일이면 Feature야.</p>
+<p>Opening a PR은 <q lang="en">Invoked at the end of every other playbook.</q>이라고 적었지만 Investigation은 <q lang="en">No PR</q>이라고 적었어. 각 플레이북을 열어 보면 Opening a PR을 부르는 건 코드 변경을 내는 플레이북이야. PR은 Investigation에서는 열리지 않고 다시 라우팅된 Bug fix나 Feature의 마지막 단계에서 열려. 어느 플레이북이 PR을 여는지는 그 첫 문장이 아니라 각 플레이북의 단계에서 확인해야 해.</p>
+<p><small>이 답이 좋은 이유: Investigation의 경계 조건(<q lang="en">unless the investigation precedes a code change</q>)을 근거로 에이전트가 할 일과 하지 않을 일을 나눴습니다. Bug fix와 Feature 가운데 어디로 갈지는 질문만으로 정할 수 없다고 밝혔고 원문이 정하지 않은 부분(누가 언제 다시 라우팅하는지)은 단정하지 않았습니다. Opening a PR의 요약 문장을 개별 플레이북의 단계와 대조해 예외를 찾아냈습니다.</small></p>
 </details>
 </section>
 

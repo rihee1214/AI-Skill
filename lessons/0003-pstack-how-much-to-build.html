@@ -114,7 +114,7 @@
 <p class="opening"><strong>시스템을 바꿔 나갈 때는 복잡함부터 걷어 내고 그다음에 지어라. 기본값은 빼기다.</strong></p>
 <p>먼저 지울 것으로 원문은 죽은 코드, 중복된 검증 코드, 스텁 참조(내용 없이 자리만 남은 참조)를 꼽습니다. subtract-before-you-add의 규칙 여섯 개(심화 읽기에 모두 있습니다) 가운데 이 규칙이 무엇을 남길지를 가장 직접 정합니다.</p>
 <blockquote lang="en">Design for observed usage, not speculative edge cases</blockquote>
-<p>설계는 실제로 관찰한 쓰임새에 맞추고, 일어날지 모를 예외 상황을 기준으로 삼지 않습니다. 바로 다음 규칙 <q lang="en">No speculative validators, parsers, or guards beyond what the spec demands</q>는 짐작으로 검증 코드를 넣지 말라고 하는데, “명세가 요구하는 것 이상으로”라는 조건이 붙어 있습니다. 명세가 요구하는 검사는 빼기 대상이 아닙니다.</p>
+<p>설계는 실제로 관찰한 쓰임새에 맞추고, 일어날지 모를 예외 상황을 기준으로 삼지 않습니다. 바로 다음 규칙 <q lang="en">No speculative validators, parsers, or guards beyond what the spec demands</q>는 짐작으로 검증 코드를 넣지 말라고 하는데 “명세가 요구하는 것 이상으로”라는 조건이 붙어 있습니다. 명세가 요구하는 검사는 그대로 둡니다.</p>
 <p>가이드 8장은 원칙 이름으로 방향을 바꾸는 첫 예로 이 원칙을 듭니다. 에이전트가 기존 어댑터 세 개 위에 새 어댑터를 하나 더 붙이려 할 때 이렇게 말하라고 합니다.</p>
 <blockquote lang="en">use subtract before you add. delete the obsolete adapters first, then design what's left. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></blockquote>
 <p>지울 대상을 더는 쓰지 않는(obsolete) 어댑터로 한정한 점도 봐 두세요. 가이드는 확인법도 정합니다. 에이전트의 답에 그 원칙이 바꾼 결정이 적혀 있어야 하고, 이름만 있으면 적용하지 않은 것입니다. 이 확인법은 다섯 원칙 모두에 쓸 수 있습니다.</p>
@@ -223,19 +223,23 @@
 <p>가이드 8장은 매번 똑같이 할 수 있는 단계는 스크립트에 맡기고 에이전트는 판단이 필요한 일에 아껴 두라고 적습니다. 같은 줄에서는 에이전트가 같은 일을 손으로 되풀이하고 있으면 자기에게 있었으면 하는 도구나 스킬을 직접 쓰게 하라고도 합니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup></p>
 <p>플레이북에서도 이 원칙이 불립니다. hillclimb 플레이북 2단계는 측정 도구를 먼저 만들고 그 도구가 차이를 잡아내는지 증명한 뒤 고정하라고 합니다(<q lang="en">Build the measurement harness, prove its sensitivity, then freeze it</q>). <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup> 워크트리 정리 플레이북 1단계는 워크트리를 손으로 살피지 않고 <code>scripts/worktree-audit.sh</code>를 돌리게 하며 이 원칙 이름을 붙입니다. <sup><a href="#ref-19" aria-label="참고문헌 19">19)</a></sup></p>
 </details>
+<details class="deep" id="lever-practice"><summary>연습: 고칠 곳이 서른 곳일 때와 두 곳일 때</summary>
+<p>에이전트가 결제 수단을 하나 더 붙이면서 “파일 서른 곳의 import 경로를 손으로 하나씩 고친다”는 계획을 냈다고 해 봅시다. 이때는 “build the lever 적용해. 한 파일은 손으로 고치고 codemod를 만들어 그 파일에 다시 돌려 맞는지 본 다음 나머지에 돌려.”라고 요청할 수 있습니다. 기준이 반복이 아니라 사소함이고(<q lang="en">The bar is triviality, not repetition.</q>) 서른 곳은 뻔한 수정 두어 개가 아니기 때문입니다. 고친 뒤에는 두 가지를 확인합니다. 답에 이 원칙이 바꾼 결정이 적혀 있는지, 그리고 diff에 codemod나 스크립트 파일이 실제로 있는지입니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+<p>고칠 곳이 두 곳뿐이라면 요청이 달라집니다. build-the-lever가 둔 예외(<q lang="en">Skip the tool only for a couple of obvious edits.</q>)에 들 수 있기 때문입니다. 다만 그 두 곳이 정말 “뻔한” 수정인지는 따로 봐야 합니다. 원문은 그 선을 숫자로 정하지 않았습니다. 뻔한 수정이라면 손으로 고쳐도 되고, diff에 도구 파일이 없어도 이상하지 않습니다.</p>
+</details>
 </section>
 
 <section id="meet">
 <h2>원칙끼리 만나는 곳과 비용 <span class="level core">핵심</span></h2>
-<p>실제 작업에서는 다섯 원칙이 한꺼번에 걸리고 서로 당기기도 합니다. 원문이 정해 둔 자리와 판단이 남는 자리를 나눠 봅니다.</p>
+<p>실제 작업에서는 다섯 원칙이 동시에 적용되면서 서로 충돌하기도 합니다. 원문이 정한 부분과 직접 판단해야 할 부분을 나눠 봅니다.</p>
 <aside class="tradeoff" id="tradeoff">
 <h3>비용과 한계: 덜 만들기가 손해가 될 때</h3>
 <ul>
 <li><span class="claim author">원문</span> 시제품 플레이북은 laziness-protocol의 “가장 작은 변경”과 검증 기준이 뒤집히는 유일한 플레이북이라고 밝힙니다. 결정을 싸게 내리는 것이 목적이기 때문입니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></li>
 <li><span class="claim author">원문</span> 기능 플레이북은 코드 작성을 보조 에이전트에게 맡기라는 규칙을 laziness-protocol도 이기지 못한다고 적습니다. 얻는 것이 줄 수 절약이 아니라 검토의 분리이기 때문입니다. <sup><a href="#ref-21" aria-label="참고문헌 21">21)</a></sup></li>
-<li><span class="claim author">원문</span> build-the-lever는 스스로 제동을 겁니다. 뻔한 수정 두어 개에는 도구를 건너뛰고, 프레임워크는 만들지 않습니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></li>
+<li><span class="claim author">원문</span> build-the-lever는 도구를 만들지 않을 때도 정해 둡니다. 뻔한 수정 두어 개에는 도구를 건너뛰고 프레임워크는 만들지 않습니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></li>
 <li><span class="claim reading">해석</span> 도구 파일은 diff를 키웁니다. “뻔한 수정 두어 개”와 “사소하지 않은 일” 사이의 선을 원문은 숫자로 정하지 않으므로, laziness-protocol과 build-the-lever 가운데 무엇이 앞서는지는 그때그때 판단해야 합니다.</li>
-<li><span class="claim reading">해석</span> 빼기와 작은 변경은 나중에 쉽게 고칠 수 있다는 전제에 기댑니다. YAGNI도 같은 조건을 답니다. 동작을 지켜 줄 테스트 없이 “죽은 것 같은” 코드를 지우면 나중에 비용이 커질 수 있습니다. 넘겨주기만 하는 계층이 아닌 계층까지 접으면 읽는 부담이 오히려 늘 수도 있습니다.</li>
+<li><span class="claim reading">해석</span> 빼기와 작은 변경은 나중에 쉽게 고칠 수 있다는 전제에서 출발합니다. YAGNI도 같은 조건을 답니다. 동작을 지켜 줄 테스트 없이 “죽은 것 같은” 코드를 지우면 나중에 비용이 커질 수 있습니다. 전달 외에 다른 일도 하는 계층까지 없애면 읽는 부담이 오히려 늘 수도 있습니다.</li>
 </ul>
 <p>판단 단계에서 다룰 질문: 내 저장소에서 “사소하지 않은 일”의 선은 어디일까요? 동작을 고정해 둘 테스트가 없는 코드에서 빼기는 어디까지 믿을 수 있을까요?</p>
 </aside>
@@ -258,19 +262,16 @@
 
 <section class="recall" id="recall">
 <h2>내 말로 설명해 보기</h2>
-<p id="recall-question">에이전트가 결제 수단을 하나 더 붙이면서 이런 계획을 냈습니다. “기존 결제 어댑터 세 개는 그대로 두고 네 번째 어댑터를 추가한다. 그다음 파일 서른 곳의 import 경로를 손으로 하나씩 고친다.” (가) 계획의 두 부분에 각각 어느 원칙 이름으로 한 줄 요청을 보내겠습니까? 근거가 된 원문 구절과, 고친 뒤 에이전트의 답이나 diff에서 무엇을 확인할지도 말해 보세요. (나) 기존 어댑터 가운데 아직 쓰이는 것이 있는지 모른다면, 그리고 고칠 곳이 서른 곳이 아니라 두 곳이라면 (가)의 요청은 어떻게 달라지나요? 원문이 건 조건을 근거로 답해 보세요.</p>
+<p id="recall-question">에이전트가 결제 수단을 하나 더 붙이면서 “기존 결제 어댑터 세 개는 그대로 두고 네 번째 어댑터를 추가한다”는 계획을 냈습니다. 가이드 8장의 예처럼 “use subtract before you add”라고 요청하고 싶은데, 기존 어댑터 셋이 지금도 쓰이는지는 모릅니다. 요청을 보내기 전에 무엇부터 확인해야 할까요? 근거가 되는 원문 구절을 찾고 확인 결과에 따라 요청이 어떻게 달라지는지도 설명해 보세요.</p>
 <details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
-<li><a href="#subtract">subtract-before-you-add</a><span class="review-excerpt">복잡함부터 걷어 내고 짓는다. 관찰한 쓰임새에 맞춰 설계한다. 가이드의 어댑터 예와 “obsolete”, 답에서 바뀐 결정을 말해야 한다는 문장.</span></li>
-<li><a href="#lever">build-the-lever</a><span class="review-excerpt">기준은 반복이 아니라 사소함. 뻔한 수정 두어 개만 예외. diff에 도구 파일이 없으면 적용하지 않은 것.</span></li>
-<li><a href="#reader-load">minimize-reader-load</a><span class="review-excerpt">“X는 어디서 오나?”라는 30초 시험의 첫 질문.</span></li>
-<li><a href="#meet">만나는 곳과 비용</a><span class="review-excerpt">build-the-lever의 제동 장치와, 그 선을 원문이 숫자로 정하지 않았다는 해석.</span></li>
+<li><a href="#subtract">subtract-before-you-add</a><span class="review-excerpt">복잡함부터 걷어 내고 짓는다. 관찰한 쓰임새에 맞춰 설계한다. 가이드의 어댑터 예는 지울 대상을 “obsolete” 어댑터로 한정한다. 답에는 원칙이 바꾼 결정이 적혀 있어야 한다.</span></li>
 </ul></details>
 <label for="reader-answer">내 답</label>
 <textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
 <details><summary>쓴 뒤에 예시 답과 대조하기</summary>
-<p>(가) 어댑터 쪽은 “subtract before you add 적용해. 안 쓰는 어댑터부터 지우고 남은 걸 설계해.”라고 하면 돼. 원칙 파일이 짓기 전에 복잡함부터 걷어 내라고 하고(remove complexity first, then build), 가이드 8장 예와 비슷해 보이지만, 그 예는 더는 쓰지 않는 코드를 전제로 해. 기존 어댑터 셋이 지금도 쓰이는지부터 확인해야 해. import 경로 쪽은 “build the lever 적용해. 한 파일은 손으로 고치고 codemod를 만들어서 그 파일에 다시 돌려 맞는지 본 다음 나머지에 돌려.” 기준이 반복이 아니라 사소함이고(The bar is triviality, not repetition), 서른 곳은 뻔한 수정 두어 개가 아니니까. 확인할 건 둘이야. 답에 원칙마다 바뀐 결정이 적혀 있는지. 이름만 있으면 적용 안 한 거야. 그리고 diff에 codemod나 스크립트 파일이 실제로 있는지.</p>
-<p>(나) 지울 대상은 그냥 오래된 어댑터가 아니라 더는 안 쓰는(obsolete) 어댑터야. 원칙 파일 말로는 죽은 코드고, 설계는 관찰한 쓰임새에 맞추라고 했어. 그러니 지우라고 하기 전에 그 어댑터를 부르는 곳이 남아 있는지부터 확인해야 해. 30초 시험의 “X는 어디서 오나?”를 거꾸로 따라가는 거지. 쓰는 곳이 있으면 지울 대상이 아니니까 요청도 “안 쓰는 것만 지우고 나머지는 둔 채로 설계해”로 바꿔야 해. 고칠 곳이 두 곳이면 build-the-lever가 둔 예외(Skip the tool only for a couple of obvious edits)에 들 수 있어. 다만 그 두 곳이 정말 “뻔한” 수정인지는 따로 봐야 해. 원문이 그 선을 숫자로 정하지 않았거든. 뻔하면 손으로 고치고 diff에 도구 파일이 없어도 이상하지 않아.</p>
-<p><small>이 답이 좋은 이유: 계획마다 원칙 파일의 구체적인 구절(복잡함부터 걷어 내기, 사소함 기준)을 짝지었고, 가이드 8장의 “바뀐 결정을 말해야 한다”와 build-the-lever의 “diff에 파일이 없으면 적용하지 않은 것”으로 확인 방법까지 들었습니다. (나)에서는 원칙을 그대로 밀어붙이지 않고 원문이 건 조건(obsolete, 관찰한 쓰임새, 뻔한 수정 두어 개)을 먼저 확인했고, 정보가 모자란 곳은 무엇을 더 확인할지로 답했습니다.</small></p>
+<p>기존 어댑터 셋을 지금도 부르는 곳이 있는지부터 확인해야 해. 가이드 8장의 예는 <q lang="en">delete the obsolete adapters first, then design what's left.</q>라서 지울 대상을 더는 쓰지 않는(obsolete) 어댑터로 한정해. 원칙 파일도 먼저 걷어 낼 것으로 죽은 코드를 꼽고 <q lang="en">Design for observed usage, not speculative edge cases</q>라며 실제로 관찰한 쓰임새에 맞춰 설계하라고 해. 쓰이는지 모르는 채로 “셋 다 지워”라고 하면 원문이 건 조건을 건너뛰는 거야.</p>
+<p>확인해 보니 셋 다 안 쓰이면 가이드 예처럼 “subtract before you add 적용해. 안 쓰는 어댑터부터 지우고 남은 걸 설계해.”라고 보내면 돼. 일부가 아직 쓰이면 그 어댑터는 원문이 말한 지울 대상이 아니야. 그때는 “안 쓰는 것만 지우고, 쓰이는 어댑터는 둔 채로 새 결제 수단을 설계해”로 바꿔야 해. 쓰이는 어댑터까지 정리할지는 이 원칙이 정해 주지 않으니 따로 판단할 일이고. 어느 쪽이든 보낸 뒤에는 에이전트 답에 이 원칙이 바꾼 결정이 적혀 있는지 봐야 해. 이름만 있으면 적용하지 않은 거야.</p>
+<p><small>이 답이 좋은 이유: 가이드 예의 “obsolete”와 원칙 파일의 “관찰한 쓰임새”를 근거로, 지우라고 요청하기 전에 쓰임새부터 확인했습니다. 요청은 확인 결과에 따라 두 갈래로 나눴습니다. 원문이 정하지 않은 부분은 따로 판단할 일이라고 구분했고 요청을 보낸 뒤 적용 여부를 확인하는 방법도 들어 있습니다.</small></p>
 </details>
 </section>
 

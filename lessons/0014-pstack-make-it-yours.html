@@ -258,6 +258,11 @@ interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-
 <p>구조로 고칠 수 있다면 구조로만 고치고 지시문은 증상으로 보라는 말입니다.</p>
 <p><b>어떻게 쓰나.</b> <code>/correct agents keep calling the database client directly instead of going through the repository layer</code>처럼 실수를 알려 줍니다. 인자 없이 돌리면 기록에서 유형을 스스로 찾습니다. 가이드는 둘을 이렇게 나눕니다. reflect는 세션 하나로 스킬을 고치고 correct는 실수 유형이 돌아오지 못하게 저장소를 바꿉니다.</p>
 </details>
+<details class="deep"><summary>예제: 리뷰에서 두 번 바로잡은 실수를 규칙으로 만들기</summary>
+<p>에이전트가 새 설정 플래그를 스키마에 등록하지 않는 실수를 지난주 리뷰에서 두 번 바로잡았다고 해 봅시다. 동료는 “<code>AGENTS.md</code>에 한 줄 적으면 되지 않아?”라고 합니다.</p>
+<p>두 번 일어났으니 correct가 말하는 유형이 됩니다(<q lang="en">A class counts once it has happened twice.</q>). 이제 가장 높은 수준부터 살핍니다. 먼저 플래그를 한 곳에서만 만들게 바꿔 등록을 빼먹을 길 자체를 없앨 수 있는지 봅니다(구조). 그게 안 되면 타입으로 막거나, 등록하지 않은 플래그를 잡는 린트를 넣고 오류 메시지에 어디에 등록해야 하는지 적습니다(타입과 검사). 그다음이 테스트이고 <code>AGENTS.md</code> 한 줄은 맨 끝입니다. 그 줄을 읽지 않은 에이전트가 또 등록을 빼먹어도 아무것도 실패하지 않기 때문입니다. 고친 뒤에는 지난주에 실제로 등록을 빠뜨린 변경을 가져와 새 검사가 정말 실패하는지 보여야 합니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></p>
+<p>마지막으로 에이전트 지시 파일의 규칙 표에 이 규칙과 그것을 강제하는 검사를 짝지어 적습니다. 나중에 같은 지적이 또 나왔을 때 표에 규칙만 있고 강제하는 장치가 없다면 반복으로 봅니다. 그때는 같은 변경에서 가장 높은 수준으로 고칩니다.</p>
+</details>
 <aside class="background">
 <h3>배경지식: 정적 분석과 경고 무시</h3>
 <p>린트처럼 코드를 실행하지 않고 읽어서 문제를 찾는 도구를 정적 분석이라고 합니다. Google의 정적 분석 경험을 정리한 글은 개발자가 경고를 보고도 아무 조치를 하지 않으면 그 경고를 “실질적 오탐(effective false positive)”으로 셉니다. 이런 경고가 쌓이면 개발자가 도구를 믿지 않고 결과를 무시하게 된다고 보고합니다. 그래서 빌드를 멈추는 검사에는 실질적 오탐이 없어야 하고, 기존 코드에서 문제를 모두 정리한 뒤에야 오류로 켰다고 합니다. <sup><a href="#ref-23" aria-label="참고문헌 23">23)</a></sup> correct가 오류 메시지에 대신 쓸 것을 적게 하는 것도 같은 방향입니다.</p>
@@ -296,7 +301,7 @@ interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-
 <p>에이전트는 자신이 평가받는다는 걸 알면 평소와 다르게 행동합니다. 관찰자 효과입니다. 평가 플레이북은 이 효과를 막는 데 초점을 맞춥니다. 후보 에이전트에게는 사용자가 보낼 법한 평범한 요청을 줍니다. “eval”이나 “test” 같은 말은 쓰지 않고 다른 후보가 있다는 사실도 알리지 않습니다. 채점자는 모델 이름 대신 중립적인 이름표가 붙은 결과를 봅니다. 스킬을 따랐는지는 자기 보고가 아니라 실제로 연 파일과 코드 모양으로 판단합니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
 <p>가이드 9장 끝에는 함정이 하나 더 적혀 있습니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
 <blockquote lang="en">A skill edit that ships tangled into feature work is invisible to review and impossible to evaluate.</blockquote>
-<p>기능 작업에 섞인 스킬 수정은 검토에서 보이지 않고 평가할 수도 없습니다. 일하다 스킬이 엉뚱하게 굴어도 그 자리에서 고치지 말고 따로 PR을 냅니다.</p>
+<p>기능 작업에 스킬 수정을 섞으면 검토할 때 스킬 수정이 눈에 띄지 않아 평가할 수도 없습니다. 일하다 스킬이 엉뚱하게 굴어도 그 자리에서 고치지 말고 따로 PR을 냅니다.</p>
 <details class="deep"><summary>눈가림 규칙 일곱 가지와 평가의 일곱 단계</summary>
 <p>양보할 수 없는 눈가림 규칙은 일곱 가지입니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
 <table>
@@ -337,7 +342,7 @@ interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-
 <h3>비용과 한계: 자동 검사와 스킬 수정이 너무 많아지면?</h3>
 <p>이 장의 도구는 검사와 스킬 문장, 규칙 표의 줄을 늘립니다. 원문은 이 증가에 스스로 제동을 걸어 둡니다.</p>
 <p><span class="claim author">원문</span>correct는 두 번 일어나야 유형으로 칩니다. <q lang="en">If the pattern is already common, fail only when a change adds more.</q> 즉 이미 흔한 패턴이면 새로 늘리는 변경만 실패시킵니다. 예외는 해당 줄에 이유·만료일·사람의 승인을 붙여 허용합니다. <q lang="en">Drop a rule once its mistake can't happen.</q> 실수가 불가능해진 규칙은 지웁니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> reflect는 한 번뿐인 일과 금방 바뀌는 세부를 버리고 <sup><a href="#ref-8" aria-label="참고문헌 8">8)</a></sup>, 가이드는 평가 없이 쌓인 수정이 스킬을 표류시킨다고 경고합니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup></p>
-<p><span class="claim reading">해석</span>그래도 검사 하나하나는 유지할 코드입니다. 오탐이 많은 검사가 쌓이면 사람도 에이전트도 경고를 무시하는 쪽으로 기울 수 있습니다(위 정적 분석 상자). 평가도 공짜가 아닙니다. 후보 여럿과 채점자를 띄우는 비용 때문에 평가를 건너뛰면 검증되지 않은 스킬 수정이 쌓입니다. automate-me가 주관적인 모드 스킬에는 점수 매기는 시험을 쓰지 않는 것도 평가 비용과 효용을 따진 선택으로 읽힙니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></p>
+<p><span class="claim reading">해석</span>그래도 검사 하나하나는 유지할 코드입니다. 오탐이 많은 검사가 쌓이면 사람도 에이전트도 경고를 무시하는 쪽으로 기울 수 있습니다(위 정적 분석 상자). 평가도 공짜가 아닙니다. 후보 여럿과 채점자를 실행하는 비용 때문에 평가를 건너뛰면 검증되지 않은 스킬 수정이 쌓입니다. automate-me가 주관적인 모드 스킬에는 점수 매기는 시험을 쓰지 않는 것도 평가 비용과 효용을 따진 선택으로 읽힙니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></p>
 <p>판단 단계에서 다룰 질문: 내 저장소에서 검사 하나를 더하는 비용과 같은 실수를 손으로 바로잡는 비용은 언제 뒤집힐까요?</p>
 <details class="deep"><summary>판단 단계로 넘긴 질문 더 보기</summary>
 <p>판단 단계에서 다룰 질문: 작은 스킬 수정에도 눈가림 평가를 매번 돌려야 할까요?</p>
@@ -419,17 +424,17 @@ interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-
 
 <section class="recall" id="recall">
 <h2>내 말로 설명해 보기</h2>
-<p id="recall-question">에이전트가 새 설정 플래그를 스키마에 등록하지 않는 실수를 지난주 리뷰에서 두 번 바로잡았습니다. 동료는 “<code>AGENTS.md</code>에 한 줄 적으면 되지 않아?”라고 합니다. (가) correct 절을 근거로 이 실수를 막을 수단을 어떤 순서로 고르고 동료의 방법을 왜 마지막에 두는지 설명해 보세요. (나) 그런데 등록되지 않은 플래그가 이미 저장소 곳곳에 있어 새 검사를 그냥 켜면 기존 코드가 한꺼번에 실패합니다. 원문은 이런 경우에 어떤 제동 장치를 두었고 검사를 더하기 전에 무엇을 더 확인해야 할까요?</p>
+<p id="recall-question">설정 플래그를 스키마에 등록하지 않는 실수가 리뷰에서 되풀이되어 등록하지 않은 플래그를 잡는 린트 검사를 넣으려고 합니다. 그런데 등록되지 않은 플래그가 이미 저장소 곳곳에 수십 개 있어서 검사를 그냥 켜면 기존 코드가 한꺼번에 실패합니다. 이 검사를 어떻게 도입해야 할까요? 원문에서 근거 구절을 하나 찾고 검사를 넣기 전에 원문의 조건에 비추어 무엇을 먼저 확인해야 하는지도 설명해 보세요.</p>
 <details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
-<li><a href="#correct">correct</a><span class="review-excerpt">두 번이면 유형. 구조 → 타입과 검사 → 테스트 → 문서. 문서는 건너뛰어도 아무것도 실패하지 않는다. 새 검사가 과거 실수에서 실패하는지 증명.</span></li>
-<li><a href="#tradeoff">비용과 한계</a><span class="review-excerpt">이미 흔한 패턴이면 새로 늘리는 변경만 실패시킨다. 예외에는 이유·만료일·승인.</span></li>
+<li><a href="#correct">correct</a><span class="review-excerpt">두 번 일어나야 유형. 통하는 가장 높은 수준에서 고친다(구조 → 타입과 검사 → 테스트 → 문서). 새 검사가 실제 과거 실수에서 실패하는지 증명한다.</span></li>
+<li><a href="#tradeoff">비용과 한계</a><span class="review-excerpt">이미 흔한 패턴이면 새로 늘리는 변경만 실패시킨다. 예외에는 이유·만료일·사람의 승인.</span></li>
 </ul></details>
 <label for="reader-answer">내 답</label>
 <textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
 <details><summary>쓴 뒤에 예시 답과 대조하기</summary>
-<p>(가) 두 번 바로잡았으니 correct가 말하는 “유형”은 됐어(<q lang="en">A class counts once it has happened twice.</q>). 그럼 가장 높은 수준부터 봐야 해. 먼저 플래그를 한 곳에서만 만들게 바꿔서 등록을 빼먹을 길 자체를 없앨 수 있는지(구조). 안 되면 타입으로 막거나 등록 안 된 플래그를 잡는 린트를 넣고 오류 메시지에 어디에 등록하라고 적어 줘(타입과 검사). 그다음이 테스트고 <code>AGENTS.md</code> 한 줄은 맨 끝이야. <q lang="en">Nothing fails when an agent skips them.</q> 그 줄을 안 읽은 에이전트는 또 빼먹고 아무것도 안 울려. 고친 뒤에는 새 검사가 지난주에 실제로 빠뜨렸던 변경에서 정말 실패하는지 보여 줘야 해.</p>
-<p>(나) 원문에 바로 이 경우를 위한 줄이 있어. <q lang="en">If the pattern is already common, fail only when a change adds more.</q> 이미 흔하면 기존 코드를 다 깨뜨리지 말고 등록 안 된 플래그를 새로 늘리는 변경만 실패시키라는 거야. 꼭 남겨야 하는 예외는 그 줄에 이유, 만료일, 사람의 승인을 붙이고. 그런데 질문만으로는 판단이 덜 끝나. 구조로 없앨 수 있는지(플래그를 만드는 길을 하나로 모을 수 있는지)를 먼저 확인해야 해. 그게 되면 검사 자체가 필요 없을 수도 있어. 검사를 더하면 유지할 것이 하나 늘고 오탐이 많으면 결국 무시당하니까, 그 비용도 같이 따져야 해.</p>
-<p><small>이 답이 좋은 이유: (가)는 “두 번”이라는 유형 조건을 먼저 확인했고 네 수준의 순서와 문서가 맨 끝인 이유, 과거 실수로 하는 증명을 모두 들었습니다. (나)는 원문의 제동 장치(늘리는 변경만 실패, 예외의 세 조건)를 들었고 질문에 없는 정보, 곧 구조로 없앨 수 있는지를 더 확인해야 한다고 밝혔습니다.</small></p>
+<p>기존 코드를 한꺼번에 실패시키지 말고 등록하지 않은 플래그를 새로 늘리는 변경만 실패시켜. correct에 바로 이 경우가 있어. <q lang="en">If the pattern is already common, fail only when a change adds more.</q> 그대로 둬야 하는 예외가 있으면 그 줄에 이유, 만료일, 사람의 승인을 붙이고. 오류 메시지에는 어디에 등록해야 하는지 적어 줘. 넣은 뒤에는 실제로 등록을 빠뜨렸던 과거 변경에서 이 검사가 정말 실패하는지 보여야 해(<q lang="en">Prove each new check fails on a real past mistake.</q>). 이미 있는 수십 개를 언제 정리할지는 원문이 정하지 않아. 그건 따로 판단할 일이야.</p>
+<p>넣기 전에 확인할 건 둘이야. 먼저 이 실수가 correct가 다루는 유형인지. 원문은 두 번 일어나야 유형으로 쳐. 그리고 린트는 둘째 수준이니까 더 높은 수준인 구조로 막을 수 있는지 먼저 봐야 해. 플래그를 한 곳에서만 만들게 바꿔서 등록을 빼먹을 길 자체를 없앨 수 있다면 검사가 필요 없을 수도 있어. 이건 내 추론이야. 검사도 계속 유지해야 하는 코드라서 오탐이 많으면 결국 무시당할 거야. 그 비용도 함께 봐야 한다고 생각해.</p>
+<p><small>이 답이 좋은 이유: 기존 위반이 많을 때의 도입 방법이라는 판단 하나에 원문의 제동 장치를 그대로 가져왔습니다. 예외에 붙는 세 조건과 과거 실수로 하는 증명도 빠뜨리지 않았습니다. 원문이 정하지 않은 일(기존 위반을 언제 정리할지)은 정하지 않았다고 밝혔습니다. 검사를 넣기 전에 “두 번”이라는 유형 조건과 더 높은 수준을 먼저 보라는 순서를 확인했습니다. 검사의 유지 비용은 해석이라고 따로 표시했습니다.</small></p>
 </details>
 </section>
 

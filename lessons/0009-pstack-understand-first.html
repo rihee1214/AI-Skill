@@ -67,14 +67,14 @@
 <p>가이드는 에이전트가 내 뜻을 잘못 읽거나 일할 맥락이 없어서 실패한다고 봅니다. 앞의 것은 요청 쓰는 법(<a href="0002-pstack-architecture.html#prompt">구조 개관</a>)이 막고 뒤의 것은 이 장의 스킬 네 개가 막습니다. 네 스킬은 모두 에이전트가 <q lang="en">words you can check</q>, 곧 내가 확인할 수 있는 말로 자기를 설명하게 만듭니다. <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup> 말로 남은 설명은 코드나 기록과 맞춰 볼 수 있습니다. 나보다 코드를 잘 아는 에이전트도 그렇게 감독합니다.</p>
 <table class="inventory">
 <caption>이해 단계의 스킬 넷과 플레이북 둘</caption>
-<thead><tr><th scope="col">이름</th><th scope="col">무엇을 읽고 무엇을 돌려주나</th></tr></thead>
+<thead><tr><th scope="col">이름</th><th scope="col">무엇을 읽고 무엇을 돌려주나</th><th scope="col">이런 질문에</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="#how">how</a></th><td>지금의 코드 → 구조 설명</td></tr>
-<tr><th scope="row"><a href="#why">why</a></th><td>커밋과 PR 토론 → 인용과 추론을 나눈 설명</td></tr>
-<tr><th scope="row"><a href="#teach">teach</a></th><td>how와 why의 결과 → 대화형 설명</td></tr>
-<tr><th scope="row"><a href="#recall-skill">recall</a></th><td>대화 기록과 공유 기록 → 브리프</td></tr>
-<tr><th scope="row"><a href="#pickup">Session pickup</a></th><td>이전 흔적 → 재개 지점</td></tr>
-<tr><th scope="row"><a href="#investigation">Investigation</a></th><td>코드(동기 질문이면 why도) → 출처를 단 설명</td></tr>
+<tr><th scope="row"><a href="#how">how</a></th><td>지금의 코드 → 구조 설명</td><td>“이 값을 바꾸면 어디가 영향을 받지?”</td></tr>
+<tr><th scope="row"><a href="#why">why</a></th><td>커밋과 PR 토론 → 인용과 추론을 나눈 설명</td><td>“이 값은 왜 5지?”</td></tr>
+<tr><th scope="row"><a href="#teach">teach</a></th><td>how와 why의 결과 → 대화형 설명</td><td>“이 PR이 원인을 고치는지 납득시켜 줘.”</td></tr>
+<tr><th scope="row"><a href="#recall-skill">recall</a></th><td>대화 기록과 공유 기록 → 브리프</td><td>“지난주 작업 상황을 알려 줘.”</td></tr>
+<tr><th scope="row"><a href="#pickup">Session pickup</a></th><td>이전 흔적 → 재개 지점</td><td>“이 브랜치를 이어받아.”</td></tr>
+<tr><th scope="row"><a href="#investigation">Investigation</a></th><td>코드(동기 질문이면 why도) → 출처를 단 설명</td><td>“시간 초과 원인을 조사만 해 줘.”</td></tr>
 </tbody>
 </table>
 <aside class="background">
@@ -91,7 +91,7 @@
 <p class="opening"><strong>하위 시스템의 구조, 실행 흐름, 처음 온 사람을 위한 정신 모형을 설명한다. 동기는 why를 써라.</strong></p>
 <p>how는 읽기 전용 보조 에이전트 하나에게 코드를 탐색해 이 영역을 모르는 숙련된 엔지니어가 읽을 설명을 쓰게 합니다. 주 대화는 그 결과를 보여 주되 <q lang="en">Do not substantially rewrite it.</q>, 곧 크게 고쳐 쓰지 말라고 합니다. <small>아래는 해석입니다. 탐색을 보조 에이전트에 맡기면 읽은 코드가 주 대화의 컨텍스트 창에 쌓이지 않습니다. 고쳐 쓰지 말라는 문장은 코드를 읽지 않은 주 대화가 설명을 덧칠하지 못하게 막습니다.</small></p>
 <details class="deep"><summary>how 원문의 나머지와 쓰는 법</summary>
-<p>머리말 설명의 앞부분은 “X는 어떻게 동작하나”, 고치기 전에 코드 따라가 보기, 배치 질문(어디에 둬야 하나, 어느 패키지가 맡나, 이 층이 맞나)을 듭니다. 본문은 범위가 모호하면 자기 해석을 밝히고 탐색하라고 합니다. 사용자가 방향을 바꿀 수 있기 때문입니다. 1단계는 <code>generalPurpose</code> 종류의 보조 에이전트 하나를 <code>readonly: true</code>로 띄우고 사용자의 질문과 함께 이 지시문을 건넵니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
+<p>머리말 설명의 앞부분은 “X는 어떻게 동작하나”, 고치기 전에 코드 따라가 보기, 배치 질문(어디에 둬야 하나, 어느 패키지가 맡나, 이 층이 맞나)을 듭니다. 본문은 범위가 모호하면 자기 해석을 밝히고 탐색하라고 합니다. 사용자가 방향을 바꿀 수 있기 때문입니다. 1단계는 <code>generalPurpose</code> 종류의 보조 에이전트 하나를 <code>readonly: true</code>로 실행하고 사용자의 질문과 함께 이 지시문을 건넵니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
 <blockquote lang="en">You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model.</blockquote>
 <p class="opening"><strong>너는 숙련된 엔지니어를 위한 구조 설명을 쓴다. 코드베이스를 탐색하라. 이 영역을 모르는 숙련된 엔지니어가 읽고 나서 탄탄한 정신 모형을 갖게 되는 설명을 써라.</strong></p>
 <p>2단계는 그 결과를 보여 주는 것입니다. 알아보기 쉽게 다듬거나 대화의 맥락을 덧붙이는 정도는 괜찮다고 합니다.</p>
@@ -105,7 +105,7 @@
 <h2>why: 코드가 아니라 기록을 읽는다 <span class="level core">핵심</span></h2>
 <p>why는 “왜 이렇게 됐나”에 답합니다. 이상해 보이는 코드를 지우려 할 때 중요한 질문입니다. 그 코드가 어떤 사고를 막으려고 들어왔을 수도 있습니다. why의 본문은 두 문장이 전부입니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup></p>
 <blockquote lang="en">Answer from the record, not the code: read the commits and PR discussions that introduced the target and each later change, and other sources if the trail is thin. Cite what the authors wrote, mark your own inferences as inferences, and say what the record does not answer.</blockquote>
-<p class="opening"><strong>코드가 아니라 기록에서 답하라. 대상을 들여온 커밋과 PR 토론, 그 뒤의 변경을 하나하나 읽고, 흔적이 빈약하면 다른 자료도 읽어라. 저자가 쓴 것은 인용하라. 네 추론은 추론이라고 표시하라. 기록이 답하지 않는 것은 답하지 않는다고 말하라.</strong></p>
+<p class="opening"><strong>코드가 아니라 기록에서 답하라. 대상을 들여온 커밋과 PR 토론, 그 뒤의 변경을 하나하나 읽고 흔적이 빈약하면 다른 자료도 읽어라. 저자가 쓴 것은 인용하라. 네 추론은 추론이라고 표시하라. 기록이 답하지 않는 것은 답하지 않는다고 말하라.</strong></p>
 <p>코드는 지금 무엇을 하는지 보여 줄 뿐 왜 그렇게 했는지는 보여 주지 않습니다. 그래서 why는 기록을 읽고 답을 저자의 말, 에이전트의 추론, 기록이 답하지 않는 것으로 나눕니다. 가이드는 셋째 갈래를 두는 이유를 <q lang="en">"nobody wrote down why" is itself an answer</q>라고 적습니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup> “아무도 이유를 적어 두지 않았다”는 사실도 답입니다. 이 구분 덕분에 나는 기록과 짐작을 가려 읽을 수 있습니다.</p>
 <aside class="background">
 <h3>배경지식: 설계 근거와 이력 읽기</h3>
@@ -113,7 +113,7 @@
 <p class="disclaimer">Tan이 이 개념을 참고했다는 뜻이 아닙니다. 원칙을 이해하는 데 도움이 되는 연관 개념입니다. pstack 원문에는 ADR이나 git blame이라는 말이 나오지 않습니다.</p>
 </aside>
 <details class="deep"><summary>why를 쓰는 법과 how와의 조합</summary>
-<p>머리말 설명은 why를 쓸 곳으로 “X는 왜 이렇게 동작하나”, “왜 Y를 골랐나”, 설계 근거, 회귀, 사후 분석, 데이터로 정한 기준값을 듭니다. 기준값은 재시도 5회처럼 누군가 재서 정했을 숫자입니다. 실행 중의 동작은 how를 쓰라고 경계를 긋습니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 본문에는 보조 에이전트를 띄우라는 문장이 없습니다.</p>
+<p>머리말 설명은 why를 쓸 곳으로 “X는 왜 이렇게 동작하나”, “왜 Y를 골랐나”, 설계 근거, 회귀, 사후 분석, 데이터로 정한 기준값을 듭니다. 기준값은 재시도 5회처럼 누군가 재서 정했을 숫자입니다. 실행 중의 동작은 how를 쓰라고 경계를 긋습니다. <sup><a href="#ref-6" aria-label="참고문헌 6">6)</a></sup> 본문에는 보조 에이전트를 실행하라는 문장이 없습니다.</p>
 <p><b>어떻게 쓰나.</b> 가이드의 예시 요청입니다. <sup><a href="#ref-7" aria-label="참고문헌 7">7)</a></sup></p>
 <pre><code>/why was the retry limit set to five? does the reason still hold?</code></pre>
 <p>“재시도 한도는 왜 5로 정했지? 그 이유가 아직 맞나?”라는 뜻입니다. 가이드는 두 스킬이 자연스럽게 이어진다고 하며(<q lang="en">The two compose naturally.</q>) 지저분한 코드가 역사 때문이라고 의심되면 <code>do why first then how</code>라고 요청하라고 합니다.</p>
@@ -125,7 +125,7 @@
 <p>how와 why는 설명을 따로 돌려줍니다. 둘을 합치는 일은 내 몫으로 남습니다. 동료의 PR을 검토하거나 처음 맡은 하위 시스템을 정말로 이해해야 할 때는 그 일을 teach에 맡깁니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup></p>
 <blockquote lang="en">You explain what a thing is, how it works, and why it's built that way, in one plain account at the person's pace. The goal is that they understand it, not that you change anything.</blockquote>
 <p class="opening"><strong>그것이 무엇인지, 어떻게 동작하는지, 왜 그렇게 만들었는지를 쉬운 설명 하나로 그 사람의 속도에 맞춰 설명한다. 목표는 그 사람이 이해하는 것이지 네가 무언가를 바꾸는 것이 아니다.</strong></p>
-<p>teach는 how와 why를 실제로 불러 찾은 것을 쉬운 설명 하나로 섞습니다. 말은 자유롭게 바꾸되 why가 쓴 확신의 정도를 나타내는 표현은 그대로 둡니다. 확신을 낮춘 말투도 문체가 아니라 조사 결과이기 때문입니다(<q lang="en">its hedges are findings, not style</q>). 4단계는 <q lang="en">No quizzes. No pacing theater.</q>라고 적어 퀴즈와 속도 연출을 금합니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> 원문은 그 근거로 설명이 강의나 공연이 되면 안 되고 대화여야 한다고 적습니다.</p>
+<p>teach는 how와 why를 직접 불러 두 스킬이 알아낸 내용을 이해하기 쉽게 한데 묶어 설명합니다. 말은 자유롭게 바꾸되 why가 얼마나 확신하는지 드러내는 표현은 그대로 둡니다. 확신을 낮춘 말투도 문체가 아니라 조사 결과이기 때문입니다(<q lang="en">its hedges are findings, not style</q>). 4단계는 <q lang="en">No quizzes. No pacing theater.</q>라고 적어 퀴즈와 속도 연출을 금합니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></p>
 <details class="deep"><summary>teach의 다섯 단계, 문장 규칙, 쓰는 법</summary>
 <table>
 <thead><tr><th scope="col">단계</th><th scope="col">하는 일</th></tr></thead>
@@ -137,7 +137,7 @@
 <tr><th scope="row">5</th><td>보여 줍니다. 부분이 셋 이상이면 한 장에 몰아 그리지 않고 한 부분씩 더해 가며 여러 번 그립니다. 흐름은 mermaid로, 화면 배치처럼 공간적인 것은 이미지 생성 도구로 그립니다.</td></tr>
 </tbody>
 </table>
-<p>속도 연출의 예로 원문은 “잠깐 멈춤” 출력하기, 다시 말해 보라고 하기, 여기가 까다로운 부분이라고 알리기를 듭니다. 멈출 자리에서는 그냥 멈춰 상대가 답하게 하라고 합니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></p>
+<p>원문은 퀴즈와 속도 연출을 금하는 근거로 설명이 강의나 공연이 되면 안 되고 대화여야 한다고 적습니다. 속도 연출의 예로는 “잠깐 멈춤” 출력하기, 다시 말해 보라고 하기, 여기가 까다로운 부분이라고 알리기를 듭니다. 멈출 자리에서는 그냥 멈춰 상대가 답하게 하라고 합니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></p>
 <p>파일 끝은 문장 규칙입니다. 모든 답을 unslop 스킬(<a href="0011-pstack-build-and-clean.html">9장</a>)에 거치게 하고, 은유나 예고 대신 구체적인 작동 방식을 말하게 합니다. 답에는 한 일을 보고하지 않고 설명만 담습니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></p>
 <p><b>어떻게 쓰나.</b> 가이드의 예시 요청입니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup></p>
 <pre><code>/teach me how this PR changes retries. convince me it fixes the cause and not the symptom.
@@ -158,7 +158,7 @@
 <p>앞의 세 스킬이 코드를 설명했다면 recall은 내 일을 설명합니다. 지난주 일을 다시 잡을 때 새 대화의 에이전트는 그 일을 모르기 때문입니다. 맥락은 두 곳에 있습니다. 내가 한 일과 정한 것은 대화 기록에, 같은 코드를 두고 다른 사람이 겪은 일은 공유 기록에 있습니다. <sup><a href="#ref-15" aria-label="참고문헌 15">15)</a></sup></p>
 <blockquote lang="en">A feature with a long bug tail keeps most of its story there, so don't reconstruct it from your transcripts alone.</blockquote>
 <p class="opening"><strong>버그가 길게 이어진 기능은 이야기 대부분이 공유 기록에 있다. 그러니 대화 기록만으로 다시 세우지 마라.</strong></p>
-<p>다른 사람이 고쳤다가 되돌린 일을 놓치면 이미 실패한 수정을 다시 시도하게 됩니다. 그래서 4단계는 주제에 기능, 파일, 하위 시스템, 버그가 들어 있으면 공유 기록 조사를 <q lang="en">the default, not a judgment call</q>, 곧 판단할 일이 아닌 기본값으로 정합니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> 대화 기록은 보조 에이전트 여러 개가 나눠 읽습니다. 주 대화는 찾은 것만 받습니다. 결과는 요약, 상태 태그를 단 작업 줄기, 되풀이되는 문제, 다음 할 일로 된 브리프입니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
+<p>다른 사람이 고쳤다가 되돌린 일을 놓치면 이미 실패한 수정을 다시 시도하게 됩니다. 그래서 4단계는 주제에 기능, 파일, 하위 시스템, 버그가 들어 있으면 공유 기록 조사를 <q lang="en">the default, not a judgment call</q>, 곧 판단할 일이 아닌 기본값으로 정합니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> 결과는 요약, 상태 태그를 단 작업 줄기, 되풀이되는 문제, 다음 할 일로 된 브리프입니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
 <details class="deep"><summary>recall의 여섯 단계, 출력 계약, Claude Code의 대화 기록 자리</summary>
 <table>
 <thead><tr><th scope="col">단계</th><th scope="col">하는 일</th></tr></thead>
@@ -166,7 +166,7 @@
 <tr><th scope="row">1 분류</th><td>대화 하나를 이어 가는 일은 Session pickup, 습관을 스킬로 굳히는 일은 automate-me, 사람이 읽을 작업 요약은 다른 일입니다. 사용자가 상태를 이미 다 줬다면 조사를 건너뜁니다.</td></tr>
 <tr><th scope="row">2 범위</th><td>기간(기본 지난 7일), 주제, 작업공간(기본 지금 것)을 정해 사용자에게 다시 말합니다. 요청 없이 다른 프로젝트의 대화 기록은 읽지 않습니다.</td></tr>
 <tr><th scope="row">3 대화 기록</th><td>빠르고 싼 모델의 보조 에이전트 여러 개가 대화 기록을 나눠 맡습니다(팬아웃). 수정 시각 순으로 고르고 주제어로 걸러 관련 부분만 읽습니다. 지금 대화와 보조 에이전트·평가·테스트 대화는 건너뜁니다. 대화마다 주제, 목표, 결정, 남은 일, 막힌 곳, 만든 것을 대화 번호와 함께 돌려줍니다. 대화가 한두 개면 팬아웃 없이 직접 찾습니다.</td></tr>
-<tr><th scope="row">4 공유 기록</th><td>주제에 기능, 파일, 하위 시스템, 영역, 버그가 들어 있으면 반드시 합니다. 자료원마다 조사용 보조 에이전트를 3단계와 동시에 띄웁니다. 결과가 없다는 것도 결과입니다. 대상 없이 “이번 주에 뭘 했지”만 묻는 경우에만 건너뜁니다.</td></tr>
+<tr><th scope="row">4 공유 기록</th><td>주제에 기능, 파일, 하위 시스템, 영역, 버그가 들어 있으면 반드시 합니다. 자료원마다 조사용 보조 에이전트를 3단계와 동시에 실행합니다. 결과가 없다는 것도 결과입니다. 대상 없이 “이번 주에 뭘 했지”만 묻는 경우에만 건너뜁니다.</td></tr>
 <tr><th scope="row">5 확인</th><td>나온 PR, 브랜치, 티켓을 git과 gh로 지금 상태와 맞춰 봅니다.</td></tr>
 <tr><th scope="row">6 작성</th><td>아래 출력 계약대로 작업 줄기별로 씁니다.</td></tr>
 </tbody>
@@ -174,7 +174,7 @@
 <p>3단계는 원본을 보조 에이전트 안에 둡니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
 <blockquote lang="en">The raw transcripts stay in the subagents. The main thread gets only their findings.</blockquote>
 <p class="opening"><strong>원래의 대화 기록은 보조 에이전트 안에 남는다. 주 대화는 찾은 것만 받는다.</strong></p>
-<p>대화 기록은 길어서 주 대화가 직접 읽으면 컨텍스트 창이 금방 찹니다. 4단계의 조사원은 읽기 전용이 아닌 모드로 띄웁니다. 읽기 전용이면 MCP 도구를 못 쓰기 때문입니다(<q lang="en">readonly strips MCP access</q>). 코드만 읽는 how의 보조 에이전트가 읽기 전용인 것과 대비됩니다. 4단계는 이 조사를 <q lang="en">"my work on X" does not exempt it</q>라고 못 박습니다. “X에 대한 내 작업”이라고 물어도 빠지지 않는다는 말입니다.</p>
+<p>대화 기록은 길어서 주 대화가 직접 읽으면 컨텍스트 창이 금방 찹니다. 4단계의 조사원은 읽기 전용이 아닌 모드로 실행합니다. 읽기 전용이면 MCP 도구를 못 쓰기 때문입니다(<q lang="en">readonly strips MCP access</q>). 코드만 읽는 how의 보조 에이전트가 읽기 전용인 것과 대비됩니다. 4단계는 이 조사를 <q lang="en">"my work on X" does not exempt it</q>라고 못 박습니다. “X에 대한 내 작업”이라고 물어도 빠지지 않는다는 말입니다.</p>
 <p>브리프는 요약, 줄기, 문제, 다음 할 일 순서로 씁니다. <sup><a href="#ref-17" aria-label="참고문헌 17">17)</a></sup></p>
 <table>
 <thead><tr><th scope="col">부분</th><th scope="col">규칙</th></tr></thead>
@@ -214,13 +214,13 @@
 <p>recall 1단계는 특정 대화 하나를 이어 가는 일을 recall에서 떼어 둡니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> 그 일은 poteto-mode 안의 Session pickup 플레이북이 맡습니다. <sup><a href="#ref-20" aria-label="참고문헌 20">20)</a></sup></p>
 <blockquote lang="en">You own the resume point. Read the prior trail, don't redo it.</blockquote>
 <p class="opening"><strong>다시 시작할 지점은 네가 맡는다. 이전 흔적을 읽고 다시 하지는 마라.</strong></p>
-<p>Session pickup은 이전 대화나 브랜치의 흔적에서 끝난 일과 남은 일을 가려 재개 지점을 정합니다. 끝난 일을 처음부터 다시 확인하지 않습니다. 그런데 마지막 단계는 <q lang="en">A passing prior self-report is not the proof.</q>라고 적습니다. 이전 에이전트가 통과했다고 스스로 보고한 것은 증거가 아니라는 말입니다. 두 지시는 대상이 다릅니다. 무엇을 했고 정했는지는 흔적을 믿습니다. 그 결과가 목표를 이뤘는지는 실제 결과물로 확인합니다.</p>
+<p>Session pickup은 이전 대화나 브랜치의 흔적에서 끝난 일과 남은 일을 가려 재개 지점을 정합니다. 끝난 일을 처음부터 다시 확인하지 않습니다. 그런데 마지막 단계는 <q lang="en">A passing prior self-report is not the proof.</q>라고 적습니다. 이전 에이전트가 통과했다고 보고해도 그 보고만으로는 증거가 되지 않습니다. 두 지시는 대상이 다릅니다. 무엇을 했고 정했는지는 흔적을 믿습니다. 그 결과가 목표를 이뤘는지는 실제 결과물로 확인합니다.</p>
 <details class="deep"><summary>Session pickup의 다섯 단계와 recall과의 비교</summary>
 <table>
 <thead><tr><th scope="col">단계</th><th scope="col">하는 일</th></tr></thead>
 <tbody>
-<tr><th scope="row">1</th><td>이전 흔적을 찾습니다. 지금 작업공간의 대화 기록, 클라우드 에이전트 주소, 올린 브랜치 가운데 하나입니다. 다른 프로젝트 폴더는 훑지 않습니다. 긴 기록은 보조 에이전트에게 읽히고 주 대화에는 줄인 시간표만 둡니다.</td></tr>
-<tr><th scope="row">2</th><td>브랜치, 이미 들어간 것, 남은 할 일, 내린 결정을 다시 세웁니다. 이전 흔적을 믿을 입력으로 삼습니다.</td></tr>
+<tr><th scope="row">1</th><td>이전 흔적을 찾습니다. 지금 작업공간의 대화 기록, 클라우드 에이전트 주소, 올린 브랜치 가운데 하나입니다. 다른 프로젝트 폴더는 훑지 않습니다. 기록이 길면 보조 에이전트에게 읽도록 맡기고 주 대화에는 시간순으로 요약한 내용만 둡니다.</td></tr>
+<tr><th scope="row">2</th><td>어느 브랜치에서 작업했는지, 무엇을 이미 반영했고 어떤 일이 남았는지, 어떤 결정을 내렸는지 정리합니다. 이전 흔적을 믿을 만한 입력으로 삼습니다.</td></tr>
 <tr><th scope="row">3</th><td>끝난 것과 남은 것을 비교해 재개 지점을 정합니다. 끝난 일은 다시 하지 않습니다.</td></tr>
 <tr><th scope="row">4</th><td>남은 일을 맞는 플레이북으로 보냅니다. 이어 가기, 끝난 추천 내기, 이전 결론 받아들이기나 뒤집기, 실패한 실행의 사후 분석 가운데 하나를 고릅니다.</td></tr>
 <tr><th scope="row">5</th><td>물려받은 주장을 원래 목표에 비춰 실제 결과물로 확인합니다.</td></tr>
@@ -266,19 +266,17 @@
 
 <section class="recall" id="recall">
 <h2>내 말로 설명해 보기</h2>
-<p id="recall-question">처음 보는 결제 모듈에 재시도 한도가 5로 정해져 있습니다. 나는 코드 한 줄을 고쳐 이 숫자를 3으로 낮추려 합니다. (가) how와 why 가운데 무엇을 부르겠나요? 두 스킬이 각각 무엇을 읽고 무엇을 돌려주는지 들어 답해 보세요. (나) why가 “이 한도를 왜 5로 정했는지는 기록에 없다”고 돌려줬습니다. 이 답을 어떻게 읽어야 할까요? 바로 고쳐도 되는지 정하려면 무엇을 더 확인해야 할까요? (다) 한 줄짜리 수정에도 이 단계를 거쳐야 할까요? ‘비용과 한계’에 나온 원문의 주장과 제동 장치를 함께 들어 말해 보세요.</p>
+<p id="recall-question">처음 보는 결제 모듈에 재시도 한도가 5로 정해져 있습니다. 이 숫자를 3으로 낮추기 전에 왜 5로 정했는지는 어떻게 확인하겠습니까? 그렇게 확인했더니 “왜 5인지는 기록에 없다”는 답이 돌아왔다면, 이 답을 어떻게 읽고 무엇을 더 확인해야 할까요? 원문에서 근거가 되는 구절을 찾아 함께 적어 보세요.</p>
 <details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
-<li><a href="#how">how</a>와 <a href="#why">why</a><span class="review-excerpt">how는 지금의 코드, why는 커밋과 PR 토론. why는 인용, 추론 표시, 답하지 못한 것으로 나누고 흔적이 빈약하면 다른 자료도 읽는다.</span></li>
-<li><a href="#why">why</a><span class="review-excerpt">“아무도 이유를 적어 두지 않았다”는 사실도 답이다.</span></li>
-<li><a href="#cost">비용과 한계</a><span class="review-excerpt">/how를 먼저 부르는 쪽이 두 번째 버그보다 싸다. 크기는 질문에 맞춘다.</span></li>
+<li><a href="#why">why</a><span class="review-excerpt">코드가 아니라 기록에서 답한다. 흔적이 빈약하면 다른 자료도 읽는다. “아무도 이유를 적어 두지 않았다”는 사실도 답이다.</span></li>
+<li><a href="#how">how</a><span class="review-excerpt">지금 코드가 어떻게 돌아가는지는 how가 설명한다.</span></li>
 </ul></details>
 <label for="reader-answer">내 답</label>
 <textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
 <details><summary>쓴 뒤에 예시 답과 대조하기</summary>
-<p>(가) 숫자가 왜 5인지는 why가 답해. why는 코드가 아니라 기록에서 답한다고 했으니까 그 숫자를 들여온 커밋이랑 PR 토론, 그 뒤 변경을 읽고 저자가 쓴 건 인용하고 자기 추론은 추론이라고 표시해. 그런데 3으로 낮췄을 때 어디가 영향을 받는지는 기록이 아니라 지금 코드에 있어. 그건 how 몫이야. 읽기 전용 보조 에이전트가 코드를 탐색해서 재시도가 어디서 어떻게 도는지 구조 설명을 써 와. 그러니까 이번엔 둘 다 필요하고, 둘을 엮어 한 번에 듣고 싶으면 teach를 부르면 돼.</p>
-<p>(나) 가이드가 “nobody wrote down why” is itself an answer라고 했어. 이유가 없다는 게 아니라 이유가 적혀 있지 않다는 답이야. 그것만 보고 맘대로 바꿔도 된다고 결론 내리면 안 돼. 더 확인할 건 세 가지야. 먼저 why가 커밋만 보고 멈췄는지, 흔적이 빈약할 때 다른 자료까지 읽었는지. 다음으로 how 설명에서 이 한도에 기대는 코드가 어디인지. 마지막으로 그 숫자 주변에 되돌린 수정이나 장애 신고 같은 게 있는지. 이건 recall이 말한 공유 기록 쪽이야.</p>
-<p>(다) 가이드는 건너뛰지 말라고 하고 “/how first is cheaper than the second bug”라고 했어. 근데 이건 모형 없이 고치는 경우 얘기야. 이번엔 처음 보는 모듈이라 거기에 해당해. 동시에 원문은 크기를 질문에 맞추라고 했고(teach는 작은 변경이면 하나로 충분할 수 있다고 함), recall도 사용자가 상태를 이미 다 줬으면 조사를 건너뛰어. 그러니 원문을 보면 “한 줄이니까 건너뛴다”는 근거가 되지 않아. 내 생각엔 내가 이 코드를 이미 아는지가 기준이 될 것 같아. 이미 안다고 말할 근거가 뭔지는 아직 판단 못 했어. 판단 단계에서 따져 볼 거리야.</p>
-<p><small>이 답이 좋은 이유: (가)에서 두 스킬의 근거(기록과 지금의 코드)를 나눠 둘 다 필요한 까닭을 댔습니다. (나)에서 “기록에 없다”를 허락으로 읽지 않고 더 확인할 것을 본문(why의 ‘다른 자료’, how의 실행 흐름, recall의 공유 기록)에서 찾았습니다. (다)에서 원문의 주장이 걸어 둔 조건(모형 없이 고칠 때)과 제동 장치(크기를 질문에 맞춤)를 함께 확인했습니다.</small></p>
+<p>이유는 why로 확인해. why는 <q lang="en">Answer from the record, not the code</q>를 원칙으로 삼아. 코드 대신 그 숫자를 들여온 커밋과 PR 토론, 그 뒤의 변경을 하나씩 읽어. 흔적이 빈약하면 다른 자료도 읽으라고 했고(<q lang="en">other sources if the trail is thin</q>). 답에는 저자가 쓴 것은 인용으로, 자기 추론은 추론으로 표시돼 있으니까 나는 둘을 가려 읽으면 돼.</p>
+<p>“기록에 없다”는 답은 가이드가 말한 <q lang="en">"nobody wrote down why" is itself an answer</q>에 해당해. 이유가 없다는 뜻이 아니라 이유를 적어 둔 사람이 없다는 뜻이야. 원문은 이 답을 받은 뒤에 무엇을 하라고는 정하지 않았어. 여기부터는 내 판단이야. 이 답을 바꿔도 된다는 허락으로 읽지는 않을래. 먼저 why가 커밋만 보고 멈췄는지, 다른 자료까지 읽었는지 확인할 거야. 그리고 3으로 낮추면 어디가 영향을 받는지는 기록이 아니라 지금 코드에 있으니까 how로 재시도가 어디서 어떻게 도는지 설명을 받아 볼 거야.</p>
+<p><small>이 답이 좋은 이유: 근거는 기존 값의 이유를 코드가 아니라 기록에서 찾는다는 why의 구절입니다. “기록에 없다”를 원문대로 하나의 답으로 읽되 바꿔도 된다는 허락으로 넓히지 않았고 원문이 정하지 않은 다음 행동은 자기 판단이라고 밝혔습니다. 더 확인할 것도 본문에 나온 why의 지시와 how의 역할에서 찾았습니다.</small></p>
 </details>
 </section>
 
@@ -318,7 +316,7 @@
 <p id="ref-17"><b>17) recall의 출력 계약</b><br><q lang="en">Lead with the capsule, then the thread status, then the problems, then the next move.</q> · 요약을 먼저, 그다음 줄기의 상태, 문제, 다음 할 일 순서로 써라.<br>26번째 줄의 첫째 문장. 네 부분은 28번째 줄부터 31번째 줄까지, 상태 태그는 29번째 줄, 덧붙인 규칙은 33번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/recall/SKILL.md">skills/recall/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/recall/SKILL.md#L24-L35">인용 위치 열기</a></p>
 <p id="ref-18"><b>18) Claude Code의 대화 기록 경로</b><br><q lang="en">Read only this workspace's folder.</q> · 이 작업공간의 폴더만 읽어라.<br>57번째 줄(표의 대화 기록 행) 오른쪽 칸의 마지막 문장. 경로, slug 규칙, 지금 대화, 보조 에이전트 폴더는 같은 칸의 앞 문장들. <a href="../01-originals/cursor--pstack/files/pstack/docs/harness/claude-code.md">docs/harness/claude-code.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/harness/claude-code.md#L57">인용 위치 열기</a></p>
 <p id="ref-19"><b>19) 가이드의 recall 예시</b><br><q lang="en">If you want to resume one specific chat, that's the Session pickup playbook below</q> · 특정 대화 하나를 이어 가려면 아래의 Session pickup 플레이북이다.<br>65번째 줄의 앞부분. 예시 요청은 56번째 줄과 62번째 줄, 본문 인용은 59번째 줄의 둘째 문장(끝의 쌍점 제외). <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/03-understand.md">docs/guide/03-understand.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/03-understand.md#L53-L65">인용 위치 열기</a></p>
-<p id="ref-20"><b>20) Session pickup 플레이북 전문</b><br><q lang="en">The prior trail is authoritative input. Resist the bias to re-derive it.</q> · 이전 흔적은 믿을 만한 입력이다. 다시 따져 내려는 버릇을 눌러라.<br>6번째 줄 2단계의 셋째·넷째 문장. 책임 한 줄은 3번째 줄, 단계는 5번째 줄부터 9번째 줄까지, 본문 인용은 7번째 줄의 셋째 문장과 9번째 줄의 둘째 문장, 답은 11번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/session-pickup.md">skills/poteto-mode/playbooks/session-pickup.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/session-pickup.md#L1-L11">인용 위치 열기</a></p>
+<p id="ref-20"><b>20) Session pickup 플레이북 전문</b><br><q lang="en">The prior trail is authoritative input. Resist the bias to re-derive it.</q> · 이전 작업 기록을 신뢰하라. 같은 결론을 처음부터 다시 도출하려는 습관을 경계하라.<br>6번째 줄 2단계의 셋째·넷째 문장. 책임 한 줄은 3번째 줄, 단계는 5번째 줄부터 9번째 줄까지, 본문 인용은 7번째 줄의 셋째 문장과 9번째 줄의 둘째 문장, 답은 11번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/session-pickup.md">skills/poteto-mode/playbooks/session-pickup.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/session-pickup.md#L1-L11">인용 위치 열기</a></p>
 <p id="ref-21"><b>21) 가이드의 Session pickup 예시</b><br><q lang="en">The Session pickup playbook treats the prior trail as authoritative.</q> · Session pickup 플레이북은 이전 흔적을 믿을 만한 것으로 다룬다.<br>75번째 줄의 첫째 문장. 예시 요청은 72번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/03-understand.md">docs/guide/03-understand.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/03-understand.md#L67-L75">인용 위치 열기</a></p>
 <p id="ref-22"><b>22) Investigation 플레이북 전문</b><br><q lang="en">Investigation requests are read-only. They produce a cited explanation or a recommendation, not a code change.</q> · 조사 요청은 읽기만 한다. 결과물은 출처를 단 설명이나 추천이지 코드 변경이 아니다.<br>5번째 줄. 단계는 7번째 줄부터 10번째 줄까지, PR을 열지 않고 다시 라우팅하는 규칙은 12번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/investigation.md">skills/poteto-mode/playbooks/investigation.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/investigation.md#L1-L14">인용 위치 열기</a></p>
 <p id="ref-23"><b>23) 가이드의 Investigation 예시</b><br><q lang="en">When the cause is unclear, ask for findings, not a fix</q> · 원인이 분명하지 않으면 고치기가 아니라 조사 결과를 요청하라.<br>11번째 줄(끝의 쌍점 제외). 예시 요청은 14번째 줄, 새 작업으로 시작하라는 문장과 본문 인용은 17번째 줄의 넷째·다섯째 문장. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/03-understand.md">docs/guide/03-understand.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/03-understand.md#L9-L17">인용 위치 열기</a></p>

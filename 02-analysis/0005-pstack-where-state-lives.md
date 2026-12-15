@@ -113,7 +113,7 @@ Tan이 이 개념을 참고했다는 뜻이 아닙니다. 원칙을 이해하는
 ### 참고문헌 2
 
 **boundary-discipline 전문**  
-“Business logic lives in pure functions with no framework dependencies. The shell that calls them is thin.” · 업무 로직은 프레임워크에 기대지 않는 순수 함수에 둔다. 그 함수를 부르는 껍데기는 얇다. (9번째 줄의 넷째·다섯째 문장)  
+“Business logic lives in pure functions with no framework dependencies. The shell that calls them is thin.” · 업무 로직은 프레임워크에 기대지 않는 순수 함수에 둔다. 그 함수를 호출하는 쪽에는 최소한의 코드만 둔다. (9번째 줄의 넷째·다섯째 문장)  
 본문 인용은 9번째 줄의 첫째·둘째 문장, 시험은 11번째 줄. [skills/principle-boundary-discipline/SKILL.md](../01-originals/cursor--pstack/files/pstack/skills/principle-boundary-discipline/SKILL.md) · [인용 위치 열기](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/principle-boundary-discipline/SKILL.md#L1-L11)
 
 ### 참고문헌 3

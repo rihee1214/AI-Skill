@@ -55,7 +55,7 @@
 
 <section id="trust">
 <h2>믿을 만한 루프의 네 조건 <span class="level core">핵심</span></h2>
-<p>밤샘 실행을 걸지 말지는 이 절에서 정합니다. 가이드 7장은 혼자 둬도 안전하게 만드는 것이 희망이 아니라 검사할 수 있는 종료 조건, 격리된 워크트리나 클라우드 에이전트, 아침에 점검할 결정 기록이라고 합니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> 그보다 먼저 루프 자체가 믿음을 얻어야 합니다. 믿지 못하는 루프는 검사받지 않은 일을 더 빨리 만들 뿐이고 반복할수록 엉망이 불어나기 때문입니다. 가이드가 드는 조건은 넷입니다.</p>
+<p>이 절에서는 밤새 에이전트에게 일을 맡겨도 될지 판단합니다. 가이드 7장에 따르면 잘되리라는 희망만으로는 안전하지 않습니다. 종료 조건을 충족했는지 검사할 수 있어야 하고 작업에는 격리된 워크트리나 클라우드 에이전트를 써야 합니다. 아침에 점검할 결정 기록도 필요합니다. <sup><a href="#ref-1" aria-label="참고문헌 1">1)</a></sup> 그보다 먼저 루프 자체가 믿음을 얻어야 합니다. 믿지 못하는 루프는 검사받지 않은 일을 더 빨리 만들 뿐이고 반복할수록 엉망이 불어나기 때문입니다. 가이드가 드는 조건은 넷입니다.</p>
 <ol>
 <li>그 일을 직접 해 봤거나 에이전트가 하는 것을 지켜봐서 잘된 결과가 어떤 모습인지 안다.</li>
 <li>내가 쓸 도구와 신호(검증 스킬, 프로파일러, 로그)를 에이전트도 갖고 있다.</li>
@@ -103,6 +103,7 @@ keep a decision log. don't ask me before committing.
 </tbody>
 </table>
 <p>poteto-mode의 Autonomy 절은 계속 가라는 세션 덮어쓰기 말을 네 가지로 적습니다. “Don't stop”(멈추지 마), “going to bed”(자러 간다), “run until done”(끝날 때까지 돌려), “be fully autonomous”(완전히 알아서 해)입니다. 같은 절은 언제나 멈출 일로 공유 브랜치 강제 푸시, 배포, 데이터 삭제, 고객 메시지를 듭니다(<a href="0008-pstack-entry-and-playbooks.html#autonomy">6장</a>). <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup></p>
+<p><b>기간만 적은 요청을 계약으로 고쳐 쓰기.</b> 동료가 퇴근하면서 “/poteto-mode 결제 모듈 리팩터링 4시간 동안 해 줘.”라고만 보내려 한다고 해 봅시다. “4시간 동안”은 검사할 수 있는 종료 조건이 아닙니다(<a href="#loop">Autonomous run</a>). 목표, 종료 조건, 권한, 탈출구를 넣으면 이렇게 됩니다. “/poteto-mode 자러 간다. main에서 새 워크트리 만들어서 결제 모듈 리팩터링해. 끝은 결제 테스트 전부 통과. 결정 기록 남기고 커밋 전에 묻지 마. 끝날 때까지 돌리고 몇 시간 뒤에도 정말 막히면 멈추고 이유 적어.” 결제 모듈이라도 배포나 고객 메시지 같은 되돌릴 수 없는 일에서는 “자러 간다”라고 해도 멈춥니다.</p>
 <p>가이드는 이 계약이 지켜보지 않는 일이므로 poteto-mode가 figure-it-out으로 보낸다고 덧붙입니다. figure-it-out은 코드보다 먼저 실행 단계를 설계하고 결정 기록을 엮어 넣습니다(<q lang="en">which designs the run's phases before any code and wires in the decision log.</q>). <sup><a href="#ref-2" aria-label="참고문헌 2">2)</a></sup></p>
 </details>
 </section>
@@ -174,7 +175,7 @@ keep a decision log. don't ask me before committing.
 <p>루프가 남기는 한 줄의 형식은 show-me-your-work가 정합니다. 기록은 결정 하나당 한 줄인 TSV 파일이고 증거 칸에는 설명문 대신 커밋 SHA나 파일 경로 같은 주소를 적습니다. <sup><a href="#ref-9" aria-label="참고문헌 9">9)</a></sup> <span id="append-only">그리고 기록은 고쳐 쓰지 못합니다.</span></p>
 <blockquote lang="en">Append-only. A wrong call gets a new row that supersedes it. Never edit or delete history. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></blockquote>
 <p class="opening"><strong>덧붙이기만 한다. 잘못된 판단에는 그것을 대신하는 새 줄을 붙인다. 지난 기록은 절대 고치거나 지우지 마라.</strong></p>
-<p>틀린 줄도 남으니 아침에는 어디서 방향을 틀었는지까지 보입니다. 일을 넘기기 전에 에이전트는 기록을 대화 기록과 맞춰 봅니다. 이어서 일한 모델과 다른 회사의 모델로 보조 에이전트를 띄워 두 기록을 읽힙니다. 자기 검토로는 대신할 수 없다는 것입니다(<q lang="en">Self-review is not a substitute.</q>).</p>
+<p>틀린 줄도 남으니 아침에는 어디서 방향을 틀었는지까지 보입니다. 일을 넘기기 전에 에이전트는 기록을 대화 기록과 맞춰 봅니다. 그런 다음 보조 에이전트에게 두 기록을 읽힙니다. 이때 보조 에이전트에는 작업을 맡은 모델과 다른 회사의 모델을 씁니다. 자기 검토로는 이 절차를 대신할 수 없습니다(<q lang="en">Self-review is not a substitute.</q>).</p>
 <p id="attention">검토자는 일을 다시 하지 않고 증거가 약한 결정, 증거 없이 했다고만 한 검증, 돌아보면 위험한 선택을 짚습니다. 이 지적은 답변 끝 <b>Attention 절</b>에 검토한 모델 이름과 함께 실리고 지적마다 해당 기록 줄을 가리킵니다.</p>
 <details class="deep">
 <summary>결정 기록의 여섯 열, log.sh의 동작, 검토자가 보는 네 가지</summary>
@@ -223,9 +224,10 @@ keep a decision log. don't ask me before committing.
 <p>이제 돌아온 사람 쪽입니다. 기록을 다 읽으면 맡긴 의미가 없으니 순서가 중요합니다. 가이드는 <code>/show-me-your-work catch me up on what you did last night</code>(어젯밤 한 일을 알려 줘)라고 요청하라고 합니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup></p>
 <blockquote lang="en">Read that section first, then the log rows it points at. You're auditing decisions, not re-reading the whole night.</blockquote>
 <p class="opening"><strong>그 절을 먼저 읽고 그다음 그 절이 가리키는 기록 줄을 읽어라. 밤 전체를 다시 읽는 것이 아니라 결정을 점검하는 것이다.</strong></p>
-<p>순서는 Attention 절, 그 절이 가리키는 기록 줄, 그 줄의 증거 칸이 가리키는 커밋이나 파일입니다. 점검 대신 빠른 현황만 필요하면 <code>/ketchup</code>을 씁니다. 읽기만 하면서 바뀐 것을 쉬운 말로 알려 주고 사용자만 내릴 수 있는 결정을 추천안·근거·위험과 함께 늘어놓습니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup></p>
+<p>먼저 Attention에서 검토한 모델 이름을 확인합니다. 지적이 있으면 해당 기록 줄을 찾아 증거 칸에 적힌 커밋이나 파일을 엽니다. 지적이 없으면 ‘No flags’라고 적어도 됩니다. 이때도 검토한 모델 이름은 있어야 합니다. <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup></p>
 <details class="deep">
-<summary>ketchup이 정하는 할 일 항목과 분량</summary>
+<summary>빠른 현황만 볼 때: ketchup이 정하는 할 일 항목과 분량</summary>
+<p>점검 대신 빠른 현황만 필요하면 <code>/ketchup</code>을 씁니다. 이 명령은 읽기만 하면서 바뀐 것을 쉬운 말로 알려 줍니다. 사용자만 내릴 수 있는 결정은 항목별로 정리해 추천안·근거·위험과 함께 내놓습니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup></p>
 <blockquote lang="en">An action item is a call or step only the user can take, such as a product choice, an approval, an irreversible action, or access you lack.</blockquote>
 <p class="opening"><strong>할 일 항목은 사용자만 내릴 수 있는 판단이나 단계다. 제품 선택, 승인, 되돌릴 수 없는 행동, 에이전트에게 없는 접근 권한 같은 것이다.</strong></p>
 <p>ketchup은 사용자가 마지막 메시지만 기억하고 그 뒤는 모른다고 가정합니다. 이 턴은 읽기 전용이라 코드를 바꾸거나 앱을 띄우거나 글을 올리지 않습니다. 일어난 일은 100단어 아래로, 항목은 하나에 30단어 정도로 쓰되 단어 수를 맞추려고 항목을 빼거나 줄이지는 않습니다(<q lang="en">Never cut items or shrink them to stay under a word count</q>). 결정을 채우려고 없는 결정을 지어내지도 않습니다. <sup><a href="#ref-13" aria-label="참고문헌 13">13)</a></sup></p>
@@ -261,7 +263,7 @@ keep a decision log. don't ask me before committing.
 <p><b>Autopilot-full의 일곱 단계</b></p>
 <ol>
 <li><b>운영자가 허락한 범위가 먼저다.</b> 허락은 대기열 항목에만 미치고 계획을 말해 달라는 요청은 시작 신호가 아니다.</li>
-<li><b>PR마다 담당 하나를 띄우고 대신할 에이전트가 찾을 곳에 작업을 남긴다.</b> 담당은 Cursor 클라우드 에이전트다. 머신이 죽는다고 가정해 일찍 푸시하고 결정 기록을 시작한다.</li>
+<li><b>PR마다 담당 에이전트를 하나씩 배정하고 다음 에이전트가 찾아서 이어 갈 수 있도록 작업을 남긴다.</b> 담당은 Cursor 클라우드 에이전트다. 머신이 죽는다고 가정해 일찍 푸시하고 결정 기록을 시작한다.</li>
 <li><b>담당들은 트렁크에서 나란히 돌고 쌓지 않는다.</b></li>
 <li><b>전체 검증은 한 번.</b> 코드가 준비된 커밋에서 검증자들이 검증 기준을 다시 확인하고 실제 실행 환경에서 증명한다. 리베이스나 작은 수정에는 검증자 하나만 둔다.</li>
 <li><b>검증한 것, 들어갈 트렁크에서 시험한 것만 병합한다.</b></li>
@@ -335,25 +337,20 @@ keep a decision log. don't ask me before committing.
 
 <section id="summary">
 <h2>한 문단으로 정리</h2>
-<p>네 조건이 모두 참일 때만 루프를 혼자 둡니다. 맡길 때는 목표, 종료 조건, 권한, 탈출구를 적되 기간을 종료 조건으로 삼지 않습니다. 루프는 반복마다 변경 하나, 검사 하나, 기록 한 줄을 남기고 기록은 덧붙이기만 합니다. 아침에는 Attention 절부터 읽고 가리키는 줄로 갑니다. 다만 이 장치들은 종료 조건이 옳다는 전제 위에 있습니다.</p>
+<p>네 조건이 모두 참일 때만 루프를 혼자 둡니다. 맡길 때는 목표, 종료 조건, 권한, 탈출구를 적되 기간을 종료 조건으로 삼지 않습니다. 루프는 반복마다 변경 하나, 검사 하나, 기록 한 줄을 남기고 기록은 덧붙이기만 합니다. 아침에는 Attention 절에서 검토한 모델 이름을 확인하고 지적이 있으면 가리키는 줄로 갑니다. 다만 이 장치들은 종료 조건이 옳다는 전제 위에 있습니다.</p>
 </section>
 
 <section class="recall" id="recall">
 <h2>내 말로 설명해 보기</h2>
-<p id="recall-question">동료가 퇴근하면서 에이전트에게 “/poteto-mode 결제 모듈 리팩터링 4시간 동안 해 줘.”라고만 보내려 합니다. (가) “밤샘 계약”과 “Autonomous run” 절을 근거로 이 요청에 빠진 것을 찾아 고쳐 써 보세요. (나) 동료는 이 리팩터링을 직접 해 본 적도, 에이전트가 하는 것을 지켜본 적도 없습니다. 고친 요청을 그대로 밤새 돌려도 될지 “믿을 만한 루프의 네 조건” 절을 근거로 말하고 판단하려면 무엇을 더 확인해야 하는지도 적어 보세요. (다) 다음 날 아침에는 무엇을 어떤 순서로 읽어야 하나요?</p>
+<p id="recall-question">동료가 결제 모듈을 고치는 일을 밤새 맡기려고 합니다. 종료 조건과 권한은 정했지만, 동료는 이 작업을 직접 해 본 적도 에이전트가 하는 모습을 지켜본 적도 없습니다. 오늘은 어떻게 진행해야 할까요? 원문에서 근거를 한 구절 찾고 다음에 혼자 맡기려면 무엇을 더 확인해야 할지 설명해 보세요.</p>
 <details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
-<li><a href="#contract">밤샘 계약</a><span class="review-excerpt">목표, 종료 조건, 권한, 탈출구. 되돌릴 수 없는 일에서는 여전히 멈춘다.</span></li>
-<li><a href="#loop">Autonomous run</a><span class="review-excerpt">기간은 종료 조건이 아니다.</span></li>
 <li><a href="#trust">믿을 만한 루프의 네 조건</a><span class="review-excerpt">네 조건이 모두 참일 때만 자율로. 그 전에는 지켜보면서.</span></li>
-<li><a href="#morning">아침 점검</a><span class="review-excerpt">Attention 절, 가리키는 줄, 증거 순서.</span></li>
 </ul></details>
 <label for="reader-answer">내 답</label>
 <textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
 <details><summary>쓴 뒤에 예시 답과 대조하기</summary>
-<p>(가) “4시간 동안”은 종료 조건이 아니야. 가이드 말대로 검사할 게 없으니까 아침엔 4시간어치 움직임만 남아. 계약에 필요한 건 목표, 종료 조건, 권한, 탈출구 네 개니까 이렇게 고쳐. “/poteto-mode 자러 간다. main에서 새 워크트리 만들어서 결제 모듈 리팩터링해. 끝은 결제 테스트 전부 통과. 결정 기록 남기고 커밋 전에 묻지 마. 끝날 때까지 돌리고 몇 시간 뒤에도 정말 막히면 멈추고 이유 적어.” 결제 모듈이니까 배포나 고객 메시지 같은 되돌릴 수 없는 일은 “자러 간다”라고 해도 멈춘다는 것도 기억해 둬.</p>
-<p>(나) 네 조건 중 첫째, 직접 해 봤거나 지켜봐서 잘된 결과를 안다는 게 이미 거짓이야. 원문은 “all four”가 참일 때만 자율로 돌리고 그 전엔 “run it while you watch”라고 했으니까 오늘 밤은 맡기지 말고 지켜보면서 한 번 돌려야 해. 나머지 셋도 아직 몰라. 결제 테스트 같은 검증 도구를 에이전트가 쓸 수 있는지, 단계마다 기준 미달이면 멈출 수 있는지, 전에 본 실패를 검사로 바꿔 뒀는지 확인해야 해. 넷 다 참이 된 뒤에야 밤샘을 맡길 수 있어.</p>
-<p>(다) 아침엔 “/show-me-your-work 어젯밤 한 일 알려 줘”라고 하고 답 끝의 Attention 절부터 읽어. 거기엔 검토한 다른 회사 모델 이름과, 증거가 약한 결정이나 증거 없는 검증 같은 지적이 있어. 그다음 그 절이 가리키는 기록 줄로 가서 증거 칸의 커밋이나 경로를 열어 봐. 기록은 덧붙이기만 하니까 틀린 판단도 지워지지 않고 바로잡는 줄과 함께 남아 있어.</p>
-<p><small>이 답이 좋은 이유: “4시간”이 종료 조건이 아닌 까닭을 함정 경고로 댔고 혼자 둘지는 네 조건을 하나씩 확인해 정했습니다. 첫째 조건이 거짓이라는 것만으로 결론을 내지 않고 나머지 세 조건은 무엇을 확인해야 하는지 적었습니다.</small></p>
+<p>오늘은 동료가 지켜보면서 실행해. 원문은 네 조건을 모두 갖출 때까지 “run it while you watch”라고 적어 뒀어. 아직 어떤 결과가 좋은지 직접 확인한 경험이 없잖아. 다음에는 에이전트도 필요한 도구와 로그를 쓸 수 있는지, 각 단계에서 결과를 확인하고 기준에 못 미치면 멈출 수 있는지, 반복된 실패를 검사나 도구에 반영했는지도 확인해야 해.</p>
+<p><small>이 답이 좋은 이유: 첫째 조건이 거짓이라는 데서 “맡기지 않는다”가 아니라 원문대로 “지켜보면서 돌린다”를 골랐습니다. 첫째 조건만 보고 끝내지 않고 나머지 세 조건에서 무엇을 확인해야 하는지도 다뤘습니다. 종료 조건과 권한을 정한 것만으로는 혼자 맡길 근거가 되지 않는다는 점도 드러납니다.</small></p>
 </details>
 </section>
 

@@ -50,7 +50,7 @@ poteto-mode가 답변의 주장마다 ‘측정함·추론함·추측’을 표�
 **C · 자율과 확인의 경계** (4개 · 5, 8, 11장)
 
 - 묻지 않고 진행하는 자율이 잘못된 방향의 작업량을 늘리는 때는 언제일까요? [5장](../lessons/0007-pstack-delegation-and-lessons.html#tradeoff)
-- 조각이 독립적인지는 띄우기 전에 어떻게 알까요? [8장](../lessons/0010-pstack-design-before-code.html#tradeoff)
+- 작업자들을 동시에 실행하기 전에 각자 맡은 일을 서로 기다리지 않고 끝낼 수 있는지 어떻게 확인할까요? [8장](../lessons/0010-pstack-design-before-code.html#tradeoff)
 - 방향이 틀렸음을 이른 반복에서 알아채려면 확인 지점을 어디에 둬야 할까요? [11장](../lessons/0013-pstack-run-unattended.html#tradeoff)
 - 아침 점검이 Attention 절 몇 줄로 끝나는 일과 diff 전체를 다시 읽어야 하는 일은 무엇이 가를까요? [11장](../lessons/0013-pstack-run-unattended.html#tradeoff)
 

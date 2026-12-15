@@ -27,7 +27,7 @@
 <table>
 <thead><tr><th scope="col">말</th><th scope="col">뜻</th></tr></thead>
 <tbody>
-<tr><th scope="row" id="term-verify-skill">검증 스킬</th><td>에이전트가 앱을 사용자처럼 띄우고 조작해 바뀐 동작을 증명하는 방법을 적은 프로젝트 전용 스킬입니다. <code>.cursor/skills/verify-&lt;app&gt;/</code>에 둡니다.</td></tr>
+<tr><th scope="row" id="term-verify-skill">검증 스킬</th><td>에이전트가 사용자처럼 앱을 실행하고 조작해 바뀐 동작을 증명하는 방법을 적은 프로젝트 전용 스킬입니다. <code>.cursor/skills/verify-&lt;app&gt;/</code>에 둡니다.</td></tr>
 <tr><th scope="row" id="term-limiter">병목(limiter)</th><td>성능 수치가 더 좋아지지 못하게 막는 원인, 곧 가장 좁은 곳입니다.</td></tr>
 <tr><th scope="row" id="term-median">중앙값과 범위</th><td>여러 번 잰 값의 가운데 값과, 가장 작은 값부터 가장 큰 값까지의 폭입니다. p50은 중앙값입니다.</td></tr>
 <tr><th scope="row" id="term-patch-id">SHA와 patch-id</th><td>SHA는 커밋의 고유값이라 리베이스하면 바뀝니다. patch-id는 변경 내용으로 계산해 내용이 같으면 그대로입니다.</td></tr>
@@ -93,7 +93,7 @@
 
 <section id="verify-skill">
 <h2>create-verification-skill: 앱을 조작하는 법을 스킬로 남기기 <span class="level core">핵심</span></h2>
-<p>화면을 바꾼 변경을 에이전트가 확인하려면 내 앱을 스크립트로 띄우고 조작할 수 있어야 합니다. 그 방법이 없으면 확인은 다시 사람 몫입니다. create-verification-skill은 그 방법을 프로젝트 전용 검증 스킬로 만들어 주고 가이드 1장은 이 스킬이 가장 큰 보상을 준다고 적습니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> 저장소 인터뷰, 스킬 쓰기, 기능 지도 만들기, 끝까지 돌려 증명하기, 유지 스킬 알려 주기의 다섯 단계 가운데 넷째 단계에 Tan의 기준이 드러납니다.</p>
+<p>에이전트가 화면이 어떻게 바뀌었는지 확인하려면 내 앱을 스크립트로 실행하고 조작할 수 있어야 합니다. 그 방법이 없으면 확인은 다시 사람 몫입니다. create-verification-skill은 그 방법을 프로젝트 전용 검증 스킬로 만들어 주고 가이드 1장은 이 스킬이 가장 큰 보상을 준다고 적습니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> 저장소 인터뷰, 스킬 쓰기, 기능 지도 만들기, 끝까지 돌려 증명하기, 유지 스킬 알려 주기의 다섯 단계 가운데 넷째 단계에 Tan의 기준이 드러납니다.</p>
 <blockquote lang="en">A generated skill that was never executed is a draft, not a deliverable. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></blockquote>
 <p class="opening"><strong>한 번도 실행해 보지 않은 생성 스킬은 초안이지 결과물이 아니다.</strong></p>
 <p>생성기는 앱 띄우기, 상태 점검, 기능 하나 조작, 증거 남기기, 뒷정리를 한 번 끝까지 해 봅니다. 정리한 뒤에도 증거가 남아 있어야 통과입니다. <sup><a href="#ref-5" aria-label="참고문헌 5">5)</a></sup></p>
@@ -176,7 +176,7 @@
 <h2>blast-radius: 안전하다는 말을 증명하기 <span class="level core">핵심</span></h2>
 <p>blast-radius는 “다른 곳을 깨뜨리지 않는다”를 따집니다. 에이전트가 “영향 범위를 봤고 안전합니다”라고 할 때 그 말을 얼마나 믿을지 정하는 스킬입니다.</p>
 <blockquote lang="en">Listing the callers is not the job. The agent can grep those in a second. The job is the breakage grep won't show you. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></blockquote>
-<p class="opening"><strong>호출하는 곳을 늘어놓는 것은 이 일이 아니다. 그건 grep으로 금방 찾는다. 할 일은 grep에 안 보이는 깨짐을 찾는 것이다.</strong></p>
+<p class="opening"><strong>호출하는 곳은 grep으로 금방 찾으니 목록을 만드는 게 목적은 아니다. 여기서는 grep만으로는 알 수 없는 문제, 즉 변경 후에 어떤 동작이 잘못될지를 살핀다.</strong></p>
 <p>분석 글은 참이든 아니든 그럴듯하게 읽히므로 Tan은 그 글을 믿지 말라고 합니다. 대신 안전의 근거가 되는 사실 한두 개를 찾아 아래 다섯 단계 가운데 싸게 갈 수 있는 데까지 내려가고 어디서 멈췄는지 밝힙니다.</p>
 <ol>
 <li>말로만 했다. 그것만으로는 가치가 없다.</li>
@@ -207,6 +207,9 @@
 <li>크거나 넓은 변경은 arena로 여러 모델에 물어 합친다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></li>
 </ol>
 <p><b>어떻게 쓰나.</b> 호출 문구는 “blast radius of X”, “what could this break”입니다. 돌려받는 글은 무엇이 바뀌었나, 안전의 근거와 증명한 단계(못 했으면 unproven), 위험 목록, 확인하고 지운 것, 병합 전에 돌릴 가장 싼 테스트의 다섯 부분입니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> <small>해석입니다. 다섯 단계는 4장의 prove-it-works를 영향 분석에 옮긴 것으로 보입니다. 원문이 둘을 직접 잇지는 않습니다.</small></p>
+</details>
+<details class="deep"><summary>예제: “영향 범위도 봤는데 안전합니다”라는 보고</summary>
+<p>에이전트가 이렇게만 보고했다면 말로만 한 것이므로 다섯 단계 가운데 1단계입니다. 원문은 이것만으로는 가치가 없다고 합니다. 안전하다고 볼 근거가 되는 사실이 무엇인지, 그 사실을 몇 단계까지 증명했는지 되묻습니다. 증명하지 못했다면 보고서에 unproven이라고 적게 합니다. 다만 원문은 모든 변경을 5단계까지 증명하라고 하지 않습니다. 비용이 적게 드는 단계까지 내려가고 어디서 멈췄는지 밝히면 됩니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup></p>
 </details>
 </section>
 
@@ -294,12 +297,16 @@
 </ol>
 <p>가이드는 둘째 단계를 <q lang="en">A verified PR sitting above an unverified one waits, because merging it would pull the gap in underneath.</q>라고 풀어 씁니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup> 플레이북은 “아래 코드 없이는 병합할 수 없다”를, 가이드는 “병합하면 틈이 딸려 들어간다”를 이유로 듭니다. 같은 규칙을 두 쪽에서 설명한 셈입니다.</p>
 </details>
+<details class="deep"><summary>예제: 스택 맨 위 PR을 두고 “CI가 초록불이니 병합할까요?”</summary>
+<p>이 말만으로는 병합을 정할 수 없습니다. Shipping은 초록불 CI를 판정으로 치지 않으므로 먼저 코드를 쓰지 않은 에이전트가 이 PR에 <code>PASS</code>나 <code>PASS+NOTES</code>를 남겼는지 봅니다. 맨 위 PR이니 그 아래 PR들도 맨 아래부터 판정이 끊기지 않고 이어지는지 확인합니다. 판정을 받은 뒤 리베이스했다면 patch-id가 그대로인지도 봅니다. <sup><a href="#ref-25" aria-label="참고문헌 25">25)</a></sup></p>
+<p>세 조건이 모두 맞아도 Babysit은 초록불이라는 이유로 병합하지 않습니다. Shipping은 병합 요청(<code>/poteto-mode land the stack.</code>)을 받아야 움직입니다. <sup><a href="#ref-24" aria-label="참고문헌 24">24)</a></sup> 병합할지는 보통 사람이 정합니다. 운영자가 미리 허락한 대기열 안에서만 에이전트가 스스로 병합합니다(<a href="0013-pstack-run-unattended.html">11장</a>의 Autopilot-full).</p>
+</details>
 </section>
 
 <aside class="tradeoff" id="tradeoff">
 <h3>비용과 한계: 실제 환경에서 확인하는 값이 너무 클 때</h3>
 <p><span class="claim author">원문</span> 도구마다 제동 장치가 있습니다. benchmark-checklist는 사용자가 대략만 원하면 한 번만 돌려도 된다고 합니다. 다만 ④와 ⑦은 확인하고 한 번 돌렸다고 밝혀야 하며 선택지를 고르는 일은 대략으로 치지 않습니다. <sup><a href="#ref-18" aria-label="참고문헌 18">18)</a></sup> blast-radius는 <q lang="en">get it as far down this list as is cheap, and say where it stopped</q>, 곧 싸게 갈 수 있는 데까지만 내려가고 멈춘 곳을 밝히라고 합니다. <sup><a href="#ref-16" aria-label="참고문헌 16">16)</a></sup> 형식 검증은 동시성, 재시도, 상태 기계, 파서처럼 버그가 비싸고 테스트가 닿기 어려운 코드에만 권합니다. <sup><a href="#ref-3" aria-label="참고문헌 3">3)</a></sup> 검증 스킬을 대역에서 증명했다면 대역이 대신한 단계는 미검증으로 남습니다. <sup><a href="#ref-4" aria-label="참고문헌 4">4)</a></sup></p>
-<p><span class="claim reading">해석</span> 유지비가 따라옵니다. 가이드는 maintain-verification-skill을 하루 한 번 이상 돌리라고 하는데 이 스킬은 매번 모든 기능을 실제로 조작합니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> 기능이 많고 앱이 늦게 뜨면 이 값이 커집니다. statechart는 첫 실행에 Java와 TLC를 설치하고 <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> Visual parity는 기준 이미지 하네스부터 있어야 합니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup> 원칙 쪽 비용은 <a href="0006-pstack-what-counts-as-proof.html#prove">4장</a>에 있습니다.</p>
+<p><span class="claim reading">해석</span> 유지비가 따라옵니다. 가이드는 maintain-verification-skill을 하루 한 번 이상 실행하라고 하는데 이 스킬은 매번 모든 기능을 실제로 조작합니다. <sup><a href="#ref-10" aria-label="참고문헌 10">10)</a></sup> 기능이 많고 앱이 늦게 뜨면 이 값이 커집니다. statechart는 첫 실행에 Java와 TLC를 설치하고 <sup><a href="#ref-11" aria-label="참고문헌 11">11)</a></sup> Visual parity는 기준 이미지 하네스부터 있어야 합니다. <sup><a href="#ref-12" aria-label="참고문헌 12">12)</a></sup> 원칙 쪽 비용은 <a href="0006-pstack-what-counts-as-proof.html#prove">4장</a>에 있습니다.</p>
 <p>판단 단계에서 다룰 질문: 검증 스킬을 만들고 매일 유지하는 값이 그것으로 아끼는 사람의 확인 시간보다 커지는 프로젝트는 어떤 모습일까요?</p>
 <details class="deep"><summary>판단 단계로 넘긴 질문 더 보기</summary>
 <p>판단 단계에서 다룰 질문: 원문의 적용 조건만으로 형식 검증과 테스트 사이를 가를 수 있을까요?</p>
@@ -328,20 +335,17 @@
 
 <section class="recall" id="recall">
 <h2>내 말로 설명해 보기</h2>
-<p id="recall-question">에이전트가 스택 맨 위의 PR을 두고 이렇게 보고했습니다. “내보내기가 30% 빨라졌습니다. 영향 범위도 봤는데 안전합니다. CI가 초록불이니 병합할까요?” (1) “30% 빨라짐”과 “안전합니다”에 각각 어떤 도구로 무엇을 되물을지, (2) 원문상 병합하려면 어떤 조건이 채워져야 하고 이 보고만으로는 무엇을 알 수 없는지 이 장의 구절을 근거로 설명해 보세요.</p>
+<p id="recall-question">에이전트가 작업을 마치고 “내보내기가 30% 빨라졌습니다”라고만 보고했습니다. 몇 번 돌렸는지도, 값이 얼마나 흔들렸는지도 적혀 있지 않습니다. 이 수치를 믿으려면 어떤 증거를 더 받아야 할까요? 원문에서 근거가 되는 구절을 하나 찾고 처음에 사용자가 “대략 얼마나 빨라졌는지만 보여 줘”라고 요청했다면 무엇이 달라지고 무엇은 그대로인지도 설명해 보세요.</p>
 <details class="review-evidence"><summary>답을 쓰기 전에 다시 읽을 곳</summary><ul>
-<li><a href="#benchmark">benchmark-checklist</a><span class="review-excerpt">일곱 질문(⑤ 양쪽을 각각 5번 이상 번갈아 돌려 중앙값과 범위), 판단 불가의 세 조건.</span></li>
-<li><a href="#blast-radius">blast-radius</a><span class="review-excerpt">다섯 단계, 싸게 갈 수 있는 데까지, unproven.</span></li>
-<li><a href="#shipping">Shipping</a><span class="review-excerpt">초록불과 봇 승인은 판정이 아니다. 맨 아래부터 이어진 구간만 병합한다.</span></li>
-<li><a href="#babysit">Babysit</a><span class="review-excerpt">병합은 다른 결정이다.</span></li>
+<li><a href="#benchmark">benchmark-checklist</a><span class="review-excerpt">돌려 본 증거로 답하라. 일곱 질문, 보고에 넣을 것, 판단 불가가 되는 세 경우.</span></li>
+<li><a href="#tradeoff">비용과 한계</a><span class="review-excerpt">대략만 원하면 한 번이면 된다. 그래도 ④와 ⑦은 확인한다. 선택지를 고르는 일은 대략이 아니다.</span></li>
 </ul></details>
 <label for="reader-answer">내 답</label>
 <textarea id="reader-answer" aria-describedby="recall-question" rows="6"></textarea>
 <details><summary>쓴 뒤에 예시 답과 대조하기</summary>
-<p>30%는 benchmark-checklist로 따져야 해. 바꾸기 전과 후를 각각 몇 번 돌렸는지, 양쪽을 5번 이상씩 번갈아 돌려서 중앙값이랑 범위를 냈는지 묻고 병목이 무엇인지 설명하라고 해. 30%가 실행마다 흔들리는 폭보다 작으면 차이라고 할 수 없어. 양쪽 다 운영처럼 맞췄는지, 오류는 없었는지, 측정 구간 안에서 일이 진짜 일어났는지도 물어. 차이가 있다면서 병목을 못 대거나 한쪽이 튜닝 안 됐거나 ④랑 ⑦을 못 봤으면 판단 불가라고 원문에 적혀 있어. 한 번 잰 대략이라면 한 번이라고 밝히라고 해야 하고 ④랑 ⑦은 그래도 봐야 해.</p>
-<p>“안전합니다”는 blast-radius 기준으로는 1단계, 그러니까 말뿐이야. 그것만으로는 가치가 없다고 했지. 안전의 근거가 되는 사실이 뭔지, 그걸 다섯 단계 중 어디까지 증명했는지 묻고 증명 못 했으면 unproven이라고 쓰라고 해.</p>
-<p>병합은 이 보고만으로 못 정해. Shipping은 초록불 CI를 판정으로 안 치니까 코드를 안 쓴 에이전트의 PASS나 PASS+NOTES가 이 PR에 있는지 먼저 봐야 해. 이 PR이 맨 위라고 했으니까 아래 PR들도 맨 아래부터 판정이 끊기지 않았는지 확인해야 해. 판정 뒤에 리베이스됐으면 patch-id가 같은지도 봐야 해. 셋이 다 맞아도 Babysit은 초록불이어도 병합 안 하고 Shipping은 내가 land the stack이라고 해야 움직여. 병합할지는 내가 정해.</p>
-<p><small>이 답이 좋은 이유: 수치에는 benchmark-checklist의 질문과 판단 불가 조건을, 안전 주장에는 blast-radius의 다섯 단계를 들었습니다. 병합은 Shipping의 세 조건을 모두 확인하고 보고에 빠진 정보(판정, 아래 PR, patch-id)를 무엇을 더 확인할지로 바꿔 적었습니다.</small></p>
+<p>이 한 줄로는 못 믿어. benchmark-checklist는 <q lang="en">Answer each question with evidence from a run, not a guess about the code.</q>라고 요구해. 단위를 붙인 수치, 실행 횟수, 범위, 병목을 달라고 할 거야. 특히 바꾸기 전과 후를 번갈아 각각 5번 이상 돌려서 중앙값과 범위를 냈는지 물어봐야 해. 30%가 실행마다 흔들리는 폭보다 작으면 측정할 만한 차이가 아니야. 차이가 있다면서 병목을 설명하지 못하거나, 한쪽을 운영 환경처럼 맞추지 않았거나, ④ 오류가 없었는지와 ⑦ 측정 구간 안에서 일이 실제로 일어났는지를 확인하지 못했으면 원문은 판단 불가로 보고하라고 해. 30%가 틀렸다고 단정하라는 게 아니라 아직 판단할 수 없다는 뜻이야.</p>
+<p>사용자가 대략만 원했다면 한 번 돌린 결과로도 돼(<q lang="en">For a quick ballpark the user asked for, one run is enough.</q>). 그래도 ④와 ⑦은 확인하고 한 번 돌린 값이라고 밝혀야 해. 그런데 이 수치로 두 방식 가운데 하나를 고르려는 거라면 얘기가 달라. 원문은 선택지를 고르는 일을 대략으로 치지 않아. 그때는 일곱 질문을 모두 따져야 한다는 게 내 생각이야.</p>
+<p><small>이 답이 좋은 이유: “30%”를 받아들일지 정하는 판단 하나에 집중했습니다. 원문의 보고 형식과 판단 불가 조건에 비춰 무엇이 빠졌는지 찾아냈습니다. 판단 불가를 “틀렸다”로 바꿔 말하지도 않았습니다. 대략만 원할 때 한 번으로 줄이는 예외를 쓰면서도 그 예외에 붙은 두 단서(④·⑦ 확인, 한 번이라고 밝히기)와 예외가 적용되지 않는 경우(선택지 고르기)까지 함께 다뤘습니다. 마지막 문장의 “일곱 질문을 모두 따진다”는 원문이 대략을 허용하지 않는다는 데서 끌어낸 독자의 결론입니다.</small></p>
 </details>
 </section>
 
@@ -379,7 +383,7 @@
 <p id="ref-14"><b>14) 배경지식: 모델 검사</b><br><q lang="en">The answer is that we don't.</q> · (실제 코드가 검증한 설계를 따르는지 어떻게 아느냐는 물음에) 답은, 우리는 모른다는 것이다.<br>Chris Newcombe, Tim Rath, Fan Zhang, Bogdan Munteanu, Marc Brooker, Michael Deardeuff, <i>Use of Formal Methods at Amazon Web Services</i>, 2014-09-29. TLC가 <q lang="en">exhaustively checks the desired correctness properties across all of the possible execution traces</q>라는 설명, DynamoDB 사례의 <q lang="en">the shortest error trace exhibiting the bug contained 35 high level steps</q>와 그 버그가 설계 검토·코드 검토·테스트를 통과했다는 서술, 인용한 답은 “How do we know that the executable code correctly implements the verified design?” 문단. <a href="https://lamport.azurewebsites.net/tla/formal-methods-amazon.pdf">Leslie Lamport의 TLA+ 사이트에 실린 PDF</a> · 2026-12-13 확인.</p>
 <p id="ref-15"><b>15) 배경지식: 상태 차트</b><br><q lang="en">statecharts were intended from the start to be used by real engineers in specifying real systems</q> · 상태 차트는 처음부터 실제 엔지니어가 실제 시스템을 명세하는 데 쓰도록 만들어졌다.<br>David Harel, Amnon Naamad, “The STATEMATE Semantics of Statecharts”, <i>ACM Transactions on Software Engineering and Methodology</i> 5(4), October 1996, pp. 293–333. 위 인용은 294쪽 첫 문단, 계층(OR-state)과 직교 구성 요소(AND-state) 설명은 297쪽, 1987년 논문이 상태 차트를 처음 내놓았다는 말은 1절 첫 문장. 1987년 원 논문은 D. Harel, “Statecharts: A visual formalism for complex systems”, <i>Science of Computer Programming</i> 8 (1987), 231–274로 이 논문의 참고문헌에 실려 있으며, 원 논문 PDF는 이번에 열지 못했습니다. <a href="https://chess.eecs.berkeley.edu/design/2009/discussion/Pdf/p293-harel.pdf">UC Berkeley 강의 자료실 사본</a> · 2026-12-13 확인.</p>
 <p id="ref-16"><b>16) blast-radius</b><br><q lang="en">Find the one or two facts the whole thing depends on and prove them by running code.</q> · 전체가 기대는 사실 한두 개를 찾아 코드를 돌려 증명하라.<br>17번째 줄의 넷째 문장. 본문 인용은 13번째 줄과 17번째 줄의 둘째 문장, 싸게 갈 수 있는 데까지는 21번째 줄, 다섯 단계는 23번째 줄부터 27번째 줄까지, 여섯 단계는 33번째 줄부터 38번째 줄까지, 돌려줄 것은 42번째 줄부터 46번째 줄까지, unproven은 43번째 줄의 마지막 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/blast-radius/SKILL.md">skills/blast-radius/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/blast-radius/SKILL.md#L9-L50">인용 위치 열기</a></p>
-<p id="ref-17"><b>17) 가이드의 benchmark-checklist</b><br><q lang="en">It's the working form of the Explain the Number principle.</q> · explain-the-number 원칙의 실제 모양이다.<br>49번째 줄의 마지막 문장. 틀리기 쉬운 증거는 33번째 줄의 첫째·둘째 문장, 요청 예는 36번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/06-verify-and-ship.md">docs/guide/06-verify-and-ship.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/06-verify-and-ship.md#L33-L49">인용 위치 열기</a></p>
+<p id="ref-17"><b>17) 가이드의 benchmark-checklist</b><br><q lang="en">It's the working form of the Explain the Number principle.</q> · explain-the-number 원칙을 실제 작업에 적용하는 방법이다.<br>49번째 줄의 마지막 문장. 틀리기 쉬운 증거는 33번째 줄의 첫째·둘째 문장, 요청 예는 36번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/docs/guide/06-verify-and-ship.md">docs/guide/06-verify-and-ship.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/06-verify-and-ship.md#L33-L49">인용 위치 열기</a></p>
 <p id="ref-18"><b>18) benchmark-checklist</b><br><q lang="en">For a quick ballpark the user asked for, one run is enough.</q> · 사용자가 대략을 원하면 한 번이면 된다.<br>11번째 줄의 첫 문장. 4번·7번 확인과 선택지 문장은 같은 줄의 나머지 문장, 본문 인용은 9번째 줄의 둘째 문장, 돌리기 전은 15번째 줄부터 17번째 줄까지, 일곱 질문은 21번째 줄부터 27번째 줄까지, 보고는 31번째 줄부터 34번째 줄까지, 판단 불가의 조건은 33번째 줄. <a href="../01-originals/cursor--pstack/files/pstack/skills/benchmark-checklist/SKILL.md">skills/benchmark-checklist/SKILL.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/benchmark-checklist/SKILL.md#L9-L34">인용 위치 열기</a></p>
 <p id="ref-19"><b>19) Opening a PR</b><br><q lang="en">Rebase into small, landable commits.</q> · 따로 병합할 수 있는 작은 커밋으로 리베이스하라.<br>5번째 줄의 둘째 문장. 첫 줄 인용은 3번째 줄, 본문 형식은 7번째 줄의 둘째 문장, 감시 문장은 9번째 줄의 마지막 문장. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/opening-a-pr.md">skills/poteto-mode/playbooks/opening-a-pr.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/opening-a-pr.md#L3-L9">인용 위치 열기</a></p>
 <p id="ref-20"><b>20) Investigation은 PR을 열지 않는다</b><br><q lang="en">Investigation requests are read-only.</q> · Investigation 요청은 읽기만 한다.<br>5번째 줄의 첫 문장. 본문 인용 <q lang="en">No PR, no babysit</q>는 12번째 줄 첫 문장의 앞부분. <a href="../01-originals/cursor--pstack/files/pstack/skills/poteto-mode/playbooks/investigation.md">skills/poteto-mode/playbooks/investigation.md</a> · <a href="https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/skills/poteto-mode/playbooks/investigation.md#L5-L12">인용 위치 열기</a></p>

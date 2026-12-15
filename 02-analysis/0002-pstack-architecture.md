@@ -16,7 +16,7 @@
 
 스킬은 사용자가 직접 부르거나 poteto-mode가 실행 중에 부를 때만 쓰입니다. 플레이북 단계나 poteto-mode의 규칙이 필요로 할 때 부릅니다.
 
-**요청에 스킬 순서를 늘어놓지 않습니다. 특정 선택을 바꾸고 싶을 때만 스킬 이름을 댑니다.** [[#참고문헌 3|3)]]
+**요청에 스킬 순서를 늘어놓지 않습니다. 특정 선택을 바꾸고 싶을 때만 스킬 이름을 적습니다.** [[#참고문헌 3|3)]]
 
 플레이북이 이미 순서를 정해 두었고, 손으로 쓴 순서는 단계를 바꾸거나 빠뜨리기 쉽습니다.
 
@@ -85,7 +85,7 @@ Opening a PR 문서는 “다른 모든 플레이북의 끝에서 불린다”�
 
 ### 참고문헌 3
 
-“don't enumerate skills in your prompt ("use /architect, then /arena, then /interrogate..."). The playbook already sequences them, and a hand-written sequence usually reorders or drops steps the playbook would have kept. Name a skill only when you want to override a specific choice.” · 요청에 스킬을 늘어놓지 마라. 플레이북이 이미 순서를 정해 두었다. 손으로 쓴 순서는 플레이북이 지켰을 단계를 바꾸거나 빠뜨리기 쉽다. 특정 선택을 바꾸고 싶을 때만 스킬 이름을 명시하라.  
+“don't enumerate skills in your prompt ("use /architect, then /arena, then /interrogate..."). The playbook already sequences them, and a hand-written sequence usually reorders or drops steps the playbook would have kept. Name a skill only when you want to override a specific choice.” · 요청에 스킬을 순서대로 나열하지 마라. 플레이북이 이미 순서를 정해 두었다. 순서를 직접 적으면 플레이북에 정해진 단계를 바꾸거나 빠뜨리기 쉽다. 특정 선택을 바꾸고 싶을 때만 스킬 이름을 명시하라.  
 143번째 줄의 첫째·둘째·셋째 문장. [docs/guide/02-poteto-mode.md](../01-originals/cursor--pstack/files/pstack/docs/guide/02-poteto-mode.md) · [인용 위치 열기](https://github.com/cursor/plugins/blob/398a4386fc824cb5e5aa538b156fccc93c73857a/pstack/docs/guide/02-poteto-mode.md#L143)
 
 ### 참고문헌 4
